@@ -96,6 +96,13 @@ test('Gemini keeps the last requests of the day for the briefing', async () => {
   await assert.rejects(t({ system: 's', user: 'u', maxTokens: 10 }), /reserved for the briefing/);
   assert.equal((await t({ system: 's', user: 'u', maxTokens: 10, priority: true })).provider, 'gemini');
 });
+test('Gemini holds nothing back for the briefing by default', async () => {
+  const gc = ['generateContent'];
+  const fake = async (url) => (url.includes('/models?') ? new Response(JSON.stringify({ models: [{ name: 'models/gemini-3.5-flash-lite', supportedGenerationMethods: gc }] }))
+    : new Response(JSON.stringify({ candidates: [{ content: { parts: [{ text: '{}' }] } }] })));
+  const t = geminiTransport({ geminiApiKey: 'k', llmTimeoutMs: 1000, geminiMinIntervalMs: 0, geminiUsage: () => 499, geminiCapOf: () => 500 }, fake);
+  assert.equal((await t({ system: 's', user: 'u', maxTokens: 10 })).provider, 'gemini');
+});
 test('Gemini quota day starts at midnight Pacific', () => {
   assert.equal(pacificDayStart(new Date('2026-12-05T14:00:00Z')).toISOString(), '2026-12-05T08:00:00.000Z');
   assert.equal(pacificDayStart(new Date('2026-12-05T07:00:00Z')).toISOString(), '2026-12-04T08:00:00.000Z');

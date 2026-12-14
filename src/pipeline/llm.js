@@ -140,15 +140,17 @@ export function geminiTransport(cfg, fetchImpl = fetch) {
   };
   let nextAt = 0; // free tier is rate-limited per minute: space calls out instead of bursting
   let lastModel = null;
-  // Daily free quota is shared by story processing and the briefing: the last few requests of each model are kept for
-  // the briefing (priority). The cap per model is learned from the day it last ran out (else GEMINI_DAILY_CAP).
+  // Daily free quota is shared by story processing and the briefing. By default nothing is held back for the briefing;
+  // set GEMINI_BRIEFING_RESERVE > 0 to keep the last few requests of each model for it (priority). The cap per model is
+  // learned from the day it last ran out (else GEMINI_DAILY_CAP).
   const usage = (m) => (cfg.geminiUsage ? cfg.geminiUsage(m) : null);
   const capOf = (m) => (cfg.geminiCapOf ? cfg.geminiCapOf(m) : null) || cfg.geminiDailyCap || 500;
   const t = async ({ system, user, maxTokens, timeoutMs, priority = false }) => {
     let list = (await resolveModels()).filter((m) => !exhausted.has(m));
     if (!list.length) throw new LlmUnavailable('Gemini: daily free quota used up on all models');
-    if (!priority) {
-      list = list.filter((m) => { const u = usage(m); return u === null || u < capOf(m) - (cfg.geminiReserve ?? 30); });
+    const reserve = cfg.geminiReserve ?? 0;
+    if (!priority && reserve > 0) {
+      list = list.filter((m) => { const u = usage(m); return u === null || u < capOf(m) - reserve; });
       if (!list.length) throw new LlmUnavailable('Gemini: remaining free quota is reserved for the briefing');
     }
     let lastErr;
