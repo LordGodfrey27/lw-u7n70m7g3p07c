@@ -66,3 +66,6 @@ Lose the VM → provision a new one (steps 1–2) → run `litestream restore` b
 
 ## 8. Restart recovery (verified by tests)
 If the worker is killed mid-job, its lease expires (5 min) and another start re-queues the job. On `SIGTERM` the worker finishes in-flight jobs (up to 20 s), releases its leases and removes its heartbeat. Polling is idempotent per feed and schedule slot, and article processing is idempotent per article.
+
+## 9. GitHub Pages serving an old copy (seen 17 Dec 2026)
+If "Update site" runs succeed but the live `version.json` keeps an old `generated_at`, Pages is accepting deployments without serving them. Every scheduled deployment of the same commit reuses one Pages build version, so first try a small commit to `main` to publish under a new version, then re-check `version.json`.
