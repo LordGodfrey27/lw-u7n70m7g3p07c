@@ -105,3 +105,10 @@ jobs:
       - id: deploy
         name: Report page URL
         run: echo "page_url=${{ steps.deploy_first.outputs.page_url || steps.deploy_retry.outputs.page_url }}" >> "$GITHUB_OUTPUT"
+
+      # Pages can report "success" yet keep serving an old copy (17 Dec 2026). Check the public site itself;
+      # this only adds a "Live site" note or warning to the run and never fails it.
+      - name: Check the live site shows this update
+        continue-on-error: true
+        timeout-minutes: 3
+        run: node scripts/check-live-site.js "${{ steps.deploy_first.outputs.page_url || steps.deploy_retry.outputs.page_url }}" site
