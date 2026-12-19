@@ -2,7 +2,7 @@
    One column, white page, near-black text, gray secondary text, hairline rules.
    The only colour is a small red dot for breaking news and delayed data. */
 :root {
-  --navy: #1f3a68; --ink: #111418; --ink-2: #33383f; --muted: #737a84; --faint: #a3a9b1;
+  --navy: #1f3a68; --ink: #111418; --ink-2: #33383f; --muted: #4f5660; --faint: #7d848d;
   --line: #ececec; --line-2: #dcdcdc; --red: #c8281e;
   --sans: Calibri, Carlito, "Segoe UI", system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Devanagari", "Noto Sans Tamil", "Noto Sans Bengali", sans-serif;
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
@@ -501,3 +501,12 @@ table.rank td.go { color: var(--navy); font-size: 13px; text-align: right; white
 .wk-sub h4 { font-size: 14px; margin: 14px 0 4px; color: var(--mi-ink2); font-weight: 600; }
 .wk-map { cursor: pointer; }
 @media print { body.mi-printing .wk-leaders { grid-template-columns: repeat(5, minmax(0, 1fr)); } body.mi-printing .wk .mi-cols2 { grid-template-columns: 1fr 1fr; } }
+
+/* Centred navigation: main menu, Analytics switch, leader tabs and portfolio chips sit on the page's centre line */
+.controls .bar:first-child { justify-content: center; }
+.controls .bar:first-child .barleft { justify-content: center; }
+.mi-switch { display: flex; width: fit-content; margin-left: auto; margin-right: auto; }
+.ltabs { justify-content: safe center; }
+.pchips { justify-content: center; }
+.lnote { text-align: center; }
+@media (max-width: 640px) { .controls .bar:first-child { align-items: center; } }
