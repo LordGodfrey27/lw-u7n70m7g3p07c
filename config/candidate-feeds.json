@@ -1,19 +1,5 @@
 [
  {
-  "id": "nf-indianexpress",
-  "name": "The Indian Express (via Newsflash)",
-  "url": "https://newsflash.sh/api/articles?source=indianexpress&limit=100",
-  "language": "en",
-  "beat": "national_politics",
-  "tier": "high",
-  "poll_interval_minutes": 15,
-  "enabled": true,
-  "source_type": "newsflash_api",
-  "expect_domain": "country:in",
-  "verification_state": "candidate_verify_on_deploy",
-  "note": "Newsflash API; needs NEWSFLASH_API_KEY. Indian Express blocks Live Wire's direct requests."
- },
- {
   "id": "nf-world-india",
   "name": "World media on India (via Newsflash)",
   "url": "https://newsflash.sh/api/articles?q=India&limit=100",

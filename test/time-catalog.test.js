@@ -37,7 +37,7 @@ test('display formatting is in IST', () => {
 test('attached catalog validates with no errors', () => {
   const r = loadCatalog(getConfig().catalogPath);
   assert.deepEqual(r.errors, []);
-  assert.equal(r.feeds.filter((f) => f.enabled && !f.is_fallback).length, 122); // 106 politics feeds + 14 business, tech and railway feeds for the Leaders tabs + 2 Newsflash queries
+  assert.equal(r.feeds.filter((f) => f.enabled && !f.is_fallback).length, 121); // 106 politics feeds + 14 business, tech and railway feeds for the Leaders tabs + 1 Newsflash query
   assert.ok(r.feeds.find((f) => f.id === 'ndtv-feedburner').is_fallback);
 });
 
