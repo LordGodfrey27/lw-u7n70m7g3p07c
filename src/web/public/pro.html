@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live Wire Pro — Indian politics, before it trends</title>
+<meta name="description" content="A private Telegram channel with breaking Indian political developments, cross-checked across outlets, and an 8 AM IST analytical briefing.">
+<link rel="icon" href="favicon.svg">
+<style>
+  :root { --ink:#111; --mute:#5b6270; --line:#e6e8ec; --red:#d62828; --bg:#fff; }
+  * { box-sizing:border-box; margin:0; }
+  body { font-family: Calibri, Carlito, "Segoe UI", system-ui, sans-serif; color:var(--ink); background:var(--bg); line-height:1.5; font-size:18px; }
+  .wrap { max-width:760px; margin:0 auto; padding:48px 24px 64px; }
+  .brand { display:flex; align-items:center; gap:10px; font-weight:700; letter-spacing:.02em; }
+  .dot { width:10px; height:10px; border-radius:50%; background:var(--red); box-shadow:0 0 0 0 rgba(214,40,40,.6); animation:pulse 1.6s infinite; }
+  @keyframes pulse { 70% { box-shadow:0 0 0 10px rgba(214,40,40,0); } 100% { box-shadow:0 0 0 0 rgba(214,40,40,0); } }
+  .tag { font-size:13px; font-weight:700; color:var(--red); border:1px solid var(--red); border-radius:4px; padding:1px 6px; }
+  h1 { font-size:44px; line-height:1.1; margin:40px 0 14px; letter-spacing:-.01em; }
+  .lede { color:var(--mute); font-size:20px; max-width:600px; }
+  .cta { display:inline-block; margin-top:28px; background:var(--ink); color:#fff; text-decoration:none; font-weight:700; padding:14px 24px; border-radius:8px; }
+  .cta:hover { background:#000; }
+  .small { color:var(--mute); font-size:14px; margin-top:10px; }
+  section { border-top:1px solid var(--line); margin-top:48px; padding-top:32px; }
+  h2 { font-size:15px; text-transform:uppercase; letter-spacing:.08em; color:var(--mute); margin-bottom:18px; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+  .item b { display:block; margin-bottom:4px; }
+  .item p { color:var(--mute); font-size:16px; }
+  .price { display:flex; align-items:baseline; gap:10px; }
+  .price .n { font-size:40px; font-weight:700; }
+  ol { padding-left:20px; color:var(--mute); font-size:16px; } ol li { margin:6px 0; }
+  details { border-bottom:1px solid var(--line); padding:12px 0; font-size:16px; } summary { cursor:pointer; font-weight:700; } details p { color:var(--mute); margin-top:8px; }
+  footer { margin-top:48px; color:var(--mute); font-size:13px; }
+  @media (max-width:600px) { h1 { font-size:34px; } .grid { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand"><span class="dot"></span>LIVE WIRE <span class="tag">PRO</span></div>
+
+  <h1>Indian politics, before it trends.</h1>
+  <p class="lede">A private Telegram channel for offices, consultancies and newsrooms that can’t afford to hear it second. Breaking developments cross-checked across Indian outlets, and an analytical briefing on your phone at 8 AM.</p>
+  <a class="cta" href="https://t.me/__PRO_BOT__?start=pro">Get Live Wire Pro on Telegram</a>
+  <p class="small">Pay by UPI, card or netbanking via Razorpay. Your invite arrives in Telegram within about 5 minutes.</p>
+
+  <section>
+    <h2>What you get</h2>
+    <div class="grid">
+      <div class="item"><b>Breaking, cross-checked</b><p>Breaking and developing political stories from hundreds of national and regional outlets, pushed as they happen with the 3 points that matter.</p></div>
+      <div class="item"><b>8 AM IST briefing</b><p>Top developments and why they matter, government coverage, opposition lines, states to watch — in the channel and as a Word file.</p></div>
+      <div class="item"><b>Regional pulse</b><p>Stories from Indian-language press, summarised in English, so nothing in the states slips past.</p></div>
+      <div class="item"><b>Zero clutter</b><p>No feed to scroll, no ads. Only what an OSD would forward to the Minister.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Price</h2>
+    <div class="price"><span class="n">₹<span id="price">__PRO_PRICE__</span></span><span>per year, per person</span></div>
+    <p class="small">For team access for an office or newsroom, message the bot.</p>
+  </section>
+
+  <section>
+    <h2>How it works</h2>
+    <ol>
+      <li>Tap the button and press <b>Start</b> in Telegram.</li>
+      <li>Pay with the secure Razorpay link the bot sends you.</li>
+      <li>Receive your personal one-time invite to the private channel.</li>
+      <li>Seven days before renewal, the bot reminds you. Send <b>/status</b> anytime.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Questions</h2>
+    <details><summary>Where does the news come from?</summary><p>Public reporting by Indian national and regional news outlets, collected around the clock and grouped into single stories. Every item links to the original report.</p></details>
+    <details><summary>Is the analysis written by people?</summary><p>Summaries and the briefing are machine-assisted and checked against the number of outlets reporting a story. Always verify against the linked source before acting.</p></details>
+    <details><summary>Can I cancel?</summary><p>Access is a one-year pass with no auto-debit. If you do not renew, access simply ends.</p></details>
+  </section>
+
+  <footer>Live Wire is an independent news aggregation service and is not affiliated with any government body or political party.</footer>
+</div>
+<script>
+  try { var el = document.getElementById('price'); var n = Number(el.textContent); if (n) el.textContent = n.toLocaleString('en-IN'); } catch (e) {}
+</script>
+</body>
+</html>

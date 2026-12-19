@@ -61,6 +61,14 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ vars.TELEGRAM_CHAT_ID }}
           STALE_AFTER_MINUTES: "30"
+          # Live Wire Pro (paid Telegram channel) — see docs/PRO.md. Does nothing until PRO_BOT_TOKEN and PRO_CHANNEL_ID are set.
+          PRO_BOT_TOKEN: ${{ secrets.PRO_BOT_TOKEN }}
+          PRO_CHANNEL_ID: ${{ vars.PRO_CHANNEL_ID }}
+          PRO_PRICE_INR: ${{ vars.PRO_PRICE_INR || '95000' }}
+          PRO_DAYS: ${{ vars.PRO_DAYS || '365' }}
+          PRO_ADMIN_IDS: ${{ vars.PRO_ADMIN_IDS }}
+          RAZORPAY_KEY_ID: ${{ secrets.RAZORPAY_KEY_ID }}
+          RAZORPAY_KEY_SECRET: ${{ secrets.RAZORPAY_KEY_SECRET }}
           MELTWATER_API_KEY: ${{ secrets.MELTWATER_API_KEY }}
           NEWSFLASH_API_KEY: ${{ secrets.NEWSFLASH_API_KEY }}
           MELTWATER_SEARCH_ID: ${{ vars.MELTWATER_SEARCH_ID }}
@@ -76,6 +84,7 @@ jobs:
           node --disable-warning=ExperimentalWarning src/worker/run-once.js --export site/data.json
           node --disable-warning=ExperimentalWarning scripts/build-standalone.js --static site
           cp src/web/public/favicon.svg site/
+          sed "s|__PRO_BOT__|${{ vars.PRO_BOT_USERNAME || 'LiveWireProBot' }}|g; s|__PRO_PRICE__|${{ vars.PRO_PRICE_INR || '95000' }}|g" src/web/public/pro.html > site/pro.html
           touch site/.nojekyll
 
       - name: Save worker state

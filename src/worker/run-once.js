@@ -13,7 +13,8 @@ import { sweepOutOfScope, mergeLateDuplicates, buildFlash } from '../pipeline/fl
 import { processArticle, KP_VERSION } from '../pipeline/process.js';
 import { writeArchive, ARCHIVE_DAYS } from './archive.js';
 import { heuristicRelevance, isIndiaRelated } from '../pipeline/classify.js';
-import { runBriefing } from './briefing.js';
+import { runBriefing, briefingDocx } from './briefing.js';
+import { runPro } from '../pipeline/pro.js';
 import { runAlerts, loadWatchlist } from '../pipeline/alerts-telegram.js';
 import { listFlashes, flashDetail } from '../web/queries.js';
 import { getSystemStatus } from '../web/status.js';
@@ -189,6 +190,8 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     if (process.env.GITHUB_ACTIONS) console.log(`::notice title=Watchlist alerts::${Object.entries(al).map(([k, v]) => `${k}=${v}`).join(' ').replace(/[\r\n%]/g, ' ')}`);
     const br = await runBriefing(db, llm, path.dirname(exportPath));
     if (process.env.GITHUB_ACTIONS) console.log(`::notice title=Daily briefing::${br.generated ? `generated ${br.generated}` : "no new edition this run"}; available=${br.available}`);
+    const pro = await runPro(db, { docx: briefingDocx });
+    if (process.env.GITHUB_ACTIONS) console.log(`::notice title=Live Wire Pro::${Object.entries(pro).map(([k, v]) => `${k}=${v}`).join(' ').replace(/[\r\n%]/g, ' ')}`);
     if (process.env.GITHUB_ACTIONS) console.log(`::notice title=Archive::days=${arc.days} stories=${arc.stories} restored_from_site=${arc.seeded} (keeps ${ARCHIVE_DAYS} days)`);
   }
   db.raw.exec('PRAGMA wal_checkpoint(TRUNCATE)');
