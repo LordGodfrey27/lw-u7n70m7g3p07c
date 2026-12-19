@@ -56,3 +56,5 @@ export const storyText = (f) => [f.headline_en, f.original_headline, f.summary_e
 export function isLeaderStory(text, { international = false } = {}) {
   return leadersIn(text).length > 0 || (!international && portfoliosIn(text).length > 0);
 }
+/** Feed beats added only for the Leaders tabs (business, tech, railways): only leader stories are kept from them. */
+export const LEADER_FEED_BEATS = ['business', 'technology', 'railways'];

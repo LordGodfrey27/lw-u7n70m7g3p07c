@@ -64,3 +64,13 @@ test('Indian-script terms must start a word', () => {
   assert.deepEqual(portfoliosIn('ரயிலில் பயணம்'), ['railways']);
   assert.deepEqual(portfoliosIn('according to All India Radio'), []);
 });
+
+test('business and tech feeds keep only stories about the leaders or Vaishnaw’s ministries', async () => {
+  const db = tmpDb();
+  const biz = insertFeed(db, { beat: 'business' });
+  const llm = mockLlm(db, cfg, {});
+  assert.equal((await processArticle(db, add(db, biz, 'Sensex rises 400 points on banking stocks'), { llm, cfg })).outcome, 'irrelevant');
+  assert.equal((await processArticle(db, add(db, biz, 'Congress attacks govt over GST collections'), { llm, cfg })).outcome, 'irrelevant');
+  assert.equal((await processArticle(db, add(db, biz, 'Sitharaman says GST collections hit record'), { llm, cfg })).outcome, 'leader_only');
+  assert.equal(llm.callCount(), 0);
+});

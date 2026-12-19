@@ -7,7 +7,7 @@ import { buildFlash } from './flash.js';
 import { logger } from '../lib/logger.js';
 import { languageName } from './classify.js';
 import { readArticle } from './article.js';
-import { isLeaderStory } from '../lib/leaders.js';
+import { isLeaderStory, LEADER_FEED_BEATS } from '../lib/leaders.js';
 
 /** Bump when the summary style changes, so recent stories are re-summarised by the backfill. */
 export const KP_VERSION = 3;
@@ -63,6 +63,12 @@ export async function processArticle(db, articleId, { llm, cfg = {}, reenrich = 
   // Stories naming one of the five leaders, or about Ashwini Vaishnaw's ministries, are kept even when they are not
   // political (Leaders tabs). Ones the keyword check would drop skip the model, to save its daily allowance.
   const leaderHit = isLeaderStory(`${a.title} ${a.description || ''}`, { international: feed?.scope === 'international' });
+  // Business, tech and railway feeds were added for the Leaders tabs only: their other stories are not kept,
+  // so they neither crowd India News nor spend the AI's allowance.
+  if (!reenrich && LEADER_FEED_BEATS.includes(feed?.beat) && !leaderHit) {
+    db.run("UPDATE raw_article SET enrich_status='irrelevant', relevance=0 WHERE id=?", a.id);
+    return { outcome: 'irrelevant' };
+  }
   // Languages without keyword signals (mr, te, kn, ml, gu, or, pa, ur, as) can only be judged by the model:
   // while it is unavailable they wait as 'deferred' and are re-checked once it is back, instead of being dropped.
   const modelOnlyLang = !KEYWORD_LANGS.includes(a.language);

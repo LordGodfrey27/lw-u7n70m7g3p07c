@@ -107,6 +107,20 @@
   "france24-asia": "international",
   "abc-au": "international",
   "time": "international",
-  "economist-asia": "international"
+  "economist-asia": "international",
+  "et-economy": "national",
+  "et-tech": "national",
+  "et-government": "national",
+  "et-infra-railways": "national",
+  "livemint-economy": "national",
+  "livemint-industry": "national",
+  "livemint-technology": "national",
+  "hindu-economy": "national",
+  "hindu-industry": "national",
+  "hindu-technology": "national",
+  "toi-business": "national",
+  "ht-business": "national",
+  "amarujala-business": "regional",
+  "ndtv-hindi-business": "broadcast"
  }
 }
