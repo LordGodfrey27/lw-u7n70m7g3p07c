@@ -1,210 +1,31 @@
 [
  {
-  "id": "et-economy",
-  "name": "The Economic Times — Economy",
-  "url": "https://economictimes.indiatimes.com/news/economy/rssfeeds/1373380680.cms",
+  "id": "nf-indianexpress",
+  "name": "The Indian Express (via Newsflash)",
+  "url": "https://newsflash.sh/api/articles?source=indianexpress&limit=100",
   "language": "en",
-  "beat": "business",
-  "source_type": "publisher_rss"
+  "beat": "national_politics",
+  "tier": "high",
+  "poll_interval_minutes": 15,
+  "enabled": true,
+  "source_type": "newsflash_api",
+  "expect_domain": "country:in",
+  "verification_state": "candidate_verify_on_deploy",
+  "note": "Newsflash API; needs NEWSFLASH_API_KEY. Indian Express blocks Live Wire's direct requests."
  },
  {
-  "id": "et-tech",
-  "name": "The Economic Times — Tech",
-  "url": "https://economictimes.indiatimes.com/tech/rssfeeds/13357270.cms",
+  "id": "nf-world-india",
+  "name": "World media on India (via Newsflash)",
+  "url": "https://newsflash.sh/api/articles?q=India&limit=100",
   "language": "en",
-  "beat": "technology",
-  "source_type": "publisher_rss"
- },
- {
-  "id": "et-government",
-  "name": "ETGovernment",
-  "url": "https://government.economictimes.indiatimes.com/rss/topstories",
-  "language": "en",
-  "beat": "governance",
-  "source_type": "publisher_rss"
- },
- {
-  "id": "et-infra-railways",
-  "name": "ETInfra — Railways",
-  "url": "https://infra.economictimes.indiatimes.com/rss/railways",
-  "language": "en",
-  "beat": "railways",
-  "source_type": "publisher_rss"
- },
- {
-  "id": "livemint-economy",
-  "name": "Mint — Economy",
-  "url": "https://www.livemint.com/rss/economy",
-  "language": "en",
-  "beat": "business",
-  "source_type": "publisher_rss"
- },
- {
-  "id": "livemint-industry",
-  "name": "Mint — Industry",
-  "url": "https://www.livemint.com/rss/industry",
-  "language": "en",
-  "beat": "business",
-  "source_type": "publisher_rss"
- },
- {
-  "id": "livemint-technology",
-  "name": "Mint — Technology",
-  "url": "https://www.livemint.com/rss/technology",
-  "language": "en",
-  "beat": "technology",
-  "source_type": "publisher_rss"
- },
- {
-  "id": "bs-economy",
-  "name": "Business Standard — Economy",
-  "url": "https://www.business-standard.com/rss/economy-102.rss",
-  "language": "en",
-  "beat": "business",
-  "source_type": "publisher_rss"
- },
- {
-  "id": "bs-technology",
-  "name": "Business Standard — Technology",
-  "url": "https://www.business-standard.com/rss/technology-108.rss",
-  "language": "en",
-  "beat": "technology",
-  "source_type": "publisher_rss"
- },
- {
-  "id": "hindu-economy",
-  "name": "The Hindu — Economy",
-  "url": "https://www.thehindu.com/business/Economy/feeder/default.rss",
-  "language": "en",
-  "beat": "business",
-  "source_type": "publisher_rss"
- },
- {
-  "id": "hindu-industry",
-  "name": "The Hindu — Industry",
-  "url": "https://www.thehindu.com/business/Industry/feeder/default.rss",
-  "language": "en",
-  "beat": "business",
-  "source_type": "publisher_rss"
- },
- {
-  "id": "hindu-technology",
-  "name": "The Hindu — Technology",
-  "url": "https://www.thehindu.com/sci-tech/technology/feeder/default.rss",
-  "language": "en",
-  "beat": "technology",
-  "source_type": "publisher_rss"
- },
- {
-  "id": "fe-economy",
-  "name": "Financial Express — Economy",
-  "url": "https://www.financialexpress.com/economy/feed/",
-  "language": "en",
-  "beat": "business",
-  "source_type": "publisher_rss"
- },
- {
-  "id": "fe-railways",
-  "name": "Financial Express — Railways",
-  "url": "https://www.financialexpress.com/infrastructure/railways/feed/",
-  "language": "en",
-  "beat": "railways",
-  "source_type": "publisher_rss"
- },
- {
-  "id": "moneycontrol-economy",
-  "name": "Moneycontrol — Economy",
-  "url": "https://www.moneycontrol.com/rss/economy.xml",
-  "language": "en",
-  "beat": "business",
-  "source_type": "publisher_rss"
- },
- {
-  "id": "toi-business",
-  "name": "The Times of India — Business",
-  "url": "https://timesofindia.indiatimes.com/rssfeeds/1898055.cms",
-  "language": "en",
-  "beat": "business",
-  "source_type": "publisher_rss"
- },
- {
-  "id": "toi-tech",
-  "name": "The Times of India — Tech",
-  "url": "https://timesofindia.indiatimes.com/rssfeeds/66949542.cms",
-  "language": "en",
-  "beat": "technology",
-  "source_type": "publisher_rss"
- },
- {
-  "id": "ht-business",
-  "name": "Hindustan Times — Business",
-  "url": "https://www.hindustantimes.com/feeds/rss/business/rssfeed.xml",
-  "language": "en",
-  "beat": "business",
-  "source_type": "publisher_rss"
- },
- {
-  "id": "ie-business",
-  "name": "The Indian Express — Business",
-  "url": "https://indianexpress.com/section/business/feed/",
-  "language": "en",
-  "beat": "business",
-  "source_type": "publisher_rss"
- },
- {
-  "id": "ie-technology",
-  "name": "The Indian Express — Technology",
-  "url": "https://indianexpress.com/section/technology/feed/",
-  "language": "en",
-  "beat": "technology",
-  "source_type": "publisher_rss"
- },
- {
-  "id": "medianama",
-  "name": "MediaNama",
-  "url": "https://www.medianama.com/feed/",
-  "language": "en",
-  "beat": "technology",
-  "source_type": "publisher_rss"
- },
- {
-  "id": "pib-english",
-  "name": "PIB — Press releases",
-  "url": "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3",
-  "language": "en",
-  "beat": "governance",
-  "source_type": "publisher_rss"
- },
- {
-  "id": "jagran-business",
-  "name": "Dainik Jagran — Business",
-  "url": "https://rss.jagran.com/rss/news/business.xml",
-  "language": "hi",
-  "beat": "business",
-  "source_type": "publisher_rss"
- },
- {
-  "id": "amarujala-business",
-  "name": "Amar Ujala — Business",
-  "url": "https://www.amarujala.com/rss/business.xml",
-  "language": "hi",
-  "beat": "business",
-  "source_type": "publisher_rss"
- },
- {
-  "id": "livehindustan-business",
-  "name": "Live Hindustan — Business",
-  "url": "https://www.livehindustan.com/rss/business",
-  "language": "hi",
-  "beat": "business",
-  "source_type": "publisher_rss"
- },
- {
-  "id": "ndtv-hindi-business",
-  "name": "NDTV India — Business",
-  "url": "https://feeds.feedburner.com/ndtvkhabar-business",
-  "language": "hi",
-  "beat": "business",
-  "source_type": "publisher_rss"
+  "beat": "international_coverage",
+  "tier": "medium",
+  "scope": "international",
+  "poll_interval_minutes": 15,
+  "enabled": true,
+  "source_type": "newsflash_api",
+  "expect_domain": "country:!in",
+  "verification_state": "candidate_verify_on_deploy",
+  "note": "Newsflash API; needs NEWSFLASH_API_KEY. Foreign outlets' India stories, each attributed to its publisher."
  }
 ]

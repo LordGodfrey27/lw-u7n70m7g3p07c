@@ -8,6 +8,7 @@ import { checkRobots } from '../src/lib/robots.js';
 import { parseFeedDate } from '../src/lib/time.js';
 import { heuristicRelevance } from '../src/pipeline/classify.js';
 import { config } from '../src/lib/env.js';
+import { newsflashSources, newsflashUrl, parseNewsflash } from '../src/pipeline/newsflash.js';
 
 const list = JSON.parse(fs.readFileSync(process.argv[2] || 'config/candidate-feeds.json', 'utf8'));
 const allowedHosts = new Set(list.map((c) => new URL(c.url).hostname.toLowerCase()));
@@ -19,9 +20,10 @@ for (const c of list) {
     const rob = await checkRobots(c.url, { userAgent: config.feedUserAgent, fetchText: (u) => fetchFeed(u, { ...opts, maxAttempts: 1, maxBytes: 512 * 1024 }) });
     r.robots = rob.allowed ? 'allow' : rob.transient ? 'unreachable' : 'DISALLOW';
     if (!rob.allowed) throw new Error(rob.reason);
-    const res = await fetchFeed(c.url, opts);
+    const nf = c.source_type === 'newsflash_api';
+    const res = await fetchFeed(nf ? newsflashUrl(c.url) : c.url, nf ? { ...opts, accept: 'application/json', ...(process.env.NEWSFLASH_API_KEY ? { headers: { authorization: `Bearer ${process.env.NEWSFLASH_API_KEY}` } } : {}) } : opts);
     r.http = res.status;
-    const p = parseFeed(res.body);
+    const p = nf ? parseNewsflash(res.body, { sources: await newsflashSources(opts), countryRule: c.expect_domain }) : parseFeed(res.body);
     const items = c.source_type === 'google_news'
       ? p.items.filter((i) => i.sourceUrl && (!c.expect_domain || new URL(i.sourceUrl).hostname.replace(/^www\./, '').endsWith(c.expect_domain)))
       : p.items;

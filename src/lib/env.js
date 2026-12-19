@@ -64,6 +64,7 @@ export function getConfig() {
     llmMonthlyBudgetUsd: num('LLM_MONTHLY_BUDGET_USD', 100),
     // Social (official party X posts via Meltwater saved search)
     meltwaterApiKey: str('MELTWATER_API_KEY', ''),
+    newsflashApiKey: str('NEWSFLASH_API_KEY', ''),
     meltwaterSearchId: str('MELTWATER_SEARCH_ID', ''),
     socialRefreshMinutes: num('SOCIAL_REFRESH_MINUTES', 15),
     // Freshness / ops

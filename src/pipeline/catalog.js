@@ -37,6 +37,7 @@ export function publisherFor(feed) {
   if (ID_PUBLISHER_OVERRIDES[feed.id]) return ID_PUBLISHER_OVERRIDES[feed.id];
   if (feed.publisher_domain) return groupForDomain(feed.publisher_domain);
   if (feed.source_type === 'google_news') return 'google-news'; // per-item publisher is resolved at ingest
+  if (feed.source_type === 'newsflash_api') return 'newsflash'; // per-item publisher is resolved at ingest
   return groupForDomain(new URL(feed.url).hostname);
 }
 
@@ -109,6 +110,9 @@ export function loadCatalog(file) {
   return validateCatalog(json);
 }
 
+// Newsflash queries run only once its API key is set (GitHub secret NEWSFLASH_API_KEY).
+const catalogOn = (f) => f.enabled && !(f.source_type === 'newsflash_api' && !process.env.NEWSFLASH_API_KEY);
+
 /** Upsert catalog feeds into feed_source without overriding admin decisions or runtime state. */
 export function syncCatalog(db, feeds) {
   const now = new Date().toISOString();
@@ -124,12 +128,12 @@ export function syncCatalog(db, feeds) {
         db.run(`UPDATE feed_source SET name=?, url=?, host=?, publisher=?, language=?, beat=?, tier=?, source_type=?,
           poll_interval_minutes=?, catalog_enabled=?, is_fallback=?, expect_domain=?, scope=?, updated_at=? WHERE id=?`,
         f.name, f.url, f.host, f.publisher, f.language, f.beat, f.tier, f.source_type, f.poll_interval_minutes,
-        f.enabled ? 1 : 0, f.is_fallback ? 1 : 0, f.expect_domain || null, f.scope || 'india', now, f.id);
+        catalogOn(f) ? 1 : 0, f.is_fallback ? 1 : 0, f.expect_domain || null, f.scope || 'india', now, f.id);
       } else {
         db.run(`INSERT INTO feed_source(id, name, url, host, publisher, language, beat, tier, source_type, poll_interval_minutes,
           catalog_enabled, is_fallback, verification_state, next_poll_at, expect_domain, scope, created_at, updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`,
         f.id, f.name, f.url, f.host, f.publisher, f.language, f.beat, f.tier, f.source_type, f.poll_interval_minutes,
-        f.enabled ? 1 : 0, f.is_fallback ? 1 : 0, f.verification_state, now, f.expect_domain || null, f.scope || 'india', now, now);
+        catalogOn(f) ? 1 : 0, f.is_fallback ? 1 : 0, f.verification_state, now, f.expect_domain || null, f.scope || 'india', now, now);
       }
     }
   });

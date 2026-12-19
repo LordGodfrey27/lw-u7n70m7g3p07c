@@ -22,4 +22,5 @@ jobs:
           node-version: "22"
       - run: node --disable-warning=ExperimentalWarning scripts/probe-feeds.js ${{ inputs.file || 'config/candidate-feeds.json' }}
         env:
+          NEWSFLASH_API_KEY: ${{ secrets.NEWSFLASH_API_KEY }}
           FEED_USER_AGENT: IndiaPoliticsFlashBot/1.0 (+https://github.com/${{ github.repository }})

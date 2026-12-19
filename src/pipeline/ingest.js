@@ -9,6 +9,7 @@ import { enqueue } from '../worker/queue.js';
 import { notifyAlert } from './alerts.js';
 import { checkRobots } from '../lib/robots.js';
 import { groupForDomain } from './catalog.js';
+import { newsflashSources, newsflashUrl, parseNewsflash } from './newsflash.js';
 
 const jitter = (min) => Math.round(min * 60_000 * (0.9 + Math.random() * 0.2));
 
@@ -51,10 +52,18 @@ export async function pollFeed(db, feedId, { cfg, policy, fetchImpl, lookup, now
     return { status: 'robots_blocked', itemsSeen: 0, itemsNew: 0, error: rob.reason };
   }
 
+  // Newsflash: an API (JSON) rather than a feed; needs the key, asks only for the last few hours.
+  const isNf = feed.source_type === 'newsflash_api';
+  if (isNf && !cfg.newsflashApiKey) {
+    finish('skipped', { error: 'NEWSFLASH_API_KEY not set' });
+    db.run('UPDATE feed_source SET next_poll_at=? WHERE id=?', new Date(now().getTime() + 60 * 60_000).toISOString(), feed.id);
+    return { status: 'skipped', itemsSeen: 0, itemsNew: 0 };
+  }
   let res;
   try {
-    res = await fetchFeed(feed.url, {
-      etag: feed.etag, lastModified: feed.last_modified,
+    res = await fetchFeed(isNf ? newsflashUrl(feed.url, now()) : feed.url, {
+      ...(isNf ? { accept: 'application/json', headers: { authorization: `Bearer ${cfg.newsflashApiKey}` }, etag: null, lastModified: null } : {}),
+      ...(isNf ? {} : { etag: feed.etag, lastModified: feed.last_modified }),
       timeoutMs: (policy.request_timeout_seconds || 12) * 1000, maxAttempts: policy.max_attempts_per_poll || 3,
       maxBytes: cfg.feedMaxBytes, userAgent: cfg.feedUserAgent, allowedHosts: allowedHosts(db),
       allowPrivateForTests: cfg.ssrfAllowPrivateForTests, fetchImpl, lookup,
@@ -74,10 +83,16 @@ export async function pollFeed(db, feedId, { cfg, policy, fetchImpl, lookup, now
 
   let parsed;
   try {
-    parsed = parseFeed(res.body);
+    if (isNf) {
+      // Outlets Live Wire already reads directly (and healthily) are skipped, so the same story is not processed twice.
+      const skipHosts = new Set(db.all(`SELECT host FROM feed_source WHERE source_type NOT IN ('newsflash_api','google_news')
+          AND disabled_reason IS NULL AND last_success_at >= ?`, new Date(now().getTime() - 24 * 3600_000).toISOString()).map((r) => r.host.replace(/^www\./, '')));
+      const sources = await newsflashSources({ ...baseOpts, maxBytes: 2 * 1024 * 1024 }).catch(() => new Map());
+      parsed = parseNewsflash(res.body, { sources, countryRule: feed.expect_domain, skipHosts });
+    } else parsed = parseFeed(res.body);
   } catch (e) {
     // Fail closed: store nothing from this response.
-    const msg = e instanceof FeedParseError ? e.message : 'parse failure';
+    const msg = e instanceof FeedParseError || isNf ? e.message : 'parse failure';
     finish('parse_error', { httpStatus: res.status, attempts: res.attempts, error: msg });
     recordFailure(db, feed, `Parse error: ${msg}`, { transient: false, cfg, policy });
     return { status: 'parse_error', itemsSeen: 0, itemsNew: 0, error: msg };
@@ -93,7 +108,11 @@ export async function pollFeed(db, feedId, { cfg, policy, fetchImpl, lookup, now
       if (pub.publishedAt && fetchedAt.getTime() - new Date(pub.publishedAt).getTime() > maxAgeMs) continue; // too old for "new"
       // Aggregator feeds (Google News): attribute each item to its real publisher; strip " - Publisher" suffix.
       let title = it.title, publisher = feed.publisher, sourceName = null, sourceDomain = null;
-      if (feed.source_type === 'google_news') {
+      if (isNf) {
+        sourceDomain = new URL(it.sourceUrl).hostname.replace(/^www\./, '');
+        sourceName = it.sourceName || sourceDomain;
+        publisher = groupForDomain(sourceDomain);
+      } else if (feed.source_type === 'google_news') {
         if (!it.sourceUrl) continue; // cannot attribute -> skip
         sourceDomain = new URL(it.sourceUrl).hostname.replace(/^www\./, '');
         sourceName = it.sourceName || sourceDomain;

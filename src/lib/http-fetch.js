@@ -42,6 +42,7 @@ async function readCapped(res, maxBytes) {
 export async function fetchFeed(url, {
   etag = null, lastModified = null, timeoutMs = 12_000, maxAttempts = 3, maxBytes = 5 * 1024 * 1024,
   userAgent, allowedHosts, allowPrivateForTests = false, fetchImpl = fetch, lookup, sleepImpl = sleep, rand = Math.random,
+  accept = null, headers: extraHeaders = null,
 } = {}) {
   let lastErr;
   for (let attempt = 1; attempt <= maxAttempts; attempt++) {
@@ -53,7 +54,7 @@ export async function fetchFeed(url, {
         const timer = setTimeout(() => ctrl.abort(), timeoutMs);
         let res;
         try {
-          const headers = { 'user-agent': userAgent, accept: 'application/rss+xml, application/atom+xml, application/xml, text/xml;q=0.9, */*;q=0.5' };
+          const headers = { 'user-agent': userAgent, accept: accept || 'application/rss+xml, application/atom+xml, application/xml, text/xml;q=0.9, */*;q=0.5', ...(extraHeaders || {}) };
           if (etag) headers['if-none-match'] = etag;
           if (lastModified) headers['if-modified-since'] = lastModified;
           res = await fetchImpl(current, { headers, redirect: 'manual', signal: ctrl.signal });

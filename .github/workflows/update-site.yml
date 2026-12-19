@@ -62,6 +62,7 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ vars.TELEGRAM_CHAT_ID }}
           STALE_AFTER_MINUTES: "30"
           MELTWATER_API_KEY: ${{ secrets.MELTWATER_API_KEY }}
+          NEWSFLASH_API_KEY: ${{ secrets.NEWSFLASH_API_KEY }}
           MELTWATER_SEARCH_ID: ${{ vars.MELTWATER_SEARCH_ID }}
           SOCIAL_REFRESH_MINUTES: "30"  # Meltwater plan allows 50 requests/day; 1 per check = 48/day
           # Tone re-rating of older stories: off while only the free Gemini quota is available (it would use up the day's share).
