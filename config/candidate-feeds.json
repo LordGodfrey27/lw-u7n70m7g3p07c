@@ -1,474 +1,210 @@
 [
  {
-  "id": "statesman",
-  "name": "The Statesman",
-  "url": "https://www.thestatesman.com/india/feed",
+  "id": "et-economy",
+  "name": "The Economic Times — Economy",
+  "url": "https://economictimes.indiatimes.com/news/economy/rssfeeds/1373380680.cms",
   "language": "en",
-  "beat": "national_politics",
+  "beat": "business",
   "source_type": "publisher_rss"
  },
  {
-  "id": "fpj-india",
-  "name": "Free Press Journal — India",
-  "url": "https://www.freepressjournal.in/stories.rss?section=india",
+  "id": "et-tech",
+  "name": "The Economic Times — Tech",
+  "url": "https://economictimes.indiatimes.com/tech/rssfeeds/13357270.cms",
   "language": "en",
-  "beat": "national_politics",
+  "beat": "technology",
   "source_type": "publisher_rss"
  },
  {
-  "id": "nie-nation",
-  "name": "The New Indian Express — Nation",
-  "url": "https://www.newindianexpress.com/stories.rss?section=nation",
+  "id": "et-government",
+  "name": "ETGovernment",
+  "url": "https://government.economictimes.indiatimes.com/rss/topstories",
   "language": "en",
-  "beat": "national_politics",
+  "beat": "governance",
   "source_type": "publisher_rss"
  },
  {
-  "id": "outlook-national",
-  "name": "Outlook — National",
-  "url": "https://www.outlookindia.com/national/feed",
+  "id": "et-infra-railways",
+  "name": "ETInfra — Railways",
+  "url": "https://infra.economictimes.indiatimes.com/rss/railways",
   "language": "en",
-  "beat": "national_politics",
+  "beat": "railways",
   "source_type": "publisher_rss"
  },
  {
-  "id": "swarajya",
-  "name": "Swarajya",
-  "url": "https://swarajyamag.com/stories.rss",
+  "id": "livemint-economy",
+  "name": "Mint — Economy",
+  "url": "https://www.livemint.com/rss/economy",
   "language": "en",
-  "beat": "national_politics",
+  "beat": "business",
   "source_type": "publisher_rss"
  },
  {
-  "id": "opindia",
-  "name": "OpIndia",
-  "url": "https://www.opindia.com/feed/",
+  "id": "livemint-industry",
+  "name": "Mint — Industry",
+  "url": "https://www.livemint.com/rss/industry",
   "language": "en",
-  "beat": "national_politics",
+  "beat": "business",
   "source_type": "publisher_rss"
  },
  {
-  "id": "newslaundry",
-  "name": "Newslaundry",
-  "url": "https://www.newslaundry.com/stories.rss",
+  "id": "livemint-technology",
+  "name": "Mint — Technology",
+  "url": "https://www.livemint.com/rss/technology",
   "language": "en",
-  "beat": "national_politics",
+  "beat": "technology",
   "source_type": "publisher_rss"
  },
  {
-  "id": "republic-india",
-  "name": "Republic World — India",
-  "url": "https://www.republicworld.com/rss/india-news.xml",
+  "id": "bs-economy",
+  "name": "Business Standard — Economy",
+  "url": "https://www.business-standard.com/rss/economy-102.rss",
   "language": "en",
-  "beat": "national_politics",
+  "beat": "business",
   "source_type": "publisher_rss"
  },
  {
-  "id": "ddnews",
-  "name": "DD News",
-  "url": "https://ddnews.gov.in/en/feed/",
+  "id": "bs-technology",
+  "name": "Business Standard — Technology",
+  "url": "https://www.business-standard.com/rss/technology-108.rss",
   "language": "en",
-  "beat": "national_politics",
+  "beat": "technology",
   "source_type": "publisher_rss"
  },
  {
-  "id": "thefederal",
-  "name": "The Federal",
-  "url": "https://thefederal.com/feed",
+  "id": "hindu-economy",
+  "name": "The Hindu — Economy",
+  "url": "https://www.thehindu.com/business/Economy/feeder/default.rss",
   "language": "en",
-  "beat": "national_politics",
+  "beat": "business",
   "source_type": "publisher_rss"
  },
  {
-  "id": "indiacom",
-  "name": "India.com — News",
-  "url": "https://www.india.com/feed/",
+  "id": "hindu-industry",
+  "name": "The Hindu — Industry",
+  "url": "https://www.thehindu.com/business/Industry/feeder/default.rss",
   "language": "en",
-  "beat": "national_politics",
+  "beat": "business",
   "source_type": "publisher_rss"
  },
  {
-  "id": "ht-elections",
-  "name": "Hindustan Times — Elections",
-  "url": "https://www.hindustantimes.com/feeds/rss/elections/rssfeed.xml",
+  "id": "hindu-technology",
+  "name": "The Hindu — Technology",
+  "url": "https://www.thehindu.com/sci-tech/technology/feeder/default.rss",
   "language": "en",
-  "beat": "national_politics",
+  "beat": "technology",
   "source_type": "publisher_rss"
  },
  {
-  "id": "livelaw",
-  "name": "LiveLaw",
-  "url": "https://www.livelaw.in/feed",
+  "id": "fe-economy",
+  "name": "Financial Express — Economy",
+  "url": "https://www.financialexpress.com/economy/feed/",
   "language": "en",
-  "beat": "national_politics",
+  "beat": "business",
   "source_type": "publisher_rss"
  },
  {
-  "id": "barandbench",
-  "name": "Bar & Bench",
-  "url": "https://www.barandbench.com/stories.rss",
+  "id": "fe-railways",
+  "name": "Financial Express — Railways",
+  "url": "https://www.financialexpress.com/infrastructure/railways/feed/",
   "language": "en",
-  "beat": "national_politics",
+  "beat": "railways",
   "source_type": "publisher_rss"
  },
  {
-  "id": "middday-india",
-  "name": "Mid-day — India",
-  "url": "https://www.mid-day.com/Resources/midday/rss/india-news.xml",
+  "id": "moneycontrol-economy",
+  "name": "Moneycontrol — Economy",
+  "url": "https://www.moneycontrol.com/rss/economy.xml",
   "language": "en",
-  "beat": "national_politics",
+  "beat": "business",
   "source_type": "publisher_rss"
  },
  {
-  "id": "pioneer-nation",
-  "name": "The Pioneer — Nation",
-  "url": "https://www.dailypioneer.com/RSS/nation.xml",
+  "id": "toi-business",
+  "name": "The Times of India — Business",
+  "url": "https://timesofindia.indiatimes.com/rssfeeds/1898055.cms",
   "language": "en",
-  "beat": "national_politics",
+  "beat": "business",
   "source_type": "publisher_rss"
  },
  {
-  "id": "wion-india",
-  "name": "WION — India",
-  "url": "https://www.wionews.com/feeds/india-news/rss.xml",
+  "id": "toi-tech",
+  "name": "The Times of India — Tech",
+  "url": "https://timesofindia.indiatimes.com/rssfeeds/66949542.cms",
   "language": "en",
-  "beat": "national_politics",
+  "beat": "technology",
   "source_type": "publisher_rss"
  },
  {
-  "id": "hindu-kerala",
-  "name": "The Hindu — Kerala",
-  "url": "https://www.thehindu.com/news/national/kerala/feeder/default.rss",
+  "id": "ht-business",
+  "name": "Hindustan Times — Business",
+  "url": "https://www.hindustantimes.com/feeds/rss/business/rssfeed.xml",
   "language": "en",
-  "beat": "national_politics",
+  "beat": "business",
   "source_type": "publisher_rss"
  },
  {
-  "id": "hindu-karnataka",
-  "name": "The Hindu — Karnataka",
-  "url": "https://www.thehindu.com/news/national/karnataka/feeder/default.rss",
+  "id": "ie-business",
+  "name": "The Indian Express — Business",
+  "url": "https://indianexpress.com/section/business/feed/",
   "language": "en",
-  "beat": "national_politics",
+  "beat": "business",
   "source_type": "publisher_rss"
  },
  {
-  "id": "hindu-andhra",
-  "name": "The Hindu — Andhra Pradesh",
-  "url": "https://www.thehindu.com/news/national/andhra-pradesh/feeder/default.rss",
+  "id": "ie-technology",
+  "name": "The Indian Express — Technology",
+  "url": "https://indianexpress.com/section/technology/feed/",
   "language": "en",
-  "beat": "national_politics",
+  "beat": "technology",
   "source_type": "publisher_rss"
  },
  {
-  "id": "hindu-telangana",
-  "name": "The Hindu — Telangana",
-  "url": "https://www.thehindu.com/news/national/telangana/feeder/default.rss",
+  "id": "medianama",
+  "name": "MediaNama",
+  "url": "https://www.medianama.com/feed/",
   "language": "en",
-  "beat": "national_politics",
+  "beat": "technology",
   "source_type": "publisher_rss"
  },
  {
-  "id": "hindu-otherstates",
-  "name": "The Hindu — Other States",
-  "url": "https://www.thehindu.com/news/national/other-states/feeder/default.rss",
+  "id": "pib-english",
+  "name": "PIB — Press releases",
+  "url": "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3",
   "language": "en",
-  "beat": "national_politics",
+  "beat": "governance",
   "source_type": "publisher_rss"
  },
  {
-  "id": "telanganatoday",
-  "name": "Telangana Today",
-  "url": "https://telanganatoday.com/feed",
-  "language": "en",
-  "beat": "national_politics",
-  "source_type": "publisher_rss"
- },
- {
-  "id": "siasat",
-  "name": "The Siasat Daily",
-  "url": "https://www.siasat.com/feed/",
-  "language": "en",
-  "beat": "national_politics",
-  "source_type": "publisher_rss"
- },
- {
-  "id": "nenow",
-  "name": "Northeast Now",
-  "url": "https://nenow.in/feed",
-  "language": "en",
-  "beat": "national_politics",
-  "source_type": "publisher_rss"
- },
- {
-  "id": "eastmojo",
-  "name": "EastMojo",
-  "url": "https://www.eastmojo.com/feed/",
-  "language": "en",
-  "beat": "national_politics",
-  "source_type": "publisher_rss"
- },
- {
-  "id": "sentinel-assam",
-  "name": "The Sentinel (Assam)",
-  "url": "https://www.sentinelassam.com/stories.rss",
-  "language": "en",
-  "beat": "national_politics",
-  "source_type": "publisher_rss"
- },
- {
-  "id": "greaterkashmir",
-  "name": "Greater Kashmir",
-  "url": "https://www.greaterkashmir.com/feed",
-  "language": "en",
-  "beat": "national_politics",
-  "source_type": "publisher_rss"
- },
- {
-  "id": "kashmirobserver",
-  "name": "Kashmir Observer",
-  "url": "https://kashmirobserver.net/feed/",
-  "language": "en",
-  "beat": "national_politics",
-  "source_type": "publisher_rss"
- },
- {
-  "id": "odishatv",
-  "name": "OdishaTV",
-  "url": "https://odishatv.in/feed",
-  "language": "en",
-  "beat": "national_politics",
-  "source_type": "publisher_rss"
- },
- {
-  "id": "southfirst",
-  "name": "The South First",
-  "url": "https://thesouthfirst.com/feed/",
-  "language": "en",
-  "beat": "national_politics",
-  "source_type": "publisher_rss"
- },
- {
-  "id": "mathrubhumi-en",
-  "name": "Mathrubhumi English",
-  "url": "https://english.mathrubhumi.com/rss",
-  "language": "en",
-  "beat": "national_politics",
-  "source_type": "publisher_rss"
- },
- {
-  "id": "nbt",
-  "name": "Navbharat Times",
-  "url": "https://navbharattimes.indiatimes.com/rssfeedsdefault.cms",
+  "id": "jagran-business",
+  "name": "Dainik Jagran — Business",
+  "url": "https://rss.jagran.com/rss/news/business.xml",
   "language": "hi",
-  "beat": "national_politics",
+  "beat": "business",
   "source_type": "publisher_rss"
  },
  {
-  "id": "patrika-india",
-  "name": "Patrika — India",
-  "url": "https://api.patrika.com/rss/india-news",
+  "id": "amarujala-business",
+  "name": "Amar Ujala — Business",
+  "url": "https://www.amarujala.com/rss/business.xml",
   "language": "hi",
-  "beat": "national_politics",
+  "beat": "business",
   "source_type": "publisher_rss"
  },
  {
-  "id": "prabhatkhabar",
-  "name": "Prabhat Khabar",
-  "url": "https://www.prabhatkhabar.com/feed",
+  "id": "livehindustan-business",
+  "name": "Live Hindustan — Business",
+  "url": "https://www.livehindustan.com/rss/business",
   "language": "hi",
-  "beat": "national_politics",
+  "beat": "business",
   "source_type": "publisher_rss"
  },
  {
-  "id": "jansatta",
-  "name": "Jansatta",
-  "url": "https://www.jansatta.com/feed/",
+  "id": "ndtv-hindi-business",
+  "name": "NDTV India — Business",
+  "url": "https://feeds.feedburner.com/ndtvkhabar-business",
   "language": "hi",
-  "beat": "national_politics",
-  "source_type": "publisher_rss"
- },
- {
-  "id": "navjivan",
-  "name": "Navjivan",
-  "url": "https://www.navjivanindia.com/stories.rss",
-  "language": "hi",
-  "beat": "national_politics",
-  "source_type": "publisher_rss"
- },
- {
-  "id": "loksatta",
-  "name": "Loksatta",
-  "url": "https://www.loksatta.com/feed/",
-  "language": "mr",
-  "beat": "national_politics",
-  "source_type": "publisher_rss"
- },
- {
-  "id": "maharashtratimes",
-  "name": "Maharashtra Times",
-  "url": "https://maharashtratimes.com/rssfeedsdefault.cms",
-  "language": "mr",
-  "beat": "national_politics",
-  "source_type": "publisher_rss"
- },
- {
-  "id": "anandabazar",
-  "name": "Anandabazar Patrika",
-  "url": "https://www.anandabazar.com/rss",
-  "language": "bn",
-  "beat": "national_politics",
-  "source_type": "publisher_rss"
- },
- {
-  "id": "eisamay",
-  "name": "Ei Samay",
-  "url": "https://eisamay.com/rssfeedsdefault.cms",
-  "language": "bn",
-  "beat": "national_politics",
-  "source_type": "publisher_rss"
- },
- {
-  "id": "sangbadpratidin",
-  "name": "Sangbad Pratidin",
-  "url": "https://www.sangbadpratidin.in/feed/",
-  "language": "bn",
-  "beat": "national_politics",
-  "source_type": "publisher_rss"
- },
- {
-  "id": "dinamalar",
-  "name": "Dinamalar — Politics",
-  "url": "https://rss.dinamalar.com/?cat=ara1",
-  "language": "ta",
-  "beat": "national_politics",
-  "source_type": "publisher_rss"
- },
- {
-  "id": "hindutamil",
-  "name": "Hindu Tamil Thisai",
-  "url": "https://www.hindutamil.in/rss",
-  "language": "ta",
-  "beat": "national_politics",
-  "source_type": "publisher_rss"
- },
- {
-  "id": "samayam-tamil",
-  "name": "Samayam Tamil",
-  "url": "https://tamil.samayam.com/rssfeedsdefault.cms",
-  "language": "ta",
-  "beat": "national_politics",
-  "source_type": "publisher_rss"
- },
- {
-  "id": "sakshi",
-  "name": "Sakshi",
-  "url": "https://www.sakshi.com/rss.xml",
-  "language": "te",
-  "beat": "national_politics",
-  "source_type": "publisher_rss"
- },
- {
-  "id": "samayam-telugu",
-  "name": "Samayam Telugu",
-  "url": "https://telugu.samayam.com/rssfeedsdefault.cms",
-  "language": "te",
-  "beat": "national_politics",
-  "source_type": "publisher_rss"
- },
- {
-  "id": "eenadu",
-  "name": "Eenadu",
-  "url": "https://www.eenadu.net/rss/telangana-news.xml",
-  "language": "te",
-  "beat": "national_politics",
-  "source_type": "publisher_rss"
- },
- {
-  "id": "prajavani",
-  "name": "Prajavani",
-  "url": "https://www.prajavani.net/stories.rss",
-  "language": "kn",
-  "beat": "national_politics",
-  "source_type": "publisher_rss"
- },
- {
-  "id": "vijaykarnataka",
-  "name": "Vijay Karnataka",
-  "url": "https://vijaykarnataka.com/rssfeedsdefault.cms",
-  "language": "kn",
-  "beat": "national_politics",
-  "source_type": "publisher_rss"
- },
- {
-  "id": "manorama-ml",
-  "name": "Malayala Manorama",
-  "url": "https://www.manoramaonline.com/news/latest-news.feeds.rss.xml",
-  "language": "ml",
-  "beat": "national_politics",
-  "source_type": "publisher_rss"
- },
- {
-  "id": "samayam-malayalam",
-  "name": "Samayam Malayalam",
-  "url": "https://malayalam.samayam.com/rssfeedsdefault.cms",
-  "language": "ml",
-  "beat": "national_politics",
-  "source_type": "publisher_rss"
- },
- {
-  "id": "mathrubhumi-ml",
-  "name": "Mathrubhumi",
-  "url": "https://www.mathrubhumi.com/rss/news",
-  "language": "ml",
-  "beat": "national_politics",
-  "source_type": "publisher_rss"
- },
- {
-  "id": "divyabhaskar",
-  "name": "Divya Bhaskar",
-  "url": "https://www.divyabhaskar.co.in/rss-v1--category-1037.xml",
-  "language": "gu",
-  "beat": "national_politics",
-  "source_type": "publisher_rss"
- },
- {
-  "id": "gujaratsamachar",
-  "name": "Gujarat Samachar",
-  "url": "https://www.gujaratsamachar.com/rss/top-stories",
-  "language": "gu",
-  "beat": "national_politics",
-  "source_type": "publisher_rss"
- },
- {
-  "id": "sambad",
-  "name": "Sambad (Odia)",
-  "url": "https://sambad.in/feed/",
-  "language": "or",
-  "beat": "national_politics",
-  "source_type": "publisher_rss"
- },
- {
-  "id": "jagbani",
-  "name": "Jagbani (Punjabi)",
-  "url": "https://jagbani.punjabkesari.in/rss/national",
-  "language": "pa",
-  "beat": "national_politics",
-  "source_type": "publisher_rss"
- },
- {
-  "id": "inquilab",
-  "name": "Inquilab (Urdu)",
-  "url": "https://www.inquilab.com/rss/national",
-  "language": "ur",
-  "beat": "national_politics",
-  "source_type": "publisher_rss"
- },
- {
-  "id": "asomiyapratidin",
-  "name": "Asomiya Pratidin",
-  "url": "https://www.asomiyapratidin.in/feed/",
-  "language": "as",
-  "beat": "national_politics",
+  "beat": "business",
   "source_type": "publisher_rss"
  }
 ]
