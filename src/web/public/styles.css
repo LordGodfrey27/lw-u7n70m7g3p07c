@@ -2,7 +2,7 @@
    One column, white page, near-black text, gray secondary text, hairline rules.
    The only colour is a small red dot for breaking news and delayed data. */
 :root {
-  --navy: #1f3a68; --ink: #111418; --ink-2: #33383f; --muted: #4f5660; --faint: #7d848d;
+  --navy: #1f3a68; --ink: #111418; --ink-2: #33383f; --muted: #737a84; --faint: #a3a9b1;
   --line: #ececec; --line-2: #dcdcdc; --red: #c8281e;
   --sans: Calibri, Carlito, "Segoe UI", system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Devanagari", "Noto Sans Tamil", "Noto Sans Bengali", sans-serif;
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
@@ -510,3 +510,7 @@ table.rank td.go { color: var(--navy); font-size: 13px; text-align: right; white
 .pchips { justify-content: center; }
 .lnote { text-align: center; }
 @media (max-width: 640px) { .controls .bar:first-child { align-items: center; } }
+/* Main menu row only: darker labels for better visibility */
+.seg.views button { color: #2b3036; }
+.seg.views button[aria-pressed="true"] { color: #fff; }
+.explore-btn, .explore-btn .car { color: #2b3036; }
