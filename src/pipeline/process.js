@@ -7,6 +7,7 @@ import { buildFlash } from './flash.js';
 import { logger } from '../lib/logger.js';
 import { languageName } from './classify.js';
 import { readArticle } from './article.js';
+import { isLeaderStory } from '../lib/leaders.js';
 
 /** Bump when the summary style changes, so recent stories are re-summarised by the backfill. */
 export const KP_VERSION = 3;
@@ -59,6 +60,9 @@ export async function processArticle(db, articleId, { llm, cfg = {}, reenrich = 
 
   // Cheap prefilter before spending model tokens.
   const h = heuristicRelevance({ ...a, beat: feed.beat });
+  // Stories naming one of the five leaders, or about Ashwini Vaishnaw's ministries, are kept even when they are not
+  // political (Leaders tabs). Ones the keyword check would drop skip the model, to save its daily allowance.
+  const leaderHit = isLeaderStory(`${a.title} ${a.description || ''}`, { international: feed?.scope === 'international' });
   // Languages without keyword signals (mr, te, kn, ml, gu, or, pa, ur, as) can only be judged by the model:
   // while it is unavailable they wait as 'deferred' and are re-checked once it is back, instead of being dropped.
   const modelOnlyLang = !KEYWORD_LANGS.includes(a.language);
@@ -72,13 +76,14 @@ export async function processArticle(db, articleId, { llm, cfg = {}, reenrich = 
     return { outcome: 'deferred' };
   }
   if (!reenrich && h.score === 0 && (h.nonPolitical.length || !llm?.available || (a.language === 'en' && !intlIndia))) {
+    if (leaderHit) return keepLeaderStory(db, a, feed, { mode: 'fallback', enr: fallbackEnrichment(a, feed.name), cfg, llm, reenrich });
     db.run("UPDATE raw_article SET enrich_status='irrelevant', relevance=0 WHERE id=?", a.id);
     return { outcome: 'irrelevant' };
   }
 
   // India scope (cheap, before spending model tokens): headline + teaser must show an Indian political signal.
   // (Keyword signals exist for en/hi/ta/bn; other Indian languages are judged by the model, which scores non-Indian politics < 0.1.)
-  if (!reenrich && KEYWORD_LANGS.includes(a.language) && !isIndiaRelated(`${a.title} ${a.description || ''}`)) {
+  if (!reenrich && !leaderHit && KEYWORD_LANGS.includes(a.language) && !isIndiaRelated(`${a.title} ${a.description || ''}`)) {
     db.run("UPDATE raw_article SET enrich_status='irrelevant', relevance=0 WHERE id=?", a.id);
     return { outcome: 'not_india' };
   }
@@ -88,10 +93,23 @@ export async function processArticle(db, articleId, { llm, cfg = {}, reenrich = 
     db.run("UPDATE raw_article SET enrich_status='deferred' WHERE id=?", a.id);
     return { outcome: 'deferred' };
   }
+  if (enr.politics_relevance < threshold && leaderHit && !(mode !== 'done' && needsModel)) {
+    return keepLeaderStory(db, a, feed, { mode, enr, cfg, llm, reenrich });
+  }
   if (enr.politics_relevance < threshold) {
     db.run("UPDATE raw_article SET enrich_status='irrelevant', relevance=?, enrichment_json=? WHERE id=?", enr.politics_relevance, JSON.stringify(enr), a.id);
     return { outcome: 'irrelevant' };
   }
+  return storeAndBuild(db, a, { mode, enr, cfg, llm, reenrich });
+}
+
+/** Keep a non-political story about a leader or Vaishnaw's ministries: marked leader_only so India News leaves it out. */
+function keepLeaderStory(db, a, feed, { mode, enr, cfg, llm, reenrich }) {
+  enr.leader_only = true;
+  return storeAndBuild(db, a, { mode, enr, cfg, llm, reenrich });
+}
+
+async function storeAndBuild(db, a, { mode, enr, cfg, llm, reenrich }) {
   db.run('UPDATE raw_article SET enrich_status=?, relevance=?, enrichment_json=? WHERE id=?', mode, enr.politics_relevance, JSON.stringify(enr), a.id);
 
   let eventId = a.event_id;
@@ -103,5 +121,5 @@ export async function processArticle(db, articleId, { llm, cfg = {}, reenrich = 
     if (mode === 'done') db.run("INSERT OR REPLACE INTO meta(k, v) VALUES ('late_checked:' || ?, ?)", eventId, new Date().toISOString());
   }
   const flash = await buildFlash(db, eventId, { llm, cfg, reason: reenrich ? 're_enriched' : 'new_source' });
-  return { outcome: mode, eventId, flash };
+  return { outcome: enr.leader_only ? 'leader_only' : mode, eventId, flash };
 }

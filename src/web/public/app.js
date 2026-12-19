@@ -14,9 +14,12 @@
     officially_confirmed: 'Officially confirmed — official record attached', disputed: 'Disputed — credible sources conflict',
   };
   const LANG_LABEL = { en: 'English', hi: 'Hindi', ta: 'Tamil', bn: 'Bengali', kn: 'Kannada', ml: 'Malayalam', gu: 'Gujarati', te: 'Telugu', mr: 'Marathi', or: 'Odia', pa: 'Punjabi', ur: 'Urdu', as: 'Assamese' };
-  const VIEWS = [['all', 'India News'], ['world', 'International News'], ['social', 'Social'], ['briefing', 'Briefing'], ['trends', 'Analytics']];
+  const VIEWS = [['all', 'India News'], ['world', 'International News'], ['leaders', 'Leaders'], ['social', 'Social'], ['briefing', 'Briefing'], ['trends', 'Analytics']];
   // India News and International News are the same list, split by where the outlet is based.
-  const isList = () => state.view === 'all' || state.view === 'world';
+  const isList = () => state.view === 'all' || state.view === 'world' || state.view === 'leaders';
+  // Leaders: political news on the five leaders, or all news on one of them (political or not).
+  const LEADER_TABS = [['political', 'Political'], ['modi', 'Narendra Modi', 'Modi'], ['shah', 'Amit Shah', 'Shah'], ['vaishnaw', 'Ashwini Vaishnaw', 'Vaishnaw'], ['sitharaman', 'Nirmala Sitharaman', 'Sitharaman'], ['goyal', 'Piyush Goyal', 'Goyal']];
+  const PORTFOLIO_TABS = [['', 'All'], ['railways', 'Railways'], ['it', 'Electronics & IT'], ['ib', 'I&B']];
   const VIEW_LOADERS = {};
   const FILTER_KEYS = ['q', 'sentiment', 'from', 'to', 'watch', 'ministry', 'person', 'party', 'state'];
   // Explore: browse the news by ministry, person, party or state (one at a time). [filter key, tab label, tag label, facet]
@@ -154,16 +157,20 @@
     for (const k of FILTER_KEYS) if (p.get(k)) state.filters[k] = p.get(k);
     state.view = VIEWS.some(([v]) => v === p.get('view')) ? p.get('view') : 'all';
     state.socialHandle = p.get('account') || '';
+    state.leader = LEADER_TABS.some(([v]) => v === p.get('leader')) ? p.get('leader') : 'political';
+    state.portfolio = PORTFOLIO_TABS.some(([v]) => v && v === p.get('pf')) ? p.get('pf') : '';
   }
   function writeUrl() {
     const p = new URLSearchParams();
     for (const [k, v] of Object.entries(state.filters)) if (v) p.set(k, v);
     if (state.view !== 'all') p.set('view', state.view);
     if (state.view === 'social' && state.socialHandle) p.set('account', state.socialHandle);
+    if (state.view === 'leaders') { if (state.leader !== 'political') p.set('leader', state.leader); if (state.leader === 'vaishnaw' && state.portfolio) p.set('pf', state.portfolio); }
     history.replaceState(null, '', `${location.pathname}${p.toString() ? `?${p}` : ''}`);
   }
   const queryString = (extra = {}) => {
-    const p = new URLSearchParams({ ...state.filters, scope: state.view === 'world' ? 'international' : 'india', ...extra });
+    const lead = state.view === 'leaders' ? { leader: state.leader, pf: state.leader === 'vaishnaw' ? state.portfolio : '' } : {};
+    const p = new URLSearchParams({ ...state.filters, scope: state.view === 'world' ? 'international' : state.view === 'leaders' ? 'all' : 'india', ...lead, ...extra });
     for (const [k, v] of [...p]) if (!v) p.delete(k);
     return p.toString();
   };
@@ -283,16 +290,31 @@
           h('div', { class: 'seg views', role: 'group', 'aria-label': 'View' },
             h('button', { type: 'button', 'aria-pressed': String(state.view === 'all'), onclick: () => { state.view = 'all'; render(); } }, h('span', { class: 'lg' }, 'India News'), h('span', { class: 'sm' }, 'India')),
             ...VIEWS.filter(([v]) => v !== 'all').map(([v, label]) => h('button', { type: 'button', 'aria-pressed': String(state.view === v), onclick: () => { state.view = v; render(); } }, v === 'world' ? [h('span', { class: 'lg' }, label), h('span', { class: 'sm' }, 'World')] : label))),
-          !isList() ? null : exploreButton()),
+          !isList() || state.view === 'leaders' ? null : exploreButton()),
         !isList() ? null : h('div', { class: 'sentiment' }, h('span', { class: 'lbl' }, 'Sentiment'),
           seg('sentiment', state.filters.sentiment, [['', 'All'], ['positive', 'Positive'], ['neutral', 'Neutral'], ['negative', 'Negative']]))),
+      state.view !== 'leaders' ? null : leaderTabs(),
       !isList() ? null : h('div', { class: 'searchline' },
-        h('input', { type: 'search', 'aria-label': 'Search', placeholder: 'Search political news', value: state.filters.q || '', maxlength: '100',
+        h('input', { type: 'search', 'aria-label': 'Search', placeholder: state.view === 'leaders' ? 'Search these stories' : 'Search political news', value: state.filters.q || '', maxlength: '100',
           oninput: (e) => { clearTimeout(t); t = setTimeout(() => setFilter('q', e.target.value.trim()), 350); } })),
       !isList() ? null : dateControls(),
-      !isList() ? null : h('div', { class: 'bar bar2' }, selectsEl()),
-      !isList() ? null : h('div', { id: 'explore', hidden: !state.explore.open }, state.explore.open ? explorePanel() : null),
+      !isList() || state.view === 'leaders' ? null : h('div', { class: 'bar bar2' }, selectsEl()),
+      !isList() || state.view === 'leaders' ? null : h('div', { id: 'explore', hidden: !state.explore.open }, state.explore.open ? explorePanel() : null),
     );
+  }
+
+  // ── Leaders: one row of name tabs; Vaishnaw adds a row of portfolio chips ──
+  function leaderTabs() {
+    const pick = (v) => { state.leader = v; state.portfolio = ''; render(); };
+    return h('div', { class: 'leaders' },
+      h('div', { class: 'ltabs', role: 'tablist', 'aria-label': 'Leaders' }, ...LEADER_TABS.map(([v, full, short]) =>
+        h('button', { type: 'button', role: 'tab', 'aria-selected': String(state.leader === v), class: v === 'political' ? 'pol' : '', onclick: () => pick(v) },
+          short ? [h('span', { class: 'lg' }, full), h('span', { class: 'sm' }, short)] : full))),
+      state.leader !== 'vaishnaw' ? null : h('div', { class: 'pchips', role: 'group', 'aria-label': 'Portfolio' }, ...PORTFOLIO_TABS.map(([v, l]) =>
+        h('button', { type: 'button', 'aria-pressed': String(state.portfolio === v), onclick: () => { state.portfolio = v; render(); } }, l))),
+      h('p', { class: 'lnote' }, state.leader === 'political' ? 'Political stories on the five leaders.'
+        : state.leader === 'vaishnaw' ? (state.portfolio ? `All ${PORTFOLIO_TABS.find(([v]) => v === state.portfolio)[1]} news, whether or not it names him.` : 'All news naming Ashwini Vaishnaw or about his ministries, political or not.')
+          : `All news naming ${LEADER_TABS.find(([v]) => v === state.leader)[1]}, political or not.`));
   }
 
   // ── Explore: one quiet button; the panel lists ministries / people / parties / states with story counts ──
@@ -450,7 +472,7 @@
     const list = document.getElementById('list');
     if (!list) return;
     if (!state.flashes.length) {
-      list.replaceChildren(...[focusLine(), h('p', { class: 'empty' }, Object.keys(state.filters).length ? 'Nothing matches.' : state.view === 'world' ? 'No foreign-media reports on India yet. They appear here as international outlets publish them.' : 'No flashes yet.')].filter(Boolean));
+      list.replaceChildren(...[focusLine(), h('p', { class: 'empty' }, Object.keys(state.filters).length ? 'Nothing matches.' : state.view === 'world' ? 'No foreign-media reports on India yet. They appear here as international outlets publish them.' : state.view === 'leaders' ? 'No stories here yet.' : 'No flashes yet.')].filter(Boolean));
     } else {
       const out = [focusLine()].filter(Boolean);
       let lastDay = null;
@@ -940,10 +962,289 @@
     ));
   };
   // Analytics opens on Media Intelligence; the original coverage tables are one click away.
+  // ── Analytics: State map and Weekly report (built from the same per-day media files as Media Intelligence) ──
+  const LDR = () => window.RW_LEADERS || null;
+  const LEADER_NAMES = { modi: 'Narendra Modi', shah: 'Amit Shah', vaishnaw: 'Ashwini Vaishnaw', sitharaman: 'Nirmala Sitharaman', goyal: 'Piyush Goyal' };
+  const recText = (r) => `${r.h} \n ${(r.e || []).join(' \n ')} \n ${r.sm || ''}`;
+  const recLeaders = (r) => {
+    if (r._ld) return r._ld;
+    const L = LDR(); const s = new Set(L ? L.leadersIn(recText(r)) : []);
+    if (L && !r.x && L.portfoliosIn(recText(r), r.m || []).length) s.add('vaishnaw');
+    return (r._ld = s);
+  };
+  const recPortfolios = (r) => (LDR() ? LDR().portfoliosIn(recText(r), r.m || []) : []);
+  // State tiles: [name, short, column, row]. A tile map keeps every state the same size, so small states stay readable.
+  const TILES = [['Jammu and Kashmir', 'JK', 3, 0], ['Ladakh', 'LA', 4, 0], ['Chandigarh', 'CH', 2, 1], ['Punjab', 'PB', 3, 1], ['Himachal Pradesh', 'HP', 4, 1], ['Uttarakhand', 'UK', 5, 1],
+    ['Rajasthan', 'RJ', 2, 2], ['Haryana', 'HR', 3, 2], ['Delhi', 'DL', 4, 2], ['Uttar Pradesh', 'UP', 5, 2], ['Bihar', 'BR', 6, 2], ['Sikkim', 'SK', 7, 2], ['Arunachal Pradesh', 'AR', 8, 2],
+    ['Gujarat', 'GJ', 2, 3], ['Madhya Pradesh', 'MP', 3, 3], ['Chhattisgarh', 'CG', 4, 3], ['Jharkhand', 'JH', 5, 3], ['West Bengal', 'WB', 6, 3], ['Assam', 'AS', 7, 3], ['Nagaland', 'NL', 8, 3],
+    ['Dadra and Nagar Haveli and Daman and Diu', 'DH', 1, 4], ['Maharashtra', 'MH', 2, 4], ['Telangana', 'TS', 3, 4], ['Odisha', 'OD', 4, 4], ['Meghalaya', 'ML', 7, 4], ['Manipur', 'MN', 8, 4],
+    ['Goa', 'GA', 2, 5], ['Karnataka', 'KA', 3, 5], ['Andhra Pradesh', 'AP', 4, 5], ['Tripura', 'TR', 7, 5], ['Mizoram', 'MZ', 8, 5],
+    ['Lakshadweep', 'LD', 1, 6], ['Kerala', 'KL', 3, 6], ['Tamil Nadu', 'TN', 4, 6], ['Puducherry', 'PY', 5, 6], ['Andaman and Nicobar Islands', 'AN', 7, 6]];
+  const STATE_FOLD = { 'New Delhi': 'Delhi', 'NCT of Delhi': 'Delhi', 'Uttar_Pradesh': 'Uttar Pradesh', 'Jammu & Kashmir': 'Jammu and Kashmir', 'Orissa': 'Odisha', 'Pondicherry': 'Puducherry',
+    'दिल्ली': 'Delhi', 'उत्तर प्रदेश': 'Uttar Pradesh', 'बिहार': 'Bihar', 'राजस्थान': 'Rajasthan', 'छत्तीसगढ़': 'Chhattisgarh', 'असम': 'Assam', 'आंध्र प्रदेश': 'Andhra Pradesh' };
+  const recStates = (r) => [...new Set((r.st || []).map((s) => STATE_FOLD[s] || s))];
+  // Colour: one blue ramp for counts; red–grey–green for change and tone.
+  const mix = (a, b, t) => { const p = (x) => [1, 3, 5].map((i) => parseInt(x.slice(i, i + 2), 16)); const A = p(a), B = p(b); return `#${A.map((v, i) => Math.round(v + (B[i] - v) * t).toString(16).padStart(2, '0')).join('')}`; };
+  const seqColor = (t) => (t <= 0 ? '#f1f3f5' : t < 0.5 ? mix('#dbe8f8', '#5b8fd1', t * 2) : mix('#5b8fd1', '#1f3a68', (t - 0.5) * 2));
+  const divColor = (v) => (v === null ? '#f1f3f5' : v >= 0 ? mix('#eef0f2', '#1f8f55', Math.min(1, v)) : mix('#eef0f2', '#d6403f', Math.min(1, -v)));
+  const lightText = (c) => { const n = parseInt(c.slice(1), 16); return (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) < 150; };
+  const sentTally = (list) => { const t = { p: 0, n: 0, g: 0, u: 0 }; for (const r of list) t[r.s || 'u']++; return t; };
+  const netOf = (t) => { const rated = t.p + t.n + t.g; return rated ? (t.p - t.g) / rated : null; };
+  const signed = (v) => `${v > 0 ? '+' : ''}${v}`;
+  const storyLink = (r) => h('a', { href: `/flash/${encodeURIComponent(r.k)}` }, r.h);
+
+  function tileMap(stats, { measure, width, selected, onPick, compact = false }) {
+    const cols = 10, rows = 7, gap = compact ? 3 : 5;
+    const size = Math.max(compact ? 24 : 34, Math.min(compact ? 40 : 66, Math.floor((width - gap * (cols - 1)) / cols)));
+    const W = cols * size + (cols - 1) * gap, H = rows * size + (rows - 1) * gap;
+    const wrap = h('div', { class: 'chart smap' });
+    const svg = sv('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: 'img', 'aria-label': 'Map of India: one square per state, coloured by coverage' });
+    const max = Math.max(1, ...Object.values(stats).map((s) => s.n));
+    for (const [name, ab, c, r] of TILES) {
+      const s = stats[name] || { n: 0, prev: 0, t: { p: 0, n: 0, g: 0, u: 0 } };
+      const v = measure === 'change' ? (s.prev || s.n ? (s.n - s.prev) / Math.max(s.prev, 3) : null) : measure === 'tone' ? netOf(s.t) : null;
+      const fill = measure === 'stories' ? seqColor(s.n ? Math.sqrt(s.n / max) : 0) : divColor(v === null ? null : Math.max(-1, Math.min(1, v)));
+      const x = c * (size + gap), y = r * (size + gap);
+      const g = sv('g', { class: `tile${selected === name ? ' on' : ''}`, tabindex: '0', role: 'button', 'aria-label': `${name}: ${s.n} stories` });
+      g.append(sv('rect', { x, y, width: size, height: size, rx: compact ? 4 : 7, fill }));
+      const ink = lightText(fill) ? '#fff' : '#1b1f24';
+      g.append(sv('text', { x: x + size / 2, y: y + size / 2 + (compact ? 4 : -1), 'text-anchor': 'middle', class: 'tab', fill: ink }, ab));
+      if (!compact) g.append(sv('text', { x: x + size / 2, y: y + size / 2 + 15, 'text-anchor': 'middle', class: 'tval', fill: ink },
+        measure === 'stories' ? (s.n ? fmtN(s.n) : '·') : v === null ? '·' : measure === 'change' ? `${signed(Math.round(v * 100))}%` : signed(Math.round(v * 100))));
+      const tip = (ev) => { const b = wrap.getBoundingClientRect(); const top = s.top;
+        showTip(wrap, ev.clientX ? ev.clientX - b.left : x, ev.clientY ? ev.clientY - b.top : y, [name, `${fmtN(s.n)} stories${s.prev !== undefined && s.n ? ` · ${s.prev ? `${signed(Math.round(((s.n - s.prev) / s.prev) * 100))}% vs before` : 'none before'}` : ''}`,
+          s.t.p + s.t.n + s.t.g ? `Tone: ${pct(s.t.p, s.t.p + s.t.n + s.t.g)}% positive · ${pct(s.t.g, s.t.p + s.t.n + s.t.g)}% negative` : null, top ? `Top: ${top.h.length > 70 ? `${top.h.slice(0, 68)}…` : top.h}` : null].filter(Boolean)); };
+      g.addEventListener('mousemove', tip); g.addEventListener('focus', tip); g.addEventListener('mouseleave', () => hideTip(wrap)); g.addEventListener('blur', () => hideTip(wrap));
+      if (onPick) { g.addEventListener('click', () => onPick(name)); g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onPick(name); } }); }
+      svg.append(g);
+    }
+    wrap.append(svg);
+    return wrap;
+  }
+  const mapLegend = (measure) => h('div', { class: 'smap-legend' },
+    h('span', {}, measure === 'stories' ? 'Fewer' : measure === 'change' ? 'Falling' : 'More negative'),
+    h('i', { class: `ramp ${measure === 'stories' ? 'seq' : 'div'}` }),
+    h('span', {}, measure === 'stories' ? 'More stories' : measure === 'change' ? 'Rising' : 'More positive'));
+
+  function stateStats(list, before) {
+    const S = {};
+    const get = (n) => (S[n] ||= { n: 0, prev: 0, t: { p: 0, n: 0, g: 0, u: 0 }, list: [] });
+    for (const r of list) for (const st of recStates(r)) { const s = get(st); s.n++; s.t[r.s || 'u']++; s.list.push(r); }
+    for (const r of before || []) for (const st of recStates(r)) get(st).prev++;
+    for (const s of Object.values(S)) s.top = [...s.list].sort((a, b) => b.o.length - a.o.length)[0];
+    return S;
+  }
+  const aboutFilter = (about) => (r) => (about === 'all' ? true : about === 'political' ? !r.lo : recLeaders(r).has(about));
+  const ABOUT = [['all', 'All stories'], ['political', 'Political only'], ...Object.entries(LEADER_NAMES)];
+
+  VIEW_LOADERS.map = async () => {
+    const box = document.getElementById('view'); if (!box) return;
+    const M = (state.mapv ||= { range: 7, measure: 'stories', about: 'all', pick: null });
+    const cur = dayList(M.range), prevDays = dayList(M.range, M.range);
+    if (!box.querySelector('.mi')) box.replaceChildren(analyticsSwitch(), h('p', { class: 'empty' }, 'Loading…'));
+    try { await miLoad([...prevDays, ...cur]); } catch { box.replaceChildren(analyticsSwitch(), h('p', { class: 'empty' }, 'The state map is published on the live site.')); return; }
+    const keep = aboutFilter(M.about);
+    const recs = (dates) => dates.flatMap((d) => (MI.days.get(d) || []).filter(keep).map((r) => Object.assign(r, { day: d })));
+    const now = recs(cur), before = recs(prevDays);
+    const havePrev = prevDays.filter((d) => MI.days.has(d)).length >= M.range;
+    const stats = stateStats(now, havePrev ? before : null);
+    if (!havePrev) for (const s of Object.values(stats)) delete s.prev;
+    const ranked = Object.entries(stats).filter(([n]) => TILES.some(([t]) => t === n)).sort((a, b) => b[1].n - a[1].n);
+    const rerun = () => VIEW_LOADERS.map();
+    const width = Math.max(300, Math.min(1240, box.clientWidth || 700));
+    const mapW = width > 900 ? Math.round(width * 0.58) : width - 34;
+    const panel = (title, note, ...kids) => h('section', { class: 'mi-card' }, h('h3', {}, title), note ? h('p', { class: 'mi-note' }, note) : null, ...kids);
+    const seg = (label, cur2, opts, set) => h('div', { class: 'seg', role: 'group', 'aria-label': label }, ...opts.map(([v, l]) => h('button', { type: 'button', 'aria-pressed': String(cur2 === v), onclick: () => { set(v); rerun(); } }, l)));
+    const sel = M.pick && stats[M.pick] ? M.pick : null;
+    let side;
+    if (sel) {
+      const s = stats[sel], rated = s.t.p + s.t.n + s.t.g;
+      const cnt = (key) => { const m = {}; for (const r of s.list) for (const v of new Set(r[key] || [])) m[v] = (m[v] || 0) + 1; return Object.entries(m).sort((a, b) => b[1] - a[1]).slice(0, 6); };
+      const days = cur.filter((d) => MI.days.has(d)).map((d) => s.list.filter((r) => r.day === d).length);
+      const dm = Math.max(1, ...days);
+      side = panel(sel, null,
+        h('div', { class: 'smap-kpis' },
+          h('div', {}, h('b', {}, fmtN(s.n)), h('span', {}, 'stories')),
+          s.prev !== undefined ? h('div', {}, h('b', { class: s.n >= s.prev ? 'up' : 'down' }, s.prev ? `${signed(Math.round(((s.n - s.prev) / s.prev) * 100))}%` : 'new'), h('span', {}, `vs previous ${M.range} days`)) : null,
+          h('div', {}, h('b', {}, rated ? signed(Math.round(netOf(s.t) * 100)) : '—'), h('span', {}, 'net tone'))),
+        rated ? toneBar(s.t, s.n) : null,
+        h('div', { class: 'spark', 'aria-label': 'Stories per day' }, ...days.map((v) => h('i', { style: `height:${Math.max(2, (v / dm) * 36)}px`, title: String(v) }))),
+        h('div', { class: 'smap-tags' }, ...cnt('p').map(([v, n]) => h('span', { class: 'mi-pill' }, v, h('span', { class: 'n' }, String(n)))),
+          ...cnt('e').slice(0, 4).map(([v, n]) => h('span', { class: 'mi-pill k-person' }, v, h('span', { class: 'n' }, String(n))))),
+        h('ol', { class: 'smap-top' }, ...[...s.list].sort((a, b) => b.o.length - a.o.length).slice(0, 5).map((r) => h('li', {}, storyLink(r), h('div', { class: 'mi-sub' }, `${shortDate(r.day)} · ${r.o.length} outlet${r.o.length > 1 ? 's' : ''}`)))),
+        h('div', { class: 'smap-actions' },
+          h('button', { type: 'button', class: 'mi-theme', onclick: () => { state.view = 'all'; state.filters.from = cur[0]; delete state.filters.to; setExplore('state', sel); } }, 'See all stories'),
+          h('button', { type: 'button', class: 'mi-link', onclick: () => { M.pick = null; rerun(); } }, 'Back to ranking')));
+    } else {
+      const top = ranked.slice(0, 12), mx = Math.max(1, ...top.map(([, s]) => s.n));
+      side = panel('Most covered states', 'Tap a state on the map or here for its stories.',
+        h('div', { class: 'mi-sov' }, ...top.map(([name, s]) => h('button', { type: 'button', class: 'mi-sov-row smap-row', onclick: () => { M.pick = name; rerun(); } },
+          h('span', { class: 'mi-sov-name' }, name),
+          h('span', { class: 'mi-sov-bar' }, h('span', { class: 'mi-type-fill', style: `width:${(100 * s.n) / mx}%` })),
+          h('span', { class: 'mi-sov-val' }, fmtN(s.n), s.prev !== undefined && s.prev ? h('span', { class: s.n >= s.prev ? 'up' : 'down' }, ` ${s.n >= s.prev ? '▲' : '▼'}${Math.abs(Math.round(((s.n - s.prev) / s.prev) * 100))}%`) : null)))));
+    }
+    const untagged = now.filter((r) => !recStates(r).length).length;
+    box.replaceChildren(analyticsSwitch(), h('div', { class: 'mi' },
+      h('div', { class: 'mi-bar-top' },
+        seg('Period', M.range, [[7, '7D'], [30, '30D'], [90, '90D']], (v) => { M.range = v; }),
+        seg('Colour by', M.measure, [['stories', 'Stories'], ['change', 'Change'], ['tone', 'Tone']], (v) => { M.measure = v; }),
+        h('label', { class: 'mi-pick' }, h('span', {}, 'About'), h('select', { onchange: (e) => { M.about = e.target.value; rerun(); } }, ...ABOUT.map(([v, l]) => h('option', { value: v, selected: v === M.about ? '' : null }, l))))),
+      h('p', { class: 'mi-note' }, `${fmtN(now.length - untagged)} of ${fmtN(now.length)} stories name a state · last ${M.range} days${M.measure === 'change' && !havePrev ? ' · change needs a full previous period, not yet available' : ''}${M.measure === 'tone' ? ' · tone is each story\'s overall tone where the AI read it' : ''}`),
+      h('div', { class: 'smap-grid' },
+        panel('Coverage by state', null, tileMap(stats, { measure: M.measure, width: mapW, selected: sel, onPick: (n) => { M.pick = n; rerun(); } }), mapLegend(M.measure),
+          dataTable(['State', 'Stories', 'Previous period', 'Positive', 'Neutral', 'Negative'], ranked.map(([n, s]) => [n, s.n, s.prev ?? '—', s.t.p, s.t.n, s.t.g]))),
+        side)));
+  };
+
+  // Railway issues: first matching group wins (keyword rules on the headline and summary).
+  const RAIL_ISSUES = [['Safety & incidents', /accident|derail|collision|collide|fire|killed|dead|injur|kavach|safety|stampede|दुर्घटना|हादसा/i],
+    ['Fares, tickets & catering', /fare|ticket|tatkal|refund|catering|meal|food|irctc|किराया|टिकट/i],
+    ['Delays & services', /delay|late|cancel|fog|divert|reschedul|crowd|clean|toilet|complain|waiting|देरी|रद्द/i],
+    ['Jobs & staff', /rrb|recruit|exam|staff|employee|union|bonus|pension|vacanc|भर्ती/i],
+    ['New trains & stoppages', /new train|flag|stoppage|halt|launch|inaugurat|vande bharat|amrit bharat|introduc|नई ट्रेन/i],
+    ['Projects & stations', /bullet|high-speed|project|corridor|station|line|doubling|electrif|budget|crore|bridge|tunnel/i]];
+  const railIssue = (r) => (RAIL_ISSUES.find(([, re]) => re.test(`${r.h} ${r.sm || ''}`)) || ['Other'])[0];
+  // Weeks run Monday to Sunday (IST).
+  function weekOf(date) {
+    const d = new Date(`${date}T12:00:00+05:30`); const dow = (d.getUTCDay() + 6) % 7;
+    const mon = new Date(d.getTime() - dow * 86400_000);
+    return Array.from({ length: 7 }, (_, i) => istDate(new Date(mon.getTime() + i * 86400_000)));
+  }
+  function hbars(rows, { fmt = fmtN, color = 'var(--mi-bar)', max } = {}) {
+    const mx = max || Math.max(1, ...rows.map((r) => Math.abs(r[1])));
+    return h('div', { class: 'mi-sov' }, ...rows.map(([label, v, sub]) => h('div', { class: 'mi-sov-row' }, h('span', { class: 'mi-sov-name' }, label),
+      h('span', { class: 'mi-sov-bar' }, h('span', { class: 'mi-type-fill', style: `width:${(100 * Math.abs(v)) / mx}%;background:${typeof color === 'function' ? color(v) : color}` })),
+      h('span', { class: 'mi-sov-val' }, fmt(v), sub ? h('span', { class: 'mi-sub' }, ` ${sub}`) : null))));
+  }
+  function weekChart(days, width) {
+    const W = width, H = 180, L = 34, R = 8, T = 12, B = 24, n = days.length, band = (W - L - R) / n, bw = Math.min(44, band * 0.6);
+    const m = niceMax(Math.max(1, ...days.map((d) => d.pol + d.lo)));
+    const y = (v) => H - B - ((H - T - B) * v) / m;
+    const wrap = h('div', { class: 'chart' });
+    const svg = sv('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: 'img', 'aria-label': 'Stories per day this week' });
+    for (const v of [0, m / 2, m]) svg.append(sv('line', { x1: L, x2: W - R, y1: y(v), y2: y(v), class: v ? 'grid' : 'axis' }), sv('text', { x: L - 6, y: y(v) + 4, class: 'tick', 'text-anchor': 'end' }, String(Math.round(v))));
+    days.forEach((d, i) => {
+      const x = L + i * band + (band - bw) / 2;
+      if (d.pol) svg.append(sv('rect', { x, y: y(d.pol), width: bw, height: y(0) - y(d.pol), rx: 3, class: 'mi-bar' }));
+      if (d.lo) svg.append(sv('rect', { x, y: y(d.pol + d.lo), width: bw, height: Math.max(0, y(d.pol) - y(d.pol + d.lo) - 2), rx: 3, fill: '#9fbbe3' }));
+      svg.append(sv('text', { x: L + i * band + band / 2, y: H - 6, class: 'tick', 'text-anchor': 'middle' }, new Intl.DateTimeFormat('en-IN', { weekday: 'short', timeZone: TZ }).format(new Date(`${d.date}T12:00:00+05:30`))));
+      const hit = sv('rect', { x: L + i * band, y: 0, width: band, height: H, fill: 'transparent', tabindex: '0' });
+      const show = (ev) => { const r = wrap.getBoundingClientRect(); showTip(wrap, ev.clientX ? ev.clientX - r.left : x, ev.clientY ? ev.clientY - r.top : 40, [shortDate(d.date), `${fmtN(d.pol)} political stories`, d.lo ? `${fmtN(d.lo)} more on the leaders (not political)` : null].filter(Boolean)); };
+      hit.addEventListener('mousemove', show); hit.addEventListener('focus', show); hit.addEventListener('mouseleave', () => hideTip(wrap)); hit.addEventListener('blur', () => hideTip(wrap));
+      svg.append(hit);
+    });
+    wrap.append(svg);
+    return wrap;
+  }
+
+  VIEW_LOADERS.weekly = async () => {
+    const box = document.getElementById('view'); if (!box) return;
+    const today = istDate(new Date());
+    const thisWeek = weekOf(today);
+    const weeks = Array.from({ length: 13 }, (_, i) => weekOf(istDate(new Date(Date.parse(`${thisWeek[0]}T12:00:00+05:30`) - i * 7 * 86400_000))));
+    if (!box.querySelector('.mi')) box.replaceChildren(analyticsSwitch(), h('p', { class: 'empty' }, 'Loading…'));
+    try { await miLoad(weeks.flat()); } catch { box.replaceChildren(analyticsSwitch(), h('p', { class: 'empty' }, 'The weekly report is published on the live site.')); return; }
+    const avail = weeks.filter((w) => w.some((d) => MI.days.has(d)));
+    const W = (state.weekly ||= { start: (avail[1] || avail[0] || thisWeek)[0] });
+    const wk = avail.find((w) => w[0] === W.start) || avail[0] || thisWeek;
+    const prevWk = weekOf(istDate(new Date(Date.parse(`${wk[0]}T12:00:00+05:30`) - 7 * 86400_000)));
+    const recs = (dates) => dates.flatMap((d) => (MI.days.get(d) || []).map((r) => Object.assign(r, { day: d })));
+    const all = recs(wk), allPrev = recs(prevWk);
+    const pol = all.filter((r) => !r.lo), polPrev = allPrev.filter((r) => !r.lo);
+    // Compare only with a full week: collection started on 2 Dec and sources grew on 7 Dec, so a part week misleads.
+    const havePrev = prevWk.every((d) => MI.days.has(d)) && Object.keys(MI.index.days).sort()[0] < prevWk[0];
+    const daysIn = wk.filter((d) => MI.days.has(d));
+    const partial = wk.includes(today) || daysIn.length < 7;
+    const chg = (a, b) => (havePrev && b ? Math.round(((a - b) / b) * 100) : null);
+    const chgText = (a, b) => { const c = chg(a, b); return c === null ? 'no full week before to compare' : `${c >= 0 ? '▲' : '▼'} ${Math.abs(c)}% on the week before (${fmtN(b)})`; };
+    const width = Math.max(300, Math.min(1240, box.clientWidth || 700));
+    const panel = (title, note, ...kids) => h('section', { class: 'mi-card' }, h('h3', {}, title), note ? h('p', { class: 'mi-note' }, note) : null, ...kids);
+    const kpi = (label, value, sub, extra) => h('div', { class: 'mi-kpi' }, h('div', { class: 'tl' }, label), h('div', { class: 'tv' }, value), sub ? h('div', { class: 'ts' }, sub) : null, extra || null);
+    const range = `${shortDate(wk[0])} – ${shortDate(wk[6])} ${wk[6].slice(0, 4)}`;
+
+    // The five leaders.
+    const leaders = Object.entries(LEADER_NAMES).map(([id, name]) => {
+      const list = all.filter((r) => recLeaders(r).has(id)), prev = allPrev.filter((r) => recLeaders(r).has(id));
+      const t = { p: 0, n: 0, g: 0, u: 0 }; for (const r of list) t[r.tn?.[name] || 'u']++;
+      const top = [...list].sort((a, b) => b.o.length - a.o.length)[0];
+      return { id, name, n: list.length, prev: prev.length, pol: list.filter((r) => !r.lo).length, t, top, days: wk.map((d) => list.filter((r) => r.day === d).length) };
+    });
+    const topLeader = [...leaders].sort((a, b) => b.n - a.n)[0];
+    // Names rising and falling (people and parties).
+    const count = (list, key) => { const m = new Map(); for (const r of list) for (const v of new Set(r[key] || [])) m.set(v, (m.get(v) || 0) + 1); return m; };
+    const moves = [['e', 'person'], ['p', 'party']].flatMap(([key, kind]) => { const a = count(pol, key), b = count(polPrev, key);
+      return [...new Set([...a.keys(), ...b.keys()])].map((v) => ({ v, kind, n: a.get(v) || 0, b: b.get(v) || 0, d: (a.get(v) || 0) - (b.get(v) || 0) })); }).filter((x) => x.n + x.b >= 6);
+    const risers = !havePrev ? [] : [...moves].sort((a, b) => b.d - a.d).filter((x) => x.d > 0).slice(0, 6);
+    const fallers = !havePrev ? [] : [...moves].sort((a, b) => a.d - b.d).filter((x) => x.d < 0).slice(0, 4);
+    // Railways and Vaishnaw's other ministries.
+    const pf = { railways: [], it: [], ib: [] }; for (const r of all) for (const p of recPortfolios(r)) pf[p]?.push(r);
+    const issues = {}; for (const r of pf.railways) { const k = railIssue(r); issues[k] = (issues[k] || 0) + 1; }
+    const issueRows = Object.entries(issues).sort((a, b) => b[1] - a[1]);
+    // States.
+    const sStats = stateStats(pol, havePrev ? polPrev : null);
+    const stateRank = Object.entries(sStats).filter(([n]) => TILES.some(([t]) => t === n)).sort((a, b) => b[1].n - a[1].n);
+    const stateRise = havePrev ? [...stateRank].filter(([, s]) => s.n >= 10).sort((a, b) => (b[1].n - b[1].prev) - (a[1].n - a[1].prev))[0] : null;
+    const topStories = [...pol].sort((a, b) => b.o.length - a.o.length || String(b.d).localeCompare(String(a.d))).slice(0, 8);
+    const tone = sentTally(pol.filter((r) => r.a)), rated = tone.p + tone.n + tone.g; // overall tone only where the AI read the story
+
+    // In brief: plain sentences worked out from the numbers above.
+    const brief = [
+      `Live Wire tracked ${fmtN(pol.length)} political stories${partial ? ' so far' : ''}${chg(pol.length, polPrev.length) === null ? '' : `, ${Math.abs(chg(pol.length, polPrev.length))}% ${pol.length >= polPrev.length ? 'more' : 'fewer'} than the week before`}.`,
+      topLeader?.n ? `${topLeader.name} was the most covered of the five leaders, in ${fmtN(topLeader.n)} stories${havePrev && topLeader.prev ? ` (${signed(topLeader.n - topLeader.prev)} on last week)` : ''}.` : null,
+      topStories[0] ? [`Most widely carried: `, storyLink(topStories[0]), ` (${topStories[0].o.length} outlets).`] : null,
+      risers[0] ? `Fastest-rising name: ${risers[0].v}, from ${risers[0].b} to ${risers[0].n} stories.` : null,
+      pf.railways.length ? `Railways featured in ${fmtN(pf.railways.length)} stories${issueRows[0] ? `, most often on ${issueRows[0][0].toLowerCase()}` : ''}.` : null,
+      stateRank[0] ? `Most covered state: ${stateRank[0][0]} (${fmtN(stateRank[0][1].n)})${stateRise && stateRise[1].n > stateRise[1].prev ? `; biggest rise: ${stateRise[0]} (${signed(stateRise[1].n - stateRise[1].prev)})` : ''}.` : null,
+    ].filter(Boolean);
+
+    const openLeader = (id) => { state.view = 'leaders'; state.leader = id; state.portfolio = ''; state.filters = { from: wk[0], to: wk[6] }; render(); window.scrollTo({ top: 0 }); };
+    const leaderCard = (L) => { const r = L.t.p + L.t.n + L.t.g; const dm = Math.max(1, ...L.days);
+      return h('button', { type: 'button', class: 'wk-leader', onclick: () => openLeader(L.id), title: `Open ${L.name}'s stories for this week` },
+        h('div', { class: 'wk-lname' }, L.name),
+        h('div', { class: 'wk-lnum' }, fmtN(L.n), h('span', { class: `wk-chg ${L.n >= L.prev ? 'up' : 'down'}` }, havePrev && L.prev ? `${L.n >= L.prev ? '▲' : '▼'}${Math.abs(Math.round(((L.n - L.prev) / L.prev) * 100))}%` : '')),
+        h('div', { class: 'mi-sub' }, `stories · ${fmtN(L.pol)} political`),
+        h('div', { class: 'spark' }, ...L.days.map((v) => h('i', { style: `height:${Math.max(2, (v / dm) * 26)}px` }))),
+        r ? toneBar(L.t, L.n) : h('div', { class: 'mi-sub' }, 'Tone not rated yet'),
+        L.top ? h('div', { class: 'wk-ltop' }, L.top.h.length > 90 ? `${L.top.h.slice(0, 88)}…` : L.top.h) : null); };
+
+    box.replaceChildren(analyticsSwitch(), h('div', { class: 'mi wk' },
+      h('div', { class: 'mi-bar-top' },
+        h('label', { class: 'mi-pick' }, h('span', {}, 'Week'), h('select', { onchange: (e) => { W.start = e.target.value; VIEW_LOADERS.weekly(); } },
+          ...avail.map((w) => h('option', { value: w[0], selected: w[0] === wk[0] ? '' : null }, `${shortDate(w[0])} – ${shortDate(w[6])}${w.includes(today) ? ' (this week so far)' : ''}`)))),
+        h('div', { class: 'mi-actions' }, h('button', { type: 'button', class: 'mi-theme', title: 'Save as PDF (choose "Save as PDF" in the print dialog)', onclick: () => { document.body.classList.add('mi-printing'); window.print(); } }, 'Download PDF'))),
+      h('header', { class: 'wk-head' }, h('div', { class: 'wk-kicker' }, 'Live Wire · Weekly report'), h('h2', {}, range),
+        h('p', { class: 'mi-note' }, `${partial ? `Week in progress: ${daysIn.length} of 7 days. ` : ''}Political stories unless a section says otherwise. Generated ${new Intl.DateTimeFormat('en-IN', { timeZone: TZ, dateStyle: 'medium', timeStyle: 'short' }).format(new Date())} IST.`)),
+      panel('In brief', null, h('ul', { class: 'wk-brief' }, ...brief.map((b) => h('li', {}, ...[].concat(b))))),
+      h('div', { class: 'mi-kpis' },
+        kpi('Political stories', fmtN(pol.length), chgText(pol.length, polPrev.length)),
+        kpi('Outlet reports', fmtN(pol.reduce((a, r) => a + r.o.length, 0)), `${pol.length ? (pol.reduce((a, r) => a + r.o.length, 0) / pol.length).toFixed(1) : 0} outlets per story`),
+        kpi('Overall tone', rated ? signed(Math.round(netOf(tone) * 100)) : '—', rated ? `${pct(tone.p, rated)}% positive · ${pct(tone.g, rated)}% negative · ${fmtN(rated)} rated` : 'No stories rated', rated ? toneBar(tone, rated) : null),
+        kpi('Read by the AI', `${pct(pol.filter((r) => r.a).length, pol.length)}%`, 'the rest are headline only')),
+      panel('The five leaders', 'Every story naming each leader, political or not; Vaishnaw also counts stories about his ministries. Bar: tone of the coverage towards them, where the AI rated it. Tap a leader to open their stories.',
+        h('div', { class: 'wk-leaders' }, ...leaders.map(leaderCard)), legendEl([...MI_TONE.map(([, l, c]) => [l, c]), ['Not rated', 'var(--mi-track-2)']])),
+      h('div', { class: 'mi-cols2' },
+        panel('Day by day', 'Dark: political stories. Light: other stories on the five leaders.', weekChart(wk.map((d) => ({ date: d, pol: pol.filter((r) => r.day === d).length, lo: all.filter((r) => r.lo && r.day === d).length })), Math.round(width / 2) - 40)),
+        panel('Rising and falling names', havePrev ? 'People and parties in stories the AI read, this week against the week before.' : 'Needs a full week before to compare.',
+          risers.length || fallers.length ? hbars([...risers, ...fallers].map((x) => [x.v, x.d, `${x.b}→${x.n}`]), { fmt: (v) => signed(v), color: (v) => (v > 0 ? '#2f9e5b' : '#c9ced5') }) : h('p', { class: 'meta' }, 'No clear movers this week.'))),
+      h('div', { class: 'mi-cols2' },
+        panel("Railways and Vaishnaw's ministries", 'Stories about each ministry, named or not; railway stories sorted by issue.',
+          hbars([['Railways', pf.railways.length], ['Electronics & IT', pf.it.length], ['I&B', pf.ib.length]]),
+          issueRows.length ? h('div', { class: 'wk-sub' }, h('h4', {}, 'Railway issues'), hbars(issueRows, { color: '#5b8fd1' })) : null),
+        panel('States', 'Political stories by state. Tap the map for the State map tab.',
+          h('div', { class: 'wk-map', onclick: () => { state.analytics = 'map'; (state.mapv ||= { range: 7, measure: 'stories', about: 'all', pick: null }); VIEW_LOADERS.trends(); } },
+            tileMap(sStats, { measure: 'stories', width: Math.min(420, Math.round(width / 2) - 40), compact: true })),
+          hbars(stateRank.slice(0, 6).map(([n, s]) => [n, s.n, havePrev && s.prev ? `${s.n >= s.prev ? '▲' : '▼'}${Math.abs(Math.round(((s.n - s.prev) / s.prev) * 100))}%` : ''])))),
+      panel('Top stories of the week', 'Political stories carried by the most outlets.',
+        h('ol', { class: 'wk-top' }, ...topStories.map((r) => h('li', {}, storyLink(r), h('div', { class: 'mi-sub' }, `${shortDate(r.day)} · ${r.o.length} outlets${r.s && r.s !== 'u' ? ` · ${MI_TONE.find(([k]) => k === r.s)?.[1] || ''}` : ''}`))))),
+      h('p', { class: 'mi-note' }, 'How this is made: from Live Wire\'s own story records. Leaders are matched by name in English and Indian languages; railway issues by keywords in the headline. Tone comes from the AI where it read the story.')));
+  };
+
   const analyticsSwitch = () => h('div', { class: 'seg mi-switch', role: 'group', 'aria-label': 'Analytics view' },
-    ...[['media', 'Media Intelligence'], ['tables', 'Coverage tables']].map(([k, l]) => h('button', { type: 'button', 'aria-pressed': String((state.analytics || 'media') === k), onclick: () => { state.analytics = k; VIEW_LOADERS.trends(); } }, l)));
+    ...[['media', 'Media Intelligence'], ['map', 'State map'], ['weekly', 'Weekly report'], ['tables', 'Coverage tables']].map(([k, l]) => h('button', { type: 'button', 'aria-pressed': String((state.analytics || 'media') === k), onclick: () => { state.analytics = k; VIEW_LOADERS.trends(); } }, l)));
   VIEW_LOADERS.trends = async () => {
     if ((state.analytics || 'media') === 'media') return VIEW_LOADERS.media();
+    if (state.analytics === 'map') return VIEW_LOADERS.map();
+    if (state.analytics === 'weekly') return VIEW_LOADERS.weekly();
     await loadTables();
     const box = document.getElementById('view');
     if (box && !box.querySelector('.mi-switch')) box.prepend(analyticsSwitch());

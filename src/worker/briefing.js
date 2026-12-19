@@ -176,7 +176,7 @@ export async function runBriefing(db, llm, siteDir, { now = new Date(), seedUrl 
   const today = istDate(now);
   const getRow = (d) => { const r = db.get('SELECT day, created_at, mode, json FROM daily_briefing WHERE day = ?', d); return r ? { ...r, j: JSON.parse(r.json) } : null; };
   const save = (b) => db.run('INSERT OR REPLACE INTO daily_briefing(day, created_at, mode, json) VALUES (?,?,?,?)', b.day, b.generated_at, b.mode, JSON.stringify(b));
-  const flashesFor = (d) => buildArchive(db, { days: 3, now: now.getTime() }).byDay.get(d) || [];
+  const flashesFor = (d) => (buildArchive(db, { days: 3, now: now.getTime() }).byDay.get(d) || []).filter((f) => !f.leader_only);
   // When the model is unavailable, keep the last analysis rather than drop to a stats-only edition.
   const carry = (b, prev) => (b && b.mode === 'basic' && prev?.analysis
     ? { ...b, mode: 'analysis', analysis: prev.analysis, analysis_as_of: prev.analysis_as_of || prev.generated_at } : b);

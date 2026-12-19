@@ -51,6 +51,7 @@ export function mediaRecord(f, types = {}) {
     if (Object.keys(tn).length) { rec.tn = tn; if (Object.keys(tr).length) rec.tr = tr; }
   }
   if (f.scope === 'international') rec.x = 1;
+  if (f.leader_only) rec.lo = 1;
   if (f.ai_generated) rec.a = 1;
   if (f.ai_generated && f.summary_en) rec.sm = String(f.summary_en).slice(0, 280);
   return rec;

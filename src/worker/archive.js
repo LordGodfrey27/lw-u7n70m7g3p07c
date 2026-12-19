@@ -77,7 +77,7 @@ export function writeTrends(siteDir) {
   const days = [];
   for (const f of files) {
     let flashes;
-    try { flashes = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')).flashes || []; } catch { continue; }
+    try { flashes = (JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')).flashes || []).filter((x) => !x.leader_only); } catch { continue; }
     const c = (keys) => { const m = {}; for (const k of keys) if (k) m[k] = (m[k] || 0) + 1; return m; };
     const top = (m, n) => Object.fromEntries(Object.entries(m).sort((a, b) => b[1] - a[1]).slice(0, n));
     days.push({

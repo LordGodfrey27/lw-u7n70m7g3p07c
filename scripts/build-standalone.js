@@ -34,6 +34,9 @@ const cat = loadCatalog(config.catalogPath);
 const sources = cat.feeds.map((f) => ({ id: f.id, name: f.name, url: f.url, language: f.language, beat: f.beat, tier: f.tier,
   ownership_group: f.publisher, enabled: f.enabled && !f.is_fallback, fallback: !!f.is_fallback, health: 'pending', last_success_at: null }));
 
+// Leader table for the browser: src/lib/leaders.js without its exports.
+const LEADERS_SRC = fs.readFileSync(path.join(root, 'src/lib/leaders.js'), 'utf8').replace(/^export /gm, '');
+
 // Adapt routing for a single file (hash routes work from file:// and any static host).
 const rep = (a, b) => { if (!js.includes(a)) throw new Error(`build-standalone: pattern not found: ${a}`); js = js.split(a).join(b); };
 rep("href: `/flash/${", "href: `#/flash/${");
@@ -89,6 +92,21 @@ const local = `
     }
     return out;
   }
+  // Leaders and Vaishnaw's portfolios (same table and matching as src/lib/leaders.js).
+${LEADERS_SRC}
+  const LEADER_CACHE = new WeakMap();
+  function leaderTags(f) {
+    let t = LEADER_CACHE.get(f);
+    if (!t) {
+      const text = storyText(f);
+      t = new Set(leadersIn(text));
+      if (f.scope !== 'international' && portfoliosIn(text, f.ministries || []).length) t.add('vaishnaw');
+      LEADER_CACHE.set(f, t);
+    }
+    return t;
+  }
+  const portfolioTags = (f) => portfoliosIn(storyText(f), f.ministries || []);
+  window.RW_LEADERS = { LEADERS, PORTFOLIOS, leadersIn, portfoliosIn };
   // Watchlist: terms published with the data (config/watchlist.json); matched on headline, summary, points and entities.
   function normPartyLocal(x) { const k = String(x).trim(); return PARTY_LOOKUP_LOCAL.get(k.toLowerCase()) || k; }
   function watchMatch(f) {
@@ -138,6 +156,14 @@ const local = `
       if (skip !== 'f' && p.get('stance') && f.govt_stance !== p.get('stance')) return false;
       if (skip !== 'f' && p.get('ministry') && !(f.ministries || []).includes(p.get('ministry'))) return false;
       if (p.get('watch') && !watchMatch(f)) return false;
+      // Leaders: 'political' = political stories on any of the five; a leader id = every story on that leader.
+      const ld = p.get('leader');
+      if (!ld && f.leader_only) return false;
+      if (ld) {
+        const tags = leaderTags(f);
+        if (ld === 'political' ? f.leader_only || !tags.size : !tags.has(ld)) return false;
+        if (ld === 'vaishnaw' && p.get('pf') && !portfolioTags(f).includes(p.get('pf'))) return false;
+      }
       if (p.get('scope') === 'international' && f.scope !== 'international') return false;
       if (p.get('scope') === 'india' && f.scope === 'international') return false;
       const kws = (p.get('keywords') || '').split(',').map((k) => k.trim().toLowerCase()).filter(Boolean);

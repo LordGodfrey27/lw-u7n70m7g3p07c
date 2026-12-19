@@ -200,6 +200,8 @@ export async function buildFlash(db, eventId, { llm = null, cfg = {}, reason = '
     event_key: event.event_key,
     status: 'published',
     politics_relevance: Math.max(...sources.map((s) => s.enr.politics_relevance ?? 0)),
+    // Kept only because it names a leader or is about Vaishnaw's ministries: Leaders tabs only, not India News.
+    ...(sources.every((s) => s.enr.leader_only) ? { leader_only: true } : {}),
     headline_en: truncate(override.headline_en || synth?.headline_en || primary.enr.headline_en, 200),
     summary_en: truncate(override.summary_en || synth?.summary_en || primary.enr.summary_en, 500),
     original_headline: primary.title,

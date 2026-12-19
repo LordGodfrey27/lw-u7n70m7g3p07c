@@ -24,10 +24,12 @@ export function exportSiteData(db, cfg = config) {
   // Up to 7 days, max 400 flashes
   // Indian and international stories are capped separately, so the (far fewer) foreign-media reports are not pushed out by volume.
   const week = new Date(Date.now() - 7 * 86400_000).toISOString();
-  const pick = (scope, limit) => db.all(`SELECT f.payload_json FROM flash f JOIN news_event e ON e.id = f.event_id
-      WHERE f.status='published' AND f.is_demo=0 AND f.sort_at >= ? AND e.scope = ? ORDER BY f.sort_at DESC LIMIT ?`, week, scope, limit)
+  // Leader-only stories (Leaders tabs) have their own cap, so they never push political news out.
+  const pick = (scope, limit, leaderOnly = 0) => db.all(`SELECT f.payload_json FROM flash f JOIN news_event e ON e.id = f.event_id
+      WHERE f.status='published' AND f.is_demo=0 AND f.sort_at >= ? AND e.scope = ?
+        AND (json_extract(f.payload_json, '$.leader_only') IS NOT NULL) = ? ORDER BY f.sort_at DESC LIMIT ?`, week, scope, leaderOnly, limit)
     .map((r) => JSON.parse(r.payload_json));
-  const more = [...pick('india', 400), ...pick('international', 100)].sort((a, b) => String(b.updated_at || b.published_at).localeCompare(String(a.updated_at || a.published_at)));
+  const more = [...pick('india', 400), ...pick('international', 100), ...pick('india', 200, 1), ...pick('international', 50, 1)].sort((a, b) => String(b.updated_at || b.published_at).localeCompare(String(a.updated_at || a.published_at)));
   const all = more.length >= flashes.length ? more : flashes;
   const revisions = Object.fromEntries(all.map((f) => [f.event_key, flashDetail(db, f.event_key)?.revisions || []]));
   const st = getSystemStatus(db, cfg);
@@ -62,7 +64,7 @@ export async function backfillSummaries(db, llm, cfg, limit) {
   if (!llm?.available || limit <= 0) return 0;
   // One report per story whose summary predates the current briefing style (or has none), newest stories first.
   const rows = db.all(`SELECT MIN(a.id) AS id FROM raw_article a JOIN flash f ON f.event_id = a.event_id
-      WHERE a.enrich_status IN ('fallback','done') AND IFNULL(json_extract(a.enrichment_json, '$.kp_v'), 0) < ?
+      WHERE a.enrich_status IN ('fallback','done') AND IFNULL(json_extract(a.enrichment_json, '$.kp_v'), 0) < ? AND json_extract(a.enrichment_json, '$.leader_only') IS NULL
         AND f.status = 'published' AND f.is_demo = 0 AND f.sort_at >= ?
       GROUP BY a.event_id ORDER BY MAX(f.sort_at) DESC LIMIT ?`, KP_VERSION, backfillSince(), limit);
   let n = 0;

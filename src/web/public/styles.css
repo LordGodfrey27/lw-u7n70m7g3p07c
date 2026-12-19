@@ -446,3 +446,58 @@ table.rank td.go { color: var(--navy); font-size: 13px; text-align: right; white
   body.mi-printing * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   @page { margin: 12mm; }
 }
+
+/* Leaders: quiet name tabs (underline), portfolio chips for Vaishnaw */
+.leaders { margin-top: 18px; }
+.ltabs { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid var(--line); }
+.ltabs::-webkit-scrollbar { display: none; }
+.ltabs button { font: inherit; font-size: 15.5px; color: var(--muted); background: none; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; padding: 8px 12px 9px; cursor: pointer; white-space: nowrap; }
+.ltabs button:hover { color: var(--ink); }
+.ltabs button[aria-selected="true"] { color: var(--ink); font-weight: 600; border-bottom-color: var(--live, #d7263d); }
+.ltabs button.pol { padding-right: 16px; margin-right: 6px; position: relative; }
+.ltabs button.pol::after { content: ''; position: absolute; right: 0; top: 10px; bottom: 11px; width: 1px; background: var(--line-2); }
+.ltabs .sm { display: none; }
+.pchips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.pchips button { font: inherit; font-size: 13.5px; color: var(--ink-2); background: #f4f5f6; border: 1px solid transparent; border-radius: 999px; padding: 3px 12px; cursor: pointer; }
+.pchips button:hover { border-color: var(--line-2); }
+.pchips button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.lnote { margin: 10px 0 0; font-size: 13.5px; color: var(--muted); }
+@media (max-width: 600px) { .ltabs .lg { display: none; } .ltabs .sm { display: inline; } .ltabs button { padding: 8px 9px 9px; font-size: 15px; } }
+
+/* State map */
+.smap-grid { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+@media (max-width: 900px) { .smap-grid { grid-template-columns: 1fr; } }
+.smap { margin-top: 8px; overflow-x: auto; }
+.smap svg { display: block; max-width: 100%; height: auto; }
+.smap .tile { cursor: pointer; outline: none; }
+.smap .tile rect { stroke: var(--mi-card, #fff); stroke-width: 1; transition: opacity .15s; }
+.smap .tile:hover rect, .smap .tile:focus rect { stroke: var(--mi-ink, #111418); stroke-width: 2; }
+.smap .tile.on rect { stroke: var(--live, #d7263d); stroke-width: 2.5; }
+.smap .tab { font-size: 13px; font-weight: 700; letter-spacing: .02em; pointer-events: none; }
+.smap .tval { font-size: 11px; font-variant-numeric: tabular-nums; pointer-events: none; opacity: .9; }
+.smap-legend { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--mi-ink2, #737a84); margin: 10px 0 4px; }
+.smap-legend .ramp { display: inline-block; width: 140px; height: 8px; border-radius: 4px; }
+.smap-legend .ramp.seq { background: linear-gradient(90deg, #dbe8f8, #5b8fd1, #1f3a68); }
+.smap-legend .ramp.div { background: linear-gradient(90deg, #d6403f, #eef0f2, #1f8f55); }
+.smap-row { font: inherit; text-align: left; background: none; border: 0; padding: 0; cursor: pointer; width: 100%; color: inherit; }
+.smap-row:hover .mi-sov-name { text-decoration: underline; }
+.mi-sov-val .up, .smap-kpis .up, .wk-chg.up { color: #1a7f4b; } .mi-sov-val .down, .smap-kpis .down, .wk-chg.down { color: #c8281e; }
+.smap-kpis { display: flex; gap: 22px; margin: 6px 0 10px; } .smap-kpis b { display: block; font-size: 24px; font-variant-numeric: tabular-nums; } .smap-kpis span { font-size: 12.5px; color: var(--mi-ink2); }
+.spark { display: flex; align-items: flex-end; gap: 2px; height: 38px; margin: 10px 0 6px; } .spark i { flex: 1; background: var(--mi-bar, #2f5d9a); border-radius: 2px 2px 0 0; opacity: .85; min-width: 2px; }
+.smap-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; } .smap-tags .mi-pill { --w: .3; cursor: default; font-size: 13px; }
+.smap-top, .wk-top { margin: 6px 0 0; padding-left: 20px; } .smap-top li, .wk-top li { margin: 0 0 9px; line-height: 1.35; font-size: 15px; } .smap-top a, .wk-top a { text-decoration: none; color: var(--mi-ink); } .smap-top a:hover, .wk-top a:hover { text-decoration: underline; }
+.smap-actions { display: flex; gap: 14px; align-items: center; margin-top: 8px; }
+
+/* Weekly report */
+.wk-head { margin: 4px 0 14px; } .wk-head h2 { font-size: 28px; margin: 2px 0 2px; color: var(--mi-ink); } .wk-kicker { font-size: 12.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--live, #d7263d); font-weight: 600; }
+.wk-brief { margin: 4px 0 0; padding-left: 20px; } .wk-brief li { margin: 0 0 6px; line-height: 1.45; } .wk-brief a { color: var(--mi-ink); }
+.wk-leaders { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin: 8px 0 6px; }
+@media (max-width: 960px) { .wk-leaders { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.wk-leader { font: inherit; text-align: left; color: inherit; background: var(--mi-track, #f4f5f6); border: 1px solid transparent; border-radius: 8px; padding: 10px 12px; cursor: pointer; min-width: 0; }
+.wk-leader:hover { border-color: var(--mi-line); background: var(--mi-card, #fff); }
+.wk-lname { font-weight: 600; font-size: 14.5px; } .wk-lnum { font-size: 26px; font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1.2; } .wk-chg { font-size: 13px; font-weight: 500; margin-left: 6px; }
+.wk-leader .spark { height: 28px; margin: 8px 0 6px; } .wk-leader .mi-tb { margin-top: 4px; }
+.wk-ltop { font-size: 12.5px; color: var(--mi-ink2); margin-top: 8px; line-height: 1.35; }
+.wk-sub h4 { font-size: 14px; margin: 14px 0 4px; color: var(--mi-ink2); font-weight: 600; }
+.wk-map { cursor: pointer; }
+@media print { body.mi-printing .wk-leaders { grid-template-columns: repeat(5, minmax(0, 1fr)); } body.mi-printing .wk .mi-cols2 { grid-template-columns: 1fr 1fr; } }

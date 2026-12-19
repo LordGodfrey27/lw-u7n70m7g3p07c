@@ -51,6 +51,7 @@ function where(q) {
   if (q.topic) { w.push("f.topics LIKE ? ESCAPE '\\'"); p.push(`%|${q.topic}|%`); }
   if (q.source) { w.push("f.sources LIKE ? ESCAPE '\\'"); p.push(`%|${likeEscape(q.source)}|%`); }
   if (q.language) { w.push('f.language = ?'); p.push(q.language); }
+  if (!q.leader) w.push("json_extract(f.payload_json, '$.leader_only') IS NULL"); // Leaders-tab stories stay out of the news lists
   if (q.verification) { w.push('f.verification_status = ?'); p.push(q.verification); }
   if (q.urgency) { w.push('f.urgency = ?'); p.push(q.urgency); }
   if (q.sentiment) { w.push('f.sentiment = ?'); p.push(q.sentiment); }

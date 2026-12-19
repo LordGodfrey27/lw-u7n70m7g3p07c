@@ -374,6 +374,150 @@ table.rank td.go { color: var(--navy); font-size: 13px; text-align: right; white
 .seg.views .sm { display: none; }
 @media (max-width: 600px) { .seg.views .lg { display: none; } .seg.views .sm { display: inline; } .seg.views button { padding-left: 8px; padding-right: 8px; } }
 
+/* ── Media Intelligence (Analytics) ── */
+.mi-switch { margin: 4px 0 14px; }
+.mi { --mi-bg: #fff; --mi-card: #fff; --mi-ink: var(--ink); --mi-ink2: var(--ink-2); --mi-line: var(--line); --mi-bar: #2f5d9a; --mi-spike: #c8281e; --mi-track: #f0f2f4; --mi-track-2: #c9ced5;
+  background: var(--mi-bg); color: var(--mi-ink); border-radius: 8px; }
+.mi.mi-dark { --mi-bg: #12161c; --mi-card: #181d24; --mi-ink: #e8ebef; --mi-ink2: #a9b1bb; --mi-line: #2a313a; --mi-bar: #6f9fe0; --mi-spike: #ff6b5f; --mi-track: #232a33; --mi-track-2: #4a525d; padding: 14px; }
+.mi.mi-dark .chart .grid { stroke: #262d36; } .mi.mi-dark .chart .axis { stroke: #3a434e; }
+.mi.mi-dark .chart .tick, .mi.mi-dark .chart .ann { fill: var(--mi-ink2); }
+.mi.mi-dark .tip { background: #1f252d; color: var(--mi-ink); border-color: #333b45; }
+.mi.mi-dark table.rank th, .mi.mi-dark table.rank td, .mi.mi-dark details.tbl th, .mi.mi-dark details.tbl td { border-color: var(--mi-line); color: var(--mi-ink); }
+.mi.mi-dark .meta, .mi.mi-dark details.tbl summary, .mi.mi-dark .legend { color: var(--mi-ink2); }
+.mi.mi-dark a { color: #9cc2ff; } .mi.mi-dark select, .mi.mi-dark .mi-theme { background: #1f252d; color: var(--mi-ink); border-color: #38414c; }
+.mi.mi-dark .seg { border-color: #38414c; } .mi.mi-dark .seg button { color: var(--mi-ink2); } .mi.mi-dark .seg button[aria-pressed="true"] { background: var(--mi-ink); color: #12161c; }
+.mi-bar-top { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 14px; margin-bottom: 8px; }
+.mi-pick { display: flex; flex-direction: column; gap: 2px; font-size: 12.5px; color: var(--mi-ink2); }
+.mi-pick select { font: inherit; font-size: 14.5px; color: var(--mi-ink); background: var(--mi-card); border: 1px solid var(--line-2); border-radius: 6px; padding: 5px 8px; min-height: 34px; max-width: 220px; }
+.mi-theme { font: inherit; font-size: 14px; border: 1px solid var(--line-2); background: var(--mi-card); color: var(--mi-ink); border-radius: 999px; padding: 5px 14px; cursor: pointer; margin-left: auto; }
+.mi-note { font-size: 13.5px; color: var(--mi-ink2); margin: 2px 0 10px; }
+.mi-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 6px 0 16px; }
+.mi-kpi { border: 1px solid var(--mi-line); background: var(--mi-card); border-radius: 8px; padding: 12px 14px; }
+.mi-kpi .tl { font-size: 13.5px; color: var(--mi-ink2); } .mi-kpi .tv { font-size: 30px; font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1.2; margin: 2px 0; }
+.mi-kpi .ts { font-size: 13px; color: var(--mi-ink2); } .mi-kpi .mi-tb { margin-top: 8px; }
+.mi-card { border: 1px solid var(--mi-line); background: var(--mi-card); border-radius: 8px; padding: 12px 16px 14px; margin-bottom: 16px; min-width: 0; }
+.mi .mi-card h3 { font-size: 16.5px; color: var(--mi-ink); margin: 0 0 2px; padding: 0; border: 0; }
+.mi-cols2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+.mi-cols3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.mi-cols2 > .mi-card, .mi-cols3 > .mi-card { margin-bottom: 16px; }
+@media (max-width: 960px) { .mi-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } .mi-cols3 { grid-template-columns: 1fr; } }
+@media (max-width: 700px) { .mi-cols2 { grid-template-columns: 1fr; } .mi-theme { margin-left: 0; } }
+@media (max-width: 420px) { .mi-kpis { grid-template-columns: 1fr; } }
+.mi-bar { fill: var(--mi-bar); } .mi-bar.spike { fill: var(--mi-spike); } .mi-spk { font-size: 11px; fill: var(--mi-spike); }
+.mi-line { fill: none; stroke: #7a8696; stroke-width: 2; stroke-linejoin: round; } .mi-dot { fill: #7a8696; stroke: var(--mi-card); stroke-width: 1.5; }
+.mi-tb { display: flex; height: 8px; border-radius: 4px; overflow: hidden; background: var(--mi-track); min-width: 60px; gap: 2px; }
+.mi-tb i { display: block; height: 100%; }
+.mi-sov { display: grid; gap: 10px; margin: 10px 0 8px; }
+.mi-sov-row { display: grid; grid-template-columns: minmax(90px, 160px) minmax(0, 1fr) auto; align-items: center; gap: 10px; font-size: 14px; }
+.mi-sov-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mi-sov-bar { background: var(--mi-track); border-radius: 4px; height: 14px; overflow: hidden; }
+.mi-sov-fill { display: block; height: 100%; } .mi-sov-fill .mi-tb { height: 100%; border-radius: 4px; }
+.mi-type-fill { display: block; height: 100%; background: var(--mi-bar); border-radius: 4px; }
+.mi-sov-val { font-variant-numeric: tabular-nums; color: var(--mi-ink2); font-size: 13.5px; white-space: nowrap; text-align: right; }
+.mi table.rank { max-width: none; margin-top: 6px; } .mi table.rank .num { text-align: right; }
+.mi table.rank td .mi-tb { width: 70px; }
+.mi-sub { font-size: 12.5px; color: var(--mi-ink2); }
+.mi-t1 { font-size: 11px; font-weight: 600; color: var(--navy); border: 1px solid #c7d3e6; border-radius: 4px; padding: 0 4px; margin-left: 6px; vertical-align: 1px; }
+.mi.mi-dark .mi-t1 { color: #9cc2ff; border-color: #34506f; }
+.mi-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.mi-pill { font: inherit; font-size: calc(13px + 3px * var(--w)); border: 1px solid var(--mi-line); background: color-mix(in srgb, var(--mi-bar) calc(6% + 16% * var(--w)), var(--mi-card)); color: var(--mi-ink); border-radius: 999px; padding: 4px 12px; cursor: pointer; display: inline-flex; gap: 6px; align-items: baseline; }
+.mi-pill .n { font-size: 12px; color: var(--mi-ink2); font-variant-numeric: tabular-nums; } .mi-pill .up { font-size: 11.5px; color: #1a7f4b; }
+.mi.mi-dark .mi-pill .up { color: #5fd39a; }
+.mi-pill:hover, .mi-pill:focus-visible { border-color: var(--mi-bar); }
+.mi-feed { display: grid; gap: 4px; margin-top: 6px; }
+.mi-story { border-top: 1px solid var(--mi-line); padding: 10px 0 6px; } .mi-story:first-child { border-top: 0; }
+.mi-story-h { font-size: 16.5px; font-weight: 600; line-height: 1.3; } .mi-story-h a { color: var(--navy); text-decoration: none; } .mi-story-h a:hover { text-decoration: underline; }
+.mi.mi-dark .mi-story-h a { color: #9cc2ff; }
+.mi-story .meta { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 13px; color: var(--mi-ink2); margin-top: 4px; }
+.mi-badge { border-radius: 999px; padding: 0 8px; font-size: 12px; border: 1px solid var(--mi-line); }
+.mi-badge.t-p { background: #e5f5ec; color: #1b6e3f; border-color: #bfe3cd; } .mi-badge.t-g { background: #fdeaea; color: #b4262b; border-color: #f6c9ca; } .mi-badge.t-n { background: #fdf5d9; color: #7a5a00; border-color: #f1df9e; } .mi-badge.t-u { background: #f1f3f5; color: #5b636c; }
+.mi.mi-dark .mi-badge.t-p { background: #173826; color: #7fdca5; border-color: #245236; } .mi.mi-dark .mi-badge.t-n { background: #3a3114; color: #f0cf62; border-color: #54461a; } .mi.mi-dark .mi-badge.t-g { background: #4a1d20; color: #ff9b95; border-color: #6c2a2e; } .mi.mi-dark .mi-badge.t-u { background: #262d36; color: var(--mi-ink2); }
+.mi-snip summary { font-size: 13px; color: var(--navy); cursor: pointer; margin-top: 4px; } .mi.mi-dark .mi-snip summary { color: #9cc2ff; }
+.mi-snip p { font-size: 14.5px; color: var(--mi-ink); margin: 6px 0 2px; max-width: 70ch; }
+
+.mi-tb i.u { background: var(--mi-track-2); }
+.mi-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-left: auto; } .mi-actions .mi-theme { margin-left: 0; }
+.mi-info { display: inline-grid; place-items: center; width: 16px; height: 16px; margin-left: 6px; border-radius: 50%; border: 1px solid var(--mi-ink2); color: var(--mi-ink2);
+  font-size: 11px; font-style: italic; font-weight: 600; line-height: 1; cursor: help; position: relative; vertical-align: 1px; }
+.mi-info::after { content: attr(data-tip); position: absolute; left: 50%; bottom: calc(100% + 8px); transform: translateX(-50%); white-space: nowrap; background: #111418; color: #fff;
+  font-style: normal; font-weight: 400; font-size: 13px; padding: 5px 9px; border-radius: 6px; opacity: 0; pointer-events: none; transition: opacity .12s; z-index: 6; }
+.mi-info:hover::after, .mi-info:focus::after, .mi-info:focus-visible::after { opacity: 1; }
+.mi.mi-dark .mi-info::after { background: #e8ebef; color: #12161c; }
+.mi-seeall { display: flex; gap: 8px; align-items: center; justify-content: flex-end; margin: 4px 0 2px; }
+.mi-link { font: inherit; font-size: 13.5px; color: var(--navy); background: none; border: 0; padding: 4px 0; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+.mi.mi-dark .mi-link { color: #9cc2ff; }
+.mi-q { font: inherit; font-size: 14px; flex: 1; min-width: 0; border: 1px solid var(--line-2); border-radius: 6px; padding: 5px 8px; background: var(--mi-card); color: var(--mi-ink); }
+.mi-all { max-height: 460px; overflow-y: auto; }
+.mi-rk { color: var(--mi-ink2); font-variant-numeric: tabular-nums; width: 1.5em; }
+.mi-why { font-size: 13.5px !important; color: var(--mi-ink2) !important; }
+.mi-print-head { display: none; }
+@media print {
+  body.mi-printing .masthead, body.mi-printing form.controls, body.mi-printing footer.foot, body.mi-printing .mi-switch, body.mi-printing .mi-bar-top,
+  body.mi-printing details.tbl, body.mi-printing .mi-seeall, body.mi-printing .mi-snip summary, body.mi-printing .stateline, body.mi-printing #basket { display: none !important; }
+  body.mi-printing .mi-print-head { display: block; margin-bottom: 10px; font-size: 13px; } body.mi-printing .mi-print-head strong { font-size: 18px; }
+  body.mi-printing .mi { --mi-bg: #fff; --mi-card: #fff; --mi-ink: #111418; --mi-ink2: #4b525a; --mi-line: #dcdcdc; --mi-bar: #2f5d9a; --mi-track: #eef0f2; --mi-track-2: #c9ced5; padding: 0; }
+  body.mi-printing .mi-card, body.mi-printing .mi-kpi { break-inside: avoid; }
+  body.mi-printing .mi-all { max-height: none; overflow: visible; }
+  body.mi-printing .mi-snip > p { display: block; }
+  body.mi-printing * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  @page { margin: 12mm; }
+}
+
+/* Leaders: quiet name tabs (underline), portfolio chips for Vaishnaw */
+.leaders { margin-top: 18px; }
+.ltabs { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid var(--line); }
+.ltabs::-webkit-scrollbar { display: none; }
+.ltabs button { font: inherit; font-size: 15.5px; color: var(--muted); background: none; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; padding: 8px 12px 9px; cursor: pointer; white-space: nowrap; }
+.ltabs button:hover { color: var(--ink); }
+.ltabs button[aria-selected="true"] { color: var(--ink); font-weight: 600; border-bottom-color: var(--live, #d7263d); }
+.ltabs button.pol { padding-right: 16px; margin-right: 6px; position: relative; }
+.ltabs button.pol::after { content: ''; position: absolute; right: 0; top: 10px; bottom: 11px; width: 1px; background: var(--line-2); }
+.ltabs .sm { display: none; }
+.pchips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.pchips button { font: inherit; font-size: 13.5px; color: var(--ink-2); background: #f4f5f6; border: 1px solid transparent; border-radius: 999px; padding: 3px 12px; cursor: pointer; }
+.pchips button:hover { border-color: var(--line-2); }
+.pchips button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.lnote { margin: 10px 0 0; font-size: 13.5px; color: var(--muted); }
+@media (max-width: 600px) { .ltabs .lg { display: none; } .ltabs .sm { display: inline; } .ltabs button { padding: 8px 9px 9px; font-size: 15px; } }
+
+/* State map */
+.smap-grid { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+@media (max-width: 900px) { .smap-grid { grid-template-columns: 1fr; } }
+.smap { margin-top: 8px; overflow-x: auto; }
+.smap svg { display: block; max-width: 100%; height: auto; }
+.smap .tile { cursor: pointer; outline: none; }
+.smap .tile rect { stroke: var(--mi-card, #fff); stroke-width: 1; transition: opacity .15s; }
+.smap .tile:hover rect, .smap .tile:focus rect { stroke: var(--mi-ink, #111418); stroke-width: 2; }
+.smap .tile.on rect { stroke: var(--live, #d7263d); stroke-width: 2.5; }
+.smap .tab { font-size: 13px; font-weight: 700; letter-spacing: .02em; pointer-events: none; }
+.smap .tval { font-size: 11px; font-variant-numeric: tabular-nums; pointer-events: none; opacity: .9; }
+.smap-legend { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--mi-ink2, #737a84); margin: 10px 0 4px; }
+.smap-legend .ramp { display: inline-block; width: 140px; height: 8px; border-radius: 4px; }
+.smap-legend .ramp.seq { background: linear-gradient(90deg, #dbe8f8, #5b8fd1, #1f3a68); }
+.smap-legend .ramp.div { background: linear-gradient(90deg, #d6403f, #eef0f2, #1f8f55); }
+.smap-row { font: inherit; text-align: left; background: none; border: 0; padding: 0; cursor: pointer; width: 100%; color: inherit; }
+.smap-row:hover .mi-sov-name { text-decoration: underline; }
+.mi-sov-val .up, .smap-kpis .up, .wk-chg.up { color: #1a7f4b; } .mi-sov-val .down, .smap-kpis .down, .wk-chg.down { color: #c8281e; }
+.smap-kpis { display: flex; gap: 22px; margin: 6px 0 10px; } .smap-kpis b { display: block; font-size: 24px; font-variant-numeric: tabular-nums; } .smap-kpis span { font-size: 12.5px; color: var(--mi-ink2); }
+.spark { display: flex; align-items: flex-end; gap: 2px; height: 38px; margin: 10px 0 6px; } .spark i { flex: 1; background: var(--mi-bar, #2f5d9a); border-radius: 2px 2px 0 0; opacity: .85; min-width: 2px; }
+.smap-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; } .smap-tags .mi-pill { --w: .3; cursor: default; font-size: 13px; }
+.smap-top, .wk-top { margin: 6px 0 0; padding-left: 20px; } .smap-top li, .wk-top li { margin: 0 0 9px; line-height: 1.35; font-size: 15px; } .smap-top a, .wk-top a { text-decoration: none; color: var(--mi-ink); } .smap-top a:hover, .wk-top a:hover { text-decoration: underline; }
+.smap-actions { display: flex; gap: 14px; align-items: center; margin-top: 8px; }
+
+/* Weekly report */
+.wk-head { margin: 4px 0 14px; } .wk-head h2 { font-size: 28px; margin: 2px 0 2px; color: var(--mi-ink); } .wk-kicker { font-size: 12.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--live, #d7263d); font-weight: 600; }
+.wk-brief { margin: 4px 0 0; padding-left: 20px; } .wk-brief li { margin: 0 0 6px; line-height: 1.45; } .wk-brief a { color: var(--mi-ink); }
+.wk-leaders { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin: 8px 0 6px; }
+@media (max-width: 960px) { .wk-leaders { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.wk-leader { font: inherit; text-align: left; color: inherit; background: var(--mi-track, #f4f5f6); border: 1px solid transparent; border-radius: 8px; padding: 10px 12px; cursor: pointer; min-width: 0; }
+.wk-leader:hover { border-color: var(--mi-line); background: var(--mi-card, #fff); }
+.wk-lname { font-weight: 600; font-size: 14.5px; } .wk-lnum { font-size: 26px; font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1.2; } .wk-chg { font-size: 13px; font-weight: 500; margin-left: 6px; }
+.wk-leader .spark { height: 28px; margin: 8px 0 6px; } .wk-leader .mi-tb { margin-top: 4px; }
+.wk-ltop { font-size: 12.5px; color: var(--mi-ink2); margin-top: 8px; line-height: 1.35; }
+.wk-sub h4 { font-size: 14px; margin: 14px 0 4px; color: var(--mi-ink2); font-weight: 600; }
+.wk-map { cursor: pointer; }
+@media print { body.mi-printing .wk-leaders { grid-template-columns: repeat(5, minmax(0, 1fr)); } body.mi-printing .wk .mi-cols2 { grid-template-columns: 1fr 1fr; } }
+
 </style>
 </head>
 <body class="public">
@@ -391,8 +535,8 @@ const CONFIG = {
 // Embedded data: all 107 catalog sources + a fictional DEMO snapshot used only in preview mode.
 const DATA = {
   sources: [{"id":"ie-politics","name":"The Indian Express — Politics","url":"https://indianexpress.com/section/politics/feed/","language":"en","beat":"politics","tier":"high","ownership_group":"indianexpress.com","enabled":true,"fallback":false,"health":"pending","last_success_at":null},{"id":"ie-political-pulse","name":"The Indian Express — Political Pulse","url":"https://indianexpress.com/section/political-pulse/feed/","language":"en","beat":"party_organization","tier":"high","ownership_group":"indianexpress.com","enabled":true,"fallback":false,"health":"pending","last_success_at":null},{"id":"ie-elections","name":"The Indian Express — Elections","url":"https://indianexpress.com/elections/feed/","language":"en","beat":"elections","tier":"high","ownership_group":"indianexpress.com","enabled":true,"fallback":false,"health":"pending","last_success_at":null},{"id":"ie-governance","name":"The Indian Express — Governance","url":"https://indianexpress.com/section/governance/feed/","language":"en","beat":"governance","tier":"high","ownership_group":"indianexpress.com","enabled":true,"fallback":false,"health":"pending","last_success_at":null},{"id":"hindu-national","name":"The Hindu — National","url":"https://www.thehindu.com/news/national/feeder/default.rss","language":"en","beat":"national_politics","tier":"high","ownership_group":"thehindu.com","enabled":true,"fallback":false,"health":"pending","last_success_at":null},{"id":"hindu-tamilnadu","name":"The Hindu — Tamil Nadu","url":"https://www.thehindu.com/news/national/tamil-nadu/feeder/default.rss","language":"en","beat":"state_politics","tier":"high","ownership_group":"thehindu.com","enabled":true,"fallback":false,"health":"pending","last_success_at":null},{"id":"ht-india","name":"Hindustan Times — India","url":"https://www.hindustantimes.com/feeds/rss/india-news/rssfeed.xml","language":"en","beat":"national_politics","tier":"high","ownership_group":"ht-media","enabled":true,"fallback":false,"health":"pending","last_success_at":null},{"id":"indiatoday-india","name":"India Today — India","url":"https://www.indiatoday.in/rss/1206578","language":"en","beat":"national_politics","tier":"medium","ownership_group":"india-today-group","enabled":true,"fallback":false,"health":"pending","last_success_at":null},{"id":"news18-india","name":"News18 — India","url":"https://www.news18.com/commonfeeds/v1/eng/rss/india.xml","language":"en","beat":"national_politics","tier":"medium","ownership_group":"network18","enabled":true,"fallback":false,"health":"pending","last_success_at":null},{"id":"bbc-india","name":"BBC News — India","url":"https://feeds.bbci.co.uk/news/world/asia/india/rss.xml","language":"en","beat":"india_international","tier":"high","ownership_group":"bbc","enabled":true,"fallback":false,"health":"pending","last_success_at":null},{"id":"guardian-india","name":"The Guardian — India","url":"https://www.theguardian.com/world/india/rss","language":"en","beat":"international_coverage","tier":"high","ownership_group":"theguardian.com","enabled":true,"fallback":false,"health":"pending","last_success_at":null},{"id":"inn-politics","name":"India News Network — Politics","url":"https://www.indianewsnetwork.com/rss.en.politics.xml","language":"en","beat":"politics","tier":"medium","ownership_group":"indianewsnetwork.com","enabled":true,"fallback":false,"health":"pending","last_success_at":null},{"id":"inn-diplomacy","name":"India News Network — Diplomacy","url":"https://www.indianewsnetwork.com/rss.en.diplomacy.xml","language":"en","beat":"foreign_policy","tier":"medium","ownership_group":"indianewsnetwork.com","enabled":true,"fallback":false,"health":"pending","last_success_at":null},{"id":"bbc-hindi","name":"BBC Hindi","url":"https://feeds.bbci.co.uk/hindi/rss.xml","language":"hi","beat":"national_politics","tier":"high","ownership_group":"bbc","enabled":true,"fallback":false,"health":"pending","last_success_at":null},{"id":"aajtak-hindi","name":"Aaj Tak — Top Stories","url":"https://www.aajtak.in/rssfeeds?id=home","language":"hi","beat":"national_politics","tier":"medium","ownership_group":"india-today-group","enabled":true,"fallback":false,"health":"pending","last_success_at":null},{"id":"amarujala-hindi","name":"Amar Ujala — Breaking News","url":"https://www.amarujala.com/rss/breaking-news.xml","language":"hi","beat":"national_politics","tier":"medium","ownership_group":"amarujala.com","enabled":true,"fallback":false,"health":"pending","last_success_at":null},{"id":"bhaskar-national","name":"Dainik Bhaskar — National","url":"https://www.bhaskar.com/rss-v1--category-1061.xml","language":"hi","beat":"national_politics","tier":"medium","ownership_group":"bhaskar.com","enabled":true,"fallback":false,"health":"pending","last_success_at":null},{"id":"bbc-tamil","name":"BBC Tamil","url":"https://feeds.bbci.co.uk/tamil/rss.xml","language":"ta","beat":"state_politics","tier":"high","ownership_group":"bbc","enabled":true,"fallback":false,"health":"pending","last_success_at":null},{"id":"oneindia-tamil","name":"Oneindia Tamil — News","url":"https://tamil.oneindia.com/rss/feeds/tamil-news-fb.xml","language":"ta","beat":"state_politics","tier":"medium","ownership_group":"oneindia.com","enabled":true,"fallback":false,"health":"pending","last_success_at":null},{"id":"bbc-bangla","name":"BBC Bangla","url":"https://feeds.bbci.co.uk/bengali/rss.xml","language":"bn","beat":"state_politics","tier":"high","ownership_group":"bbc","enabled":true,"fallback":false,"health":"pending","last_success_at":null},{"id":"theprint-politics","name":"ThePrint — Politics","url":"https://theprint.in/category/politics/feed/","language":"en","beat":"politics","tier":"high","ownership_group":"theprint.in","enabled":true,"fallback":false,"health":"pending","last_success_at":null},{"id":"et-politics","name":"The Economic Times — Politics & Nation","url":"https://economictimes.indiatimes.com/news/politics-and-nation/rssfeeds/1052732854.cms","language":"en","beat":"politics","tier":"high","ownership_group":"times-group","enabled":true,"fallback":false,"health":"pending","last_success_at":null},{"id":"toi-india","name":"The Times of India — India","url":"https://timesofindia.indiatimes.com/rssfeeds/-2128936835.cms","language":"en","beat":"national_politics","tier":"medium","ownership_group":"times-group","enabled":true,"fallback":false,"health":"pending","last_success_at":null},{"id":"livemint-politics","name":"Mint — Politics","url":"https://www.livemint.com/rss/politics","language":"en","beat":"politics","tier":"high","ownership_group":"ht-media","enabled":true,"fallback":false,"health":"pending","last_success_at":null},{"id":"thequint-news","name":"The Quint — News","url":"https://www.thequint.com/stories.rss?section=news","language":"en","beat":"national_politics","tier":"medium","ownership_group":"thequint.com","enabled":true,"fallback":false,"health":"pending","last_success_at":null},{"id":"frontline","name":"Frontline","url":"https://frontline.thehindu.com/feeder/default.rss","language":"en","beat":"politics","tier":"high","ownership_group":"thehindu.com","enabled":true,"fallback":false,"health":"pending","last_success_at":null},{"id":"hindu-elections","name":"The Hindu — Elections","url":"https://www.thehindu.com/elections/feeder/default.rss","language":"en","beat":"elections","tier":"high","ownership_group":"thehindu.com","enabled":true,"fallback":false,"health":"pending","last_success_at":null},{"id":"abplive-india","name":"ABP Live — India","url":"https://www.abplive.com/news/india/feed","language":"hi","beat":"national_politics","tier":"medium","ownership_group":"abplive.com","enabled":true,"fallback":false,"health":"pending","last_success_at":null},{"id":"tv9hindi-india","name":"TV9 Bharatvarsh — India","url":"https://www.tv9hindi.com/india/feed","language":"hi","beat":"national_politics","tier":"medium","ownership_group":"tv9-network","enabled":true,"fallback":false,"health":"pending","last_success_at":null},{"id":"thewire-feed","name":"The Wire","url":"https://cms.thewire.in/feed","language":"en","beat":"politics","tier":"high","ownership_group":"thewire","enabled":true,"fallback":false,"health":"pending","last_success_at":null},{"id":"scroll-feed","name":"Scroll","url":"https://feeds.feedburner.com/ScrollinArticles.rss","language":"en","beat":"national_politics","tier":"high","ownership_group":"scroll.in","enabled":true,"fallback":false,"health":"pending","last_success_at":null},{"id":"jagran-national","name":"Dainik Jagran — National","url":"https://rss.jagran.com/rss/news/national.xml","language":"hi","beat":"national_politics","tier":"medium","ownership_group":"jagran.com","enabled":true,"fallback":false,"health":"pending","last_success_at":null},{"id":"deccanherald-india","name":"Deccan Herald — India","url":"https://www.deccanherald.com/stories.rss?section=india","language":"en","beat":"national_politics","tier":"high","ownership_group":"deccanherald.com","enabled":true,"fallback":false,"health":"pending","last_success_at":null},{"id":"dinamani-all","name":"Dinamani","url":"https://www.dinamani.com/stories.rss","language":"ta","beat":"state_politics","tier":"medium","ownership_group":"nie-group","enabled":true,"fallback":false,"health":"pending","last_success_at":null},{"id":"indiatv-top","name":"India TV — Top stories","url":"https://www.indiatvnews.com/rssnews/topstory.xml","language":"en","beat":"national_politics","tier":"medium","ownership_group":"india-tv","enabled":true,"fallback":false,"health":"pending","last_success_at":null},{"id":"indiatv-hindi","name":"India TV Hindi — Top stories","url":"https://www.indiatv.in/rssnews/topstory.xml","language":"hi","beat":"national_politics","tier":"medium","ownership_group":"india-tv","enabled":true,"fallback":false,"health":"pending","last_success_at":null},{"id":"newsonair-national","name":"All India Radio News — National","url":"https://newsonair.gov.in/category/national/feed/","language":"en","beat":"governance","tier":"high","ownership_group":"prasar-bharati","enabled":true,"fallback":false,"health":"pending","last_success_at":null},{"id":"ndtv-india","name":"NDTV — India","url":"https://feeds.feedburner.com/ndtvnews-india-news","language":"en","beat":"national_politics","tier":"high","ownership_group":"ndtv","enabled":true,"fallback":false,"health":"pending","last_success_at":null},{"id":"ndtv-hindi-india","name":"NDTV India (Hindi) — India","url":"https://feeds.feedburner.com/ndtvkhabar-india","language":"hi","beat":"national_politics","tier":"high","ownership_group":"ndtv","enabled":true,"fallback":false,"health":"pending","last_success_at":null},{"id":"nationalherald-politics","name":"National Herald — Politics","url":"https://www.nationalheraldindia.com/stories.rss?section=politics","language":"en","beat":"politics","tier":"medium","ownership_group":"national-herald","enabled":true,"fallback":false,"health":"pending","last_success_at":null},{"id":"onmanorama-india","name":"Onmanorama — India","url":"https://www.onmanorama.com/topic/destination/4/india.feeds.rss.xml","language":"en","beat":"national_politics","tier":"medium","ownership_group":"manorama-group","enabled":true,"fallback":false,"health":"pending","last_success_at":null},{"id":"news18-politics","name":"News18 — Politics","url":"https://www.news18.com/commonfeeds/v1/eng/rss/politics.xml","language":"en","beat":"politics","tier":"medium","ownership_group":"network18","enabled":true,"fallback":false,"health":"pending","last_success_at":null},{"id":"news18-hindi-nation","name":"News18 Hindi — Nation","url":"https://hindi.news18.com/rss/khabar/nation/nation.xml","language":"hi","beat":"national_politics","tier":"medium","ownership_group":"network18","enabled":true,"fallback":false,"health":"pending","last_success_at":null},{"id":"theprint-india","name":"ThePrint — India","url":"https://theprint.in/category/india/feed/","language":"en","beat":"national_politics","tier":"high","ownership_group":"theprint.in","enabled":true,"fallback":false,"health":"pending","last_success_at":null},{"id":"timesnow-india","name":"Times Now — India","url":"https://www.timesnownews.com/feeds/gns-en-india.xml","language":"en","beat":"national_politics","tier":"medium","ownership_group":"times-group","enabled":true,"fallback":false,"health":"pending","last_success_at":null},{"id":"fpj-india","name":"Free Press Journal — India","url":"https://www.freepressjournal.in/stories.rss?section=india","language":"en","beat":"national_politics","tier":"medium","ownership_group":"freepressjournal.in","enabled":true,"fallback":false,"health":"pending","last_success_at":null},{"id":"middday-india","name":"Mid-day — India","url":"https://www.mid-day.com/Resources/midday/rss/india-news.xml","language":"en","beat":"national_politics","tier":"medium","ownership_group":"mid-day.com","enabled":true,"fallback":false,"health":"pending","last_success_at":null},{"id":"barandbench","name":"Bar & Bench","url":"https://www.barandbench.com/stories.rss","language":"en","beat":"courts","tier":"high","ownership_group":"barandbench.com","enabled":true,"fallback":false,"health":"pending","last_success_at":null},{"id":"newslaundry","name":"Newslaundry","url":"https://www.newslaundry.com/stories.rss","language":"en","beat":"politics","tier":"medium","ownership_group":"newslaundry.com","enabled":true,"fallback":false,"health":"pending","last_success_at":null},{"id":"opindia","name":"OpIndia","url":"https://www.opindia.com/feed/","language":"en","beat":"politics","tier":"medium","ownership_group":"opindia.com","enabled":true,"fallback":false,"health":"pending","last_success_at":null},{"id":"indiacom","name":"India.com — News","url":"https://www.india.com/feed/","language":"en","beat":"national_politics","tier":"medium","ownership_group":"zee","enabled":true,"fallback":false,"health":"pending","last_success_at":null},{"id":"hindu-kerala","name":"The Hindu — Kerala","url":"https://www.thehindu.com/news/national/kerala/feeder/default.rss","language":"en","beat":"state_politics","tier":"high","ownership_group":"thehindu.com","enabled":true,"fallback":false,"health":"pending","last_success_at":null},{"id":"hindu-karnataka","name":"The Hindu — Karnataka","url":"https://www.thehindu.com/news/national/karnataka/feeder/default.rss","language":"en","beat":"state_politics","tier":"high","ownership_group":"thehindu.com","enabled":true,"fallback":false,"health":"pending","last_success_at":null},{"id":"hindu-andhra","name":"The Hindu — Andhra Pradesh","url":"https://www.thehindu.com/news/national/andhra-pradesh/feeder/default.rss","language":"en","beat":"state_politics","tier":"high","ownership_group":"thehindu.com","enabled":true,"fallback":false,"health":"pending","last_success_at":null},{"id":"hindu-telangana","name":"The Hindu — Telangana","url":"https://www.thehindu.com/news/national/telangana/feeder/default.rss","language":"en","beat":"state_politics","tier":"high","ownership_group":"thehindu.com","enabled":true,"fallback":false,"health":"pending","last_success_at":null},{"id":"hindu-otherstates","name":"The Hindu — Other States","url":"https://www.thehindu.com/news/national/other-states/feeder/default.rss","language":"en","beat":"state_politics","tier":"high","ownership_group":"thehindu.com","enabled":true,"fallback":false,"health":"pending","last_success_at":null},{"id":"telanganatoday","name":"Telangana Today","url":"https://telanganatoday.com/feed","language":"en","beat":"state_politics","tier":"medium","ownership_group":"telanganatoday.com","enabled":true,"fallback":false,"health":"pending","last_success_at":null},{"id":"siasat","name":"The Siasat Daily","url":"https://www.siasat.com/feed/","language":"en","beat":"state_politics","tier":"medium","ownership_group":"siasat.com","enabled":true,"fallback":false,"health":"pending","last_success_at":null},{"id":"southfirst","name":"The South First","url":"https://thesouthfirst.com/feed/","language":"en","beat":"state_politics","tier":"medium","ownership_group":"thesouthfirst.com","enabled":true,"fallback":false,"health":"pending","last_success_at":null},{"id":"mathrubhumi-en","name":"Mathrubhumi English","url":"https://english.mathrubhumi.com/rss","language":"en","beat":"state_politics","tier":"medium","ownership_group":"mathrubhumi.com","enabled":true,"fallback":false,"health":"pending","last_success_at":null},{"id":"nenow","name":"Northeast Now","url":"https://nenow.in/feed","language":"en","beat":"state_politics","tier":"medium","ownership_group":"nenow.in","enabled":true,"fallback":false,"health":"pending","last_success_at":null},{"id":"sentinel-assam","name":"The Sentinel (Assam)","url":"https://www.sentinelassam.com/stories.rss","language":"en","beat":"state_politics","tier":"medium","ownership_group":"sentinelassam.com","enabled":true,"fallback":false,"health":"pending","last_success_at":null},{"id":"greaterkashmir","name":"Greater Kashmir","url":"https://www.greaterkashmir.com/rss","language":"en","beat":"state_politics","tier":"medium","ownership_group":"greaterkashmir.com","enabled":true,"fallback":false,"health":"pending","last_success_at":null},{"id":"kashmirobserver","name":"Kashmir Observer","url":"https://kashmirobserver.net/feed/","language":"en","beat":"state_politics","tier":"medium","ownership_group":"kashmirobserver.net","enabled":true,"fallback":false,"health":"pending","last_success_at":null},{"id":"odishatv","name":"OdishaTV","url":"https://odishatv.in/feed","language":"en","beat":"state_politics","tier":"medium","ownership_group":"odishatv.in","enabled":true,"fallback":false,"health":"pending","last_success_at":null},{"id":"prabhatkhabar","name":"Prabhat Khabar","url":"https://www.prabhatkhabar.com/feed","language":"hi","beat":"state_politics","tier":"medium","ownership_group":"prabhatkhabar.com","enabled":true,"fallback":false,"health":"pending","last_success_at":null},{"id":"navjivan","name":"Navjivan","url":"https://www.navjivanindia.com/stories.rss","language":"hi","beat":"politics","tier":"medium","ownership_group":"national-herald","enabled":true,"fallback":false,"health":"pending","last_success_at":null},{"id":"sangbadpratidin","name":"Sangbad Pratidin","url":"https://www.sangbadpratidin.in/feed/","language":"bn","beat":"state_politics","tier":"medium","ownership_group":"sangbadpratidin.in","enabled":true,"fallback":false,"health":"pending","last_success_at":null},{"id":"prajavani","name":"Prajavani","url":"https://www.prajavani.net/stories.rss","language":"kn","beat":"state_politics","tier":"medium","ownership_group":"deccanherald.com","enabled":true,"fallback":false,"health":"pending","last_success_at":null},{"id":"manorama-ml","name":"Malayala Manorama","url":"https://www.manoramaonline.com/news/latest-news.feeds.rss.xml","language":"ml","beat":"state_politics","tier":"medium","ownership_group":"manorama-group","enabled":true,"fallback":false,"health":"pending","last_success_at":null},{"id":"mathrubhumi-ml","name":"Mathrubhumi","url":"https://www.mathrubhumi.com/rss/news","language":"ml","beat":"state_politics","tier":"medium","ownership_group":"mathrubhumi.com","enabled":true,"fallback":false,"health":"pending","last_success_at":null},{"id":"divyabhaskar","name":"Divya Bhaskar","url":"https://www.divyabhaskar.co.in/rss-v1--category-1037.xml","language":"gu","beat":"state_politics","tier":"medium","ownership_group":"bhaskar.com","enabled":true,"fallback":false,"health":"pending","last_success_at":null},{"id":"tv9marathi-politics","name":"TV9 Marathi — Politics","url":"https://www.tv9marathi.com/politics/feed","language":"mr","beat":"state_politics","tier":"medium","ownership_group":"tv9-network","enabled":true,"fallback":false,"health":"pending","last_success_at":null},{"id":"abpmajha-maharashtra","name":"ABP Majha — Maharashtra","url":"https://marathi.abplive.com/news/maharashtra/feed","language":"mr","beat":"state_politics","tier":"medium","ownership_group":"abplive.com","enabled":true,"fallback":false,"health":"pending","last_success_at":null},{"id":"tv9telugu-politics","name":"TV9 Telugu — Politics","url":"https://tv9telugu.com/politics/feed","language":"te","beat":"state_politics","tier":"medium","ownership_group":"tv9-network","enabled":true,"fallback":false,"health":"pending","last_success_at":null},{"id":"ntvtelugu","name":"NTV Telugu","url":"https://ntvtelugu.com/feed","language":"te","beat":"state_politics","tier":"medium","ownership_group":"ntvtelugu.com","enabled":true,"fallback":false,"health":"pending","last_success_at":null},{"id":"tv9bangla-westbengal","name":"TV9 Bangla — West Bengal","url":"https://tv9bangla.com/west-bengal/feed","language":"bn","beat":"state_politics","tier":"medium","ownership_group":"tv9-network","enabled":true,"fallback":false,"health":"pending","last_success_at":null},{"id":"abpananda-westbengal","name":"ABP Ananda — West Bengal","url":"https://bengali.abplive.com/news/west-bengal/feed","language":"bn","beat":"state_politics","tier":"medium","ownership_group":"abplive.com","enabled":true,"fallback":false,"health":"pending","last_success_at":null},{"id":"hindutamil","name":"Hindu Tamil Thisai","url":"https://www.hindutamil.in/feed","language":"ta","beat":"state_politics","tier":"medium","ownership_group":"thehindu.com","enabled":true,"fallback":false,"health":"pending","last_success_at":null},{"id":"abpnadu-politics","name":"ABP Nadu — Politics","url":"https://tamil.abplive.com/news/politics/feed","language":"ta","beat":"state_politics","tier":"medium","ownership_group":"abplive.com","enabled":true,"fallback":false,"health":"pending","last_success_at":null},{"id":"tv9kannada-politics","name":"TV9 Kannada — Politics","url":"https://tv9kannada.com/politics/feed","language":"kn","beat":"state_politics","tier":"medium","ownership_group":"tv9-network","enabled":true,"fallback":false,"health":"pending","last_success_at":null},{"id":"asomiyapratidin","name":"Asomiya Pratidin","url":"https://www.asomiyapratidin.in/rss","language":"as","beat":"state_politics","tier":"medium","ownership_group":"asomiyapratidin.in","enabled":true,"fallback":false,"health":"pending","last_success_at":null},{"id":"dharitri","name":"Dharitri","url":"https://www.dharitri.com/feed/","language":"or","beat":"state_politics","tier":"medium","ownership_group":"dharitri.com","enabled":true,"fallback":false,"health":"pending","last_success_at":null},{"id":"abpsanjha","name":"ABP Sanjha","url":"https://punjabi.abplive.com/news/feed","language":"pa","beat":"state_politics","tier":"medium","ownership_group":"abplive.com","enabled":true,"fallback":false,"health":"pending","last_success_at":null},{"id":"newindianexpress","name":"The New Indian Express","url":"https://www.newindianexpress.com/stories.rss","language":"en","beat":"national_politics","tier":"high","ownership_group":"nie-group","enabled":true,"fallback":false,"health":"pending","last_success_at":null},{"id":"dna-india","name":"DNA India","url":"https://www.dnaindia.com/feeds/india.xml","language":"en","beat":"national_politics","tier":"medium","ownership_group":"dnaindia.com","enabled":true,"fallback":false,"health":"pending","last_success_at":null},{"id":"thenewsminute","name":"The News Minute","url":"https://www.thenewsminute.com/feed","language":"en","beat":"state_politics","tier":"medium","ownership_group":"thenewsminute.com","enabled":true,"fallback":false,"health":"pending","last_success_at":null},{"id":"livelaw","name":"LiveLaw","url":"https://www.livelaw.in/google_feeds.xml","language":"en","beat":"courts","tier":"high","ownership_group":"livelaw.in","enabled":true,"fallback":false,"health":"pending","last_success_at":null},{"id":"dailythanthi","name":"Daily Thanthi","url":"https://www.dailythanthi.com/stories.rss","language":"ta","beat":"state_politics","tier":"medium","ownership_group":"dailythanthi.com","enabled":true,"fallback":false,"health":"pending","last_success_at":null},{"id":"sandesh","name":"Sandesh","url":"https://sandesh.com/rss/india.xml","language":"gu","beat":"state_politics","tier":"medium","ownership_group":"sandesh.com","enabled":true,"fallback":false,"health":"pending","last_success_at":null},{"id":"altnews","name":"Alt News (fact-checks)","url":"https://www.altnews.in/feed/","language":"en","beat":"politics","tier":"medium","ownership_group":"altnews.in","enabled":true,"fallback":false,"health":"pending","last_success_at":null},{"id":"asianetnews","name":"Asianet News","url":"https://www.asianetnews.com/rss","language":"ml","beat":"state_politics","tier":"medium","ownership_group":"asianetnews.com","enabled":true,"fallback":false,"health":"pending","last_success_at":null},{"id":"businessline","name":"The Hindu BusinessLine","url":"https://www.thehindubusinessline.com/feeder/default.rss","language":"en","beat":"governance","tier":"medium","ownership_group":"thehindu.com","enabled":true,"fallback":false,"health":"pending","last_success_at":null},{"id":"cnbctv18","name":"CNBC-TV18","url":"https://www.cnbctv18.com/commonfeeds/v1/cne/rss/latest.xml","language":"en","beat":"governance","tier":"medium","ownership_group":"network18","enabled":true,"fallback":false,"health":"pending","last_success_at":null},{"id":"nyt-asia","name":"The New York Times — Asia Pacific","url":"https://rss.nytimes.com/services/xml/rss/nyt/AsiaPacific.xml","language":"en","beat":"international_coverage","tier":"high","ownership_group":"nytimes.com","enabled":true,"fallback":false,"health":"pending","last_success_at":null},{"id":"wapo-world","name":"The Washington Post — World","url":"https://feeds.washingtonpost.com/rss/world","language":"en","beat":"international_coverage","tier":"high","ownership_group":"washingtonpost.com","enabled":true,"fallback":false,"health":"pending","last_success_at":null},{"id":"aljazeera","name":"Al Jazeera","url":"https://www.aljazeera.com/xml/rss/all.xml","language":"en","beat":"international_coverage","tier":"medium","ownership_group":"aljazeera.com","enabled":true,"fallback":false,"health":"pending","last_success_at":null},{"id":"scmp","name":"South China Morning Post","url":"https://www.scmp.com/rss/3/feed","language":"en","beat":"international_coverage","tier":"medium","ownership_group":"scmp.com","enabled":true,"fallback":false,"health":"pending","last_success_at":null},{"id":"cna","name":"Channel NewsAsia — India","url":"https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml&category=6511","language":"en","beat":"international_coverage","tier":"medium","ownership_group":"channelnewsasia.com","enabled":true,"fallback":false,"health":"pending","last_success_at":null},{"id":"straitstimes-asia","name":"The Straits Times — Asia","url":"https://www.straitstimes.com/news/asia/rss.xml","language":"en","beat":"international_coverage","tier":"medium","ownership_group":"straitstimes.com","enabled":true,"fallback":false,"health":"pending","last_success_at":null},{"id":"dw-asia","name":"DW — Asia","url":"https://rss.dw.com/xml/rss-en-asia","language":"en","beat":"international_coverage","tier":"high","ownership_group":"dw.com","enabled":true,"fallback":false,"health":"pending","last_success_at":null},{"id":"khaleejtimes","name":"Khaleej Times","url":"https://www.khaleejtimes.com/stories.rss","language":"en","beat":"international_coverage","tier":"medium","ownership_group":"khaleejtimes.com","enabled":true,"fallback":false,"health":"pending","last_success_at":null},{"id":"france24-asia","name":"France 24 — Asia Pacific","url":"https://www.france24.com/en/asia-pacific/rss","language":"en","beat":"international_coverage","tier":"medium","ownership_group":"france24.com","enabled":true,"fallback":false,"health":"pending","last_success_at":null},{"id":"abc-au","name":"ABC News (Australia)","url":"https://www.abc.net.au/news/feed/51120/rss.xml","language":"en","beat":"international_coverage","tier":"medium","ownership_group":"net.au","enabled":true,"fallback":false,"health":"pending","last_success_at":null},{"id":"time","name":"TIME","url":"https://time.com/feed/","language":"en","beat":"international_coverage","tier":"medium","ownership_group":"time.com","enabled":true,"fallback":false,"health":"pending","last_success_at":null},{"id":"economist-asia","name":"The Economist — Asia","url":"https://www.economist.com/asia/rss.xml","language":"en","beat":"international_coverage","tier":"high","ownership_group":"economist.com","enabled":true,"fallback":false,"health":"pending","last_success_at":null},{"id":"ndtv-feedburner","name":"NDTV — Top Stories (third-party FeedBurner)","url":"https://feeds.feedburner.com/ndtvnews-top-stories","language":"en","beat":"national_politics","tier":"fallback","ownership_group":"ndtv.com","enabled":false,"fallback":true,"health":"pending","last_success_at":null}],
-  flashes: [{"event_key":"20261208-demo-fictional-coalition-talks-announced-between-da0b06","status":"published","politics_relevance":0.9,"headline_en":"[DEMO] Fictional coalition talks announced between Demo Party A and Demo Party C","summary_en":"Leaders of the fictional Demo Party A and Demo Party C said they had begun coalition talks, according to the Gamma Times. Sample text only.","original_headline":"BREAKING [DEMO] Fictional Union Demo Ministry announces coalition talks","original_language":"en","scope":"india","published_at":"2026-12-08T16:47:35.455Z","event_at":null,"updated_at":"2026-12-08T16:59:35.481Z","source":{"id":"demo-gamma","name":"DEMO Gamma Times (fictional)","tier":"high","url":"https://gamma.example.org/demo/155e695441"},"verification_status":"corroborated","related_sources":[{"id":"demo-alpha","name":"DEMO Alpha Gazette (fictional)","tier":"high","url":"https://alpha.example.org/demo/448175b64a","headline":"[DEMO] Demo Party A, Demo Party C open coalition talks","published_at":"2026-12-08T16:51:35.455Z","independent_group":"alpha.example.org"}],"entities":{"people":[],"parties":["Demo Party A","Demo Party C"],"organizations":[],"locations":["Demo Capital"]},"states":[],"topics":["parties_leaders","parliament_government"],"urgency":"breaking","sentiment":"neutral","ministries":[],"source_languages":["en"],"key_points":[],"why_it_matters":"Example of a breaking flash corroborated by independent outlets.","caveat":null,"revision":1,"is_demo":true,"ai_generated":true},{"event_key":"20261208-demo-protest-fictional-demo-town-tension-810278","status":"published","politics_relevance":0.9,"headline_en":"[DEMO] Protest reported in fictional Demo Town; tension claimed by one outlet","summary_en":"A single fictional Tamil-language outlet reports a protest and tension in Demo Town. No other source has reported it. Sample text only.","original_headline":"[டெமோ] கற்பனை டெமோ நகரில் போராட்டம்: பதற்றம்","original_language":"ta","scope":"india","published_at":"2026-12-08T16:39:35.455Z","event_at":null,"updated_at":"2026-12-08T16:59:35.479Z","source":{"id":"demo-delta","name":"DEMO Delta Seithigal (fictional)","tier":"medium","url":"https://delta.example.org/demo/eafdd04993"},"verification_status":"unverified_single_source","related_sources":[],"entities":{"people":[],"parties":[],"organizations":[],"locations":["Demo Town"]},"states":["Demo State"],"topics":["protests"],"urgency":"developing","sentiment":"negative","ministries":[],"source_languages":["ta"],"key_points":[],"why_it_matters":"Example of a high-stakes claim shown prominently as unverified.","caveat":"UNVERIFIED high-stakes report (unrest) from a single source.","revision":1,"is_demo":true,"ai_generated":true},{"event_key":"20261208-demo-demo-state-assembly-passes-fictional-eb51f9","status":"published","politics_relevance":0.9,"headline_en":"[DEMO] Demo State assembly passes fictional Model Water Sharing Bill","summary_en":"According to the fictional Alpha Gazette, the Demo State assembly passed the Model Water Sharing Bill after a day-long debate. This is sample text, not real news.","original_headline":"[DEMO] Fictional Demo State assembly passes Model Water Sharing Bill","original_language":"en","scope":"india","published_at":"2026-12-08T16:09:35.455Z","event_at":null,"updated_at":"2026-12-08T16:59:35.474Z","source":{"id":"demo-alpha","name":"DEMO Alpha Gazette (fictional)","tier":"high","url":"https://alpha.example.org/demo/c6dc958c69"},"verification_status":"corroborated","related_sources":[{"id":"demo-beta","name":"DEMO Beta Samachar (fictional)","tier":"medium","url":"https://beta.example.org/demo/31b381d9f0","headline":"[डेमो] काल्पनिक डेमो राज्य विधानसभा ने मॉडल जल बंटवारा विधेयक पारित किया","published_at":"2026-12-08T16:24:35.455Z","independent_group":"beta.example.org"}],"entities":{"people":[],"parties":["Demo Party A"],"organizations":["Demo State Assembly"],"locations":["Demo City"]},"states":["Demo State"],"topics":["state_politics","parliament_government"],"urgency":"routine","sentiment":"positive","ministries":[],"source_languages":["en","hi"],"key_points":[],"why_it_matters":"Demonstrates how a corroborated legislative flash is displayed.","caveat":null,"revision":1,"is_demo":true,"ai_generated":true},{"event_key":"20261208-demo-demo-party-names-state-unit-96a85b","status":"published","politics_relevance":0.9,"headline_en":"[DEMO] Demo Party B names new state unit chief, says party statement","summary_en":"Demo Party B announced a new chief for its Demo State unit, according to a party statement reported by the fictional Gamma Times. Sample text only.","original_headline":"[DEMO] Fictional Demo Party B names new state unit chief","original_language":"en","scope":"india","published_at":"2026-12-08T15:24:35.455Z","event_at":null,"updated_at":"2026-12-08T16:59:35.476Z","source":{"id":"demo-gamma","name":"DEMO Gamma Times (fictional)","tier":"high","url":"https://gamma.example.org/demo/10a32f7fba"},"verification_status":"unverified_single_source","related_sources":[],"entities":{"people":["Demo Person One"],"parties":["Demo Party B"],"organizations":[],"locations":[]},"states":["Demo State"],"topics":["parties_leaders"],"urgency":"routine","sentiment":"neutral","ministries":[],"source_languages":["en"],"key_points":[],"why_it_matters":"Example of a single-source, unverified organisational update.","caveat":null,"revision":1,"is_demo":true,"ai_generated":true},{"event_key":"20261208-demo-election-body-schedules-fictional-bypoll-1afcb1","status":"published","politics_relevance":0.9,"headline_en":"[DEMO] Election body schedules fictional bypoll in Demo Constituency","summary_en":"A fictional election body scheduled a bypoll for Demo Constituency, according to a wire report carried by two demo outlets. Sample text only.","original_headline":"[DEMO] Election body schedules fictional bypoll in Demo Constituency (PTI)","original_language":"en","scope":"india","published_at":"2026-12-08T14:49:35.455Z","event_at":null,"updated_at":"2026-12-08T16:59:35.478Z","source":{"id":"demo-alpha","name":"DEMO Alpha Gazette (fictional)","tier":"high","url":"https://alpha.example.org/demo/59f4b97aff","author":"PTI"},"verification_status":"unverified_single_source","related_sources":[{"id":"demo-gamma","name":"DEMO Gamma Times (fictional)","tier":"high","url":"https://gamma.example.org/demo/a533633244","author":"PTI","headline":"[DEMO] Election body schedules fictional bypoll in Demo Constituency","published_at":"2026-12-08T14:54:35.455Z","independent_group":"wire:PTI"}],"entities":{"people":[],"parties":[],"organizations":["Demo Election Body"],"locations":["Demo Constituency"]},"states":["Demo State"],"topics":["elections"],"urgency":"routine","sentiment":"neutral","ministries":[],"source_languages":["en"],"key_points":[],"why_it_matters":"Shows that two outlets carrying the same wire copy count as one source.","caveat":"Multiple outlets carry the same PTI wire report; this is not independent corroboration.","revision":1,"is_demo":true,"ai_generated":true}],
-  revisions: {"20261208-demo-fictional-coalition-talks-announced-between-da0b06":[{"revision":1,"reason":"demo_seed","actor":"seed","model":null,"created_at":"2026-12-08T16:59:35.481Z","headline_en":"[DEMO] Fictional coalition talks announced between Demo Party A and Demo Party C","verification_status":"corroborated","status":"published"}],"20261208-demo-protest-fictional-demo-town-tension-810278":[{"revision":1,"reason":"demo_seed","actor":"seed","model":null,"created_at":"2026-12-08T16:59:35.479Z","headline_en":"[DEMO] Protest reported in fictional Demo Town; tension claimed by one outlet","verification_status":"unverified_single_source","status":"published"}],"20261208-demo-demo-state-assembly-passes-fictional-eb51f9":[{"revision":1,"reason":"demo_seed","actor":"seed","model":null,"created_at":"2026-12-08T16:59:35.474Z","headline_en":"[DEMO] Demo State assembly passes fictional Model Water Sharing Bill","verification_status":"corroborated","status":"published"}],"20261208-demo-demo-party-names-state-unit-96a85b":[{"revision":1,"reason":"demo_seed","actor":"seed","model":null,"created_at":"2026-12-08T16:59:35.476Z","headline_en":"[DEMO] Demo Party B names new state unit chief, says party statement","verification_status":"unverified_single_source","status":"published"}],"20261208-demo-election-body-schedules-fictional-bypoll-1afcb1":[{"revision":1,"reason":"demo_seed","actor":"seed","model":null,"created_at":"2026-12-08T16:59:35.478Z","headline_en":"[DEMO] Election body schedules fictional bypoll in Demo Constituency","verification_status":"unverified_single_source","status":"published"}]},
+  flashes: [{"event_key":"20261219-demo-fictional-coalition-talks-announced-between-44976b","status":"published","politics_relevance":0.9,"headline_en":"[DEMO] Fictional coalition talks announced between Demo Party A and Demo Party C","summary_en":"Leaders of the fictional Demo Party A and Demo Party C said they had begun coalition talks, according to the Gamma Times. Sample text only.","original_headline":"BREAKING [DEMO] Fictional Union Demo Ministry announces coalition talks","original_language":"en","scope":"india","published_at":"2026-12-19T06:26:58.390Z","event_at":null,"updated_at":"2026-12-19T06:38:58.402Z","source":{"id":"demo-gamma","name":"DEMO Gamma Times (fictional)","tier":"high","url":"https://gamma.example.org/demo/155e695441"},"verification_status":"corroborated","related_sources":[{"id":"demo-alpha","name":"DEMO Alpha Gazette (fictional)","tier":"high","url":"https://alpha.example.org/demo/448175b64a","headline":"[DEMO] Demo Party A, Demo Party C open coalition talks","published_at":"2026-12-19T06:30:58.390Z","independent_group":"alpha.example.org"}],"entities":{"people":[],"parties":["Demo Party A","Demo Party C"],"organizations":[],"locations":["Demo Capital"]},"states":[],"topics":["parties_leaders","parliament_government"],"urgency":"breaking","sentiment":"neutral","ministries":[],"source_languages":["en"],"key_points":[],"why_it_matters":"Example of a breaking flash corroborated by independent outlets.","caveat":null,"revision":1,"is_demo":true,"ai_generated":true},{"event_key":"20261219-demo-protest-fictional-demo-town-tension-f8502c","status":"published","politics_relevance":0.9,"headline_en":"[DEMO] Protest reported in fictional Demo Town; tension claimed by one outlet","summary_en":"A single fictional Tamil-language outlet reports a protest and tension in Demo Town. No other source has reported it. Sample text only.","original_headline":"[டெமோ] கற்பனை டெமோ நகரில் போராட்டம்: பதற்றம்","original_language":"ta","scope":"india","published_at":"2026-12-19T06:18:58.390Z","event_at":null,"updated_at":"2026-12-19T06:38:58.400Z","source":{"id":"demo-delta","name":"DEMO Delta Seithigal (fictional)","tier":"medium","url":"https://delta.example.org/demo/eafdd04993"},"verification_status":"unverified_single_source","related_sources":[],"entities":{"people":[],"parties":[],"organizations":[],"locations":["Demo Town"]},"states":["Demo State"],"topics":["protests"],"urgency":"developing","sentiment":"negative","ministries":[],"source_languages":["ta"],"key_points":[],"why_it_matters":"Example of a high-stakes claim shown prominently as unverified.","caveat":"UNVERIFIED high-stakes report (unrest) from a single source.","revision":1,"is_demo":true,"ai_generated":true},{"event_key":"20261219-demo-demo-state-assembly-passes-fictional-58474d","status":"published","politics_relevance":0.9,"headline_en":"[DEMO] Demo State assembly passes fictional Model Water Sharing Bill","summary_en":"According to the fictional Alpha Gazette, the Demo State assembly passed the Model Water Sharing Bill after a day-long debate. This is sample text, not real news.","original_headline":"[DEMO] Fictional Demo State assembly passes Model Water Sharing Bill","original_language":"en","scope":"india","published_at":"2026-12-19T05:48:58.390Z","event_at":null,"updated_at":"2026-12-19T06:38:58.398Z","source":{"id":"demo-alpha","name":"DEMO Alpha Gazette (fictional)","tier":"high","url":"https://alpha.example.org/demo/c6dc958c69"},"verification_status":"corroborated","related_sources":[{"id":"demo-beta","name":"DEMO Beta Samachar (fictional)","tier":"medium","url":"https://beta.example.org/demo/31b381d9f0","headline":"[डेमो] काल्पनिक डेमो राज्य विधानसभा ने मॉडल जल बंटवारा विधेयक पारित किया","published_at":"2026-12-19T06:03:58.390Z","independent_group":"beta.example.org"}],"entities":{"people":[],"parties":["Demo Party A"],"organizations":["Demo State Assembly"],"locations":["Demo City"]},"states":["Demo State"],"topics":["state_politics","parliament_government"],"urgency":"routine","sentiment":"positive","ministries":[],"source_languages":["en","hi"],"key_points":[],"why_it_matters":"Demonstrates how a corroborated legislative flash is displayed.","caveat":null,"revision":1,"is_demo":true,"ai_generated":true},{"event_key":"20261219-demo-demo-party-names-state-unit-7a768c","status":"published","politics_relevance":0.9,"headline_en":"[DEMO] Demo Party B names new state unit chief, says party statement","summary_en":"Demo Party B announced a new chief for its Demo State unit, according to a party statement reported by the fictional Gamma Times. Sample text only.","original_headline":"[DEMO] Fictional Demo Party B names new state unit chief","original_language":"en","scope":"india","published_at":"2026-12-19T05:03:58.390Z","event_at":null,"updated_at":"2026-12-19T06:38:58.399Z","source":{"id":"demo-gamma","name":"DEMO Gamma Times (fictional)","tier":"high","url":"https://gamma.example.org/demo/10a32f7fba"},"verification_status":"unverified_single_source","related_sources":[],"entities":{"people":["Demo Person One"],"parties":["Demo Party B"],"organizations":[],"locations":[]},"states":["Demo State"],"topics":["parties_leaders"],"urgency":"routine","sentiment":"neutral","ministries":[],"source_languages":["en"],"key_points":[],"why_it_matters":"Example of a single-source, unverified organisational update.","caveat":null,"revision":1,"is_demo":true,"ai_generated":true},{"event_key":"20261219-demo-election-body-schedules-fictional-bypoll-a78dbe","status":"published","politics_relevance":0.9,"headline_en":"[DEMO] Election body schedules fictional bypoll in Demo Constituency","summary_en":"A fictional election body scheduled a bypoll for Demo Constituency, according to a wire report carried by two demo outlets. Sample text only.","original_headline":"[DEMO] Election body schedules fictional bypoll in Demo Constituency (PTI)","original_language":"en","scope":"india","published_at":"2026-12-19T04:28:58.390Z","event_at":null,"updated_at":"2026-12-19T06:38:58.400Z","source":{"id":"demo-alpha","name":"DEMO Alpha Gazette (fictional)","tier":"high","url":"https://alpha.example.org/demo/59f4b97aff","author":"PTI"},"verification_status":"unverified_single_source","related_sources":[{"id":"demo-gamma","name":"DEMO Gamma Times (fictional)","tier":"high","url":"https://gamma.example.org/demo/a533633244","author":"PTI","headline":"[DEMO] Election body schedules fictional bypoll in Demo Constituency","published_at":"2026-12-19T04:33:58.390Z","independent_group":"wire:PTI"}],"entities":{"people":[],"parties":[],"organizations":["Demo Election Body"],"locations":["Demo Constituency"]},"states":["Demo State"],"topics":["elections"],"urgency":"routine","sentiment":"neutral","ministries":[],"source_languages":["en"],"key_points":[],"why_it_matters":"Shows that two outlets carrying the same wire copy count as one source.","caveat":"Multiple outlets carry the same PTI wire report; this is not independent corroboration.","revision":1,"is_demo":true,"ai_generated":true}],
+  revisions: {"20261219-demo-fictional-coalition-talks-announced-between-44976b":[{"revision":1,"reason":"demo_seed","actor":"seed","model":null,"created_at":"2026-12-19T06:38:58.402Z","headline_en":"[DEMO] Fictional coalition talks announced between Demo Party A and Demo Party C","verification_status":"corroborated","status":"published"}],"20261219-demo-protest-fictional-demo-town-tension-f8502c":[{"revision":1,"reason":"demo_seed","actor":"seed","model":null,"created_at":"2026-12-19T06:38:58.400Z","headline_en":"[DEMO] Protest reported in fictional Demo Town; tension claimed by one outlet","verification_status":"unverified_single_source","status":"published"}],"20261219-demo-demo-state-assembly-passes-fictional-58474d":[{"revision":1,"reason":"demo_seed","actor":"seed","model":null,"created_at":"2026-12-19T06:38:58.398Z","headline_en":"[DEMO] Demo State assembly passes fictional Model Water Sharing Bill","verification_status":"corroborated","status":"published"}],"20261219-demo-demo-party-names-state-unit-7a768c":[{"revision":1,"reason":"demo_seed","actor":"seed","model":null,"created_at":"2026-12-19T06:38:58.399Z","headline_en":"[DEMO] Demo Party B names new state unit chief, says party statement","verification_status":"unverified_single_source","status":"published"}],"20261219-demo-election-body-schedules-fictional-bypoll-a78dbe":[{"revision":1,"reason":"demo_seed","actor":"seed","model":null,"created_at":"2026-12-19T06:38:58.400Z","headline_en":"[DEMO] Election body schedules fictional bypoll in Demo Constituency","verification_status":"unverified_single_source","status":"published"}]},
   social: {"accounts":[{"platform":"x","handle":"INCIndia","x_user_id":"1153045459","name":"Indian National Congress","party":"INC"},{"platform":"x","handle":"AamAadmiParty","x_user_id":"711694309","name":"Aam Aadmi Party","party":"AAP"}],"posts":[]},
 };
 // Union ministries/departments for the Explore panel, and party spellings folded to one name.
@@ -415,9 +559,12 @@ const PARTY_LOOKUP_LOCAL = new Map(Object.entries({"BJP":["bjp","bharatiya janat
     officially_confirmed: 'Officially confirmed — official record attached', disputed: 'Disputed — credible sources conflict',
   };
   const LANG_LABEL = { en: 'English', hi: 'Hindi', ta: 'Tamil', bn: 'Bengali', kn: 'Kannada', ml: 'Malayalam', gu: 'Gujarati', te: 'Telugu', mr: 'Marathi', or: 'Odia', pa: 'Punjabi', ur: 'Urdu', as: 'Assamese' };
-  const VIEWS = [['all', 'India News'], ['world', 'International News'], ['social', 'Social'], ['briefing', 'Briefing'], ['trends', 'Analytics']];
+  const VIEWS = [['all', 'India News'], ['world', 'International News'], ['leaders', 'Leaders'], ['social', 'Social'], ['briefing', 'Briefing'], ['trends', 'Analytics']];
   // India News and International News are the same list, split by where the outlet is based.
-  const isList = () => state.view === 'all' || state.view === 'world';
+  const isList = () => state.view === 'all' || state.view === 'world' || state.view === 'leaders';
+  // Leaders: political news on the five leaders, or all news on one of them (political or not).
+  const LEADER_TABS = [['political', 'Political'], ['modi', 'Narendra Modi', 'Modi'], ['shah', 'Amit Shah', 'Shah'], ['vaishnaw', 'Ashwini Vaishnaw', 'Vaishnaw'], ['sitharaman', 'Nirmala Sitharaman', 'Sitharaman'], ['goyal', 'Piyush Goyal', 'Goyal']];
+  const PORTFOLIO_TABS = [['', 'All'], ['railways', 'Railways'], ['it', 'Electronics & IT'], ['ib', 'I&B']];
   const VIEW_LOADERS = {};
   const FILTER_KEYS = ['q', 'sentiment', 'from', 'to', 'watch', 'ministry', 'person', 'party', 'state'];
   // Explore: browse the news by ministry, person, party or state (one at a time). [filter key, tab label, tag label, facet]
@@ -454,7 +601,7 @@ const PARTY_LOOKUP_LOCAL = new Map(Object.entries({"BJP":["bjp","bharatiya janat
   }
   const xesc = (v) => String(v ?? '').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').slice(0, 32000);
   const colName = (i) => { let s = ''; for (i++; i; i = Math.floor((i - 1) / 26)) s = String.fromCharCode(65 + ((i - 1) % 26)) + s; return s; };
-  function xlsx(headers, rows, widths, linkCol) {
+  function sheetXml({ headers, rows, widths, linkCol }) {
     const cell = (v, r, c, style) => {
       const ref = `${colName(c)}${r}`;
       if (c === linkCol && v) return `<c r="${ref}" t="str" s="3"><f>HYPERLINK("${xesc(v).replace(/&quot;/g, '""')}","Open")</f><v>Open</v></c>`;
@@ -464,15 +611,20 @@ const PARTY_LOOKUP_LOCAL = new Map(Object.entries({"BJP":["bjp","bharatiya janat
       ...rows.map((row, i) => `<row r="${i + 2}">${row.map((v, c) => cell(v, i + 2, c, 2)).join('')}</row>`)].join('');
     const last = `${colName(headers.length - 1)}${rows.length + 1}`;
     const sheet = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>${widths.map((w, i) => `<col min="${i + 1}" max="${i + 1}" width="${w}" customWidth="1"/>`).join('')}</cols><sheetData>${sheetRows}</sheetData><autoFilter ref="A1:${last}"/></worksheet>`;
+    return sheet;
+  }
+  /** Workbook with one sheet per entry: [{ name, headers, rows, widths, linkCol }]. */
+  function xlsxBook(sheets) {
     return zip([
-      ['[Content_Types].xml', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>'],
+      ['[Content_Types].xml', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>${sheets.map((_, i) => `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>`],
       ['_rels/.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
-      ['xl/workbook.xml', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="Live Wire" sheetId="1" r:id="rId1"/></sheets></workbook>'],
-      ['xl/_rels/workbook.xml.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'],
+      ['xl/workbook.xml', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>${sheets.map((x, i) => `<sheet name="${xesc(x.name).slice(0, 31)}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join('')}</sheets></workbook>`],
+      ['xl/_rels/workbook.xml.rels', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${sheets.map((_, i) => `<Relationship Id="rId${i + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join('')}<Relationship Id="rIdS" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`],
       ['xl/styles.xml', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="3"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font><font><u/><sz val="11"/><color rgb="FF1F3A68"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF1F3A68"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="4"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment vertical="center" wrapText="1"/></xf><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf><xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment vertical="top"/></xf></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>'],
-      ['xl/worksheets/sheet1.xml', sheet],
+      ...sheets.map((x, i) => [`xl/worksheets/sheet${i + 1}.xml`, sheetXml(x)]),
     ]);
   }
+  const xlsx = (headers, rows, widths, linkCol) => xlsxBook([{ name: 'Live Wire', headers, rows, widths, linkCol }]);
   const VER_TEXT = { official_confirmation: 'Official confirmation', corroborated: 'Corroborated', single_source: 'Single source', unverified_single_source: 'Single source', disputed: 'Disputed', needs_review: 'Under review' };
   function downloadExcel(flashes) {
     const when = (f) => f.published_at || f.updated_at;
@@ -566,6 +718,79 @@ const PARTY_LOOKUP_LOCAL = new Map(Object.entries({"BJP":["bjp","bharatiya janat
     }
     return out;
   }
+  // Leaders and Vaishnaw's portfolios (same table and matching as src/lib/leaders.js).
+// The five leaders Live Wire follows beyond politics, and Ashwini Vaishnaw's portfolios.
+// One table, used by the worker (to keep every story that names a leader, political or not) and by the site
+// (Leaders tabs, Analytics). Latin-script terms match whole words, case-insensitively; other scripts match as text.
+// `not` lists other people who share a surname: those phrases are removed before matching.
+
+const LEADERS = [
+  { id: 'modi', short: 'Modi', name: 'Narendra Modi', role: 'Prime Minister',
+    terms: ['Narendra Modi', 'PM Modi', 'Prime Minister Modi', 'Modi', 'Modi govt', 'मोदी', 'மோடி', 'মোদী', 'মোদি', 'ಮೋದಿ', 'మోదీ', 'మోడీ', 'മോദി', 'મોદી', 'ମୋଦୀ', 'ਮੋਦੀ', 'مودی'],
+    not: ['Lalit Modi', 'Nirav Modi', 'Sushil Modi', 'Sushil Kumar Modi', 'Modi Naturals', 'ललित मोदी', 'नीरव मोदी', 'सुशील मोदी', 'सुशील कुमार मोदी'] },
+  { id: 'shah', short: 'Amit Shah', name: 'Amit Shah', role: 'Home Minister',
+    terms: ['Amit Shah', 'HM Shah', 'Home Minister Shah', 'Union Home Minister', 'अमित शाह', 'அமித் ஷா', 'அமித்ஷா', 'অমিত শাহ', 'ಅಮಿತ್ ಶಾ', 'అమిత్ షా', 'അമിത് ഷാ', 'અમિત શાહ', 'ଅମିତ ଶାହ', 'ਅਮਿਤ ਸ਼ਾਹ', 'امت شاہ'] },
+  { id: 'vaishnaw', short: 'Vaishnaw', name: 'Ashwini Vaishnaw', role: 'Railways, Electronics & IT, I&B',
+    terms: ['Ashwini Vaishnaw', 'Vaishnaw', 'Railway Minister', 'Railways Minister', 'Rail Minister', 'अश्विनी वैष्णव', 'रेल मंत्री', 'அஸ்வினி வைஷ்ணவ்', 'அஷ்வினி வைஷ்ணவ்', 'অশ্বিনী বৈষ্ণব', 'ಅಶ್ವಿನಿ ವೈಷ್ಣವ್', 'అశ్విని వైష్ణవ్', 'అశ్వినీ వైష్ణవ్', 'അശ്വിനി വൈഷ്ണവ്', 'અશ્વિની વૈષ્ણવ', 'ଅଶ୍ୱିନୀ ବୈଷ୍ଣବ', 'ਅਸ਼ਵਨੀ ਵੈਸ਼ਨਵ'] },
+  { id: 'sitharaman', short: 'Sitharaman', name: 'Nirmala Sitharaman', role: 'Finance Minister',
+    terms: ['Nirmala Sitharaman', 'Sitharaman', 'Union Finance Minister', 'निर्मला सीतारमण', 'सीतारमण', 'நிர்மலா சீதாராமன்', 'சீதாராமன்', 'নির্মলা সীতারামন', 'ನಿರ್ಮಲಾ ಸೀತಾರಾಮನ್', 'నిర్మలా సీతారామన్', 'നിർമല സീതാരാമൻ', 'નિર્મલા સીતારમણ', 'ନିର୍ମଳା ସୀତାରମଣ', 'ਨਿਰਮਲਾ ਸੀਤਾਰਮਨ'] },
+  { id: 'goyal', short: 'Goyal', name: 'Piyush Goyal', role: 'Commerce & Industry Minister',
+    terms: ['Piyush Goyal', 'Union Commerce Minister', 'Commerce Minister Goyal', 'पीयूष गोयल', 'पियूष गोयल', 'பியூஷ் கோயல்', 'পীযূষ গোয়েল', 'ಪಿಯೂಷ್ ಗೋಯಲ್', 'పీయూష్ గోయల్', 'പീയൂഷ് ഗോയൽ', 'પીયૂષ ગોયલ', 'ପୀୟୂଷ ଗୋୟଲ', 'ਪੀਯੂਸ਼ ਗੋਇਲ'] },
+];
+
+// Vaishnaw's ministries: stories about them count for his tab even when they do not name him.
+const PORTFOLIOS = [
+  { id: 'railways', label: 'Railways', ministry: 'Railways',
+    terms: ['Indian Railways', 'railway', 'railways', 'train', 'trains', 'IRCTC', 'Vande Bharat', 'Amrit Bharat', 'bullet train', 'RRB', 'Kavach', 'रेलवे', 'रेल', 'ट्रेन', 'वंदे भारत', 'आईआरसीटीसी', 'ரயில', 'রেল', 'ট্রেন', 'ರೈಲ', 'రైల', 'തീവണ്ടി', 'ട്രെയിൻ', 'ટ્રેન', 'ରେଳ', 'ਰੇਲ'] },
+  { id: 'it', label: 'Electronics & IT', ministry: 'Electronics & IT',
+    terms: ['MeitY', 'IT ministry', 'Electronics and IT', 'semiconductor', 'semiconductors', 'chipmaking', 'IndiaAI', 'India AI Mission', 'Digital India', 'DPDP', 'IT Rules', 'deepfake', 'deepfakes', 'electronics manufacturing', 'सेमीकंडक्टर', 'डिजिटल इंडिया', 'आईटी मंत्रालय'] },
+  { id: 'ib', label: 'I&B', ministry: 'Information & Broadcasting',
+    terms: ['I&B ministry', 'I&B Minister', 'Information and Broadcasting', 'Prasar Bharati', 'Doordarshan', 'CBFC', 'censor board', 'सूचना एवं प्रसारण', 'सूचना और प्रसारण', 'दूरदर्शन', 'प्रसार भारती'] },
+];
+
+const escRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const latin = (t) => /^[\x20-\x7e]+$/.test(t);
+function compile(terms) {
+  const lat = terms.filter(latin), other = terms.filter((t) => !latin(t));
+  const re = lat.length ? new RegExp(`(^|[^a-z0-9])(${lat.map((t) => escRe(t.toLowerCase())).join('|')})($|[^a-z0-9])`, 'i') : null;
+  // Indian scripts: the term must start a word (so রেল does not match inside জেনারেল); endings may follow (ரயிலில்).
+  const ore = other.length ? new RegExp(`(^|[^\\p{L}\\p{M}])(${other.map(escRe).join('|')})`, 'u') : null;
+  return (text) => (re ? re.test(text) : false) || (ore ? ore.test(text) : false);
+}
+const notRe = (list) => (list?.length ? new RegExp(list.map(escRe).join('|'), 'gi') : null);
+const L = LEADERS.map((l) => ({ id: l.id, test: compile(l.terms), not: notRe(l.not) }));
+const P = PORTFOLIOS.map((p) => ({ id: p.id, ministry: p.ministry, test: compile(p.terms) }));
+
+/** Leaders named in a piece of text (headline, teaser…). */
+function leadersIn(text) {
+  const low = String(text || '').toLowerCase();
+  return L.filter((l) => l.test(l.not ? low.replace(l.not, ' ') : low)).map((l) => l.id);
+}
+/** Vaishnaw portfolios a piece of text is about; `ministries` (from the AI) count too. */
+function portfoliosIn(text, ministries = []) {
+  const low = String(text || '').toLowerCase();
+  return P.filter((p) => ministries.includes(p.ministry) || p.test(low)).map((p) => p.id);
+}
+/** Text of a story used for matching. */
+const storyText = (f) => [f.headline_en, f.original_headline, f.summary_en, ...(f.key_points || []), ...(f.entities?.people || [])].filter(Boolean).join(' \n ');
+/** Kept beyond the politics filter? A leader by name, or (Indian outlets only) one of Vaishnaw's ministries. */
+function isLeaderStory(text, { international = false } = {}) {
+  return leadersIn(text).length > 0 || (!international && portfoliosIn(text).length > 0);
+}
+
+  const LEADER_CACHE = new WeakMap();
+  function leaderTags(f) {
+    let t = LEADER_CACHE.get(f);
+    if (!t) {
+      const text = storyText(f);
+      t = new Set(leadersIn(text));
+      if (f.scope !== 'international' && portfoliosIn(text, f.ministries || []).length) t.add('vaishnaw');
+      LEADER_CACHE.set(f, t);
+    }
+    return t;
+  }
+  const portfolioTags = (f) => portfoliosIn(storyText(f), f.ministries || []);
+  window.RW_LEADERS = { LEADERS, PORTFOLIOS, leadersIn, portfoliosIn };
   // Watchlist: terms published with the data (config/watchlist.json); matched on headline, summary, points and entities.
   function normPartyLocal(x) { const k = String(x).trim(); return PARTY_LOOKUP_LOCAL.get(k.toLowerCase()) || k; }
   function watchMatch(f) {
@@ -615,6 +840,14 @@ const PARTY_LOOKUP_LOCAL = new Map(Object.entries({"BJP":["bjp","bharatiya janat
       if (skip !== 'f' && p.get('stance') && f.govt_stance !== p.get('stance')) return false;
       if (skip !== 'f' && p.get('ministry') && !(f.ministries || []).includes(p.get('ministry'))) return false;
       if (p.get('watch') && !watchMatch(f)) return false;
+      // Leaders: 'political' = political stories on any of the five; a leader id = every story on that leader.
+      const ld = p.get('leader');
+      if (!ld && f.leader_only) return false;
+      if (ld) {
+        const tags = leaderTags(f);
+        if (ld === 'political' ? f.leader_only || !tags.size : !tags.has(ld)) return false;
+        if (ld === 'vaishnaw' && p.get('pf') && !portfolioTags(f).includes(p.get('pf'))) return false;
+      }
       if (p.get('scope') === 'international' && f.scope !== 'international') return false;
       if (p.get('scope') === 'india' && f.scope === 'international') return false;
       const kws = (p.get('keywords') || '').split(',').map((k) => k.trim().toLowerCase()).filter(Boolean);
@@ -706,16 +939,20 @@ const PARTY_LOOKUP_LOCAL = new Map(Object.entries({"BJP":["bjp","bharatiya janat
     for (const k of FILTER_KEYS) if (p.get(k)) state.filters[k] = p.get(k);
     state.view = VIEWS.some(([v]) => v === p.get('view')) ? p.get('view') : 'all';
     state.socialHandle = p.get('account') || '';
+    state.leader = LEADER_TABS.some(([v]) => v === p.get('leader')) ? p.get('leader') : 'political';
+    state.portfolio = PORTFOLIO_TABS.some(([v]) => v && v === p.get('pf')) ? p.get('pf') : '';
   }
   function writeUrl() {
     const p = new URLSearchParams();
     for (const [k, v] of Object.entries(state.filters)) if (v) p.set(k, v);
     if (state.view !== 'all') p.set('view', state.view);
     if (state.view === 'social' && state.socialHandle) p.set('account', state.socialHandle);
+    if (state.view === 'leaders') { if (state.leader !== 'political') p.set('leader', state.leader); if (state.leader === 'vaishnaw' && state.portfolio) p.set('pf', state.portfolio); }
     history.replaceState(null, '', `${location.pathname}${p.toString() ? `?${p}` : ''}${location.hash}`);
   }
   const queryString = (extra = {}) => {
-    const p = new URLSearchParams({ ...state.filters, scope: state.view === 'world' ? 'international' : 'india', ...extra });
+    const lead = state.view === 'leaders' ? { leader: state.leader, pf: state.leader === 'vaishnaw' ? state.portfolio : '' } : {};
+    const p = new URLSearchParams({ ...state.filters, scope: state.view === 'world' ? 'international' : state.view === 'leaders' ? 'all' : 'india', ...lead, ...extra });
     for (const [k, v] of [...p]) if (!v) p.delete(k);
     return p.toString();
   };
@@ -835,16 +1072,31 @@ const PARTY_LOOKUP_LOCAL = new Map(Object.entries({"BJP":["bjp","bharatiya janat
           h('div', { class: 'seg views', role: 'group', 'aria-label': 'View' },
             h('button', { type: 'button', 'aria-pressed': String(state.view === 'all'), onclick: () => { state.view = 'all'; render(); } }, h('span', { class: 'lg' }, 'India News'), h('span', { class: 'sm' }, 'India')),
             ...VIEWS.filter(([v]) => v !== 'all').map(([v, label]) => h('button', { type: 'button', 'aria-pressed': String(state.view === v), onclick: () => { state.view = v; render(); } }, v === 'world' ? [h('span', { class: 'lg' }, label), h('span', { class: 'sm' }, 'World')] : label))),
-          !isList() ? null : exploreButton()),
+          !isList() || state.view === 'leaders' ? null : exploreButton()),
         !isList() ? null : h('div', { class: 'sentiment' }, h('span', { class: 'lbl' }, 'Sentiment'),
           seg('sentiment', state.filters.sentiment, [['', 'All'], ['positive', 'Positive'], ['neutral', 'Neutral'], ['negative', 'Negative']]))),
+      state.view !== 'leaders' ? null : leaderTabs(),
       !isList() ? null : h('div', { class: 'searchline' },
-        h('input', { type: 'search', 'aria-label': 'Search', placeholder: 'Search political news', value: state.filters.q || '', maxlength: '100',
+        h('input', { type: 'search', 'aria-label': 'Search', placeholder: state.view === 'leaders' ? 'Search these stories' : 'Search political news', value: state.filters.q || '', maxlength: '100',
           oninput: (e) => { clearTimeout(t); t = setTimeout(() => setFilter('q', e.target.value.trim()), 350); } })),
       !isList() ? null : dateControls(),
-      !isList() ? null : h('div', { class: 'bar bar2' }, selectsEl()),
-      !isList() ? null : h('div', { id: 'explore', hidden: !state.explore.open }, state.explore.open ? explorePanel() : null),
+      !isList() || state.view === 'leaders' ? null : h('div', { class: 'bar bar2' }, selectsEl()),
+      !isList() || state.view === 'leaders' ? null : h('div', { id: 'explore', hidden: !state.explore.open }, state.explore.open ? explorePanel() : null),
     );
+  }
+
+  // ── Leaders: one row of name tabs; Vaishnaw adds a row of portfolio chips ──
+  function leaderTabs() {
+    const pick = (v) => { state.leader = v; state.portfolio = ''; render(); };
+    return h('div', { class: 'leaders' },
+      h('div', { class: 'ltabs', role: 'tablist', 'aria-label': 'Leaders' }, ...LEADER_TABS.map(([v, full, short]) =>
+        h('button', { type: 'button', role: 'tab', 'aria-selected': String(state.leader === v), class: v === 'political' ? 'pol' : '', onclick: () => pick(v) },
+          short ? [h('span', { class: 'lg' }, full), h('span', { class: 'sm' }, short)] : full))),
+      state.leader !== 'vaishnaw' ? null : h('div', { class: 'pchips', role: 'group', 'aria-label': 'Portfolio' }, ...PORTFOLIO_TABS.map(([v, l]) =>
+        h('button', { type: 'button', 'aria-pressed': String(state.portfolio === v), onclick: () => { state.portfolio = v; render(); } }, l))),
+      h('p', { class: 'lnote' }, state.leader === 'political' ? 'Political stories on the five leaders.'
+        : state.leader === 'vaishnaw' ? (state.portfolio ? `All ${PORTFOLIO_TABS.find(([v]) => v === state.portfolio)[1]} news, whether or not it names him.` : 'All news naming Ashwini Vaishnaw or about his ministries, political or not.')
+          : `All news naming ${LEADER_TABS.find(([v]) => v === state.leader)[1]}, political or not.`));
   }
 
   // ── Explore: one quiet button; the panel lists ministries / people / parties / states with story counts ──
@@ -1002,7 +1254,7 @@ const PARTY_LOOKUP_LOCAL = new Map(Object.entries({"BJP":["bjp","bharatiya janat
     const list = document.getElementById('list');
     if (!list) return;
     if (!state.flashes.length) {
-      list.replaceChildren(...[focusLine(), h('p', { class: 'empty' }, Object.keys(state.filters).length ? 'Nothing matches.' : state.view === 'world' ? 'No foreign-media reports on India yet. They appear here as international outlets publish them.' : 'No flashes yet.')].filter(Boolean));
+      list.replaceChildren(...[focusLine(), h('p', { class: 'empty' }, Object.keys(state.filters).length ? 'Nothing matches.' : state.view === 'world' ? 'No foreign-media reports on India yet. They appear here as international outlets publish them.' : state.view === 'leaders' ? 'No stories here yet.' : 'No flashes yet.')].filter(Boolean));
     } else {
       const out = [focusLine()].filter(Boolean);
       let lastDay = null;
@@ -1272,7 +1524,514 @@ const PARTY_LOOKUP_LOCAL = new Map(Object.entries({"BJP":["bjp","bharatiya janat
     return wrap;
   }
 
+  // ── Media Intelligence: one subject's press coverage against three comparators (from media/<day>.json) ──
+  const MI = { days: new Map(), index: null };
+  const MI_TYPES = [['all', 'All media'], ['national', 'National press'], ['regional', 'Regional & language press'], ['broadcast', 'TV & broadcast'], ['digital', 'Digital-native'], ['international', 'International outlets']];
+  const MI_TONE = [['p', 'Positive', '#2f9e5b'], ['n', 'Neutral', '#e2b52b'], ['g', 'Negative', '#e5484d']];
+  const MI_TIPS = { stories: 'Stories naming the subject', reports: 'Outlets that carried these stories', sov: "Subject's share of all mentions", tone: '% positive minus % negative', t1: 'Major national outlets' };
+  const miInfo = (tip) => h('span', { class: 'mi-info', tabindex: '0', role: 'note', 'aria-label': tip, 'data-tip': tip }, 'i');
+  const miAll = { pub: false, jour: false };
+  const MI_DEFAULT = { subject: 'party:BJP', comps: ['party:INC', 'party:AAP', 'party:TMC'], range: 7, type: 'all', dark: false };
+  const miPrefs = (() => { try { return { ...MI_DEFAULT, ...JSON.parse(localStorage.getItem('rw-mi') || '{}') }; } catch { return { ...MI_DEFAULT }; } })();
+  const miSave = () => { try { localStorage.setItem('rw-mi', JSON.stringify(miPrefs)); } catch { /* storage unavailable */ } };
+  const miName = (spec) => spec.slice(spec.indexOf(':') + 1);
+  const miMatch = (r, spec) => {
+    const kind = spec.slice(0, spec.indexOf(':')), name = miName(spec);
+    if (kind === 'party') return r.p.includes(name);
+    if (kind === 'person') return r.e.includes(name) || r.h.toLowerCase().includes(name.toLowerCase());
+    return r.m.includes(name);
+  };
+  // Tone towards a subject comes from the AI's per-subject rating; stories without one are 'u' (not rated).
+  const miTone = (r, spec) => r.tn?.[miName(spec)] || 'u';
+  const dayList = (n, back = 0) => Array.from({ length: n }, (_, i) => istDate(new Date(Date.now() - (back + n - 1 - i) * 86400_000)));
+  async function miLoad(dates) {
+    if (!MI.index || Date.now() - MI.index.at > 120_000) {
+      const r = await fetch(`media/index.json?t=${Date.now()}`, { cache: 'no-store' });
+      if (!r.ok) throw new Error(`media HTTP ${r.status}`);
+      const j = await r.json(); MI.index = { at: Date.now(), days: j.days || {}, outlets: j.outlets || {} };
+    }
+    const today = istDate(new Date());
+    const want = dates.filter((d) => MI.index.days[d] !== undefined);
+    await Promise.all(want.filter((d) => !MI.days.has(d) || d >= today).map(async (d) => {
+      const r = await fetch(`media/${d}.json${d >= today ? `?t=${Date.now()}` : ''}`, d >= today ? { cache: 'no-store' } : {});
+      if (r.ok) MI.days.set(d, (await r.json()).stories || []);
+    }));
+  }
+  function miExcel(X) {
+    const blob = xlsxBook(X.sheets.map(([name, headers, rows, widths]) => ({ name, headers, rows, widths, linkCol: headers[headers.length - 1] === 'Link' ? headers.length - 1 : -1 })));
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `${X.file}.xlsx`;
+    document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  }
+  addEventListener('afterprint', () => document.body.classList.remove('mi-printing'));
+  const pct = (n, d) => (d ? Math.round((n / d) * 100) : 0);
+  const fmtN = (n) => new Intl.NumberFormat('en-IN').format(n);
+  const toneBar = (t, total) => { const r = (t.p || 0) + (t.n || 0) + (t.g || 0);
+    return h('span', { class: 'mi-tb', title: `${MI_TONE.map(([k, l]) => `${l} ${t[k] || 0}`).join(' · ')}${t.u ? ` · Not rated ${t.u}` : ''}` },
+      ...MI_TONE.map(([k, , c]) => (t[k] ? h('i', { style: `width:${(100 * t[k]) / (total || r || 1)}%;background:${c}` }) : null)),
+      t.u && total ? h('i', { class: 'u', style: `width:${(100 * t.u) / total}%` }) : null); };
+
+  function miDailyChart(days, width) {
+    const W = width, H = 210, L = 34, R = 8, T = 24, B = 24, H2 = 92, gap = 18;
+    const n = days.length, band = (W - L - R) / n, bw = Math.max(4, Math.min(26, band * 0.6));
+    const m = niceMax(Math.max(1, ...days.map((d) => d.stories))), m2 = niceMax(Math.max(1, ...days.map((d) => d.reports)));
+    const y = (v) => H - B - ((H - T - B) * v) / m;
+    const y2 = (v) => H + gap + H2 - 18 - ((H2 - 26) * v) / m2;
+    const total = H + gap + H2;
+    const wrap = h('div', { class: 'chart' });
+    const svg = sv('svg', { viewBox: `0 0 ${W} ${total}`, width: W, height: total, role: 'img', 'aria-label': 'Stories per day, with outlet reports per day below' });
+    for (const v of [0, m / 2, m]) svg.append(sv('line', { x1: L, x2: W - R, y1: y(v), y2: y(v), class: v ? 'grid' : 'axis' }), sv('text', { x: L - 6, y: y(v) + 4, class: 'tick', 'text-anchor': 'end' }, String(Math.round(v))));
+    for (const v of [0, m2]) svg.append(sv('line', { x1: L, x2: W - R, y1: y2(v), y2: y2(v), class: v ? 'grid' : 'axis' }), sv('text', { x: L - 6, y: y2(v) + 4, class: 'tick', 'text-anchor': 'end' }, String(Math.round(v))));
+    svg.append(sv('text', { x: L, y: 12, class: 'ann' }, 'Stories per day'), sv('text', { x: L, y: H + gap - 2, class: 'ann' }, 'Outlet reports per day (all outlets carrying those stories)'));
+    const every = Math.ceil(n / Math.max(2, Math.floor((W - L) / 64)));
+    const pts = [];
+    days.forEach((d, i) => {
+      const cx = L + i * band + band / 2;
+      if (d.stories) {
+        const top = y(d.stories), r = Math.min(4, bw / 2, H - B - top);
+        svg.append(sv('path', { d: `M${cx - bw / 2},${H - B}V${top + r}Q${cx - bw / 2},${top} ${cx - bw / 2 + r},${top}H${cx + bw / 2 - r}Q${cx + bw / 2},${top} ${cx + bw / 2},${top + r}V${H - B}Z`, class: d.spike ? 'mi-bar spike' : 'mi-bar' }));
+      }
+      if (d.spike) svg.append(sv('text', { x: cx, y: y(d.stories) - 5, class: 'mi-spk', 'text-anchor': 'middle' }, '▲'));
+      if (i % every === 0 || i === n - 1) svg.append(sv('text', { x: cx, y: H - 7, class: 'tick', 'text-anchor': 'middle' }, shortDate(d.date)));
+      pts.push([cx, y2(d.reports)]);
+    });
+    svg.append(sv('path', { d: pts.map(([a, b], i) => `${i ? 'L' : 'M'}${a.toFixed(1)},${b.toFixed(1)}`).join(''), class: 'mi-line' }));
+    for (const [a, b] of pts) svg.append(sv('circle', { cx: a, cy: b, r: n > 40 ? 1.5 : 3, class: 'mi-dot' }));
+    days.forEach((d, i) => {
+      const hit = sv('rect', { x: L + i * band, y: 0, width: band, height: total, fill: 'transparent', tabindex: '0' });
+      const show = (ev) => { const r = wrap.getBoundingClientRect(); showTip(wrap, ev.clientX ? ev.clientX - r.left : L + i * band, ev.clientY ? ev.clientY - r.top : 40,
+        [shortDate(d.date), `${d.stories} stories · ${d.reports} outlet reports`, d.top ? `Top: ${d.top.length > 70 ? `${d.top.slice(0, 68)}…` : d.top}` : null].filter(Boolean)); };
+      hit.addEventListener('mousemove', show); hit.addEventListener('focus', show); hit.addEventListener('mouseleave', () => hideTip(wrap)); hit.addEventListener('blur', () => hideTip(wrap));
+      svg.append(hit);
+    });
+    wrap.append(svg);
+    return wrap;
+  }
+
+  VIEW_LOADERS.media = async () => {
+    const box = document.getElementById('view'); if (!box) return;
+    const P = miPrefs, range = P.range;
+    const cur = dayList(range), prevDays = dayList(range, range);
+    if (!box.querySelector('.mi')) box.replaceChildren(analyticsSwitch(), h('p', { class: 'empty' }, 'Loading…'));
+    try { await miLoad([...prevDays, ...cur]); } catch { box.replaceChildren(analyticsSwitch(), h('p', { class: 'empty' }, 'Media Intelligence is published on the live site.')); return; }
+    const O = MI.index.outlets;
+    const typeOf = (o) => O[o]?.type || 'national';
+    const keep = (r) => { const o = P.type === 'all' ? r.o : r.o.filter((x) => typeOf(x) === P.type); return o.length ? { ...r, o } : null; };
+    const recs = (dates) => dates.flatMap((d) => (MI.days.get(d) || []).map(keep).filter(Boolean).map((r) => ({ ...r, day: d })));
+    const now = recs(cur), before = recs(prevDays);
+    const haveDays = cur.filter((d) => MI.days.has(d)), havePrev = prevDays.filter((d) => MI.days.has(d)).length;
+    const S = P.subject, sName = miName(S);
+    const mine = now.filter((r) => miMatch(r, S)), minePrev = before.filter((r) => miMatch(r, S));
+    const all4 = [S, ...P.comps];
+    const tone = (list, spec) => { const t = { p: 0, n: 0, g: 0, u: 0 }; for (const r of list) t[miTone(r, spec)]++; return t; };
+    const sov = all4.map((spec) => { const list = now.filter((r) => miMatch(r, spec)); return { spec, n: list.length, t: tone(list, spec) }; });
+    const sovTotal = sov.reduce((a, x) => a + x.n, 0);
+    const t = tone(mine, S), rated = t.p + t.n + t.g, net = rated ? Math.round(((t.p - t.g) / rated) * 100) : null;
+    const reports = mine.reduce((a, r) => a + r.o.length, 0), t1 = mine.reduce((a, r) => a + r.o.filter((o) => O[o]?.t1).length, 0);
+    const change = havePrev >= range && minePrev.length ? Math.round(((mine.length - minePrev.length) / minePrev.length) * 100) : null;
+    const aiShare = pct(now.filter((r) => r.a).length, now.length);
+
+    // Daily series with spike markers (a day well above the period's norm), each labelled with its most widely carried story.
+    const byDay = new Map(haveDays.map((d) => [d, []]));
+    for (const r of mine) byDay.get(r.day)?.push(r);
+    const series = haveDays.map((d) => { const l = byDay.get(d) || []; const top = [...l].sort((a, b) => b.o.length - a.o.length)[0]; return { date: d, stories: l.length, reports: l.reduce((a, r) => a + r.o.length, 0), top: top?.h }; });
+    const mean = series.reduce((a, d) => a + d.stories, 0) / Math.max(1, series.length);
+    const sd = Math.sqrt(series.reduce((a, d) => a + (d.stories - mean) ** 2, 0) / Math.max(1, series.length));
+    for (const d of series) d.spike = series.length >= 4 && d.stories >= 5 && d.stories > mean + 1.5 * sd;
+    if (series.length >= 4 && !series.some((d) => d.spike)) { const mx = series.reduce((a, d) => (d.stories > a.stories ? d : a), series[0]); if (mx.stories >= 5 && mx.stories > mean * 1.6) mx.spike = true; }
+
+    // Outlets, journalists and narratives within the subject's coverage.
+    const outletCount = {}, jour = {}, typeCount = {};
+    for (const r of mine) {
+      for (const o of r.o) { outletCount[o] = (outletCount[o] || 0) + 1; typeCount[typeOf(o)] = (typeCount[typeOf(o)] || 0) + 1; }
+      for (const [o, a] of r.j) { if (P.type !== 'all' && typeOf(o) !== P.type) continue; const k = `${a}|${o}`; (jour[k] ||= { a, o, n: 0, t: { p: 0, n: 0, g: 0, u: 0 } }).n++; jour[k].t[miTone(r, S)]++; }
+    }
+    const tags = (list) => { const m = new Map(); for (const r of list) for (const [kind, vals] of [['person', r.e], ['ministry', r.m], ['state', r.st]]) for (const v of new Set(vals)) { if (v === sName) continue; const k = `${kind}|${v}`; m.set(k, (m.get(k) || 0) + 1); } return m; };
+    const tagNow = tags(mine), tagPrev = tags(minePrev);
+    const narratives = [...tagNow].map(([k, n]) => { const [kind, v] = k.split('|'); return { kind, v, n, d: n - (tagPrev.get(k) || 0) }; })
+      .filter((x) => x.n >= 2).sort((a, b) => b.n - a.n).slice(0, 14);
+    const topStories = [...mine].sort((a, b) => b.o.length - a.o.length || String(b.d).localeCompare(String(a.d))).slice(0, 5);
+
+    // Choices for subject and comparators: parties, people and ministries seen in the period.
+    const counts = (key) => { const m = {}; for (const r of now) for (const v of new Set(r[key])) m[v] = (m[v] || 0) + 1; return Object.entries(m).sort((a, b) => b[1] - a[1]); };
+    const groups = [['Parties', 'party', counts('p').slice(0, 25)], ['People', 'person', counts('e').slice(0, 40)], ['Ministries', 'ministry', counts('m').slice(0, 30)]];
+    const pick = (value, onchange, label) => h('label', { class: 'mi-pick' }, h('span', {}, label), h('select', { onchange: (e) => onchange(e.target.value) },
+      ...groups.map(([g, kind, list]) => { const vals = list.map(([v]) => `${kind}:${v}`); if (value.startsWith(`${kind}:`) && !vals.includes(value)) vals.unshift(value);
+        return vals.length ? h('optgroup', { label: g }, ...vals.map((v) => h('option', { value: v, selected: v === value ? '' : null }, miName(v)))) : null; })));
+    const rerun = () => { miSave(); VIEW_LOADERS.media(); };
+    const width = Math.max(300, Math.min(1240, box.clientWidth || 700));
+    const kpi = (label, tip, value, sub, extra) => h('div', { class: 'mi-kpi' }, h('div', { class: 'tl' }, label, miInfo(tip)), h('div', { class: 'tv' }, value), sub ? h('div', { class: 'ts' }, sub) : null, extra || null);
+    const panel = (title, note, ...kids) => h('section', { class: 'mi-card' }, h('h3', {}, title), note ? h('p', { class: 'mi-note' }, note) : null, ...kids);
+    const nameCell = (o) => [O[o]?.n || o, O[o]?.t1 ? h('span', { class: 'mi-t1', title: MI_TIPS.t1 }, 'T1') : null];
+    const maxType = Math.max(1, ...Object.values(typeCount));
+    const sevenOnly = range > 7 && haveDays.length < range;
+    const pubRows = Object.entries(outletCount).sort((a, b) => b[1] - a[1]);
+    const jourRows = Object.values(jour).sort((a, b) => b.n - a.n);
+    // "See all": the full ranked list in place, with a search box; collapsed it shows the top 8.
+    const seeAll = (key, total, noun) => (total > 8 ? h('div', { class: 'mi-seeall' },
+      miAll[key] ? h('input', { type: 'search', class: 'mi-q', placeholder: `Search ${noun}`, 'aria-label': `Search ${noun}`,
+        oninput: (e) => { const q = e.target.value.trim().toLowerCase(); for (const tr of e.target.closest('.mi-card').querySelectorAll('tbody tr')) tr.hidden = !!q && !tr.dataset.q.includes(q); } }) : null,
+      h('button', { type: 'button', class: 'mi-link', onclick: () => { miAll[key] = !miAll[key]; VIEW_LOADERS.media(); } }, miAll[key] ? 'Show top 8' : `See all (${total})`)) : null);
+    const listed = (key, rows, text) => rows.slice(0, miAll[key] ? rows.length : 8).map((x, i) => [x, i, text(x).toLowerCase()]);
+
+    const periodText = haveDays.length ? `${haveDays[0]} to ${haveDays[haveDays.length - 1]}` : '';
+    const X = { sName, file: `Live-Wire_Media-Intelligence_${sName.replace(/[^\w-]+/g, '-')}_${haveDays[0] || ''}_to_${haveDays[haveDays.length - 1] || ''}`, sheets: [
+      ['Summary', ['Measure', 'Value'], [['Subject', sName], ['Compared with', P.comps.map(miName).join(', ')], ['Period', periodText], ['Media type', MI_TYPES.find(([v]) => v === P.type)[1]],
+        ['Stories mentioning subject', mine.length], ['Change vs previous period', change === null ? 'n/a' : `${change}%`], ['Outlet reports', reports], ['Tier-1 share of outlet reports', `${pct(t1, reports)}%`],
+        ['Share of voice', `${pct(sov[0].n, sovTotal)}%`], ['Net tone (% positive minus % negative, rated stories)', net === null ? 'n/a' : net],
+        ['Positive', t.p], ['Neutral', t.n], ['Negative', t.g], ['Not rated (not read by the AI)', t.u], ['Stories in period (all subjects)', now.length], ['AI-read share', `${aiShare}%`],
+        ['How tone is rated', 'For each story the AI rates how the coverage reflects on each named party, person or ministry: positive (credited, praised, wins, approval), negative (criticised, accused, investigated, defeated, setback), neutral (factual, balanced, or the subject criticising others). Low-confidence ratings count as neutral.']], [34, 90]],
+      ['Daily', ['Date', 'Stories', 'Outlet reports', 'Unusual spike', 'Most widely carried story'], series.map((d) => [d.date, d.stories, d.reports, d.spike ? 'Yes' : '', d.top || '']), [12, 9, 14, 12, 90]],
+      ['Share of voice', ['Name', 'Mentions', 'Share', 'Positive', 'Neutral', 'Negative', 'Not rated'], sov.map((x) => [miName(x.spec), x.n, `${pct(x.n, sovTotal)}%`, x.t.p, x.t.n, x.t.g, x.t.u]), [24, 10, 9, 9, 9, 9, 10]],
+      ['Media types', ['Media type', 'Outlet reports', 'Share'], MI_TYPES.slice(1).map(([k, l]) => [l, typeCount[k] || 0, `${pct(typeCount[k] || 0, reports)}%`]), [28, 14, 9]],
+      ['Publications', ['Rank', 'Outlet', 'Media type', 'Tier-1', 'Stories', 'Share of subject stories'], pubRows.map(([o, n], i) => [i + 1, O[o]?.n || o, (MI_TYPES.find(([v]) => v === typeOf(o)) || [, ''])[1], O[o]?.t1 ? 'Yes' : '', n, `${pct(n, mine.length)}%`]), [6, 36, 24, 8, 9, 12]],
+      ['Journalists', ['Rank', 'Journalist', 'Outlet', 'Stories', 'Positive', 'Neutral', 'Negative', 'Not rated'], jourRows.map((x, i) => [i + 1, x.a, O[x.o]?.n || x.o, x.n, x.t.p, x.t.n, x.t.g, x.t.u]), [6, 28, 34, 9, 9, 9, 9, 10]],
+      ['Narratives', ['Type', 'Name', 'Stories', 'Change vs previous period'], narratives.map((x) => [x.kind, x.v, x.n, havePrev >= range ? x.d : 'n/a']), [10, 32, 9, 14]],
+      ['Coverage', ['Date', 'Headline', 'Lead outlet', 'Outlets', 'Journalist', `Tone for ${sName}`, 'Reason', 'Link'],
+        [...mine].sort((a, b) => b.o.length - a.o.length || String(b.d).localeCompare(String(a.d))).map((r) => [r.day, r.h, O[r.o[0]]?.n || r.o[0], r.o.length, r.j[0]?.[1] || '',
+          (MI_TONE.find(([k]) => k === miTone(r, S)) || [, 'Not rated'])[1], r.tr?.[sName] || '', r.u || '']), [11, 60, 26, 8, 20, 12, 50, 8]],
+    ] };
+    box.replaceChildren(analyticsSwitch(), h('div', { class: `mi${P.dark ? ' mi-dark' : ''}` },
+      h('div', { class: 'mi-bar-top' },
+        pick(S, (v) => { P.subject = v; rerun(); }, 'Subject'),
+        ...P.comps.map((c, i) => pick(c, (v) => { P.comps[i] = v; rerun(); }, `Compare ${i + 1}`)),
+        h('div', { class: 'seg', role: 'group', 'aria-label': 'Period' }, ...[7, 30, 90].map((n) => h('button', { type: 'button', 'aria-pressed': String(range === n), onclick: () => { P.range = n; rerun(); } }, `${n}D`))),
+        h('label', { class: 'mi-pick' }, h('span', {}, 'Media type'), h('select', { onchange: (e) => { P.type = e.target.value; rerun(); } }, ...MI_TYPES.map(([v, l]) => h('option', { value: v, selected: v === P.type ? '' : null }, l)))),
+        h('div', { class: 'mi-actions' },
+          h('button', { type: 'button', class: 'mi-theme', title: 'Save this dashboard as a PDF (choose "Save as PDF" in the print dialog)', onclick: () => { document.body.classList.add('mi-printing'); window.print(); } }, 'Export PDF'),
+          h('button', { type: 'button', class: 'mi-theme', title: 'Download every widget\'s numbers as an Excel file', onclick: () => miExcel(X) }, 'Export Excel'),
+          h('button', { type: 'button', class: 'mi-theme', 'aria-pressed': String(!!P.dark), onclick: () => { P.dark = !P.dark; rerun(); } }, P.dark ? 'Light' : 'Dark'))),
+      h('div', { class: 'mi-print-head' }, h('strong', {}, `Live Wire — Media Intelligence: ${sName} vs ${P.comps.map(miName).join(', ')}`),
+        h('div', {}, `${haveDays.length ? `${shortDate(haveDays[0])} – ${shortDate(haveDays[haveDays.length - 1])} ${haveDays[0].slice(0, 4)}` : ''} · ${MI_TYPES.find(([v]) => v === P.type)[1]} · generated ${new Intl.DateTimeFormat('en-IN', { timeZone: TZ, dateStyle: 'medium', timeStyle: 'short' }).format(new Date())} IST`)),
+      h('p', { class: 'mi-note' }, `${sName} · ${haveDays.length ? `${shortDate(haveDays[0])} – ${shortDate(haveDays[haveDays.length - 1])}` : 'no data'} · ${fmtN(now.length)} stories in the period, ${aiShare}% AI-read. Tone is the AI's rating of how each story reflects on that subject; stories it has not read count as not rated`,
+        sevenOnly ? ` · history so far: ${haveDays.length} days` : ''),
+      h('div', { class: 'mi-kpis' },
+        kpi('Stories mentioning ' + sName, MI_TIPS.stories, fmtN(mine.length), change === null ? `No full previous ${range}-day period yet` : `${change >= 0 ? '▲' : '▼'} ${Math.abs(change)}% vs previous ${range} days (${fmtN(minePrev.length)})`),
+        kpi('Outlet reports', MI_TIPS.reports, fmtN(reports), `${pct(t1, reports)}% from Tier-1 outlets · ${mine.length ? (reports / mine.length).toFixed(1) : 0} outlets per story`),
+        kpi('Share of voice', MI_TIPS.sov, `${pct(sov[0].n, sovTotal)}%`, `of ${fmtN(sovTotal)} mentions of ${all4.map(miName).join(', ')}`),
+        kpi('Net tone', MI_TIPS.tone, net === null ? '—' : `${net > 0 ? '+' : ''}${net}`, rated ? `${pct(t.p, rated)}% positive · ${pct(t.n, rated)}% neutral · ${pct(t.g, rated)}% negative · ${fmtN(rated)} of ${fmtN(mine.length)} stories rated`
+          : `None of ${fmtN(mine.length)} stories rated yet: tone towards ${sName} needs the AI`, rated ? toneBar({ p: t.p, n: t.n, g: t.g }, rated) : null)),
+      panel('Coverage over time', 'Bars: stories mentioning the subject. ▲ marks an unusual spike; hover a day for its most widely carried story.',
+        series.length ? miDailyChart(series, width - 34) : h('p', { class: 'empty' }, 'No coverage in this period.'),
+        dataTable(['Date', 'Stories', 'Outlet reports', 'Most widely carried'], series.map((d) => [shortDate(d.date), d.stories, d.reports, d.top || '—']))),
+      h('div', { class: 'mi-cols2' },
+        panel('Share of voice and tone', 'Share of all mentions of the four. Bar segments: tone towards each (grey = not rated).',
+          h('div', { class: 'mi-sov' }, ...sov.map((x, i) => h('div', { class: 'mi-sov-row' },
+            h('span', { class: 'mi-sov-name' }, h('i', { class: 'sw', style: `background:${SERIES[i]}` }), miName(x.spec)),
+            h('span', { class: 'mi-sov-bar' }, h('span', { class: 'mi-sov-fill', style: `width:${sovTotal ? (100 * x.n) / sovTotal : 0}%` }, x.n ? toneBar(x.t, x.n) : null)),
+            h('span', { class: 'mi-sov-val' }, `${pct(x.n, sovTotal)}% · ${fmtN(x.n)}`)))),
+          legendEl([...MI_TONE.map(([, l, c]) => [l, c]), ['Not rated', 'var(--mi-track-2)']])),
+        panel('Media type mix', `Where ${sName}'s coverage ran, by outlet reports.`,
+          h('div', { class: 'mi-sov' }, ...MI_TYPES.slice(1).map(([k, l]) => h('div', { class: 'mi-sov-row' },
+            h('span', { class: 'mi-sov-name' }, l),
+            h('span', { class: 'mi-sov-bar' }, h('span', { class: 'mi-type-fill', style: `width:${(100 * (typeCount[k] || 0)) / maxType}%` })),
+            h('span', { class: 'mi-sov-val' }, `${pct(typeCount[k] || 0, reports)}% · ${fmtN(typeCount[k] || 0)}`)))))),
+      h('div', { class: 'mi-cols3' },
+        panel('Top publications', null, seeAll('pub', pubRows.length, 'outlets'), pubRows.length ? h('div', { class: miAll.pub ? 'mi-all' : '' }, h('table', { class: 'rank' }, h('thead', {}, h('tr', {}, h('th', {}, ''), h('th', {}, 'Outlet'), h('th', { class: 'num' }, 'Stories'), h('th', { class: 'num' }, 'Share'))),
+          h('tbody', {}, ...listed('pub', pubRows, (x) => `${O[x[0]]?.n || x[0]}`).map(([[o, n], i, q]) => h('tr', { 'data-q': q }, h('td', { class: 'mi-rk' }, String(i + 1)), h('td', {}, ...nameCell(o)), h('td', { class: 'num' }, String(n)), h('td', { class: 'num' }, `${pct(n, mine.length)}%`)))))) : h('p', { class: 'meta' }, 'No coverage in this period.')),
+        panel('Top journalists', 'Named bylines only (desks and agencies left out). Bar: their tone towards the subject.', seeAll('jour', jourRows.length, 'journalists'), jourRows.length ? h('div', { class: miAll.jour ? 'mi-all' : '' }, h('table', { class: 'rank' }, h('thead', {}, h('tr', {}, h('th', {}, ''), h('th', {}, 'Journalist'), h('th', { class: 'num' }, 'Stories'), h('th', {}, 'Tone'))),
+          h('tbody', {}, ...listed('jour', jourRows, (x) => `${x.a} ${O[x.o]?.n || ''}`).map(([x, i, q]) => h('tr', { 'data-q': q }, h('td', { class: 'mi-rk' }, String(i + 1)), h('td', {}, x.a, h('div', { class: 'mi-sub' }, O[x.o]?.n || x.o)), h('td', { class: 'num' }, String(x.n)), h('td', {}, toneBar(x.t, x.n))))))) : h('p', { class: 'meta' }, 'No named bylines in this coverage.')),
+        panel('Rising narratives', `People, ministries and states most often in this coverage${havePrev >= range ? '; ▲ shows growth vs the previous period' : ''}. Tap to see the stories.`,
+          narratives.length ? h('div', { class: 'mi-pills' }, ...narratives.map((x) => h('button', { type: 'button', class: `mi-pill k-${x.kind}`, style: `--w:${Math.min(1, x.n / narratives[0].n)}`,
+            onclick: () => { state.filters.from = cur[0]; delete state.filters.to; setExplore(x.kind, x.v); } }, x.v, h('span', { class: 'n' }, String(x.n)), havePrev >= range && x.d > 0 ? h('span', { class: 'up' }, `▲${x.d}`) : null))) : h('p', { class: 'meta' }, 'Not enough tagged coverage yet.'))),
+      panel('Top coverage', 'The five stories about the subject carried by the most outlets.',
+        h('div', { class: 'mi-feed' }, ...topStories.map((r) => { const j = r.j[0]; const ts = miTone(r, S); const tn = MI_TONE.find(([k]) => k === ts); const why = r.tr?.[sName];
+          return h('article', { class: 'mi-story' },
+            h('div', { class: 'mi-story-h' }, h('a', { href: `#/flash/${encodeURIComponent(r.k)}` }, r.h)),
+            h('div', { class: 'meta' }, h('span', {}, `${O[r.o[0]]?.n || r.o[0]}${r.o.length > 1 ? ` +${r.o.length - 1}` : ''}`), j ? h('span', {}, `By ${j[1]}`) : null, h('span', {}, shortDate(r.day)),
+              h('span', {}, `${r.o.length} outlet${r.o.length > 1 ? 's' : ''}`), h('span', { class: `mi-badge t-${ts}`, title: why ? `Towards ${sName}: ${why}` : `Tone towards ${sName}` }, tn ? `${tn[1]} for ${sName}` : 'Not rated')),
+            h('details', { class: 'mi-snip' }, h('summary', {}, 'View snippet'), h('p', {}, r.sm || 'No AI summary for this story yet; open it for the original report.'), why ? h('p', { class: 'mi-why' }, `Why ${tn ? tn[1].toLowerCase() : 'rated'} for ${sName}: ${why}`) : null));
+        }))),
+    ));
+  };
+  // Analytics opens on Media Intelligence; the original coverage tables are one click away.
+  // ── Analytics: State map and Weekly report (built from the same per-day media files as Media Intelligence) ──
+  const LDR = () => window.RW_LEADERS || null;
+  const LEADER_NAMES = { modi: 'Narendra Modi', shah: 'Amit Shah', vaishnaw: 'Ashwini Vaishnaw', sitharaman: 'Nirmala Sitharaman', goyal: 'Piyush Goyal' };
+  const recText = (r) => `${r.h} \n ${(r.e || []).join(' \n ')} \n ${r.sm || ''}`;
+  const recLeaders = (r) => {
+    if (r._ld) return r._ld;
+    const L = LDR(); const s = new Set(L ? L.leadersIn(recText(r)) : []);
+    if (L && !r.x && L.portfoliosIn(recText(r), r.m || []).length) s.add('vaishnaw');
+    return (r._ld = s);
+  };
+  const recPortfolios = (r) => (LDR() ? LDR().portfoliosIn(recText(r), r.m || []) : []);
+  // State tiles: [name, short, column, row]. A tile map keeps every state the same size, so small states stay readable.
+  const TILES = [['Jammu and Kashmir', 'JK', 3, 0], ['Ladakh', 'LA', 4, 0], ['Chandigarh', 'CH', 2, 1], ['Punjab', 'PB', 3, 1], ['Himachal Pradesh', 'HP', 4, 1], ['Uttarakhand', 'UK', 5, 1],
+    ['Rajasthan', 'RJ', 2, 2], ['Haryana', 'HR', 3, 2], ['Delhi', 'DL', 4, 2], ['Uttar Pradesh', 'UP', 5, 2], ['Bihar', 'BR', 6, 2], ['Sikkim', 'SK', 7, 2], ['Arunachal Pradesh', 'AR', 8, 2],
+    ['Gujarat', 'GJ', 2, 3], ['Madhya Pradesh', 'MP', 3, 3], ['Chhattisgarh', 'CG', 4, 3], ['Jharkhand', 'JH', 5, 3], ['West Bengal', 'WB', 6, 3], ['Assam', 'AS', 7, 3], ['Nagaland', 'NL', 8, 3],
+    ['Dadra and Nagar Haveli and Daman and Diu', 'DH', 1, 4], ['Maharashtra', 'MH', 2, 4], ['Telangana', 'TS', 3, 4], ['Odisha', 'OD', 4, 4], ['Meghalaya', 'ML', 7, 4], ['Manipur', 'MN', 8, 4],
+    ['Goa', 'GA', 2, 5], ['Karnataka', 'KA', 3, 5], ['Andhra Pradesh', 'AP', 4, 5], ['Tripura', 'TR', 7, 5], ['Mizoram', 'MZ', 8, 5],
+    ['Lakshadweep', 'LD', 1, 6], ['Kerala', 'KL', 3, 6], ['Tamil Nadu', 'TN', 4, 6], ['Puducherry', 'PY', 5, 6], ['Andaman and Nicobar Islands', 'AN', 7, 6]];
+  const STATE_FOLD = { 'New Delhi': 'Delhi', 'NCT of Delhi': 'Delhi', 'Uttar_Pradesh': 'Uttar Pradesh', 'Jammu & Kashmir': 'Jammu and Kashmir', 'Orissa': 'Odisha', 'Pondicherry': 'Puducherry',
+    'दिल्ली': 'Delhi', 'उत्तर प्रदेश': 'Uttar Pradesh', 'बिहार': 'Bihar', 'राजस्थान': 'Rajasthan', 'छत्तीसगढ़': 'Chhattisgarh', 'असम': 'Assam', 'आंध्र प्रदेश': 'Andhra Pradesh' };
+  const recStates = (r) => [...new Set((r.st || []).map((s) => STATE_FOLD[s] || s))];
+  // Colour: one blue ramp for counts; red–grey–green for change and tone.
+  const mix = (a, b, t) => { const p = (x) => [1, 3, 5].map((i) => parseInt(x.slice(i, i + 2), 16)); const A = p(a), B = p(b); return `#${A.map((v, i) => Math.round(v + (B[i] - v) * t).toString(16).padStart(2, '0')).join('')}`; };
+  const seqColor = (t) => (t <= 0 ? '#f1f3f5' : t < 0.5 ? mix('#dbe8f8', '#5b8fd1', t * 2) : mix('#5b8fd1', '#1f3a68', (t - 0.5) * 2));
+  const divColor = (v) => (v === null ? '#f1f3f5' : v >= 0 ? mix('#eef0f2', '#1f8f55', Math.min(1, v)) : mix('#eef0f2', '#d6403f', Math.min(1, -v)));
+  const lightText = (c) => { const n = parseInt(c.slice(1), 16); return (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) < 150; };
+  const sentTally = (list) => { const t = { p: 0, n: 0, g: 0, u: 0 }; for (const r of list) t[r.s || 'u']++; return t; };
+  const netOf = (t) => { const rated = t.p + t.n + t.g; return rated ? (t.p - t.g) / rated : null; };
+  const signed = (v) => `${v > 0 ? '+' : ''}${v}`;
+  const storyLink = (r) => h('a', { href: `#/flash/${encodeURIComponent(r.k)}` }, r.h);
+
+  function tileMap(stats, { measure, width, selected, onPick, compact = false }) {
+    const cols = 10, rows = 7, gap = compact ? 3 : 5;
+    const size = Math.max(compact ? 24 : 34, Math.min(compact ? 40 : 66, Math.floor((width - gap * (cols - 1)) / cols)));
+    const W = cols * size + (cols - 1) * gap, H = rows * size + (rows - 1) * gap;
+    const wrap = h('div', { class: 'chart smap' });
+    const svg = sv('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: 'img', 'aria-label': 'Map of India: one square per state, coloured by coverage' });
+    const max = Math.max(1, ...Object.values(stats).map((s) => s.n));
+    for (const [name, ab, c, r] of TILES) {
+      const s = stats[name] || { n: 0, prev: 0, t: { p: 0, n: 0, g: 0, u: 0 } };
+      const v = measure === 'change' ? (s.prev || s.n ? (s.n - s.prev) / Math.max(s.prev, 3) : null) : measure === 'tone' ? netOf(s.t) : null;
+      const fill = measure === 'stories' ? seqColor(s.n ? Math.sqrt(s.n / max) : 0) : divColor(v === null ? null : Math.max(-1, Math.min(1, v)));
+      const x = c * (size + gap), y = r * (size + gap);
+      const g = sv('g', { class: `tile${selected === name ? ' on' : ''}`, tabindex: '0', role: 'button', 'aria-label': `${name}: ${s.n} stories` });
+      g.append(sv('rect', { x, y, width: size, height: size, rx: compact ? 4 : 7, fill }));
+      const ink = lightText(fill) ? '#fff' : '#1b1f24';
+      g.append(sv('text', { x: x + size / 2, y: y + size / 2 + (compact ? 4 : -1), 'text-anchor': 'middle', class: 'tab', fill: ink }, ab));
+      if (!compact) g.append(sv('text', { x: x + size / 2, y: y + size / 2 + 15, 'text-anchor': 'middle', class: 'tval', fill: ink },
+        measure === 'stories' ? (s.n ? fmtN(s.n) : '·') : v === null ? '·' : measure === 'change' ? `${signed(Math.round(v * 100))}%` : signed(Math.round(v * 100))));
+      const tip = (ev) => { const b = wrap.getBoundingClientRect(); const top = s.top;
+        showTip(wrap, ev.clientX ? ev.clientX - b.left : x, ev.clientY ? ev.clientY - b.top : y, [name, `${fmtN(s.n)} stories${s.prev !== undefined && s.n ? ` · ${s.prev ? `${signed(Math.round(((s.n - s.prev) / s.prev) * 100))}% vs before` : 'none before'}` : ''}`,
+          s.t.p + s.t.n + s.t.g ? `Tone: ${pct(s.t.p, s.t.p + s.t.n + s.t.g)}% positive · ${pct(s.t.g, s.t.p + s.t.n + s.t.g)}% negative` : null, top ? `Top: ${top.h.length > 70 ? `${top.h.slice(0, 68)}…` : top.h}` : null].filter(Boolean)); };
+      g.addEventListener('mousemove', tip); g.addEventListener('focus', tip); g.addEventListener('mouseleave', () => hideTip(wrap)); g.addEventListener('blur', () => hideTip(wrap));
+      if (onPick) { g.addEventListener('click', () => onPick(name)); g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onPick(name); } }); }
+      svg.append(g);
+    }
+    wrap.append(svg);
+    return wrap;
+  }
+  const mapLegend = (measure) => h('div', { class: 'smap-legend' },
+    h('span', {}, measure === 'stories' ? 'Fewer' : measure === 'change' ? 'Falling' : 'More negative'),
+    h('i', { class: `ramp ${measure === 'stories' ? 'seq' : 'div'}` }),
+    h('span', {}, measure === 'stories' ? 'More stories' : measure === 'change' ? 'Rising' : 'More positive'));
+
+  function stateStats(list, before) {
+    const S = {};
+    const get = (n) => (S[n] ||= { n: 0, prev: 0, t: { p: 0, n: 0, g: 0, u: 0 }, list: [] });
+    for (const r of list) for (const st of recStates(r)) { const s = get(st); s.n++; s.t[r.s || 'u']++; s.list.push(r); }
+    for (const r of before || []) for (const st of recStates(r)) get(st).prev++;
+    for (const s of Object.values(S)) s.top = [...s.list].sort((a, b) => b.o.length - a.o.length)[0];
+    return S;
+  }
+  const aboutFilter = (about) => (r) => (about === 'all' ? true : about === 'political' ? !r.lo : recLeaders(r).has(about));
+  const ABOUT = [['all', 'All stories'], ['political', 'Political only'], ...Object.entries(LEADER_NAMES)];
+
+  VIEW_LOADERS.map = async () => {
+    const box = document.getElementById('view'); if (!box) return;
+    const M = (state.mapv ||= { range: 7, measure: 'stories', about: 'all', pick: null });
+    const cur = dayList(M.range), prevDays = dayList(M.range, M.range);
+    if (!box.querySelector('.mi')) box.replaceChildren(analyticsSwitch(), h('p', { class: 'empty' }, 'Loading…'));
+    try { await miLoad([...prevDays, ...cur]); } catch { box.replaceChildren(analyticsSwitch(), h('p', { class: 'empty' }, 'The state map is published on the live site.')); return; }
+    const keep = aboutFilter(M.about);
+    const recs = (dates) => dates.flatMap((d) => (MI.days.get(d) || []).filter(keep).map((r) => Object.assign(r, { day: d })));
+    const now = recs(cur), before = recs(prevDays);
+    const havePrev = prevDays.filter((d) => MI.days.has(d)).length >= M.range;
+    const stats = stateStats(now, havePrev ? before : null);
+    if (!havePrev) for (const s of Object.values(stats)) delete s.prev;
+    const ranked = Object.entries(stats).filter(([n]) => TILES.some(([t]) => t === n)).sort((a, b) => b[1].n - a[1].n);
+    const rerun = () => VIEW_LOADERS.map();
+    const width = Math.max(300, Math.min(1240, box.clientWidth || 700));
+    const mapW = width > 900 ? Math.round(width * 0.58) : width - 34;
+    const panel = (title, note, ...kids) => h('section', { class: 'mi-card' }, h('h3', {}, title), note ? h('p', { class: 'mi-note' }, note) : null, ...kids);
+    const seg = (label, cur2, opts, set) => h('div', { class: 'seg', role: 'group', 'aria-label': label }, ...opts.map(([v, l]) => h('button', { type: 'button', 'aria-pressed': String(cur2 === v), onclick: () => { set(v); rerun(); } }, l)));
+    const sel = M.pick && stats[M.pick] ? M.pick : null;
+    let side;
+    if (sel) {
+      const s = stats[sel], rated = s.t.p + s.t.n + s.t.g;
+      const cnt = (key) => { const m = {}; for (const r of s.list) for (const v of new Set(r[key] || [])) m[v] = (m[v] || 0) + 1; return Object.entries(m).sort((a, b) => b[1] - a[1]).slice(0, 6); };
+      const days = cur.filter((d) => MI.days.has(d)).map((d) => s.list.filter((r) => r.day === d).length);
+      const dm = Math.max(1, ...days);
+      side = panel(sel, null,
+        h('div', { class: 'smap-kpis' },
+          h('div', {}, h('b', {}, fmtN(s.n)), h('span', {}, 'stories')),
+          s.prev !== undefined ? h('div', {}, h('b', { class: s.n >= s.prev ? 'up' : 'down' }, s.prev ? `${signed(Math.round(((s.n - s.prev) / s.prev) * 100))}%` : 'new'), h('span', {}, `vs previous ${M.range} days`)) : null,
+          h('div', {}, h('b', {}, rated ? signed(Math.round(netOf(s.t) * 100)) : '—'), h('span', {}, 'net tone'))),
+        rated ? toneBar(s.t, s.n) : null,
+        h('div', { class: 'spark', 'aria-label': 'Stories per day' }, ...days.map((v) => h('i', { style: `height:${Math.max(2, (v / dm) * 36)}px`, title: String(v) }))),
+        h('div', { class: 'smap-tags' }, ...cnt('p').map(([v, n]) => h('span', { class: 'mi-pill' }, v, h('span', { class: 'n' }, String(n)))),
+          ...cnt('e').slice(0, 4).map(([v, n]) => h('span', { class: 'mi-pill k-person' }, v, h('span', { class: 'n' }, String(n))))),
+        h('ol', { class: 'smap-top' }, ...[...s.list].sort((a, b) => b.o.length - a.o.length).slice(0, 5).map((r) => h('li', {}, storyLink(r), h('div', { class: 'mi-sub' }, `${shortDate(r.day)} · ${r.o.length} outlet${r.o.length > 1 ? 's' : ''}`)))),
+        h('div', { class: 'smap-actions' },
+          h('button', { type: 'button', class: 'mi-theme', onclick: () => { state.view = 'all'; state.filters.from = cur[0]; delete state.filters.to; setExplore('state', sel); } }, 'See all stories'),
+          h('button', { type: 'button', class: 'mi-link', onclick: () => { M.pick = null; rerun(); } }, 'Back to ranking')));
+    } else {
+      const top = ranked.slice(0, 12), mx = Math.max(1, ...top.map(([, s]) => s.n));
+      side = panel('Most covered states', 'Tap a state on the map or here for its stories.',
+        h('div', { class: 'mi-sov' }, ...top.map(([name, s]) => h('button', { type: 'button', class: 'mi-sov-row smap-row', onclick: () => { M.pick = name; rerun(); } },
+          h('span', { class: 'mi-sov-name' }, name),
+          h('span', { class: 'mi-sov-bar' }, h('span', { class: 'mi-type-fill', style: `width:${(100 * s.n) / mx}%` })),
+          h('span', { class: 'mi-sov-val' }, fmtN(s.n), s.prev !== undefined && s.prev ? h('span', { class: s.n >= s.prev ? 'up' : 'down' }, ` ${s.n >= s.prev ? '▲' : '▼'}${Math.abs(Math.round(((s.n - s.prev) / s.prev) * 100))}%`) : null)))));
+    }
+    const untagged = now.filter((r) => !recStates(r).length).length;
+    box.replaceChildren(analyticsSwitch(), h('div', { class: 'mi' },
+      h('div', { class: 'mi-bar-top' },
+        seg('Period', M.range, [[7, '7D'], [30, '30D'], [90, '90D']], (v) => { M.range = v; }),
+        seg('Colour by', M.measure, [['stories', 'Stories'], ['change', 'Change'], ['tone', 'Tone']], (v) => { M.measure = v; }),
+        h('label', { class: 'mi-pick' }, h('span', {}, 'About'), h('select', { onchange: (e) => { M.about = e.target.value; rerun(); } }, ...ABOUT.map(([v, l]) => h('option', { value: v, selected: v === M.about ? '' : null }, l))))),
+      h('p', { class: 'mi-note' }, `${fmtN(now.length - untagged)} of ${fmtN(now.length)} stories name a state · last ${M.range} days${M.measure === 'change' && !havePrev ? ' · change needs a full previous period, not yet available' : ''}${M.measure === 'tone' ? ' · tone is each story\'s overall tone where the AI read it' : ''}`),
+      h('div', { class: 'smap-grid' },
+        panel('Coverage by state', null, tileMap(stats, { measure: M.measure, width: mapW, selected: sel, onPick: (n) => { M.pick = n; rerun(); } }), mapLegend(M.measure),
+          dataTable(['State', 'Stories', 'Previous period', 'Positive', 'Neutral', 'Negative'], ranked.map(([n, s]) => [n, s.n, s.prev ?? '—', s.t.p, s.t.n, s.t.g]))),
+        side)));
+  };
+
+  // Railway issues: first matching group wins (keyword rules on the headline and summary).
+  const RAIL_ISSUES = [['Safety & incidents', /accident|derail|collision|collide|fire|killed|dead|injur|kavach|safety|stampede|दुर्घटना|हादसा/i],
+    ['Fares, tickets & catering', /fare|ticket|tatkal|refund|catering|meal|food|irctc|किराया|टिकट/i],
+    ['Delays & services', /delay|late|cancel|fog|divert|reschedul|crowd|clean|toilet|complain|waiting|देरी|रद्द/i],
+    ['Jobs & staff', /rrb|recruit|exam|staff|employee|union|bonus|pension|vacanc|भर्ती/i],
+    ['New trains & stoppages', /new train|flag|stoppage|halt|launch|inaugurat|vande bharat|amrit bharat|introduc|नई ट्रेन/i],
+    ['Projects & stations', /bullet|high-speed|project|corridor|station|line|doubling|electrif|budget|crore|bridge|tunnel/i]];
+  const railIssue = (r) => (RAIL_ISSUES.find(([, re]) => re.test(`${r.h} ${r.sm || ''}`)) || ['Other'])[0];
+  // Weeks run Monday to Sunday (IST).
+  function weekOf(date) {
+    const d = new Date(`${date}T12:00:00+05:30`); const dow = (d.getUTCDay() + 6) % 7;
+    const mon = new Date(d.getTime() - dow * 86400_000);
+    return Array.from({ length: 7 }, (_, i) => istDate(new Date(mon.getTime() + i * 86400_000)));
+  }
+  function hbars(rows, { fmt = fmtN, color = 'var(--mi-bar)', max } = {}) {
+    const mx = max || Math.max(1, ...rows.map((r) => Math.abs(r[1])));
+    return h('div', { class: 'mi-sov' }, ...rows.map(([label, v, sub]) => h('div', { class: 'mi-sov-row' }, h('span', { class: 'mi-sov-name' }, label),
+      h('span', { class: 'mi-sov-bar' }, h('span', { class: 'mi-type-fill', style: `width:${(100 * Math.abs(v)) / mx}%;background:${typeof color === 'function' ? color(v) : color}` })),
+      h('span', { class: 'mi-sov-val' }, fmt(v), sub ? h('span', { class: 'mi-sub' }, ` ${sub}`) : null))));
+  }
+  function weekChart(days, width) {
+    const W = width, H = 180, L = 34, R = 8, T = 12, B = 24, n = days.length, band = (W - L - R) / n, bw = Math.min(44, band * 0.6);
+    const m = niceMax(Math.max(1, ...days.map((d) => d.pol + d.lo)));
+    const y = (v) => H - B - ((H - T - B) * v) / m;
+    const wrap = h('div', { class: 'chart' });
+    const svg = sv('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: 'img', 'aria-label': 'Stories per day this week' });
+    for (const v of [0, m / 2, m]) svg.append(sv('line', { x1: L, x2: W - R, y1: y(v), y2: y(v), class: v ? 'grid' : 'axis' }), sv('text', { x: L - 6, y: y(v) + 4, class: 'tick', 'text-anchor': 'end' }, String(Math.round(v))));
+    days.forEach((d, i) => {
+      const x = L + i * band + (band - bw) / 2;
+      if (d.pol) svg.append(sv('rect', { x, y: y(d.pol), width: bw, height: y(0) - y(d.pol), rx: 3, class: 'mi-bar' }));
+      if (d.lo) svg.append(sv('rect', { x, y: y(d.pol + d.lo), width: bw, height: Math.max(0, y(d.pol) - y(d.pol + d.lo) - 2), rx: 3, fill: '#9fbbe3' }));
+      svg.append(sv('text', { x: L + i * band + band / 2, y: H - 6, class: 'tick', 'text-anchor': 'middle' }, new Intl.DateTimeFormat('en-IN', { weekday: 'short', timeZone: TZ }).format(new Date(`${d.date}T12:00:00+05:30`))));
+      const hit = sv('rect', { x: L + i * band, y: 0, width: band, height: H, fill: 'transparent', tabindex: '0' });
+      const show = (ev) => { const r = wrap.getBoundingClientRect(); showTip(wrap, ev.clientX ? ev.clientX - r.left : x, ev.clientY ? ev.clientY - r.top : 40, [shortDate(d.date), `${fmtN(d.pol)} political stories`, d.lo ? `${fmtN(d.lo)} more on the leaders (not political)` : null].filter(Boolean)); };
+      hit.addEventListener('mousemove', show); hit.addEventListener('focus', show); hit.addEventListener('mouseleave', () => hideTip(wrap)); hit.addEventListener('blur', () => hideTip(wrap));
+      svg.append(hit);
+    });
+    wrap.append(svg);
+    return wrap;
+  }
+
+  VIEW_LOADERS.weekly = async () => {
+    const box = document.getElementById('view'); if (!box) return;
+    const today = istDate(new Date());
+    const thisWeek = weekOf(today);
+    const weeks = Array.from({ length: 13 }, (_, i) => weekOf(istDate(new Date(Date.parse(`${thisWeek[0]}T12:00:00+05:30`) - i * 7 * 86400_000))));
+    if (!box.querySelector('.mi')) box.replaceChildren(analyticsSwitch(), h('p', { class: 'empty' }, 'Loading…'));
+    try { await miLoad(weeks.flat()); } catch { box.replaceChildren(analyticsSwitch(), h('p', { class: 'empty' }, 'The weekly report is published on the live site.')); return; }
+    const avail = weeks.filter((w) => w.some((d) => MI.days.has(d)));
+    const W = (state.weekly ||= { start: (avail[1] || avail[0] || thisWeek)[0] });
+    const wk = avail.find((w) => w[0] === W.start) || avail[0] || thisWeek;
+    const prevWk = weekOf(istDate(new Date(Date.parse(`${wk[0]}T12:00:00+05:30`) - 7 * 86400_000)));
+    const recs = (dates) => dates.flatMap((d) => (MI.days.get(d) || []).map((r) => Object.assign(r, { day: d })));
+    const all = recs(wk), allPrev = recs(prevWk);
+    const pol = all.filter((r) => !r.lo), polPrev = allPrev.filter((r) => !r.lo);
+    // Compare only with a full week: collection started on 2 Dec and sources grew on 7 Dec, so a part week misleads.
+    const havePrev = prevWk.every((d) => MI.days.has(d)) && Object.keys(MI.index.days).sort()[0] < prevWk[0];
+    const daysIn = wk.filter((d) => MI.days.has(d));
+    const partial = wk.includes(today) || daysIn.length < 7;
+    const chg = (a, b) => (havePrev && b ? Math.round(((a - b) / b) * 100) : null);
+    const chgText = (a, b) => { const c = chg(a, b); return c === null ? 'no full week before to compare' : `${c >= 0 ? '▲' : '▼'} ${Math.abs(c)}% on the week before (${fmtN(b)})`; };
+    const width = Math.max(300, Math.min(1240, box.clientWidth || 700));
+    const panel = (title, note, ...kids) => h('section', { class: 'mi-card' }, h('h3', {}, title), note ? h('p', { class: 'mi-note' }, note) : null, ...kids);
+    const kpi = (label, value, sub, extra) => h('div', { class: 'mi-kpi' }, h('div', { class: 'tl' }, label), h('div', { class: 'tv' }, value), sub ? h('div', { class: 'ts' }, sub) : null, extra || null);
+    const range = `${shortDate(wk[0])} – ${shortDate(wk[6])} ${wk[6].slice(0, 4)}`;
+
+    // The five leaders.
+    const leaders = Object.entries(LEADER_NAMES).map(([id, name]) => {
+      const list = all.filter((r) => recLeaders(r).has(id)), prev = allPrev.filter((r) => recLeaders(r).has(id));
+      const t = { p: 0, n: 0, g: 0, u: 0 }; for (const r of list) t[r.tn?.[name] || 'u']++;
+      const top = [...list].sort((a, b) => b.o.length - a.o.length)[0];
+      return { id, name, n: list.length, prev: prev.length, pol: list.filter((r) => !r.lo).length, t, top, days: wk.map((d) => list.filter((r) => r.day === d).length) };
+    });
+    const topLeader = [...leaders].sort((a, b) => b.n - a.n)[0];
+    // Names rising and falling (people and parties).
+    const count = (list, key) => { const m = new Map(); for (const r of list) for (const v of new Set(r[key] || [])) m.set(v, (m.get(v) || 0) + 1); return m; };
+    const moves = [['e', 'person'], ['p', 'party']].flatMap(([key, kind]) => { const a = count(pol, key), b = count(polPrev, key);
+      return [...new Set([...a.keys(), ...b.keys()])].map((v) => ({ v, kind, n: a.get(v) || 0, b: b.get(v) || 0, d: (a.get(v) || 0) - (b.get(v) || 0) })); }).filter((x) => x.n + x.b >= 6);
+    const risers = !havePrev ? [] : [...moves].sort((a, b) => b.d - a.d).filter((x) => x.d > 0).slice(0, 6);
+    const fallers = !havePrev ? [] : [...moves].sort((a, b) => a.d - b.d).filter((x) => x.d < 0).slice(0, 4);
+    // Railways and Vaishnaw's other ministries.
+    const pf = { railways: [], it: [], ib: [] }; for (const r of all) for (const p of recPortfolios(r)) pf[p]?.push(r);
+    const issues = {}; for (const r of pf.railways) { const k = railIssue(r); issues[k] = (issues[k] || 0) + 1; }
+    const issueRows = Object.entries(issues).sort((a, b) => b[1] - a[1]);
+    // States.
+    const sStats = stateStats(pol, havePrev ? polPrev : null);
+    const stateRank = Object.entries(sStats).filter(([n]) => TILES.some(([t]) => t === n)).sort((a, b) => b[1].n - a[1].n);
+    const stateRise = havePrev ? [...stateRank].filter(([, s]) => s.n >= 10).sort((a, b) => (b[1].n - b[1].prev) - (a[1].n - a[1].prev))[0] : null;
+    const topStories = [...pol].sort((a, b) => b.o.length - a.o.length || String(b.d).localeCompare(String(a.d))).slice(0, 8);
+    const tone = sentTally(pol.filter((r) => r.a)), rated = tone.p + tone.n + tone.g; // overall tone only where the AI read the story
+
+    // In brief: plain sentences worked out from the numbers above.
+    const brief = [
+      `Live Wire tracked ${fmtN(pol.length)} political stories${partial ? ' so far' : ''}${chg(pol.length, polPrev.length) === null ? '' : `, ${Math.abs(chg(pol.length, polPrev.length))}% ${pol.length >= polPrev.length ? 'more' : 'fewer'} than the week before`}.`,
+      topLeader?.n ? `${topLeader.name} was the most covered of the five leaders, in ${fmtN(topLeader.n)} stories${havePrev && topLeader.prev ? ` (${signed(topLeader.n - topLeader.prev)} on last week)` : ''}.` : null,
+      topStories[0] ? [`Most widely carried: `, storyLink(topStories[0]), ` (${topStories[0].o.length} outlets).`] : null,
+      risers[0] ? `Fastest-rising name: ${risers[0].v}, from ${risers[0].b} to ${risers[0].n} stories.` : null,
+      pf.railways.length ? `Railways featured in ${fmtN(pf.railways.length)} stories${issueRows[0] ? `, most often on ${issueRows[0][0].toLowerCase()}` : ''}.` : null,
+      stateRank[0] ? `Most covered state: ${stateRank[0][0]} (${fmtN(stateRank[0][1].n)})${stateRise && stateRise[1].n > stateRise[1].prev ? `; biggest rise: ${stateRise[0]} (${signed(stateRise[1].n - stateRise[1].prev)})` : ''}.` : null,
+    ].filter(Boolean);
+
+    const openLeader = (id) => { state.view = 'leaders'; state.leader = id; state.portfolio = ''; state.filters = { from: wk[0], to: wk[6] }; render(); window.scrollTo({ top: 0 }); };
+    const leaderCard = (L) => { const r = L.t.p + L.t.n + L.t.g; const dm = Math.max(1, ...L.days);
+      return h('button', { type: 'button', class: 'wk-leader', onclick: () => openLeader(L.id), title: `Open ${L.name}'s stories for this week` },
+        h('div', { class: 'wk-lname' }, L.name),
+        h('div', { class: 'wk-lnum' }, fmtN(L.n), h('span', { class: `wk-chg ${L.n >= L.prev ? 'up' : 'down'}` }, havePrev && L.prev ? `${L.n >= L.prev ? '▲' : '▼'}${Math.abs(Math.round(((L.n - L.prev) / L.prev) * 100))}%` : '')),
+        h('div', { class: 'mi-sub' }, `stories · ${fmtN(L.pol)} political`),
+        h('div', { class: 'spark' }, ...L.days.map((v) => h('i', { style: `height:${Math.max(2, (v / dm) * 26)}px` }))),
+        r ? toneBar(L.t, L.n) : h('div', { class: 'mi-sub' }, 'Tone not rated yet'),
+        L.top ? h('div', { class: 'wk-ltop' }, L.top.h.length > 90 ? `${L.top.h.slice(0, 88)}…` : L.top.h) : null); };
+
+    box.replaceChildren(analyticsSwitch(), h('div', { class: 'mi wk' },
+      h('div', { class: 'mi-bar-top' },
+        h('label', { class: 'mi-pick' }, h('span', {}, 'Week'), h('select', { onchange: (e) => { W.start = e.target.value; VIEW_LOADERS.weekly(); } },
+          ...avail.map((w) => h('option', { value: w[0], selected: w[0] === wk[0] ? '' : null }, `${shortDate(w[0])} – ${shortDate(w[6])}${w.includes(today) ? ' (this week so far)' : ''}`)))),
+        h('div', { class: 'mi-actions' }, h('button', { type: 'button', class: 'mi-theme', title: 'Save as PDF (choose "Save as PDF" in the print dialog)', onclick: () => { document.body.classList.add('mi-printing'); window.print(); } }, 'Download PDF'))),
+      h('header', { class: 'wk-head' }, h('div', { class: 'wk-kicker' }, 'Live Wire · Weekly report'), h('h2', {}, range),
+        h('p', { class: 'mi-note' }, `${partial ? `Week in progress: ${daysIn.length} of 7 days. ` : ''}Political stories unless a section says otherwise. Generated ${new Intl.DateTimeFormat('en-IN', { timeZone: TZ, dateStyle: 'medium', timeStyle: 'short' }).format(new Date())} IST.`)),
+      panel('In brief', null, h('ul', { class: 'wk-brief' }, ...brief.map((b) => h('li', {}, ...[].concat(b))))),
+      h('div', { class: 'mi-kpis' },
+        kpi('Political stories', fmtN(pol.length), chgText(pol.length, polPrev.length)),
+        kpi('Outlet reports', fmtN(pol.reduce((a, r) => a + r.o.length, 0)), `${pol.length ? (pol.reduce((a, r) => a + r.o.length, 0) / pol.length).toFixed(1) : 0} outlets per story`),
+        kpi('Overall tone', rated ? signed(Math.round(netOf(tone) * 100)) : '—', rated ? `${pct(tone.p, rated)}% positive · ${pct(tone.g, rated)}% negative · ${fmtN(rated)} rated` : 'No stories rated', rated ? toneBar(tone, rated) : null),
+        kpi('Read by the AI', `${pct(pol.filter((r) => r.a).length, pol.length)}%`, 'the rest are headline only')),
+      panel('The five leaders', 'Every story naming each leader, political or not; Vaishnaw also counts stories about his ministries. Bar: tone of the coverage towards them, where the AI rated it. Tap a leader to open their stories.',
+        h('div', { class: 'wk-leaders' }, ...leaders.map(leaderCard)), legendEl([...MI_TONE.map(([, l, c]) => [l, c]), ['Not rated', 'var(--mi-track-2)']])),
+      h('div', { class: 'mi-cols2' },
+        panel('Day by day', 'Dark: political stories. Light: other stories on the five leaders.', weekChart(wk.map((d) => ({ date: d, pol: pol.filter((r) => r.day === d).length, lo: all.filter((r) => r.lo && r.day === d).length })), Math.round(width / 2) - 40)),
+        panel('Rising and falling names', havePrev ? 'People and parties in stories the AI read, this week against the week before.' : 'Needs a full week before to compare.',
+          risers.length || fallers.length ? hbars([...risers, ...fallers].map((x) => [x.v, x.d, `${x.b}→${x.n}`]), { fmt: (v) => signed(v), color: (v) => (v > 0 ? '#2f9e5b' : '#c9ced5') }) : h('p', { class: 'meta' }, 'No clear movers this week.'))),
+      h('div', { class: 'mi-cols2' },
+        panel("Railways and Vaishnaw's ministries", 'Stories about each ministry, named or not; railway stories sorted by issue.',
+          hbars([['Railways', pf.railways.length], ['Electronics & IT', pf.it.length], ['I&B', pf.ib.length]]),
+          issueRows.length ? h('div', { class: 'wk-sub' }, h('h4', {}, 'Railway issues'), hbars(issueRows, { color: '#5b8fd1' })) : null),
+        panel('States', 'Political stories by state. Tap the map for the State map tab.',
+          h('div', { class: 'wk-map', onclick: () => { state.analytics = 'map'; (state.mapv ||= { range: 7, measure: 'stories', about: 'all', pick: null }); VIEW_LOADERS.trends(); } },
+            tileMap(sStats, { measure: 'stories', width: Math.min(420, Math.round(width / 2) - 40), compact: true })),
+          hbars(stateRank.slice(0, 6).map(([n, s]) => [n, s.n, havePrev && s.prev ? `${s.n >= s.prev ? '▲' : '▼'}${Math.abs(Math.round(((s.n - s.prev) / s.prev) * 100))}%` : ''])))),
+      panel('Top stories of the week', 'Political stories carried by the most outlets.',
+        h('ol', { class: 'wk-top' }, ...topStories.map((r) => h('li', {}, storyLink(r), h('div', { class: 'mi-sub' }, `${shortDate(r.day)} · ${r.o.length} outlets${r.s && r.s !== 'u' ? ` · ${MI_TONE.find(([k]) => k === r.s)?.[1] || ''}` : ''}`))))),
+      h('p', { class: 'mi-note' }, 'How this is made: from Live Wire\'s own story records. Leaders are matched by name in English and Indian languages; railway issues by keywords in the headline. Tone comes from the AI where it read the story.')));
+  };
+
+  const analyticsSwitch = () => h('div', { class: 'seg mi-switch', role: 'group', 'aria-label': 'Analytics view' },
+    ...[['media', 'Media Intelligence'], ['map', 'State map'], ['weekly', 'Weekly report'], ['tables', 'Coverage tables']].map(([k, l]) => h('button', { type: 'button', 'aria-pressed': String((state.analytics || 'media') === k), onclick: () => { state.analytics = k; VIEW_LOADERS.trends(); } }, l)));
   VIEW_LOADERS.trends = async () => {
+    if ((state.analytics || 'media') === 'media') return VIEW_LOADERS.media();
+    if (state.analytics === 'map') return VIEW_LOADERS.map();
+    if (state.analytics === 'weekly') return VIEW_LOADERS.weekly();
+    await loadTables();
+    const box = document.getElementById('view');
+    if (box && !box.querySelector('.mi-switch')) box.prepend(analyticsSwitch());
+  };
+  const loadTables = async () => {
     const box = document.getElementById('view'); if (!box) return;
     box.replaceChildren(h('p', { class: 'empty' }, 'Loading…'));
     let all;

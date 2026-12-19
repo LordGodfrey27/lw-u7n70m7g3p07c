@@ -144,6 +144,7 @@ export const FLASH_SCHEMA = {
     event_key: str(120, { minLength: 3 }),
     status: { type: 'string', enum: FLASH_STATUS },
     politics_relevance: { type: 'number', minimum: 0, maximum: 1 },
+    leader_only: { type: 'boolean' },
     headline_en: str(200, { minLength: 3 }),
     summary_en: str(500, { minLength: 3 }),
     original_headline: str(400, { minLength: 1 }),

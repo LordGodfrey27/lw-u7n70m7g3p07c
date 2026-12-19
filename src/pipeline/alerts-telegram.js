@@ -56,6 +56,7 @@ export async function runAlerts(db, cfg, { env = process.env, fetchImpl = fetch,
   let sent = 0; let errors = 0;
   for (const r of rows) {
     const f = JSON.parse(r.payload_json);
+    if (f.leader_only) continue; // Leaders-tab stories (not political) do not trigger watchlist alerts
     const m = matchWatch(f, terms);
     if (!m.length) continue;
     if (sent >= 10) break;

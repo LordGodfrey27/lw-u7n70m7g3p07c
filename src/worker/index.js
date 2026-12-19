@@ -91,12 +91,13 @@ export function createWorker({ db, cfg = config, catalog, llm, fetchImpl, lookup
       WHERE disabled_reason LIKE 'Auto-disabled%' AND catalog_enabled = 1 AND last_success_at >= ? AND COALESCE(last_polled_at, '') <= ?`,
       new Date().toISOString(), new Date().toISOString(), iso(14 * 24), iso(6)).changes;
     if (revived) logger.info('feeds retried after auto-disable', { revived });
-    // Re-enrich recent fallback items once the LLM is available again
+    // Re-enrich recent fallback items once the LLM is available again (not leader-only stories: they stay headline-only
+    // to save the AI's daily allowance for political news)
     let reenrich = 0;
     if (llm?.available) {
       // International (foreign-media) reports are few, so they get first call and a 9-day window (the 7-day page plus margin).
       const intl = "feed_id IN (SELECT id FROM feed_source WHERE scope = 'international')";
-      const due = db.all(`SELECT id FROM raw_article WHERE (enrich_status = 'fallback' AND fetched_at >= ?)
+      const due = db.all(`SELECT id FROM raw_article WHERE (enrich_status = 'fallback' AND fetched_at >= ? AND json_extract(enrichment_json, '$.leader_only') IS NULL)
         OR (enrich_status = 'deferred' AND COALESCE(published_at, fetched_at) >= ?)
         OR (enrich_status = 'deferred' AND ${intl} AND COALESCE(published_at, fetched_at) >= ?)
         ORDER BY (${intl}) DESC, id DESC LIMIT 50`, iso(6), iso(12), iso(9 * 24));
@@ -113,7 +114,7 @@ export function createWorker({ db, cfg = config, catalog, llm, fetchImpl, lookup
     if (llm?.available && perRun > 0 && !db.get("SELECT 1 FROM job WHERE type = 'process_article' AND status IN ('queued', 'running') LIMIT 1")) {
       for (const a of db.all(`SELECT a.id FROM raw_article a JOIN flash f ON f.event_id = a.event_id AND f.status = 'published'
           WHERE a.enrich_status IN ('done', 'fallback') AND COALESCE(a.published_at, a.fetched_at) >= ?
-          AND (a.enrichment_json IS NULL OR a.enrichment_json NOT LIKE '%"tones"%')
+          AND (a.enrichment_json IS NULL OR a.enrichment_json NOT LIKE '%"tones"%') AND json_extract(a.enrichment_json, '$.leader_only') IS NULL
           ORDER BY COALESCE(a.published_at, a.fetched_at) DESC LIMIT ?`, iso(9 * 24), perRun)) {
         enqueue(db, 'process_article', { articleId: a.id, reenrich: true }, { dedupeKey: `tones:${a.id}`, maxAttempts: 1 });
         toneQueued++;
