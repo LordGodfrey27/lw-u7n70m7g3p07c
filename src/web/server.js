@@ -26,7 +26,7 @@ const DUMMY_HASH = hashPassword('timing-equalizer-not-a-real-password');
 const MIME = { '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.html': 'text/html; charset=utf-8' };
 
 const SECURITY_HEADERS = {
-  'content-security-policy': "default-src 'self'; script-src 'self' https://platform.twitter.com; style-src 'self' https://fonts.googleapis.com; img-src 'self' data: https://pbs.twimg.com https://abs.twimg.com; connect-src 'self'; font-src 'self' https://fonts.gstatic.com; frame-src https://platform.twitter.com; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; object-src 'none'",
+  'content-security-policy': "default-src 'self'; script-src 'self' https://platform.twitter.com; style-src 'self' https://fonts.googleapis.com; img-src 'self' data: https://pbs.twimg.com https://abs.twimg.com https://i.ytimg.com; connect-src 'self'; font-src 'self' https://fonts.gstatic.com; frame-src https://platform.twitter.com; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; object-src 'none'",
   'x-content-type-options': 'nosniff',
   'referrer-policy': 'strict-origin-when-cross-origin',
   'x-frame-options': 'DENY',

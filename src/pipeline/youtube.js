@@ -31,11 +31,11 @@ export function youtubeClient(key, { fetchImpl = fetch, timeoutMs = 20_000 } = {
  *  or unrelated channel (fan pages, squatted names) is not accepted. */
 const words = (s) => String(s || '').toLowerCase().normalize('NFKD').replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter((w) => w.length > 2 && !['official', 'india', 'the', 'party'].includes(w));
 const nameFits = (title, name) => { const t = new Set(words(title)); return words(name).some((w) => t.has(w)); };
-export async function resolveChannel(yt, { name, handles = [], search }) {
+export async function resolveChannel(yt, { name, handles = [], search, min_subs: minSubs = 10_000 }) {
   for (const h of handles) {
     const r = await yt.call('channels', { part: 'snippet,statistics,contentDetails', forHandle: `@${h}` });
     const c = r.items?.[0];
-    if (c && Number(c.statistics?.subscriberCount || 0) >= 10_000 && nameFits(c.snippet?.title, name)) return channelInfo(c, `handle @${h}`);
+    if (c && Number(c.statistics?.subscriberCount || 0) >= minSubs && (nameFits(c.snippet?.title, name) || minSubs < 10_000)) return channelInfo(c, `handle @${h}`);
   }
   const s = await yt.call('search', { part: 'snippet', type: 'channel', q: search || name, regionCode: 'IN', maxResults: 5 });
   const ids = (s.items || []).map((i) => i.snippet?.channelId || i.id?.channelId).filter(Boolean);
@@ -96,3 +96,26 @@ export const videoLeaders = (v) => leadersIn(v.text);
 
 /** Views per hour since upload: the "trending" measure. */
 export const velocity = (v, now = Date.now()) => v.views / Math.max(1, (now - Date.parse(v.published_at)) / 3600_000);
+
+/** What the site shows: three lists, small enough to publish every few minutes. */
+export function siteYoutube({ channels, official, about, now = Date.now(), maxAgeHours = 72 }) {
+  const fresh = (v) => now - Date.parse(v.published_at) <= maxAgeHours * 3600_000;
+  const slim = (v, extra = {}) => ({ id: v.id, t: v.title, c: v.channel, cid: v.channel_id, at: v.published_at, th: v.thumb, v: v.views, l: v.likes,
+    s: v.seconds, live: v.live || undefined, vph: Math.round(velocity(v, now)), ld: v.leaders?.length ? v.leaders : undefined, ...extra });
+  const byId = new Map(channels.map((c) => [c.id, c]));
+  const offIds = new Set(channels.map((c) => c.id));
+  const from = official.filter((v) => fresh(v) && byId.get(v.channel_id)?.leader) // the leaders' own channels and their ministries
+    .map((v) => slim(v, { by: byId.get(v.channel_id)?.leader, g: byId.get(v.channel_id)?.group }));
+  const seen = new Set();
+  const aboutList = [...official.filter((v) => ['news', 'parties'].includes(byId.get(v.channel_id)?.group) && v.leaders?.length)
+    .map((v) => ({ ...v, channel_subs: byId.get(v.channel_id)?.subs })), ...about]
+    .filter((v) => fresh(v) && v.leaders?.length && (!offIds.has(v.channel_id) || ['news', 'parties'].includes(byId.get(v.channel_id)?.group)))
+    .filter((v) => (v.channel_subs ?? 0) >= 25_000) // drop tiny channels: mostly clickbait and re-uploads
+    .filter((v) => !seen.has(v.id) && seen.add(v.id))
+    .map((v) => slim(v, { cs: v.channel_subs }));
+  const chans = official.filter((v) => fresh(v) && !byId.get(v.channel_id)?.leader) // parties, news channels, Sansad TV, PIB, MyGov
+    .map((v) => slim(v, { g: byId.get(v.channel_id)?.group }));
+  const order = (a, b) => Date.parse(b.at) - Date.parse(a.at);
+  return { updated_at: new Date(now).toISOString(), from: from.sort(order), about: aboutList.sort(order), channels: chans.sort(order),
+    channel_list: channels.map((c) => ({ id: c.id, name: c.title, handle: c.handle, subs: c.subs, group: c.group, leader: c.leader })) };
+}

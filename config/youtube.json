@@ -6,7 +6,8 @@
    "name": "Narendra Modi",
    "handles": [
     "narendramodi"
-   ]
+   ],
+   "leader": "modi"
   },
   {
    "group": "leaders",
@@ -14,7 +15,8 @@
    "handles": [
     "PMOfficeIndia",
     "pmoindia"
-   ]
+   ],
+   "leader": "modi"
   },
   {
    "group": "leaders",
@@ -22,7 +24,8 @@
    "handles": [
     "AmitShahOfficial",
     "amitshah"
-   ]
+   ],
+   "leader": "shah"
   },
   {
    "group": "leaders",
@@ -30,7 +33,8 @@
    "handles": [
     "AshwiniVaishnaw",
     "ashwinivaishnaw"
-   ]
+   ],
+   "leader": "vaishnaw"
   },
   {
    "group": "leaders",
@@ -39,7 +43,8 @@
     "nsitharaman",
     "NirmalaSitharaman"
    ],
-   "search": "Nirmala Sitharaman official"
+   "search": "Nirmala Sitharaman official",
+   "leader": "sitharaman"
   },
   {
    "group": "leaders",
@@ -48,7 +53,8 @@
     "PiyushGoyal",
     "piyushgoyalofficial"
    ],
-   "search": "Piyush Goyal official"
+   "search": "Piyush Goyal official",
+   "leader": "goyal"
   },
   {
    "group": "govt",
@@ -56,15 +62,18 @@
    "handles": [
     "RailMinIndia",
     "MinistryofRailways"
-   ]
+   ],
+   "leader": "vaishnaw"
   },
   {
    "group": "govt",
    "name": "MeitY",
    "handles": [
-    "MeitYIndia",
-    "GoI_MeitY"
-   ]
+    "MeitYIndia"
+   ],
+   "leader": "vaishnaw",
+   "min_subs": 1000,
+   "search": "Ministry of Electronics and IT Govt of India"
   },
   {
    "group": "govt",
@@ -134,7 +143,7 @@
     "AITCofficial",
     "AITC4Bengal"
    ],
-   "search": "All India Trinamool Congress"
+   "search": "AITC official Trinamool"
   },
   {
    "group": "parties",
