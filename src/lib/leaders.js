@@ -5,16 +5,16 @@
 
 export const LEADERS = [
   { id: 'modi', short: 'Modi', name: 'Narendra Modi', role: 'Prime Minister',
-    terms: ['Narendra Modi', 'PM Modi', 'Prime Minister Modi', 'Modi', 'Modi govt', 'मोदी', 'மோடி', 'মোদী', 'মোদি', 'ಮೋದಿ', 'మోదీ', 'మోడీ', 'മോദി', 'મોદી', 'ମୋଦୀ', 'ਮੋਦੀ', 'مودی'],
+    terms: ['Narendra Modi', 'PM Modi', 'Prime Minister Modi', 'Modi', 'Modi govt', 'Modi ji', 'Modiji', 'Modi sarkar', 'मोदी', 'மோடி', 'মোদী', 'মোদি', 'ಮೋದಿ', 'మోదీ', 'మోడీ', 'മോദി', 'મોદી', 'ମୋଦୀ', 'ਮੋਦੀ', 'مودی'],
     not: ['Lalit Modi', 'Nirav Modi', 'Sushil Modi', 'Sushil Kumar Modi', 'Modi Naturals', 'ललित मोदी', 'नीरव मोदी', 'सुशील मोदी', 'सुशील कुमार मोदी'] },
   { id: 'shah', short: 'Amit Shah', name: 'Amit Shah', role: 'Home Minister',
     terms: ['Amit Shah', 'HM Shah', 'Home Minister Shah', 'Union Home Minister', 'अमित शाह', 'அமித் ஷா', 'அமித்ஷா', 'অমিত শাহ', 'ಅಮಿತ್ ಶಾ', 'అమిత్ షా', 'അമിത് ഷാ', 'અમિત શાહ', 'ଅମିତ ଶାହ', 'ਅਮਿਤ ਸ਼ਾਹ', 'امت شاہ'] },
   { id: 'vaishnaw', short: 'Vaishnaw', name: 'Ashwini Vaishnaw', role: 'Railways, Electronics & IT, I&B',
-    terms: ['Ashwini Vaishnaw', 'Vaishnaw', 'Railway Minister', 'Railways Minister', 'Rail Minister', 'अश्विनी वैष्णव', 'रेल मंत्री', 'அஸ்வினி வைஷ்ணவ்', 'அஷ்வினி வைஷ்ணவ்', 'অশ্বিনী বৈষ্ণব', 'ಅಶ್ವಿನಿ ವೈಷ್ಣವ್', 'అశ్విని వైష్ణవ్', 'అశ్వినీ వైష్ణవ్', 'അശ്വിനി വൈഷ്ണവ്', 'અશ્વિની વૈષ્ણવ', 'ଅଶ୍ୱିନୀ ବୈଷ୍ଣବ', 'ਅਸ਼ਵਨੀ ਵੈਸ਼ਨਵ'] },
+    terms: ['Ashwini Vaishnaw', 'Vaishnaw', 'Ashwini Vaishnav', 'Railway Minister', 'Railways Minister', 'Rail Minister', 'अश्विनी वैष्णव', 'अश्विनी वैष्णो', 'रेल मंत्री', 'அஸ்வினி வைஷ்ணவ்', 'அஷ்வினி வைஷ்ணவ்', 'অশ্বিনী বৈষ্ণব', 'ಅಶ್ವಿನಿ ವೈಷ್ಣವ್', 'అశ్విని వైష్ణవ్', 'అశ్వినీ వైష్ణవ్', 'അശ്വിനി വൈഷ്ണവ്', 'અશ્વિની વૈષ્ણવ', 'ଅଶ୍ୱିନୀ ବୈଷ୍ଣବ', 'ਅਸ਼ਵਨੀ ਵੈਸ਼ਨਵ'] },
   { id: 'sitharaman', short: 'Sitharaman', name: 'Nirmala Sitharaman', role: 'Finance Minister',
-    terms: ['Nirmala Sitharaman', 'Sitharaman', 'Union Finance Minister', 'निर्मला सीतारमण', 'सीतारमण', 'நிர்மலா சீதாராமன்', 'சீதாராமன்', 'নির্মলা সীতারামন', 'ನಿರ್ಮಲಾ ಸೀತಾರಾಮನ್', 'నిర్మలా సీతారామన్', 'നിർമല സീതാരാമൻ', 'નિર્મલા સીતારમણ', 'ନିର୍ମଳା ସୀତାରମଣ', 'ਨਿਰਮਲਾ ਸੀਤਾਰਮਨ'] },
+    terms: ['Nirmala Sitharaman', 'Sitharaman', 'Sitaraman', 'Nirmala Sitaraman', 'Union Finance Minister', 'निर्मला सीतारमण', 'सीतारमण', 'நிர்மலா சீதாராமன்', 'சீதாராமன்', 'নির্মলা সীতারামন', 'ನಿರ್ಮಲಾ ಸೀತಾರಾಮನ್', 'నిర్మలా సీతారామన్', 'നിർമല സീതാരാമൻ', 'નિર્મલા સીતારમણ', 'ନିର୍ମଳା ସୀତାରମଣ', 'ਨਿਰਮਲਾ ਸੀਤਾਰਮਨ'] },
   { id: 'goyal', short: 'Goyal', name: 'Piyush Goyal', role: 'Commerce & Industry Minister',
-    terms: ['Piyush Goyal', 'Union Commerce Minister', 'Commerce Minister Goyal', 'पीयूष गोयल', 'पियूष गोयल', 'பியூஷ் கோயல்', 'পীযূষ গোয়েল', 'ಪಿಯೂಷ್ ಗೋಯಲ್', 'పీయూష్ గోయల్', 'പീയൂഷ് ഗോയൽ', 'પીયૂષ ગોયલ', 'ପୀୟୂଷ ଗୋୟଲ', 'ਪੀਯੂਸ਼ ਗੋਇਲ'] },
+    terms: ['Piyush Goyal', 'Piyush Goel', 'Union Commerce Minister', 'Commerce Minister Goyal', 'पीयूष गोयल', 'पियूष गोयल', 'பியூஷ் கோயல்', 'পীযূষ গোয়েল', 'ಪಿಯೂಷ್ ಗೋಯಲ್', 'పీయూష్ గోయల్', 'പീയൂഷ് ഗോയൽ', 'પીયૂષ ગોયલ', 'ପୀୟୂଷ ଗୋୟଲ', 'ਪੀਯੂਸ਼ ਗੋਇਲ'] },
 ];
 
 // Vaishnaw's ministries: stories about them count for his tab even when they do not name him.

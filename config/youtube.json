@@ -1,0 +1,272 @@
+{
+ "note": "YouTube for Live Wire. Channels are looked up by handle first, then by name (search) and confirmed by hand. Searches: one OR-query per variant, rotated so each runs about every 6 hours.",
+ "channels": [
+  {
+   "group": "leaders",
+   "name": "Narendra Modi",
+   "handles": [
+    "narendramodi"
+   ]
+  },
+  {
+   "group": "leaders",
+   "name": "PMO India",
+   "handles": [
+    "PMOfficeIndia",
+    "pmoindia"
+   ]
+  },
+  {
+   "group": "leaders",
+   "name": "Amit Shah",
+   "handles": [
+    "AmitShahOfficial",
+    "amitshah"
+   ]
+  },
+  {
+   "group": "leaders",
+   "name": "Ashwini Vaishnaw",
+   "handles": [
+    "AshwiniVaishnaw",
+    "ashwinivaishnaw"
+   ]
+  },
+  {
+   "group": "leaders",
+   "name": "Nirmala Sitharaman",
+   "handles": [
+    "nsitharaman",
+    "NirmalaSitharaman"
+   ]
+  },
+  {
+   "group": "leaders",
+   "name": "Piyush Goyal",
+   "handles": [
+    "PiyushGoyal",
+    "piyushgoyalofficial"
+   ]
+  },
+  {
+   "group": "govt",
+   "name": "Ministry of Railways",
+   "handles": [
+    "RailMinIndia",
+    "MinistryofRailways"
+   ]
+  },
+  {
+   "group": "govt",
+   "name": "MeitY",
+   "handles": [
+    "MeitYIndia",
+    "GoI_MeitY"
+   ]
+  },
+  {
+   "group": "govt",
+   "name": "PIB India",
+   "handles": [
+    "PIBIndia",
+    "pibindia"
+   ]
+  },
+  {
+   "group": "govt",
+   "name": "Sansad TV",
+   "handles": [
+    "SansadTV"
+   ]
+  },
+  {
+   "group": "govt",
+   "name": "MyGov India",
+   "handles": [
+    "MyGovIndia"
+   ]
+  },
+  {
+   "group": "parties",
+   "name": "BJP",
+   "handles": [
+    "BJP4India",
+    "BJP"
+   ]
+  },
+  {
+   "group": "parties",
+   "name": "Indian National Congress",
+   "handles": [
+    "INC",
+    "IndianNationalCongress"
+   ]
+  },
+  {
+   "group": "parties",
+   "name": "Rahul Gandhi",
+   "handles": [
+    "RahulGandhi"
+   ]
+  },
+  {
+   "group": "parties",
+   "name": "Aam Aadmi Party",
+   "handles": [
+    "AamAadmiParty"
+   ]
+  },
+  {
+   "group": "parties",
+   "name": "Samajwadi Party",
+   "handles": [
+    "samajwadiparty",
+    "SamajwadiPartyOfficial"
+   ]
+  },
+  {
+   "group": "parties",
+   "name": "All India Trinamool Congress",
+   "handles": [
+    "AITCofficial",
+    "AllIndiaTrinamoolCongress"
+   ]
+  },
+  {
+   "group": "parties",
+   "name": "DMK",
+   "handles": [
+    "DMKofficial",
+    "dmkitwing"
+   ]
+  },
+  {
+   "group": "news",
+   "name": "DD News",
+   "handles": [
+    "DDNewsofficial",
+    "DDNews"
+   ]
+  },
+  {
+   "group": "news",
+   "name": "ANI News",
+   "handles": [
+    "ANINewsIndia",
+    "ANI"
+   ]
+  },
+  {
+   "group": "news",
+   "name": "Aaj Tak",
+   "handles": [
+    "aajtak"
+   ]
+  },
+  {
+   "group": "news",
+   "name": "ABP News",
+   "handles": [
+    "abpnewstv",
+    "ABPNews"
+   ]
+  },
+  {
+   "group": "news",
+   "name": "NDTV India",
+   "handles": [
+    "ndtvindia"
+   ]
+  },
+  {
+   "group": "news",
+   "name": "NDTV",
+   "handles": [
+    "NDTV"
+   ]
+  },
+  {
+   "group": "news",
+   "name": "India Today",
+   "handles": [
+    "IndiaToday"
+   ]
+  },
+  {
+   "group": "news",
+   "name": "Republic Bharat",
+   "handles": [
+    "RepublicBharat"
+   ]
+  },
+  {
+   "group": "news",
+   "name": "Zee News",
+   "handles": [
+    "ZeeNews"
+   ]
+  },
+  {
+   "group": "news",
+   "name": "TV9 Bharatvarsh",
+   "handles": [
+    "TV9Bharatvarsh"
+   ]
+  },
+  {
+   "group": "news",
+   "name": "News18 India",
+   "handles": [
+    "News18India"
+   ]
+  },
+  {
+   "group": "news",
+   "name": "CNN-News18",
+   "handles": [
+    "CNNnews18"
+   ]
+  },
+  {
+   "group": "news",
+   "name": "Times Now",
+   "handles": [
+    "TimesNow"
+   ]
+  },
+  {
+   "group": "news",
+   "name": "WION",
+   "handles": [
+    "WION"
+   ]
+  }
+ ],
+ "searches": {
+  "modi": [
+   "\"Narendra Modi\"|\"PM Modi\"|\"Prime Minister Modi\"|\"Modi ji\"|\"Modi govt\"|\"Modi sarkar\"|\"Modi speech\"|\"Modi news\"",
+   "\"नरेंद्र मोदी\"|\"पीएम मोदी\"|\"प्रधानमंत्री मोदी\"|\"मोदी जी\"|\"मोदी सरकार\"|\"मोदी का भाषण\"",
+   "\"நரேந்திர மோடி\"|\"பிரதமர் மோடி\"|\"నరేంద్ర మోదీ\"|\"ప్రధాని మోదీ\"|\"নরেন্দ্র মোদী\"|\"നരേന്ദ്ര മോദി\"|\"ನರೇಂದ್ರ ಮೋದಿ\"|\"નરેન્દ્ર મોદી\"|\"ਨਰਿੰਦਰ ਮੋਦੀ\"|\"ନରେନ୍ଦ୍ର ମୋଦୀ\""
+  ],
+  "shah": [
+   "\"Amit Shah\"|\"HM Amit Shah\"|\"Home Minister Amit Shah\"|\"Amit Shah ji\"|\"Amit Shah speech\"|\"Amit Shah news\"",
+   "\"अमित शाह\"|\"गृह मंत्री अमित शाह\"|\"अमित शाह का भाषण\"|\"अमित शाह जी\"",
+   "\"அமித் ஷா\"|\"అమిత్ షా\"|\"অমিত শাহ\"|\"അമിത് ഷാ\"|\"ಅಮಿತ್ ಶಾ\"|\"અમિત શાહ\"|\"ਅਮਿਤ ਸ਼ਾਹ\"|\"ଅମିତ ଶାହ\""
+  ],
+  "vaishnaw": [
+   "\"Ashwini Vaishnaw\"|\"Ashwini Vaishnav\"|\"Railway Minister Vaishnaw\"|\"Rail Minister Ashwini\"|\"IT Minister Vaishnaw\"|\"Vaishnaw railway\"|\"Vaishnaw semiconductor\"",
+   "\"अश्विनी वैष्णव\"|\"रेल मंत्री अश्विनी वैष्णव\"|\"रेल मंत्री\"|\"अश्विनी वैष्णो\"",
+   "\"அஸ்வினி வைஷ்ணவ்\"|\"అశ్విని వైష్ణవ్\"|\"অশ্বিনী বৈষ্ণব\"|\"അശ്വിനി വൈഷ്ണവ്\"|\"ಅಶ್ವಿನಿ ವೈಷ್ಣವ್\"|\"અશ્વિની વૈષ્ણવ\"|\"ଅଶ୍ୱିନୀ ବୈଷ୍ଣବ\""
+  ],
+  "sitharaman": [
+   "\"Nirmala Sitharaman\"|\"FM Sitharaman\"|\"Finance Minister Sitharaman\"|\"Nirmala Sitaraman\"|\"Sitharaman budget\"|\"Sitharaman GST\"",
+   "\"निर्मला सीतारमण\"|\"वित्त मंत्री निर्मला सीतारमण\"|\"सीतारमण\"|\"वित्त मंत्री सीतारमण\"",
+   "\"நிர்மலா சீதாராமன்\"|\"నిర్మలా సీతారామన్\"|\"নির্মলা সীতারামন\"|\"നിർമല സീതാരാമൻ\"|\"ನಿರ್ಮಲಾ ಸೀತಾರಾಮನ್\"|\"નિર્મલા સીતારમણ\""
+  ],
+  "goyal": [
+   "\"Piyush Goyal\"|\"Piyush Goel\"|\"Commerce Minister Goyal\"|\"Piyush Goyal trade deal\"|\"Piyush Goyal speech\"",
+   "\"पीयूष गोयल\"|\"पियूष गोयल\"|\"वाणिज्य मंत्री पीयूष गोयल\"",
+   "\"பியூஷ் கோயல்\"|\"పీయూష్ గోయల్\"|\"পীযূষ গোয়েল\"|\"പീയൂഷ് ഗോയൽ\"|\"ಪಿಯೂಷ್ ಗೋಯಲ್\"|\"પીયૂષ ગોયલ\""
+  ]
+ }
+}
