@@ -1,5 +1,5 @@
 {
- "note": "YouTube for Live Wire. Channels are looked up by handle first, then by name (search) and confirmed by hand. Searches: one OR-query per variant, rotated so each runs about every 6 hours.",
+ "note": "YouTube for Live Wire. Leaders' own channels every 30 min; news/party/govt channels every 20 min (1 unit each) — their videos naming a leader go to 'About the leaders'. Combined searches (English, Hindi, regional) ask only for videos since their last run, paced to use the rest of the free daily quota. 'searches' (per-leader variants) kept for reference.",
  "channels": [
   {
    "group": "leaders",
@@ -259,6 +259,277 @@
    "handles": [
     "WION"
    ]
+  },
+  {
+   "group": "news",
+   "name": "India TV",
+   "handles": [
+    "IndiaTV"
+   ]
+  },
+  {
+   "group": "news",
+   "name": "NewsNation",
+   "handles": [
+    "NewsNationTV"
+   ]
+  },
+  {
+   "group": "news",
+   "name": "News24",
+   "handles": [
+    "news24tvchannel"
+   ]
+  },
+  {
+   "group": "news",
+   "name": "Bharat 24",
+   "handles": [
+    "Bharat24"
+   ]
+  },
+  {
+   "group": "news",
+   "name": "The Lallantop",
+   "handles": [
+    "TheLallantop"
+   ]
+  },
+  {
+   "group": "news",
+   "name": "Mirror Now",
+   "handles": [
+    "MirrorNow"
+   ]
+  },
+  {
+   "group": "news",
+   "name": "ET Now",
+   "handles": [
+    "ETNOW"
+   ]
+  },
+  {
+   "group": "news",
+   "name": "CNBC-TV18",
+   "handles": [
+    "cnbctv18"
+   ]
+  },
+  {
+   "group": "news",
+   "name": "CNBC Awaaz",
+   "handles": [
+    "CNBCAwaaz"
+   ]
+  },
+  {
+   "group": "news",
+   "name": "The Print",
+   "handles": [
+    "ThePrintIndia"
+   ]
+  },
+  {
+   "group": "news",
+   "name": "Dainik Bhaskar",
+   "handles": [
+    "dainikbhaskar"
+   ]
+  },
+  {
+   "group": "news",
+   "name": "ABP Majha",
+   "handles": [
+    "abpmajhatv"
+   ]
+  },
+  {
+   "group": "news",
+   "name": "TV9 Marathi",
+   "handles": [
+    "TV9Marathi"
+   ]
+  },
+  {
+   "group": "news",
+   "name": "Zee 24 Taas",
+   "handles": [
+    "zee24taas"
+   ]
+  },
+  {
+   "group": "news",
+   "name": "Lokmat",
+   "handles": [
+    "lokmat",
+    "LokmatNews"
+   ]
+  },
+  {
+   "group": "news",
+   "name": "Sun News",
+   "handles": [
+    "SunNews"
+   ]
+  },
+  {
+   "group": "news",
+   "name": "Polimer News",
+   "handles": [
+    "polimernews"
+   ]
+  },
+  {
+   "group": "news",
+   "name": "Puthiya Thalaimurai",
+   "handles": [
+    "PuthiyathalaimuraiTV"
+   ]
+  },
+  {
+   "group": "news",
+   "name": "Thanthi TV",
+   "handles": [
+    "ThanthiTV"
+   ]
+  },
+  {
+   "group": "news",
+   "name": "TV9 Telugu",
+   "handles": [
+    "TV9TeluguLive",
+    "tv9telugu"
+   ]
+  },
+  {
+   "group": "news",
+   "name": "NTV Telugu",
+   "handles": [
+    "NtvTelugu",
+    "ntvteluguhd"
+   ]
+  },
+  {
+   "group": "news",
+   "name": "ABN Telugu",
+   "handles": [
+    "abntelugutv"
+   ]
+  },
+  {
+   "group": "news",
+   "name": "Asianet News",
+   "handles": [
+    "AsianetNews"
+   ]
+  },
+  {
+   "group": "news",
+   "name": "Manorama News",
+   "handles": [
+    "manoramanews"
+   ]
+  },
+  {
+   "group": "news",
+   "name": "Mathrubhumi News",
+   "handles": [
+    "mathrubhuminews"
+   ]
+  },
+  {
+   "group": "news",
+   "name": "ABP Ananda",
+   "handles": [
+    "abpananda"
+   ]
+  },
+  {
+   "group": "news",
+   "name": "Republic Bangla",
+   "handles": [
+    "RepublicBangla"
+   ]
+  },
+  {
+   "group": "news",
+   "name": "TV9 Kannada",
+   "handles": [
+    "tv9kannada"
+   ]
+  },
+  {
+   "group": "news",
+   "name": "Public TV",
+   "handles": [
+    "publictv"
+   ]
+  },
+  {
+   "group": "news",
+   "name": "TV9 Gujarati",
+   "handles": [
+    "tv9gujarati"
+   ]
+  },
+  {
+   "group": "news",
+   "name": "ABP Asmita",
+   "handles": [
+    "abpasmita"
+   ]
+  },
+  {
+   "group": "news",
+   "name": "News18 UP Uttarakhand",
+   "handles": [
+    "News18UP",
+    "news18uputtarakhand"
+   ]
+  },
+  {
+   "group": "news",
+   "name": "News18 Bihar Jharkhand",
+   "handles": [
+    "News18BiharJharkhand"
+   ]
+  },
+  {
+   "group": "news",
+   "name": "OTV",
+   "handles": [
+    "otvnews",
+    "OdishaTV"
+   ]
+  },
+  {
+   "group": "news",
+   "name": "PTC News",
+   "handles": [
+    "ptcnews"
+   ]
+  },
+  {
+   "group": "news",
+   "name": "Zee Bharat",
+   "handles": [
+    "zeebharat"
+   ]
+  },
+  {
+   "group": "news",
+   "name": "Times Now Navbharat",
+   "handles": [
+    "TimesNowNavbharat"
+   ]
+  },
+  {
+   "group": "news",
+   "name": "Republic World",
+   "handles": [
+    "RepublicWorld"
+   ]
   }
  ],
  "searches": {
@@ -287,5 +558,19 @@
    "\"पीयूष गोयल\"|\"पियूष गोयल\"|\"वाणिज्य मंत्री पीयूष गोयल\"",
    "\"பியூஷ் கோயல்\"|\"పీయూష్ గోయల్\"|\"পীযূষ গোয়েল\"|\"പീയൂഷ് ഗോയൽ\"|\"ಪಿಯೂಷ್ ಗೋಯಲ್\"|\"પીયૂષ ગોયલ\""
   ]
- }
+ },
+ "combined_searches": [
+  {
+   "name": "English",
+   "q": "\"Narendra Modi\"|\"PM Modi\"|\"Modi ji\"|\"Amit Shah\"|\"Ashwini Vaishnaw\"|\"Ashwini Vaishnav\"|\"Nirmala Sitharaman\"|\"Sitharaman\"|\"Piyush Goyal\"|\"Piyush Goel\""
+  },
+  {
+   "name": "Hindi",
+   "q": "\"नरेंद्र मोदी\"|\"पीएम मोदी\"|\"प्रधानमंत्री मोदी\"|\"मोदी जी\"|\"अमित शाह\"|\"अश्विनी वैष्णव\"|\"रेल मंत्री\"|\"निर्मला सीतारमण\"|\"सीतारमण\"|\"पीयूष गोयल\"|\"पियूष गोयल\""
+  },
+  {
+   "name": "Regional",
+   "q": "\"மோடி\"|\"మోదీ\"|\"মোদী\"|\"മോദി\"|\"ಮೋದಿ\"|\"મોદી\"|\"ਮੋਦੀ\"|\"ମୋଦୀ\"|\"அமித் ஷா\"|\"అమిత్ షా\"|\"অমিত শাহ\"|\"അമിത് ഷാ\"|\"ಅಮಿತ್ ಶಾ\"|\"અમિત શાહ\"|\"வைஷ்ணவ்\"|\"వైష్ణవ్\"|\"বৈষ্ণব\"|\"വൈഷ്ണവ്\"|\"ವೈಷ್ಣವ್\"|\"સીતારમણ\"|\"சீதாராமன்\"|\"సీతారామన్\"|\"সীতারামন\"|\"സീതാരാമൻ\"|\"ಸೀತಾರಾಮನ್\"|\"கோயல்\"|\"గోయల్\"|\"গোয়েল\"|\"ഗോയൽ\"|\"ಗೋಯಲ್\"|\"ગોયલ\""
+  }
+ ]
 }

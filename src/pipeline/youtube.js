@@ -31,12 +31,13 @@ export function youtubeClient(key, { fetchImpl = fetch, timeoutMs = 20_000 } = {
  *  or unrelated channel (fan pages, squatted names) is not accepted. */
 const words = (s) => String(s || '').toLowerCase().normalize('NFKD').replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter((w) => w.length > 2 && !['official', 'india', 'the', 'party'].includes(w));
 const nameFits = (title, name) => { const t = new Set(words(title)); return words(name).some((w) => t.has(w)); };
-export async function resolveChannel(yt, { name, handles = [], search, min_subs: minSubs = 10_000 }) {
+export async function resolveChannel(yt, { name, handles = [], search, min_subs: minSubs = 10_000 }, { allowSearch = true } = {}) {
   for (const h of handles) {
     const r = await yt.call('channels', { part: 'snippet,statistics,contentDetails', forHandle: `@${h}` });
     const c = r.items?.[0];
     if (c && Number(c.statistics?.subscriberCount || 0) >= minSubs && (nameFits(c.snippet?.title, name) || minSubs < 10_000)) return channelInfo(c, `handle @${h}`);
   }
+  if (!allowSearch) return undefined; // not found by handle; look up by name on a later run
   const s = await yt.call('search', { part: 'snippet', type: 'channel', q: search || name, regionCode: 'IN', maxResults: 5 });
   const ids = (s.items || []).map((i) => i.snippet?.channelId || i.id?.channelId).filter(Boolean);
   if (!ids.length) return null;
@@ -55,9 +56,16 @@ export async function latestUploads(yt, uploadsPlaylist, max = 15) {
 }
 
 /** Videos about a leader from the last few hours (100 units). */
-export async function searchVideos(yt, q, { after, order = 'viewCount', max = 50 } = {}) {
-  const r = await yt.call('search', { part: 'snippet', type: 'video', q, regionCode: 'IN', order, publishedAfter: after, maxResults: max, safeSearch: 'none' });
-  return (r.items || []).map((i) => i.id?.videoId).filter(Boolean);
+export async function searchVideos(yt, q, { after, order = 'viewCount', max = 50, pages = 1 } = {}) {
+  const ids = [];
+  let pageToken;
+  for (let p = 0; p < pages; p++) {
+    const r = await yt.call('search', { part: 'snippet', type: 'video', q, regionCode: 'IN', order, publishedAfter: after, maxResults: max, safeSearch: 'none', pageToken });
+    ids.push(...(r.items || []).map((i) => i.id?.videoId).filter(Boolean));
+    pageToken = r.nextPageToken;
+    if (!pageToken || (r.items || []).length < max) break;
+  }
+  return ids;
 }
 
 /** Full details for videos, 50 per call (1 unit each). */
