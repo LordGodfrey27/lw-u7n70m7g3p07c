@@ -121,7 +121,10 @@ const channels = Object.entries(S.channels).filter(([, c]) => c.found)
 const subsOf = new Map(channels.map((c) => [c.id, c.subs]));
 const vids = Object.values(S.videos).map((v) => ({ ...v, leaders: videoLeaders(v), channel_subs: v.channel_subs ?? subsOf.get(v.channel_id) ?? null }));
 const site = siteYoutube({ channels, official: vids.filter((v) => v.official), about: vids.filter((v) => !v.official), now });
-for (const k of ['from', 'about', 'channels']) site[k] = site[k].slice(0, 400);
+for (const k of ['from', 'channels']) site[k] = site[k].slice(0, 400);
+// "About": up to 150 videos per leader, so Modi's volume never pushes the others out.
+{ const keep = new Set(); for (const l of ['modi', 'shah', 'vaishnaw', 'sitharaman', 'goyal']) site.about.filter((v) => (v.ld || []).includes(l)).slice(0, 150).forEach((v) => keep.add(v.id));
+  site.about = site.about.filter((v) => keep.has(v.id)); }
 write(outPath, site);
 const per = Object.fromEntries(['modi', 'shah', 'vaishnaw', 'sitharaman', 'goyal'].map((l) => [l, site.about.filter((v) => (v.ld || []).includes(l)).length]));
 log(`about by leader: ${JSON.stringify(per)}`);
