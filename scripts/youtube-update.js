@@ -90,7 +90,7 @@ try {
   const interval = forSearch >= 100 ? Math.max(15, left / (forSearch / 130)) : Infinity; // ~1.3 pages a search on average
   const queries = cfg.combined_searches || [];
   const neverRun = queries.filter((x) => !S.searches[x.name]).length;
-  if (queries.length && ((neverRun && forSearch >= 100 * neverRun) || (Number.isFinite(interval) && due(S.search_at, interval)))) {
+  if (queries.length && ((neverRun && spent() + 150 * neverRun < 9_000) || (Number.isFinite(interval) && due(S.search_at, interval)))) {
     // Searches never run yet all go at once (catch-up); otherwise the one that has waited longest.
     const fresh = queries.filter((x) => !S.searches[x.name]);
     const todo = fresh.length ? fresh : [[...queries].sort((a, b) => Date.parse(S.searches[a.name]) - Date.parse(S.searches[b.name]))[0]];
@@ -102,6 +102,7 @@ try {
       const subs = await channelStats(yt, [...new Set(det.map((d) => d.channel_id))]);
       for (const d of det) S.videos[d.id] = { ...d, official: official.has(d.channel_id), channel_subs: subs.get(d.channel_id)?.subs ?? null };
       S.searches[q.name] = iso();
+      S.stats ||= {}; S.stats[q.name] = { at: iso(), found: found.length };
       log(`search ${q.name}: ${found.length} new (since ${iso(since)}); next search in ~${Math.round(interval)} min`);
     } catch (e) { if (over(e)) throw e; log(`search ${q.name}: ${e.message}`); }
     }
@@ -122,4 +123,6 @@ const vids = Object.values(S.videos).map((v) => ({ ...v, leaders: videoLeaders(v
 const site = siteYoutube({ channels, official: vids.filter((v) => v.official), about: vids.filter((v) => !v.official), now });
 for (const k of ['from', 'about', 'channels']) site[k] = site[k].slice(0, 400);
 write(outPath, site);
+const per = Object.fromEntries(['modi', 'shah', 'vaishnaw', 'sitharaman', 'goyal'].map((l) => [l, site.about.filter((v) => (v.ld || []).includes(l)).length]));
+log(`about by leader: ${JSON.stringify(per)}`);
 log(`site: ${site.from.length} from, ${site.about.length} about, ${site.channels.length} channels; units today ${S.quota.units}`);

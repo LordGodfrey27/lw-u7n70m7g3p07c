@@ -561,15 +561,23 @@
  },
  "combined_searches": [
   {
-   "name": "English",
-   "q": "\"Narendra Modi\"|\"PM Modi\"|\"Modi ji\"|\"Amit Shah\"|\"Ashwini Vaishnaw\"|\"Ashwini Vaishnav\"|\"Nirmala Sitharaman\"|\"Sitharaman\"|\"Piyush Goyal\"|\"Piyush Goel\""
+   "name": "English: Modi, Shah",
+   "q": "\"Narendra Modi\"|\"PM Modi\"|\"Modi ji\"|\"Amit Shah\"|\"HM Amit Shah\""
   },
   {
-   "name": "Hindi",
-   "q": "\"नरेंद्र मोदी\"|\"पीएम मोदी\"|\"प्रधानमंत्री मोदी\"|\"मोदी जी\"|\"अमित शाह\"|\"अश्विनी वैष्णव\"|\"रेल मंत्री\"|\"निर्मला सीतारमण\"|\"सीतारमण\"|\"पीयूष गोयल\"|\"पियूष गोयल\""
+   "name": "English: Vaishnaw, Sitharaman, Goyal",
+   "q": "\"Ashwini Vaishnaw\"|\"Ashwini Vaishnav\"|\"Railway Minister\"|\"Nirmala Sitharaman\"|\"Sitharaman\"|\"Finance Minister Sitharaman\"|\"Piyush Goyal\"|\"Piyush Goel\""
   },
   {
-   "name": "Regional",
+   "name": "Hindi: Modi, Shah",
+   "q": "\"नरेंद्र मोदी\"|\"पीएम मोदी\"|\"प्रधानमंत्री मोदी\"|\"मोदी जी\"|\"अमित शाह\""
+  },
+  {
+   "name": "Hindi: Vaishnaw, Sitharaman, Goyal",
+   "q": "\"अश्विनी वैष्णव\"|\"रेल मंत्री\"|\"निर्मला सीतारमण\"|\"सीतारमण\"|\"वित्त मंत्री\"|\"पीयूष गोयल\"|\"पियूष गोयल\""
+  },
+  {
+   "name": "Regional languages",
    "q": "\"மோடி\"|\"మోదీ\"|\"মোদী\"|\"മോദി\"|\"ಮೋದಿ\"|\"મોદી\"|\"ਮੋਦੀ\"|\"ମୋଦୀ\"|\"அமித் ஷா\"|\"అమిత్ షా\"|\"অমিত শাহ\"|\"അമിത് ഷാ\"|\"ಅಮಿತ್ ಶಾ\"|\"અમિત શાહ\"|\"வைஷ்ணவ்\"|\"వైష్ణవ్\"|\"বৈষ্ণব\"|\"വൈഷ്ണവ്\"|\"ವೈಷ್ಣವ್\"|\"સીતારમણ\"|\"சீதாராமன்\"|\"సీతారామన్\"|\"সীতারামন\"|\"സീതാരാമൻ\"|\"ಸೀತಾರಾಮನ್\"|\"கோயல்\"|\"గోయల్\"|\"গোয়েল\"|\"ഗോയൽ\"|\"ಗೋಯಲ್\"|\"ગોયલ\""
   }
  ]
