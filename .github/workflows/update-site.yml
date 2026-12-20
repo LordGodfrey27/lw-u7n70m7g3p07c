@@ -63,6 +63,7 @@ jobs:
           STALE_AFTER_MINUTES: "30"
           MELTWATER_API_KEY: ${{ secrets.MELTWATER_API_KEY }}
           NEWSFLASH_API_KEY: ${{ secrets.NEWSFLASH_API_KEY }}
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
           MELTWATER_SEARCH_ID: ${{ vars.MELTWATER_SEARCH_ID }}
           SOCIAL_REFRESH_MINUTES: "30"  # Meltwater plan allows 50 requests/day; 1 per check = 48/day
           # Tone re-rating of older stories: off while only the free Gemini quota is available (it would use up the day's share).
@@ -74,6 +75,7 @@ jobs:
           mkdir -p data site
           node --disable-warning=ExperimentalWarning src/db/migrate.js
           node --disable-warning=ExperimentalWarning src/worker/run-once.js --export site/data.json
+          node --disable-warning=ExperimentalWarning scripts/youtube-update.js data/youtube-state.json site/youtube.json || echo "YouTube update failed; site continues"
           node --disable-warning=ExperimentalWarning scripts/build-standalone.js --static site
           cp src/web/public/favicon.svg site/
           touch site/.nojekyll

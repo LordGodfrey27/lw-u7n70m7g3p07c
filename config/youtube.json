@@ -44,7 +44,9 @@
     "NirmalaSitharaman"
    ],
    "search": "Nirmala Sitharaman official",
-   "leader": "sitharaman"
+   "leader": "sitharaman",
+   "enabled": false,
+   "why_off": "official channel not confirmed yet"
   },
   {
    "group": "leaders",
@@ -73,7 +75,9 @@
    ],
    "leader": "vaishnaw",
    "min_subs": 1000,
-   "search": "Ministry of Electronics and IT Govt of India"
+   "search": "Ministry of Electronics and IT Govt of India",
+   "enabled": false,
+   "why_off": "official channel not confirmed yet"
   },
   {
    "group": "govt",
@@ -143,7 +147,9 @@
     "AITCofficial",
     "AITC4Bengal"
    ],
-   "search": "AITC official Trinamool"
+   "search": "AITC official Trinamool",
+   "enabled": false,
+   "why_off": "official channel not confirmed yet"
   },
   {
    "group": "parties",
