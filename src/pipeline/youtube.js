@@ -27,17 +27,23 @@ export function youtubeClient(key, { fetchImpl = fetch, timeoutMs = 20_000 } = {
   return { call, units: () => units };
 }
 
-/** Find a channel: by @handle first (1 unit), else by name (search, 100 units). */
-export async function resolveChannel(yt, { name, handles = [] }) {
+/** Find a channel: by @handle first (1 unit), else by name (search, 100 units). A handle that turns out to be a tiny
+ *  or unrelated channel (fan pages, squatted names) is not accepted. */
+const words = (s) => String(s || '').toLowerCase().normalize('NFKD').replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter((w) => w.length > 2 && !['official', 'india', 'the', 'party'].includes(w));
+const nameFits = (title, name) => { const t = new Set(words(title)); return words(name).some((w) => t.has(w)); };
+export async function resolveChannel(yt, { name, handles = [], search }) {
   for (const h of handles) {
     const r = await yt.call('channels', { part: 'snippet,statistics,contentDetails', forHandle: `@${h}` });
-    if (r.items?.length) return channelInfo(r.items[0], `handle @${h}`);
+    const c = r.items?.[0];
+    if (c && Number(c.statistics?.subscriberCount || 0) >= 10_000 && nameFits(c.snippet?.title, name)) return channelInfo(c, `handle @${h}`);
   }
-  const s = await yt.call('search', { part: 'snippet', type: 'channel', q: name, regionCode: 'IN', maxResults: 3 });
-  const id = s.items?.[0]?.snippet?.channelId || s.items?.[0]?.id?.channelId;
-  if (!id) return null;
-  const r = await yt.call('channels', { part: 'snippet,statistics,contentDetails', id });
-  return r.items?.length ? channelInfo(r.items[0], `search "${name}"`) : null;
+  const s = await yt.call('search', { part: 'snippet', type: 'channel', q: search || name, regionCode: 'IN', maxResults: 5 });
+  const ids = (s.items || []).map((i) => i.snippet?.channelId || i.id?.channelId).filter(Boolean);
+  if (!ids.length) return null;
+  const r = await yt.call('channels', { part: 'snippet,statistics,contentDetails', id: ids.join(',') });
+  const best = (r.items || []).filter((c) => nameFits(c.snippet?.title, name) && Number(c.statistics?.subscriberCount || 0) >= 1_000 && !/\bfan\b/i.test(c.snippet?.title))
+    .sort((a, b) => Number(b.statistics.subscriberCount) - Number(a.statistics.subscriberCount))[0];
+  return best ? channelInfo(best, `search "${search || name}"`) : null;
 }
 const channelInfo = (c, how) => ({ id: c.id, title: c.snippet?.title, handle: c.snippet?.customUrl || null, subs: Number(c.statistics?.subscriberCount || 0),
   hidden_subs: !!c.statistics?.hiddenSubscriberCount, uploads: c.contentDetails?.relatedPlaylists?.uploads, found_by: how });
@@ -81,7 +87,7 @@ export function videoRecord(v) {
     thumb: (th.medium || th.high || th.default || {}).url || null, lang: s.defaultAudioLanguage || s.defaultLanguage || null,
     views: Number(st.viewCount || 0), likes: st.likeCount != null ? Number(st.likeCount) : null, comments: st.commentCount != null ? Number(st.commentCount) : null,
     seconds: dur(v.contentDetails?.duration), live: s.liveBroadcastContent && s.liveBroadcastContent !== 'none' ? s.liveBroadcastContent : null,
-    text: `${s.title || ''}\n${(s.description || '').slice(0, 600)}\n${(s.tags || []).join(' ')}`,
+    text: `${s.title || ''}\n${(s.description || '').slice(0, 300)}`, // tags and long descriptions are too loose for matching
   };
 }
 

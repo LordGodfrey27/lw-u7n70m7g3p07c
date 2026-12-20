@@ -38,7 +38,8 @@
    "handles": [
     "nsitharaman",
     "NirmalaSitharaman"
-   ]
+   ],
+   "search": "Nirmala Sitharaman official"
   },
   {
    "group": "leaders",
@@ -46,7 +47,8 @@
    "handles": [
     "PiyushGoyal",
     "piyushgoyalofficial"
-   ]
+   ],
+   "search": "Piyush Goyal official"
   },
   {
    "group": "govt",
@@ -98,8 +100,8 @@
    "group": "parties",
    "name": "Indian National Congress",
    "handles": [
-    "INC",
-    "IndianNationalCongress"
+    "INCIndia",
+    "INC"
    ]
   },
   {
@@ -122,15 +124,17 @@
    "handles": [
     "samajwadiparty",
     "SamajwadiPartyOfficial"
-   ]
+   ],
+   "search": "Samajwadi Party official"
   },
   {
    "group": "parties",
    "name": "All India Trinamool Congress",
    "handles": [
     "AITCofficial",
-    "AllIndiaTrinamoolCongress"
-   ]
+    "AITC4Bengal"
+   ],
+   "search": "All India Trinamool Congress"
   },
   {
    "group": "parties",

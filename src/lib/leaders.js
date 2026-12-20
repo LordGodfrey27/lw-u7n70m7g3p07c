@@ -6,7 +6,7 @@
 export const LEADERS = [
   { id: 'modi', short: 'Modi', name: 'Narendra Modi', role: 'Prime Minister',
     terms: ['Narendra Modi', 'PM Modi', 'Prime Minister Modi', 'Modi', 'Modi govt', 'Modi ji', 'Modiji', 'Modi sarkar', 'मोदी', 'மோடி', 'মোদী', 'মোদি', 'ಮೋದಿ', 'మోదీ', 'మోడీ', 'മോദി', 'મોદી', 'ମୋଦୀ', 'ਮੋਦੀ', 'مودی'],
-    not: ['Lalit Modi', 'Nirav Modi', 'Sushil Modi', 'Sushil Kumar Modi', 'Modi Naturals', 'ललित मोदी', 'नीरव मोदी', 'सुशील मोदी', 'सुशील कुमार मोदी'] },
+    not: ['Narendra Modi Stadium', 'Modi Stadium', 'नरेंद्र मोदी स्टेडियम', 'Lalit Modi', 'Nirav Modi', 'Sushil Modi', 'Sushil Kumar Modi', 'Modi Naturals', 'ललित मोदी', 'नीरव मोदी', 'सुशील मोदी', 'सुशील कुमार मोदी'] },
   { id: 'shah', short: 'Amit Shah', name: 'Amit Shah', role: 'Home Minister',
     terms: ['Amit Shah', 'HM Shah', 'Home Minister Shah', 'Union Home Minister', 'अमित शाह', 'அமித் ஷா', 'அமித்ஷா', 'অমিত শাহ', 'ಅಮಿತ್ ಶಾ', 'అమిత్ షా', 'അമിത് ഷാ', 'અમિત શાહ', 'ଅମିତ ଶାହ', 'ਅਮਿਤ ਸ਼ਾਹ', 'امت شاہ'] },
   { id: 'vaishnaw', short: 'Vaishnaw', name: 'Ashwini Vaishnaw', role: 'Railways, Electronics & IT, I&B',
