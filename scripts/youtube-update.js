@@ -89,7 +89,8 @@ try {
   const forSearch = DAILY - spent() - reserve;
   const interval = forSearch >= 100 ? Math.max(15, left / (forSearch / 130)) : Infinity; // ~1.3 pages a search on average
   const queries = cfg.combined_searches || [];
-  if (queries.length && Number.isFinite(interval) && due(S.search_at, interval)) {
+  const neverRun = queries.filter((x) => !S.searches[x.name]).length;
+  if (queries.length && ((neverRun && forSearch >= 100 * neverRun) || (Number.isFinite(interval) && due(S.search_at, interval)))) {
     // Searches never run yet all go at once (catch-up); otherwise the one that has waited longest.
     const fresh = queries.filter((x) => !S.searches[x.name]);
     const todo = fresh.length ? fresh : [[...queries].sort((a, b) => Date.parse(S.searches[a.name]) - Date.parse(S.searches[b.name]))[0]];
