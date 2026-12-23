@@ -40,13 +40,11 @@
    "group": "leaders",
    "name": "Nirmala Sitharaman",
    "handles": [
-    "nsitharaman",
-    "NirmalaSitharaman"
+    "n.sitharaman"
    ],
-   "search": "Nirmala Sitharaman official",
    "leader": "sitharaman",
-   "enabled": false,
-   "why_off": "official channel not confirmed yet"
+   "enabled": true,
+   "note": "Confirmed by the user on 23 Dec 2026 as her own channel (@n.sitharaman)."
   },
   {
    "group": "leaders",

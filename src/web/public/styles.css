@@ -566,3 +566,6 @@ table.rank td.go { color: var(--navy); font-size: 13px; text-align: right; white
 .yt-tbl td { padding: 7px 4px; border-bottom: 1px solid var(--line); } .yt-tbl td:nth-child(3), .yt-tbl td:nth-child(4) { font-variant-numeric: tabular-nums; }
 .yt-ins .legend { display: flex; gap: 14px; font-size: 12.5px; color: var(--muted); } .yt-ins .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; }
 @media (max-width: 600px) { .yt-lb-row { grid-template-columns: 1fr 90px; } .yt-lb-bar { grid-column: 1 / 3; grid-row: 2; } .yt-lb-top { grid-column: 1 / 3; } }
+.yt-topics { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: baseline; margin-top: 6px; }
+.yt-topic { color: var(--ink); font-weight: 600; } .yt-topic .n { font-size: 11px; font-weight: 500; color: var(--muted); margin-left: 3px; }
+.yt-best a { color: var(--ink-2); font-size: 13px; }
