@@ -1,5 +1,5 @@
 name: snapshot-fetch
-# Copies the already-public site data (data.json, trends.json, archive) into this branch, for offline previews and analysis. (refresh 2026-12-18)
+# Copies the already-public site data (data.json, trends.json, archive) into this branch, for offline previews and analysis. (refresh 2026-12-23, with youtube.json)
 on:
   push:
     branches: [snapshot-fetch]
@@ -13,10 +13,11 @@ jobs:
       - uses: actions/checkout@v4
         with: { ref: snapshot-fetch }
       - run: |
-          B=https://lordgodfrey27.github.io/rw-wx2ly0xp9b
+          B=https://lordgodfrey27.github.io/lw-iizaoafa05j4
           mkdir -p snapshot/archive
           curl -sfL "$B/data.json" -o snapshot/data.json
           curl -sfL "$B/trends.json" -o snapshot/trends.json || true
+          curl -sfL "$B/youtube.json" -o snapshot/youtube.json || true
           curl -sfL "$B/archive/index.json" -o snapshot/archive/index.json
           for d in $(jq -r '.days | keys[]' snapshot/archive/index.json); do curl -sfL "$B/archive/$d.json" -o "snapshot/archive/$d.json"; done
           ls -la snapshot snapshot/archive
