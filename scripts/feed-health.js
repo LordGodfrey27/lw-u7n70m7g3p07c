@@ -9,7 +9,9 @@ import { checkRobots } from '../src/lib/robots.js';
 import { parseFeedDate } from '../src/lib/time.js';
 import { config } from '../src/lib/env.js';
 
-const SITE = process.env.SITE_URL || 'https://lordgodfrey27.github.io/rw-wx2ly0xp9b';
+// The site address follows the repository name (owner.github.io/repo), so renaming the repository needs no change here.
+const [GH_OWNER, GH_REPO] = (process.env.GITHUB_REPOSITORY || 'LordGodfrey27/rw-wx2ly0xp9b').split('/');
+const SITE = process.env.SITE_URL || `https://${GH_OWNER.toLowerCase()}.github.io/${GH_REPO}`;
 const QUIET_HOURS = 48;
 const ist = (d) => new Intl.DateTimeFormat('en-IN', { timeZone: 'Asia/Kolkata', dateStyle: 'medium', timeStyle: 'short' }).format(d);
 const ago = (iso) => { if (!iso) return 'never'; const h = (Date.now() - new Date(iso).getTime()) / 3600_000; return h < 1 ? `${Math.round(h * 60)} min ago` : h < 48 ? `${Math.round(h)} h ago` : `${Math.round(h / 24)} days ago`; };
