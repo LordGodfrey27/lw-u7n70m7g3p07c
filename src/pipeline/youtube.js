@@ -118,7 +118,7 @@ export function siteYoutube({ channels, official, about, now = Date.now(), maxAg
   const aboutList = [...official.filter((v) => ['news', 'parties'].includes(byId.get(v.channel_id)?.group) && v.leaders?.length)
     .map((v) => ({ ...v, channel_subs: byId.get(v.channel_id)?.subs })), ...about]
     .filter((v) => fresh(v) && v.leaders?.length && (!offIds.has(v.channel_id) || ['news', 'parties'].includes(byId.get(v.channel_id)?.group)))
-    .filter((v) => (v.channel_subs ?? 0) >= 25_000) // drop tiny channels: mostly clickbait and re-uploads
+    .filter((v) => (v.channel_subs ?? 0) >= 15_000) // drop tiny channels: mostly clickbait and re-uploads
     .filter((v) => !seen.has(v.id) && seen.add(v.id))
     .map((v) => slim(v, { cs: v.channel_subs }));
   const chans = official.filter((v) => fresh(v) && !byId.get(v.channel_id)?.leader) // parties, news channels, Sansad TV, PIB, MyGov

@@ -19,7 +19,7 @@ test('site lists: own channels, videos about the leaders from others, and other 
     .map((v) => ({ ...v, leaders: videoLeaders(v) }));
   const s = siteYoutube({ channels, official, about, now });
   assert.deepEqual(s.from.map((v) => v.id), ['1']);
-  assert.deepEqual(s.about.map((v) => v.id).sort(), ['2', '5']); // tiny channel dropped
+  assert.deepEqual(s.about.map((v) => v.id).sort(), ['2', '5']); // tiny channel (under 15,000 subscribers) dropped
   assert.deepEqual(s.channels.map((v) => v.id).sort(), ['2', '3']);
   assert.equal(s.from[0].by, 'modi');
 });

@@ -610,24 +610,44 @@
   // ── Daily briefing (prepared at 8 AM IST for the previous day; static site files under briefing/) ──
 
   // ── YouTube: what the leaders post, what others post about them, and the latest from parties and news channels ──
-  const YT_TABS = [['from', 'From the leaders'], ['about', 'About the leaders'], ['channels', 'All channels']];
   const YT_LEADERS = [['', 'All'], ['modi', 'Modi'], ['shah', 'Amit Shah'], ['vaishnaw', 'Vaishnaw'], ['sitharaman', 'Sitharaman'], ['goyal', 'Goyal']];
   let YT = null, YT_AT = 0;
   const compact = (n) => (n == null ? '' : n >= 1e7 ? `${(n / 1e7).toFixed(n >= 1e8 ? 0 : 1)} Cr` : n >= 1e5 ? `${(n / 1e5).toFixed(n >= 1e6 ? 0 : 1)} L` : n >= 1e3 ? `${(n / 1e3).toFixed(n >= 1e4 ? 0 : 1)}K` : String(n));
   const ytLen = (v) => (v.live === 'live' ? 'LIVE' : v.live === 'upcoming' ? 'Upcoming' : v.s == null ? '' : v.s <= 180 && v.s > 0 ? 'Short'
     : v.s >= 3600 ? `${Math.floor(v.s / 3600)}:${String(Math.floor((v.s % 3600) / 60)).padStart(2, '0')}:${String(v.s % 60).padStart(2, '0')}` : `${Math.floor(v.s / 60)}:${String(v.s % 60).padStart(2, '0')}`);
-  function ytCard(v, { showSubs }) {
+  function ytCard(v, { showSubs, opp, kindTag }) {
     const len = ytLen(v);
     return h('a', { class: 'yt-card', href: `https://www.youtube.com/watch?v=${encodeURIComponent(v.id)}`, target: '_blank', rel: 'noopener noreferrer' },
       h('div', { class: 'yt-thumb' }, v.th ? h('img', { src: v.th, alt: '', loading: 'lazy', referrerpolicy: 'no-referrer' }) : null,
         len ? h('span', { class: `yt-len${v.live === 'live' ? ' live' : ''}` }, len) : null),
       h('div', { class: 'yt-title', title: v.t }, v.t),
       h('div', { class: 'yt-meta' }, h('span', { class: 'yt-ch' }, v.c), showSubs && v.cs ? h('span', {}, ` · ${compact(v.cs)} subscribers`) : null),
+      opp || kindTag ? h('div', { class: 'yt-tags' }, kindTag ? h('span', { class: `yt-kind k-${ytKind(v)}` }, ({ media: 'Media', creator: 'Creator', party: 'Party' })[ytKind(v)]) : null, opp ? h('span', { class: 'yt-opp' }, 'Opposition') : null) : null,
       h('div', { class: 'yt-meta' }, `${compact(v.v)} views · ${ago(v.at)}`, v.vph >= 500 ? h('span', { class: 'yt-hot', title: 'Views per hour since upload' }, ` · ${compact(v.vph)}/hr`) : null));
   }
+  // Who published a video about the leaders: a media house, a party (or its wing), or a creator.
+  // Known channels by their group; others by name. Corrections go in YT_KIND_FIX (channel id -> kind).
+  const YT_KIND_FIX = {};
+  const YT_PARTY_RE = /\b(bjp|bharatiya janata|congress|\binc\b|aam aadmi|\baap\b|samajwadi|trinamool|aitc|\btmc\b|\bdmk\b|aiadmk|shiv ?sena|\bncp\b|\brjd\b|janata dal|jd\s?\(?u\)?|\bbrs\b|telugu desam|\btdp\b|ysrcp|ysr congress|\bcpi\b|cpi ?\(?m\)?|\bbsp\b|bahujan samaj|\bjmm\b|akali|\bmns\b|naam tamilar|\btvk\b|bjym|nsui|youth congress|mahila morcha)\b/i;
+  const YT_MEDIA_RE = /(news|newz|bhaskar|journal|federal|pratidin|\bmedia\b|shabd|awaaz|herald|chronicle|tribune|deccan|telegraph|outlook|india ahead|\btv\b|tv\d|television|\blive\b|times|express|today|\btak\b|samachar|khabar|bharat ?24|ndtv|\bzee\b|\babp|cnbc|aaj ?tak|republic|india ?tv|oneindia|hindustan|the hindu|dainik|patrika|amar ujala|jagran|lokmat|manorama|mathrubhumi|asianet|polimer|thanthi|sakshi|eenadu|\bv6\b|\bntv\b|\bdd\b|doordarshan|sansad|\bpib\b|wion|mirror now|business standard|the print|theprint|the wire|quint|scroll|lallantop|4pm|\bani\b|\bians\b|bulletin|न्यूज़|न्यूज|समाचार|खबर|ख़बर|செய்தி|వార్తలు|খবর|വാർത്ത|ಸುದ್ದಿ)/i;
+  const ytKind = (v) => {
+    if (YT_KIND_FIX[v.cid]) return YT_KIND_FIX[v.cid];
+    const g = YT?.channel_list?.find((c) => c.id === v.cid)?.group;
+    if (g === 'parties') return 'party';
+    if (g === 'news' || g === 'govt') return 'media';
+    if (YT_PARTY_RE.test(v.c)) return 'party';
+    if (YT_MEDIA_RE.test(v.c)) return 'media';
+    return 'creator';
+  };
+  const ytOpposition = (v) => ytKind(v) === 'party' && !/\b(bjp|bharatiya janata|bjym|mahila morcha)\b/i.test(v.c);
+  const YT_KINDS = [['media', 'Media houses'], ['creator', 'Creators'], ['party', 'Parties']];
+  const YT_SCRIPTS = [['Hindi & Marathi', /[\u0900-\u097F]/], ['Bengali & Assamese', /[\u0980-\u09FF]/], ['Punjabi', /[\u0A00-\u0A7F]/], ['Gujarati', /[\u0A80-\u0AFF]/], ['Odia', /[\u0B00-\u0B7F]/],
+    ['Tamil', /[\u0B80-\u0BFF]/], ['Telugu', /[\u0C00-\u0C7F]/], ['Kannada', /[\u0C80-\u0CFF]/], ['Malayalam', /[\u0D00-\u0D7F]/], ['Urdu', /[\u0600-\u06FF]/]];
+  const ytLang = (t) => (YT_SCRIPTS.find(([, re]) => re.test(t)) || ['English'])[0];
+
   VIEW_LOADERS.youtube = async () => {
     const box = document.getElementById('view'); if (!box) return;
-    const Y = (state.yt ||= { tab: 'from', leader: '', group: '', sort: 'latest' });
+    const Y = (state.yt ||= { tab: 'from', leader: '', group: '', sort: 'latest', kind: 'media', win: 24 });
     if (!YT || Date.now() - YT_AT > 5 * 60_000) {
       if (!box.firstChild) box.replaceChildren(h('p', { class: 'empty' }, 'Loading…'));
       try { const r = await fetch(`youtube.json?t=${Date.now()}`, { cache: 'no-store' }); if (!r.ok) throw new Error(r.status); YT = await r.json(); YT_AT = Date.now(); }
@@ -636,25 +656,100 @@
     const rerun = () => VIEW_LOADERS.youtube();
     const btns = (cls, label, cur, opts, set) => h('div', { class: cls, role: 'group', 'aria-label': label }, ...opts.map(([v, l]) =>
       h('button', { type: 'button', 'aria-pressed': String(cur === v), onclick: () => { set(v); rerun(); } }, l)));
-    let list = YT[Y.tab] || [];
+    const tabs = [['from', 'From the leaders'], ['about', 'About the leaders'], ['insights', 'Insights'], ['channels', 'All channels']];
+    const head = h('div', { class: 'ltabs', role: 'tablist', 'aria-label': 'YouTube' }, ...tabs.map(([v, l]) =>
+      h('button', { type: 'button', role: 'tab', 'aria-selected': String(Y.tab === v), onclick: () => { Y.tab = v; Y.leader = ''; Y.group = ''; rerun(); } }, l)));
+    const foot = h('p', { class: 'meta yt-foot' }, `From YouTube \u00b7 updated ${ago(YT.updated_at)}. Videos open on YouTube.`);
+    if (Y.tab === 'insights') { box.replaceChildren(h('div', { class: 'yt' }, head, ytInsights(Y, btns), foot)); return; }
+
+    let list = YT[Y.tab === 'about' ? 'about' : Y.tab] || [];
     if (Y.tab === 'from' && Y.leader) list = list.filter((v) => v.by === Y.leader);
-    if (Y.tab === 'about' && Y.leader) list = list.filter((v) => (v.ld || []).includes(Y.leader));
+    if (Y.tab === 'about') { list = list.filter((v) => ytKind(v) === Y.kind); if (Y.leader) list = list.filter((v) => (v.ld || []).includes(Y.leader)); }
     if (Y.tab === 'channels' && Y.group) list = list.filter((v) => v.g === Y.group);
     list = [...list].sort(Y.sort === 'trending' ? (a, b) => b.vph - a.vph : (a, b) => Date.parse(b.at) - Date.parse(a.at)).slice(0, 60);
+    const counts = Y.tab === 'about' ? Object.fromEntries(YT_KINDS.map(([k]) => [k, (YT.about || []).filter((v) => ytKind(v) === k && (!Y.leader || (v.ld || []).includes(Y.leader))).length])) : {};
     const note = Y.tab === 'from' ? 'Videos posted by the leaders\u2019 own channels and their ministries.'
-      : Y.tab === 'about' ? 'Videos about the leaders from news channels, parties and other channels (25,000+ subscribers), found by searching their names in English, Hindi and other languages.'
+      : Y.tab === 'about' ? ({ media: 'TV channels, newspapers and news websites.', creator: 'Independent YouTubers, commentators and pages (15,000+ subscribers).', party: 'Party channels and their wings, of every party. Opposition videos are marked.' })[Y.kind]
         : 'Latest uploads from party, news and government channels (Sansad TV, PIB, MyGov).';
-    box.replaceChildren(h('div', { class: 'yt' },
-      h('div', { class: 'ltabs', role: 'tablist', 'aria-label': 'YouTube' }, ...YT_TABS.map(([v, l]) =>
-        h('button', { type: 'button', role: 'tab', 'aria-selected': String(Y.tab === v), onclick: () => { Y.tab = v; Y.leader = ''; Y.group = ''; rerun(); } }, l))),
+    box.replaceChildren(h('div', { class: 'yt' }, head,
+      Y.tab === 'about' ? h('div', { class: 'yt-kinds', role: 'group', 'aria-label': 'Who published' }, ...YT_KINDS.map(([k, l]) =>
+        h('button', { type: 'button', 'aria-pressed': String(Y.kind === k), onclick: () => { Y.kind = k; rerun(); } }, l, h('span', { class: 'n' }, String(counts[k]))))) : null,
       h('div', { class: 'yt-bar' },
         Y.tab === 'channels' ? btns('pchips', 'Channels', Y.group, [['', 'All'], ['parties', 'Parties'], ['news', 'News channels'], ['govt', 'Government']], (v) => { Y.group = v; })
           : btns('pchips', 'Leader', Y.leader, YT_LEADERS, (v) => { Y.leader = v; }),
         btns('pchips yt-sort', 'Sort', Y.sort, [['latest', 'Latest'], ['trending', 'Trending']], (v) => { Y.sort = v; })),
       h('p', { class: 'lnote' }, note),
-      list.length ? h('div', { class: 'yt-grid' }, ...list.map((v) => ytCard(v, { showSubs: Y.tab === 'about' }))) : h('p', { class: 'empty' }, 'No videos here in the last three days.'),
-      h('p', { class: 'meta yt-foot' }, `From YouTube \u00b7 updated ${ago(YT.updated_at)}. Videos open on YouTube.`)));
+      list.length ? h('div', { class: 'yt-grid' }, ...list.map((v) => ytCard(v, { showSubs: Y.tab === 'about', opp: Y.tab === 'about' && ytOpposition(v) }))) : h('p', { class: 'empty' }, 'No videos here in the last three days.'),
+      foot));
   };
+
+  // ── YouTube Insights: what is spreading, about whom, from where ──
+  function ytInsights(Y, btns) {
+    const now = Date.now(), win = Y.win * 3600_000;
+    const about = (YT.about || []).filter((v) => now - Date.parse(v.at) <= win);
+    const own = (YT.from || []).filter((v) => now - Date.parse(v.at) <= win);
+    const sum = (l) => l.reduce((a, v) => a + (v.v || 0), 0);
+    const L = YT_LEADERS.filter(([id]) => id);
+    const kindColor = { media: '#2f5d9a', creator: '#e08a1e', party: '#8a5cc2' };
+    const panel = (title, note, ...kids) => h('section', { class: 'mi-card' }, h('h3', {}, title), note ? h('p', { class: 'mi-note' }, note) : null, ...kids);
+    const kpi = (label, value, sub) => h('div', { class: 'mi-kpi' }, h('div', { class: 'tl' }, label), h('div', { class: 'tv' }, value), sub ? h('div', { class: 'ts' }, sub) : null);
+    const link = (v, text) => h('a', { href: `https://www.youtube.com/watch?v=${encodeURIComponent(v.id)}`, target: '_blank', rel: 'noopener noreferrer' }, text || v.t);
+    const viral = [...about].sort((a, b) => b.vph - a.vph);
+    const opp = about.filter(ytOpposition).sort((a, b) => b.v - a.v);
+    const total = sum(about) || 1;
+    // Leaderboard
+    const rows = L.map(([id, name]) => {
+      const l = about.filter((v) => (v.ld || []).includes(id));
+      const byKind = Object.fromEntries(YT_KINDS.map(([k]) => [k, sum(l.filter((v) => ytKind(v) === k))]));
+      const mine = own.filter((v) => v.by === id);
+      return { id, name, n: l.length, views: sum(l), byKind, own: sum(mine), ownN: mine.length, top: [...l].sort((a, b) => b.v - a.v)[0] };
+    }).sort((a, b) => b.views - a.views);
+    const maxViews = Math.max(1, ...rows.map((r) => r.views));
+    // Channels
+    const ch = new Map();
+    for (const v of about) { const c = ch.get(v.cid) || { name: v.c, kind: ytKind(v), subs: v.cs, n: 0, views: 0 }; c.n++; c.views += v.v || 0; ch.set(v.cid, c); }
+    const topCh = [...ch.values()].sort((a, b) => b.views - a.views).slice(0, 10);
+    // Language and format
+    const lang = {}; for (const v of about) { const k = ytLang(v.t); lang[k] = (lang[k] || 0) + (v.v || 0); }
+    const langRows = Object.entries(lang).sort((a, b) => b[1] - a[1]);
+    const shorts = about.filter((v) => v.s > 0 && v.s <= 180), live = about.filter((v) => v.live || v.s === 0);
+    const bar = (parts, max) => h('span', { class: 'yt-stack', style: `width:${Math.max(2, (100 * parts.reduce((a, p) => a + p[1], 0)) / max)}%` },
+      ...parts.filter((p) => p[1]).map(([k, n]) => h('span', { style: `flex:${n};background:${kindColor[k]}`, title: `${({ media: 'Media houses', creator: 'Creators', party: 'Parties' })[k]}: ${compact(n)} views` })));
+    const legend = h('div', { class: 'legend' }, ...YT_KINDS.map(([k, l]) => h('span', {}, h('i', { style: `background:${kindColor[k]}` }), l)));
+    const leader = rows[0], top = viral[0];
+    return h('div', { class: 'mi yt-ins' },
+      h('div', { class: 'yt-bar' }, btns('pchips', 'Period', Y.win, [[24, 'Last 24 hours'], [72, 'Last 3 days']], (v) => { Y.win = v; })),
+      h('div', { class: 'mi-kpis' },
+        kpi('Videos about the leaders', fmtN(about.length), `${fmtN(about.filter((v) => ytKind(v) === 'media').length)} media \u00b7 ${fmtN(about.filter((v) => ytKind(v) === 'creator').length)} creators \u00b7 ${fmtN(about.filter((v) => ytKind(v) === 'party').length)} parties`),
+        kpi('Views on those videos', compact(total), `plus ${compact(sum(own))} on the leaders\u2019 own channels`),
+        kpi('Most talked-about', leader?.views ? leader.name : '\u2014', leader?.views ? `${pct(leader.views, total)}% of views \u00b7 ${fmtN(leader.n)} videos` : ''),
+        kpi('Opposition party videos', fmtN(opp.length), opp.length ? `${compact(sum(opp))} views` : 'none in this period')),
+      top ? panel('Most viral right now', 'Fastest-growing videos about the leaders, by views per hour since upload.',
+        h('div', { class: 'yt-grid yt-grid-sm' }, ...viral.slice(0, 8).map((v) => ytCard(v, { showSubs: true, opp: ytOpposition(v), kindTag: true })))) : null,
+      panel('Leaders on YouTube', 'Views of videos about each leader, by who published them. Own channel: views of their own uploads in the same period.',
+        h('div', { class: 'yt-lb' }, ...rows.map((r) => h('div', { class: 'yt-lb-row' },
+          h('div', { class: 'yt-lb-name' }, r.name, h('span', { class: 'mi-sub' }, `${fmtN(r.n)} videos`)),
+          h('div', { class: 'yt-lb-bar' }, bar(YT_KINDS.map(([k]) => [k, r.byKind[k]]), maxViews)),
+          h('div', { class: 'yt-lb-val' }, compact(r.views), h('span', { class: 'mi-sub' }, r.ownN ? ` \u00b7 own ${compact(r.own)}` : '')),
+          r.top ? h('div', { class: 'yt-lb-top' }, 'Top: ', link(r.top, r.top.t.length > 80 ? `${r.top.t.slice(0, 78)}\u2026` : r.top.t), ` \u00b7 ${r.top.c} \u00b7 ${compact(r.top.v)} views`) : null))),
+        legend),
+      h('div', { class: 'mi-cols2' },
+        panel('Opposition watch', 'Videos about the leaders from non-BJP party channels, by views.',
+          opp.length ? h('ol', { class: 'wk-top' }, ...opp.slice(0, 8).map((v) => h('li', {}, link(v), h('div', { class: 'mi-sub' }, `${v.c} \u00b7 ${compact(v.v)} views \u00b7 ${ago(v.at)}`)))) : h('p', { class: 'meta' }, 'No opposition party videos about the leaders in this period.')),
+        panel('Who is talking most', 'Channels with the most views on videos about the leaders.',
+          h('table', { class: 'yt-tbl' }, h('thead', {}, h('tr', {}, h('th', {}, 'Channel'), h('th', {}, 'Type'), h('th', {}, 'Videos'), h('th', {}, 'Views'))),
+            h('tbody', {}, ...topCh.map((c) => h('tr', {}, h('td', {}, c.name), h('td', {}, h('span', { class: 'yt-kind', style: `background:${kindColor[c.kind]}` }, ({ media: 'Media', creator: 'Creator', party: 'Party' })[c.kind])),
+              h('td', {}, fmtN(c.n)), h('td', {}, compact(c.views)))))))),
+      h('div', { class: 'mi-cols2' },
+        panel('Language of the videos', 'Share of views, by the script of the title.',
+          h('div', { class: 'mi-sov' }, ...langRows.map(([l, n]) => h('div', { class: 'mi-sov-row' }, h('span', { class: 'mi-sov-name' }, l),
+            h('span', { class: 'mi-sov-bar' }, h('span', { class: 'mi-type-fill', style: `width:${(100 * n) / (langRows[0]?.[1] || 1)}%` })), h('span', { class: 'mi-sov-val' }, `${pct(n, total)}%`))))),
+        panel('Format', 'Shorts, live streams and regular videos about the leaders.',
+          h('div', { class: 'mi-sov' }, ...[['Shorts', shorts], ['Live streams', live], ['Regular videos', about.filter((v) => !shorts.includes(v) && !live.includes(v))]].map(([l, list]) =>
+            h('div', { class: 'mi-sov-row' }, h('span', { class: 'mi-sov-name' }, l), h('span', { class: 'mi-sov-bar' }, h('span', { class: 'mi-type-fill', style: `width:${pct(list.length, about.length || 1)}%` })),
+              h('span', { class: 'mi-sov-val' }, `${fmtN(list.length)} \u00b7 ${pct(sum(list), total)}% of views`)))))),
+      h('p', { class: 'mi-note' }, 'Views are YouTube\u2019s counts at the last update. "Media houses", "Creators" and "Parties" are worked out from the channel; tell us if one is in the wrong group.'));
+  }
 
   VIEW_LOADERS.briefing = async (day) => {
     const box = document.getElementById('view'); if (!box) return;
