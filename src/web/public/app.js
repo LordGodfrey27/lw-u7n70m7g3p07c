@@ -176,6 +176,62 @@
   };
 
   // ── Header: wordmark, quiet live status, clock. Staleness is plain text, not a band. ──
+  // ── Left menu: Live Wire's sections, indexed, plus the two desk tools. Collapses to a slim rail; a drawer on phones. ──
+  const SIDE = (() => { let c = false; try { c = localStorage.getItem('lw-side') === 'rail'; } catch { /* storage unavailable */ } return { collapsed: c, open: false }; })();
+  const TOOLS = [['Fore See', 'Early warning: issues that can become political triggers', 'https://claude.ai/artifact/5CBvit4GZzw1b6hzxfcPVp', 'eye'],
+    ['OSD Desk', 'Minister Sir updates, ready to send', 'https://claude.ai/artifact/SFSaigFM2KouhmeuoVcRUH', 'note']];
+  const ICON = {
+    india: 'M4 5h16v14H4zM4 9h16M9 9v10', world: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18',
+    leaders: 'M9 11a3.5 3.5 0 1 0 0-7a3.5 3.5 0 1 0 0 7M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 4.5a3.5 3.5 0 0 1 0 6.5M18 14c2 .8 3 3 3 6', social: 'M4 5h16v11H9l-5 4z',
+    youtube: 'M3 7.5C3 6 4 5 5.5 5h13C20 5 21 6 21 7.5v9c0 1.5-1 2.5-2.5 2.5h-13C4 19 3 18 3 16.5zM10 9v6l5-3z', briefing: 'M6 3h9l4 4v14H6zM14 3v5h5M9 12h7M9 16h7',
+    analytics: 'M4 20V10M10 20V4M16 20v-7M22 20H2', eye: 'M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12zM12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6',
+    note: 'M5 4h14v12l-4 4H5zM15 20v-4h4M8 9h8M8 13h5', status: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M12 8v5l3 2', out: 'M14 4h6v6M20 4l-9 9M18 14v6H4V6h6',
+    menu: 'M4 6h16M4 12h16M4 18h16', fold: 'M15 6l-6 6l6 6' };
+  const icon = (k) => { const NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg'), p = document.createElementNS(NS, 'path');
+    svg.setAttribute('viewBox', '0 0 24 24'); svg.setAttribute('aria-hidden', 'true'); svg.setAttribute('class', 'ic'); p.setAttribute('d', ICON[k]); svg.append(p); return svg; };
+  const chakra = (cls) => { const NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg'); svg.setAttribute('viewBox', '0 0 400 400'); svg.setAttribute('class', cls); svg.setAttribute('aria-hidden', 'true');
+    const el = (t, at) => { const n = document.createElementNS(NS, t); for (const k in at) n.setAttribute(k, at[k]); svg.append(n); };
+    el('circle', { cx: 200, cy: 200, r: 180, fill: 'none', stroke: 'currentColor', 'stroke-width': 22 }); el('circle', { cx: 200, cy: 200, r: 32, fill: 'currentColor' });
+    for (let i = 0; i < 24; i++) el('path', { d: 'M200 172L207 105L200 26L193 105Z', fill: 'currentColor', transform: `rotate(${i * 15} 200 200)` }); return svg; };
+  document.addEventListener('click', (e) => { const sd = document.querySelector('.side.open'); if (sd && !sd.contains(e.target) && !e.target.closest('.burger')) { sd.classList.remove('open'); SIDE.open = false; } });
+  // Tabs inside the page (YouTube, Analytics, Leaders) change state without a full render: keep the menu's highlight in step.
+  document.addEventListener('click', (e) => { if (e.target.closest('main')) setTimeout(() => { const sd = document.querySelector('.side'); if (sd) { const nx = sidebar(); sd.replaceWith(nx); } }, 0); }, true);
+  function sidebar() {
+    const go = (fn) => () => { fn(); SIDE.open = false; render(); window.scrollTo({ top: 0 }); };
+    const Y = () => (state.yt ||= { tab: 'from', leader: '', group: '', sort: 'latest', kind: 'media', win: 24 });
+    const sections = [
+      ['india', '1', 'India News', () => state.view === 'all', () => { state.view = 'all'; }],
+      ['world', '2', 'International News', () => state.view === 'world', () => { state.view = 'world'; }],
+      ['leaders', '3', 'Leaders', () => state.view === 'leaders', () => { state.view = 'leaders'; },
+        [['political', 'Political'], ['modi', 'Narendra Modi'], ['shah', 'Amit Shah'], ['vaishnaw', 'Ashwini Vaishnaw'], ['sitharaman', 'Nirmala Sitharaman'], ['goyal', 'Piyush Goyal']]
+          .map(([v, l]) => [l, () => state.view === 'leaders' && state.leader === v, () => { state.view = 'leaders'; state.leader = v; state.portfolio = ''; }])],
+      ['social', '4', 'Social', () => state.view === 'social', () => { state.view = 'social'; }],
+      ['youtube', '5', 'YouTube', () => state.view === 'youtube', () => { state.view = 'youtube'; },
+        [['from', 'From the leaders'], ['about', 'About the leaders'], ['insights', 'Insights'], ['channels', 'All channels']]
+          .map(([v, l]) => [l, () => state.view === 'youtube' && Y().tab === v, () => { state.view = 'youtube'; Y().tab = v; }])],
+      ['briefing', '6', 'Daily Briefing', () => state.view === 'briefing', () => { state.view = 'briefing'; }],
+      ['analytics', '7', 'Analytics', () => state.view === 'trends', () => { state.view = 'trends'; },
+        [['media', 'Media Intelligence'], ['map', 'State map'], ['weekly', 'Weekly report'], ['tables', 'Coverage tables']]
+          .map(([v, l]) => [l, () => state.view === 'trends' && (state.analytics || 'media') === v, () => { state.view = 'trends'; state.analytics = v; }])],
+    ];
+    const item = ([ic, n, label, on, set, subs]) => h('li', {},
+      h('button', { type: 'button', class: `si${on() ? ' on' : ''}`, 'aria-current': on() ? 'page' : null, title: label, onclick: go(set) },
+        icon(ic), h('span', { class: 'sn' }, n), h('span', { class: 'sl' }, label)),
+      subs && on() ? h('ul', { class: 'sub' }, ...subs.map(([l, a, set2], i) => h('li', {}, h('button', { type: 'button', class: a() ? 'on' : '', onclick: go(set2) }, h('span', { class: 'sn' }, `${n}.${i + 1}`), l)))) : null);
+    const fold = () => { SIDE.collapsed = !SIDE.collapsed; try { localStorage.setItem('lw-side', SIDE.collapsed ? 'rail' : 'full'); } catch { /* storage unavailable */ } render(); };
+    return h('aside', { class: `side${SIDE.open ? ' open' : ''}`, 'aria-label': 'Live Wire menu' },
+      h('div', { class: 'side-top' }, chakra('chk'), h('div', { class: 'side-name' }, h('b', {}, 'Live Wire'), h('span', {}, 'Political Intelligence Desk')),
+        h('button', { type: 'button', class: 'fold', 'aria-label': SIDE.collapsed ? 'Expand menu' : 'Collapse menu', title: SIDE.collapsed ? 'Expand menu' : 'Collapse menu', onclick: fold }, icon('fold'))),
+      h('nav', { class: 'side-nav' },
+        h('p', { class: 'sh' }, 'Live Wire'), h('ul', {}, ...sections.map(item)),
+        h('p', { class: 'sh' }, 'Desk tools'),
+        h('ul', {}, ...TOOLS.map(([name, sub, url, ic], i) => h('li', {}, h('a', { class: 'si tool', href: url, target: '_blank', rel: 'noopener', title: `${name}: opens in Claude` },
+          icon(ic), h('span', { class: 'sn' }, String(8 + i)), h('span', { class: 'sl' }, name, h('small', {}, sub)), icon('out'))))),
+        h('p', { class: 'sh' }, 'System'),
+        h('ul', {}, h('li', {}, h('a', { class: 'si', href: '#/sources', title: 'Sources & status', onclick: () => { SIDE.open = false; } }, icon('status'), h('span', { class: 'sn' }, '10'), h('span', { class: 'sl' }, 'Sources & status'))))),
+      h('p', { class: 'side-note' }, 'Fore See and OSD Desk open in Claude.'));
+  }
+
   function header() {
     const clock = h('span', { class: 'clock' });
     const tick = () => { clock.textContent = new Intl.DateTimeFormat('en-IN', { timeZone: TZ, hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date()) + ' IST'; };
@@ -187,6 +243,7 @@
     const d = 'M0 18 H300 L312 18 L320 6 L330 26 L340 2 L350 22 L358 18 H720';
     for (const cls of ['beat-base', 'beat-sweep']) { const p = document.createElementNS(NS, 'path'); p.setAttribute('d', d); p.setAttribute('class', cls); p.setAttribute('pathLength', '1000'); svg.append(p); }
     return h('div', { class: 'masthead' }, h('header', { class: 'top' },
+      h('button', { type: 'button', class: 'burger', 'aria-label': 'Open menu', onclick: () => { SIDE.open = true; document.querySelector('.side')?.classList.add('open'); } }, icon('menu')),
       h('a', { class: 'brand', href: '#/', 'aria-label': 'Live Wire — home' }, h('span', { class: 'beacon', 'aria-hidden': 'true' }, h('i'), h('i'), h('i')), h('span', { class: 'word' }, 'Live ', h('b', {}, 'Wire'))),
       h('span', { class: 'status', id: 'status' }, h('span', { class: 'dot', id: 'dot', 'aria-hidden': 'true' }), h('span', { id: 'status-text' }, 'Connecting')),
       clock), svg);
@@ -287,7 +344,7 @@
     return h('form', { class: 'controls', role: 'search', onsubmit: (e) => e.preventDefault() },
       h('div', { class: 'bar' },
         h('div', { class: 'barleft' },
-          h('div', { class: 'seg views', role: 'group', 'aria-label': 'View' },
+          null && h('div', { class: 'seg views', role: 'group', 'aria-label': 'View' },
             h('button', { type: 'button', 'aria-pressed': String(state.view === 'all'), onclick: () => { state.view = 'all'; render(); } }, h('span', { class: 'lg' }, 'India News'), h('span', { class: 'sm' }, 'India')),
             ...VIEWS.filter(([v]) => v !== 'all').map(([v, label]) => h('button', { type: 'button', 'aria-pressed': String(state.view === v), onclick: () => { state.view = v; render(); } }, v === 'world' ? [h('span', { class: 'lg' }, label), h('span', { class: 'sm' }, 'World')] : label))),
           !isList() || state.view === 'leaders' ? null : exploreButton()),
@@ -541,13 +598,13 @@
 
   function render() {
     writeUrl();
-    app.replaceChildren(h('div', { class: 'page' }, header(), stateLine(),
+    app.replaceChildren(h('div', { class: `shell${SIDE.collapsed ? ' rail' : ''}` }, sidebar(), h('div', { class: 'page' }, header(), stateLine(),
       h('main', {},
         controls(),
         h('button', { class: 'pill', id: 'pill', hidden: true, onclick: () => { window.scrollTo({ top: 0 }); load(true); } }),
         state.view === 'social' ? h('div', { id: 'social', 'aria-live': 'polite' }) : isList() ? [state.view === 'world' ? h('p', { class: 'meta world-note' }, 'How foreign media are reporting India: stories from international outlets only. Indian outlets are under India News.') : null, h('div', { id: 'list', 'aria-live': 'polite' })] : h('div', { id: 'view', 'aria-live': 'polite' }),
         h('button', { class: 'text more', id: 'more', hidden: true, onclick: () => load(false) }, 'Older flashes')),
-      footer()));
+      footer())));
     if (state.status) applyStatus(state.status); else renderStatus();
     renderBasketBar();
     if (state.view === 'social') loadSocial(); else if (isList()) load(true); else VIEW_LOADERS[state.view]?.();

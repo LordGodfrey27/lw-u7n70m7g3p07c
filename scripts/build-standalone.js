@@ -286,7 +286,7 @@ const html = `<!doctype html>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Live Wire</title>
 ${staticDir ? APP_HEAD : ''}<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Carlito:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Carlito:wght@400;700&family=Mukta:wght@400;600;700&display=swap">
 <!--
   Live Wire — standalone page (editable).
   • Edit the design in <style> below, the behaviour in the <script>, and the settings in CONFIG.
