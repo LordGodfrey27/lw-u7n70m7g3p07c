@@ -40,9 +40,7 @@ const LEADERS_SRC = fs.readFileSync(path.join(root, 'src/lib/leaders.js'), 'utf8
 // Adapt routing for a single file (hash routes work from file:// and any static host).
 const rep = (a, b) => { if (!js.includes(a)) throw new Error(`build-standalone: pattern not found: ${a}`); js = js.split(a).join(b); };
 rep("href: `/flash/${", "href: `#/flash/${");
-rep("href: '/sources'", "href: '#/sources'");
 rep("href: '/' }", "href: '#/' }");
-rep("h('a', { href: '/api/flashes' }, 'API')", "(CONFIG.API_BASE ? h('a', { href: CONFIG.API_BASE + '/api/flashes' }, 'API') : CONFIG.DATA_URL ? h('a', { href: CONFIG.DATA_URL }, 'Data (JSON)') : 'Preview mode')");
 rep("history.replaceState(null, '', `${location.pathname}${p.toString() ? `?${p}` : ''}`);", "history.replaceState(null, '', `${location.pathname}${p.toString() ? `?${p}` : ''}${location.hash}`);");
 rep("  async function api(path) {", "  async function apiRemote(path) {");
 rep("    const r = await fetch(path, {", "    const r = await fetch(CONFIG.API_BASE + path, {");

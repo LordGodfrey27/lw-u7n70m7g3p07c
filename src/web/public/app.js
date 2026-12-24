@@ -186,7 +186,7 @@
     youtube: 'M3 7.5C3 6 4 5 5.5 5h13C20 5 21 6 21 7.5v9c0 1.5-1 2.5-2.5 2.5h-13C4 19 3 18 3 16.5zM10 9v6l5-3z', briefing: 'M6 3h9l4 4v14H6zM14 3v5h5M9 12h7M9 16h7',
     analytics: 'M4 20V10M10 20V4M16 20v-7M22 20H2', eye: 'M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12zM12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6',
     note: 'M5 4h14v12l-4 4H5zM15 20v-4h4M8 9h8M8 13h5', status: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M12 8v5l3 2', out: 'M14 4h6v6M20 4l-9 9M18 14v6H4V6h6',
-    menu: 'M4 6h16M4 12h16M4 18h16', fold: 'M15 6l-6 6l6 6' };
+    menu: 'M4 6h16M4 12h16M4 18h16', dl: 'M12 4v11M7 10l5 5l5-5M5 20h14', fold: 'M15 6l-6 6l6 6' };
   const icon = (k) => { const NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg'), p = document.createElementNS(NS, 'path');
     svg.setAttribute('viewBox', '0 0 24 24'); svg.setAttribute('aria-hidden', 'true'); svg.setAttribute('class', 'ic'); p.setAttribute('d', ICON[k]); svg.append(p); return svg; };
   const chakra = (cls) => { const NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg'); svg.setAttribute('viewBox', '0 0 400 400'); svg.setAttribute('class', cls); svg.setAttribute('aria-hidden', 'true');
@@ -216,8 +216,8 @@
     ];
     const item = ([ic, n, label, on, set, subs]) => h('li', {},
       h('button', { type: 'button', class: `si${on() ? ' on' : ''}`, 'aria-current': on() ? 'page' : null, title: label, onclick: go(set) },
-        icon(ic), h('span', { class: 'sn' }, n), h('span', { class: 'sl' }, label)),
-      subs && on() ? h('ul', { class: 'sub' }, ...subs.map(([l, a, set2], i) => h('li', {}, h('button', { type: 'button', class: a() ? 'on' : '', onclick: go(set2) }, h('span', { class: 'sn' }, `${n}.${i + 1}`), l)))) : null);
+        icon(ic), h('span', { class: 'sl' }, label)),
+      subs && on() ? h('ul', { class: 'sub' }, ...subs.map(([l, a, set2], i) => h('li', {}, h('button', { type: 'button', class: a() ? 'on' : '', onclick: go(set2) }, l)))) : null);
     const fold = () => { SIDE.collapsed = !SIDE.collapsed; try { localStorage.setItem('lw-side', SIDE.collapsed ? 'rail' : 'full'); } catch { /* storage unavailable */ } render(); };
     return h('aside', { class: `side${SIDE.open ? ' open' : ''}`, 'aria-label': 'Live Wire menu' },
       h('div', { class: 'side-top' }, chakra('chk'), h('div', { class: 'side-name' }, h('b', {}, 'Live Wire'), h('span', {}, 'Political Intelligence Desk')),
@@ -226,9 +226,12 @@
         h('p', { class: 'sh' }, 'Live Wire'), h('ul', {}, ...sections.map(item)),
         h('p', { class: 'sh' }, 'Desk tools'),
         h('ul', {}, ...TOOLS.map(([name, sub, url, ic], i) => h('li', {}, h('a', { class: 'si tool', href: url, target: '_blank', rel: 'noopener', title: `${name}: opens in Claude` },
-          icon(ic), h('span', { class: 'sn' }, String(8 + i)), h('span', { class: 'sl' }, name, h('small', {}, sub)), icon('out'))))),
+          icon(ic), h('span', { class: 'sl' }, name, h('small', {}, sub)), icon('out'))))),
+        isList() ? h('p', { class: 'sh' }, 'Export') : null,
+        isList() ? h('ul', {}, h('li', {}, h('button', { type: 'button', class: 'si', title: 'Download the stories shown (current dates and search) as an Excel file', onclick: (e) => excelDownload(e.currentTarget) },
+          icon('dl'), h('span', { class: 'sl' }, 'Download Excel', h('small', {}, 'Stories on screen, with your filters'))))) : null,
         h('p', { class: 'sh' }, 'System'),
-        h('ul', {}, h('li', {}, h('a', { class: 'si', href: '#/sources', title: 'Sources & status', onclick: () => { SIDE.open = false; } }, icon('status'), h('span', { class: 'sn' }, '10'), h('span', { class: 'sl' }, 'Sources & status'))))),
+        h('ul', {}, h('li', {}, h('a', { class: 'si', href: '#/sources', title: 'Sources & status', onclick: () => { SIDE.open = false; } }, icon('status'), h('span', { class: 'sl' }, 'Sources & status'))))),
       h('p', { class: 'side-note' }, 'Fore See and OSD Desk open in Claude.'));
   }
 
@@ -491,23 +494,28 @@
     const today = istDate(new Date());
     const min = istDate(new Date(Date.now() - (KEEP_DAYS - 1) * 86400_000));
     const f = state.filters;
+    const pend = { from: f.from || '', to: f.to || '' };
     const setRange = (from, to) => {
+      if (from && !to) to = today; if (to && !from) from = to;
       if (from && to && from > to) [from, to] = [to, from];
       for (const [k, v] of [['from', from], ['to', to]]) { if (v) state.filters[k] = v; else delete state.filters[k]; }
       render();
     };
+    const fmt = (d) => new Date(`${d}T12:00:00`).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
+    const active = !!(f.from || f.to);
+    const go = h('button', { type: 'button', class: 'go', disabled: true, onclick: () => setRange(pend.from, pend.to) }, 'Go');
     const input = (k, label) => h('label', { class: 'date' }, h('span', { class: 'lbl' }, label),
       h('input', { type: 'date', min, max: today, value: f[k] || '', 'aria-label': `${label} date`,
-        onchange: (e) => { const v = e.target.value; if (k === 'from') setRange(v, f.to || (v ? today : '')); else setRange(f.from || v, v); } }));
-    const busy = { v: false };
-    return h('div', { class: 'dates' },
-      input('from', 'From'), input('to', 'To'),
-      f.from || f.to ? h('button', { type: 'button', class: 'text', onclick: () => setRange('', '') }, 'Clear dates') : null,
-      h('button', { type: 'button', class: 'dl', title: 'Download the stories shown (with the current dates, search and sentiment) as an Excel file',
-        onclick: async (e) => {
-          if (busy.v) return; busy.v = true; const b = e.currentTarget; const txt = [...b.childNodes]; b.replaceChildren('Preparing…');
-          try { downloadExcel(await allMatching()); } catch (err) { alert(`Download failed: ${err.message}`); } finally { busy.v = false; b.replaceChildren(...txt); }
-        } }, h('span', { class: 'lg' }, 'Download Excel'), h('span', { class: 'sm' }, '↓ Excel')));
+        oninput: (e) => { pend[k] = e.target.value; go.disabled = pend.from === (f.from || '') && pend.to === (f.to || ''); },
+        onkeydown: (e) => { if (e.key === 'Enter' && !go.disabled) go.click(); } }));
+    return h('div', { class: `dates${active ? ' on' : ''}`, role: 'group', 'aria-label': 'Date range' },
+      h('p', { class: 'dstate' }, active ? ['Showing ', h('b', {}, f.from === f.to ? fmt(f.from) : `${fmt(f.from)} – ${fmt(f.to)}`)] : ['Showing ', h('b', {}, 'latest news')]),
+      h('div', { class: 'drow' }, input('from', 'From'), input('to', 'To'), go,
+        h('button', { type: 'button', class: 'reset', disabled: !active, title: 'Back to the latest news', onclick: () => setRange('', '') }, '↺ Reset')));
+  }
+  async function excelDownload(b) {
+    if (b.dataset.busy) return; b.dataset.busy = '1'; const txt = [...b.childNodes]; b.replaceChildren('Preparing…');
+    try { downloadExcel(await allMatching()); } catch (err) { alert(`Download failed: ${err.message}`); } finally { delete b.dataset.busy; b.replaceChildren(...txt); }
   }
   async function allMatching() {
     let out = [...state.flashes]; let cursor = state.cursor; let guard = 0;
@@ -589,12 +597,8 @@
     } catch { /* retried on next event */ }
   }
 
-  function footer() {
-    return h('footer', { class: 'foot' },
-      h('p', {}, 'Headlines link to the original publishers; article text is not republished. English summaries are machine-assisted — check the source. ',
-        'Items marked Demo are fictional samples.'),
-      h('p', {}, h('a', { href: '/sources' }, 'Sources & status'), ' · ', h('a', { href: '/api/flashes' }, 'API')));
-  }
+  function footer() { return null; }
+  // Footer retired: Sources & status lives in the left menu.
 
   function render() {
     writeUrl();
