@@ -504,14 +504,14 @@
     const fmt = (d) => new Date(`${d}T12:00:00`).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
     const active = !!(f.from || f.to);
     const go = h('button', { type: 'button', class: 'go', disabled: true, onclick: () => setRange(pend.from, pend.to) }, 'Go');
-    const input = (k, label) => h('label', { class: 'date' }, h('span', { class: 'lbl' }, label),
+    const input = (k, label) => h('label', { class: 'date', title: `${label} date` },
       h('input', { type: 'date', min, max: today, value: f[k] || '', 'aria-label': `${label} date`,
         oninput: (e) => { pend[k] = e.target.value; go.disabled = pend.from === (f.from || '') && pend.to === (f.to || ''); },
         onkeydown: (e) => { if (e.key === 'Enter' && !go.disabled) go.click(); } }));
     return h('div', { class: `dates${active ? ' on' : ''}`, role: 'group', 'aria-label': 'Date range' },
-      h('p', { class: 'dstate' }, active ? ['Showing ', h('b', {}, f.from === f.to ? fmt(f.from) : `${fmt(f.from)} – ${fmt(f.to)}`)] : ['Showing ', h('b', {}, 'latest news')]),
-      h('div', { class: 'drow' }, input('from', 'From'), input('to', 'To'), go,
-        h('button', { type: 'button', class: 'reset', disabled: !active, title: 'Back to the latest news', onclick: () => setRange('', '') }, '↺ Reset')));
+      h('span', { class: 'dstate', title: active ? 'Showing older news for the dates picked' : 'Showing the latest news' }, active ? (f.from === f.to ? fmt(f.from) : `${fmt(f.from)} – ${fmt(f.to)}`) : 'Latest'),
+      input('from', 'From'), h('span', { class: 'dto', 'aria-hidden': 'true' }, '–'), input('to', 'To'), go,
+      active ? h('button', { type: 'button', class: 'reset', title: 'Back to the latest news', 'aria-label': 'Reset to latest news', onclick: () => setRange('', '') }, '↺') : null);
   }
   async function excelDownload(b) {
     if (b.dataset.busy) return; b.dataset.busy = '1'; const txt = [...b.childNodes]; b.replaceChildren('Preparing…');

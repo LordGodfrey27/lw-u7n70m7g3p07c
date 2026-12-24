@@ -619,20 +619,20 @@ table.rank td.go { color: var(--navy); font-size: 13px; text-align: right; white
 }
 @media (prefers-reduced-motion: reduce) { .shell, .side, .chk { transition: none; animation: none; } }
 
-/* ── Date range: a highlighted box with Go and Reset ── */
-.dates { display: block !important; background: #f4f6fb; border: 1px solid #cfd8ec; border-left: 4px solid #1d3fae; border-radius: 8px; padding: 8px 14px 10px; margin: 12px 0 4px !important; }
+/* ── Date range: one compact highlighted row with Go and Reset ── */
+.dates { display: inline-flex !important; align-items: center; gap: 6px !important; flex-wrap: nowrap !important; background: #f4f6fb; border: 1px solid #cfd8ec; border-left: 3px solid #1d3fae; border-radius: 8px; padding: 4px 6px 4px 8px; margin: 10px 0 2px !important; font-size: 14px; }
 .dates.on { background: #fff6ee; border-color: #f0c9a6; border-left-color: #b04f00; }
-.dates .dstate { margin: 0 0 4px; font-size: 13px; color: #5a657e; }
-.dates .dstate b { color: #101d3b; font-weight: 600; }
-.dates.on .dstate b { color: #b04f00; }
-.dates .drow { display: flex; align-items: flex-end; gap: 10px 14px; flex-wrap: nowrap; }
-.dates input[type=date] { background: #fff !important; border: 1px solid #cfd8ec !important; border-radius: 6px !important; padding: 5px 8px !important; min-width: 9em; }
+.dates .dstate { font-size: 12.5px; font-weight: 600; color: #1d3fae; background: #fff; border: 1px solid #cfd8ec; border-radius: 99px; padding: 1px 9px; white-space: nowrap; }
+.dates.on .dstate { color: #b04f00; border-color: #f0c9a6; }
+.dates .date { display: block !important; }
+.dates input[type=date] { font-size: 14px !important; background: #fff !important; border: 1px solid #cfd8ec !important; border-radius: 6px !important; padding: 3px 6px !important; min-width: 0 !important; width: 8.6em; height: 30px; box-sizing: border-box; }
 .dates input[type=date]:focus { outline: 2px solid #1d3fae; outline-offset: 0; }
-.dates .go { font: inherit; font-size: 14.5px; font-weight: 600; color: #fff; background: #1d3fae; border: 0; border-radius: 6px; padding: 7px 16px; cursor: pointer; }
+.dates .dto { color: #5a657e; }
+.dates .go { font: inherit; font-size: 13.5px; font-weight: 600; color: #fff; background: #1d3fae; border: 0; border-radius: 6px; height: 30px; padding: 0 12px; cursor: pointer; }
 .dates .go:disabled { background: #b8c3de; cursor: default; }
-.dates .reset { font: inherit; font-size: 14.5px; color: #b04f00; background: #fff; border: 1px solid #f0c9a6; border-radius: 6px; padding: 6px 12px; cursor: pointer; white-space: nowrap; }
-.dates .reset:disabled { color: #a3a9b1; border-color: #e3e7ef; cursor: default; }
+.dates .reset { font: inherit; font-size: 16px; line-height: 1; color: #b04f00; background: #fff; border: 1px solid #f0c9a6; border-radius: 6px; width: 30px; height: 30px; cursor: pointer; }
 @media (max-width: 600px) {
-  .dates .drow { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 10px; }
-  .dates .go, .dates .reset { width: 100%; padding: 8px; }
+  .dates { display: flex !important; width: 100%; box-sizing: border-box; }
+  .dates input[type=date] { width: 100%; } .dates .date { flex: 1; min-width: 0; }
+  .dates .dstate { display: none; }
 }
