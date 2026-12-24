@@ -1,5 +1,5 @@
 name: snapshot-fetch
-# Copies the already-public site data (data.json, trends.json, archive) into this branch, for offline previews and analysis. (refresh 2026-12-24 evening, with youtube.json)
+# Copies the already-public site data (data.json, trends.json, archive) into this branch, for offline previews and analysis. (refresh 2026-12-24 night, with youtube.json)
 on:
   push:
     branches: [snapshot-fetch]
