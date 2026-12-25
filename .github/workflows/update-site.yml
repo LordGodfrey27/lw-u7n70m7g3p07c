@@ -46,6 +46,11 @@ jobs:
         env:
           NODE_ENV: production
           DATABASE_PATH: ./data/ipf.sqlite
+          # Keep each pass inside the 5-minute cycle: news work stops at 2 min (+30 s tail) and a slow AI call gives up after 20 s;
+          # anything unfinished stays queued for the next pass.
+          RUN_BUDGET_MINUTES: '2'
+          RUN_TAIL_SECONDS: '30'
+          LLM_TIMEOUT_MS: '20000'
           LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
