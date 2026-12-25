@@ -13,7 +13,7 @@ jobs:
       - uses: actions/checkout@v4
         with: { ref: snapshot-fetch }
       - run: |
-          B=https://lordgodfrey27.github.io/lw-iizaoafa05j4
+          B=https://lordgodfrey27.github.io/lw-u7n70m7g3p07c
           mkdir -p snapshot/archive
           curl -sfL "$B/data.json" -o snapshot/data.json
           curl -sfL "$B/trends.json" -o snapshot/trends.json || true
