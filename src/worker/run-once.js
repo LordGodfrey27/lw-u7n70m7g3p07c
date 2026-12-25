@@ -119,7 +119,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   await worker.drain(started + budgetMs + tailMs);
   // When the pass has already used its time (usually because the AI is slow), the optional AI extras wait for a quicker pass.
   const overBudget = Date.now() > started + budgetMs;
-  if (overBudget && process.env.GITHUB_ACTIONS) console.log(`::notice title=Time budget::pass used ${Math.round((Date.now() - started) / 1000)}s; late-duplicate merge and summary backfill skipped this run`);
+  if (overBudget && process.env.GITHUB_ACTIONS) console.log(`::notice title=Time budget::pass used ${Math.round((Date.now() - started) / 1000)}s; summary backfill skipped this run (story combining still ran)`);
   // International News health: what happened to foreign-media reports about India over the last 9 days.
   if (process.env.GITHUB_ACTIONS) {
     const since = new Date(Date.now() - 9 * 86400_000).toISOString();
@@ -132,7 +132,8 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     console.log(`::notice title=International News::published=${live} | articles ${rows.map((r) => `${r.s}=${r.n}${r.near ? ` (near-miss ${r.near})` : ''}`).join(' ')} | top AI-rejected: ${ex.map((e) => `${String(e.t).slice(0, 70)} [${Number(e.r).toFixed(2)}]`).join(' ; ')}`);
   } // any re-enrichment queued by maintenance
   const outOfScope = sweepOutOfScope(db);
-  const lateMerged = overBudget ? 0 : await mergeLateDuplicates(db, llm);
+  // Combining reports of the same story always runs (fewer AI checks when the pass is late); summary backfill can wait.
+  const lateMerged = await mergeLateDuplicates(db, llm, { limit: overBudget ? 2 : 4 });
   // Backfill: give a few recent headline-only stories an AI summary each pass (keeps within free-tier quotas).
   const summarised = overBudget ? 0 : await backfillSummaries(db, llm, config, Number(process.env.SUMMARY_BACKFILL_PER_RUN || 4));
   // Social media refreshes every SOCIAL_REFRESH_MINUTES (default 15), independent of the 5-minute news cycle.

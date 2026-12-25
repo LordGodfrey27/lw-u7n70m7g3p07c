@@ -109,7 +109,7 @@ export async function matchLateReport(db, article, enr, llm, candidates = null) 
   try {
     const { value } = await llm.structured({ purpose: 'match_event', system: SAME_EVENT_SYSTEM, user, schema: SAME_EVENT_SCHEMA, maxTokens: 60, ref: `article:${article.id}` });
     return value.match ? cands[value.match - 1]?.id ?? null : null;
-  } catch { return null; }
+  } catch { return undefined; } // undefined = the AI did not answer (try again later); null = checked, no match
 }
 
 /** Attach the article to a matching recent event or create a new one. Returns event id. */

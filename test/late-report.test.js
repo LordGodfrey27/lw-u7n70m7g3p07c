@@ -44,3 +44,9 @@ test('the model saying "different story" keeps it separate', async () => {
   const llm = { available: true, structured: async () => ({ value: { match: null } }) };
   assert.equal(await matchLateReport(db, article, enr, llm), null);
 });
+
+test('the model not answering leaves the story to be checked again (returns undefined, not "no match")', async () => {
+  const { db } = setup();
+  const llm = { available: true, structured: async () => { throw new Error('LLM timeout'); } };
+  assert.equal(await matchLateReport(db, article, enr, llm), undefined);
+});

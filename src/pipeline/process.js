@@ -124,7 +124,7 @@ async function storeAndBuild(db, a, { mode, enr, cfg, llm, reenrich }) {
     const late = headlineMatch(db, fresh, enr) ? null : await matchLateReport(db, fresh, enr, mode === 'done' ? llm : null);
     ({ eventId } = assignEvent(db, fresh, enr, { forceEventId: late }));
     // Checked for an earlier story now (model available) -> the catch-up sweep can skip it.
-    if (mode === 'done') db.run("INSERT OR REPLACE INTO meta(k, v) VALUES ('late_checked:' || ?, ?)", eventId, new Date().toISOString());
+    if (mode === 'done' && late !== undefined) db.run("INSERT OR REPLACE INTO meta(k, v) VALUES ('late_checked:' || ?, ?)", eventId, new Date().toISOString());
   }
   const flash = await buildFlash(db, eventId, { llm, cfg, reason: reenrich ? 're_enriched' : 'new_source' });
   return { outcome: enr.leader_only ? 'leader_only' : mode, eventId, flash };

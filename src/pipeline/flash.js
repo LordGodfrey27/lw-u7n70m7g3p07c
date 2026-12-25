@@ -129,15 +129,17 @@ export async function mergeLateDuplicates(db, llm, { limit = 4, since = new Date
   let merged = 0, asked = 0;
   for (const r of rows) {
     if (asked >= limit || !llm.available) break;
-    db.run("INSERT OR REPLACE INTO meta(k, v) VALUES ('late_checked:' || ?, ?)", r.event_id, new Date().toISOString());
+    const markChecked = () => db.run("INSERT OR REPLACE INTO meta(k, v) VALUES ('late_checked:' || ?, ?)", r.event_id, new Date().toISOString());
     const p = JSON.parse(r.payload_json);
     const art = db.get("SELECT a.* FROM raw_article a JOIN event_source es ON es.article_id = a.id WHERE es.event_id = ? AND a.enrich_status = 'done' ORDER BY a.published_at LIMIT 1", r.event_id);
-    if (!art?.enrichment_json) continue;
+    if (!art?.enrichment_json) { markChecked(); continue; }
     const enr = JSON.parse(art.enrichment_json);
     const older = lateCandidates(db, art, enr).filter((c) => c.id !== r.event_id && String(c.flash.published_at || '') < String(p.published_at || '~'));
-    if (!older.length) continue;
+    if (!older.length) { markChecked(); continue; }
     asked++;
     const into = await matchLateReport(db, art, enr, llm, older);
+    if (into === undefined) continue; // the AI did not answer: this story is checked again on a later pass, so no duplicate is missed
+    markChecked();
     if (!into) continue;
     db.tx(() => {
       db.run('UPDATE OR IGNORE event_source SET event_id = ? WHERE event_id = ?', into, r.event_id);
