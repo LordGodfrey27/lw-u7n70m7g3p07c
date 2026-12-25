@@ -52,6 +52,8 @@ export async function processArticle(db, articleId, { llm, cfg = {}, reenrich = 
   if (!a) return { outcome: 'missing' };
   const feed = db.get('SELECT * FROM feed_source WHERE id = ?', a.feed_id);
   if (['irrelevant', 'too_old'].includes(a.enrich_status) && !reenrich) return { outcome: a.enrich_status };
+  // A re-read for the AI summary waits while the AI is paused for this pass (it is queued again on the next one).
+  if (reenrich && llm?.paused) return { outcome: 'waiting_for_ai' };
 
   if (a.event_id && !reenrich) {
     const flash = await buildFlash(db, a.event_id, { llm, cfg, reason: 'reprocess' });
@@ -81,6 +83,11 @@ export async function processArticle(db, articleId, { llm, cfg = {}, reenrich = 
     db.run("UPDATE raw_article SET enrich_status='deferred' WHERE id=?", a.id);
     return { outcome: 'deferred' };
   }
+  // AI paused for this pass: a story only the AI could judge waits as 'deferred' rather than being dropped (nothing is missed).
+  if (!reenrich && llm?.paused && h.score === 0 && !h.nonPolitical.length && !(a.language === 'en' && !intlIndia)) {
+    db.run("UPDATE raw_article SET enrich_status='deferred' WHERE id=?", a.id);
+    return { outcome: 'deferred' };
+  }
   if (!reenrich && h.score === 0 && (h.nonPolitical.length || !llm?.available || (a.language === 'en' && !intlIndia))) {
     if (leaderHit) return keepLeaderStory(db, a, feed, { mode: 'fallback', enr: fallbackEnrichment(a, feed.name), cfg, llm, reenrich });
     db.run("UPDATE raw_article SET enrich_status='irrelevant', relevance=0 WHERE id=?", a.id);
@@ -101,6 +108,10 @@ export async function processArticle(db, articleId, { llm, cfg = {}, reenrich = 
   }
   if (enr.politics_relevance < threshold && leaderHit && !(mode !== 'done' && needsModel)) {
     return keepLeaderStory(db, a, feed, { mode, enr, cfg, llm, reenrich });
+  }
+  if (enr.politics_relevance < threshold && mode !== 'done' && llm?.paused && !reenrich) {
+    db.run("UPDATE raw_article SET enrich_status='deferred' WHERE id=?", a.id);
+    return { outcome: 'deferred' };
   }
   if (enr.politics_relevance < threshold) {
     db.run("UPDATE raw_article SET enrich_status='irrelevant', relevance=?, enrichment_json=? WHERE id=?", enr.politics_relevance, JSON.stringify(enr), a.id);

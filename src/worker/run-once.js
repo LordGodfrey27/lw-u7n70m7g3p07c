@@ -89,6 +89,10 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const queued = worker.scheduleDuePolls(new Date(Date.now() + 3 * 60_000));
   // Time budget: the job has 20 minutes; work left over (e.g. a backlog after the quota resets) stays queued for the next run.
   const budgetMs = Number(process.env.RUN_BUDGET_MINUTES || 11) * 60_000;
+  // Every story is published within the pass: after the AI window, new stories go out headline-first (combined with
+  // same-story reports by headline matching) and their AI summaries follow on the next passes.
+  let aiPausedAt = 0;
+  const aiTimer = setTimeout(() => { aiPausedAt = Date.now(); llm.pause?.(); }, Number(process.env.AI_WINDOW_SECONDS || 600) * 1000);
   await worker.drain(started + budgetMs);
   // One-off (7 Dec): regional-language stories dropped before 'deferred' existed get a second look once the model is back.
   if (!db.get("SELECT 1 FROM meta WHERE k = 'requeue_regional_v1'")) {
@@ -118,8 +122,10 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const tailMs = Number(process.env.RUN_TAIL_SECONDS || 60) * 1000;
   await worker.drain(started + budgetMs + tailMs);
   // When the pass has already used its time (usually because the AI is slow), the optional AI extras wait for a quicker pass.
-  const overBudget = Date.now() > started + budgetMs;
-  if (overBudget && process.env.GITHUB_ACTIONS) console.log(`::notice title=Time budget::pass used ${Math.round((Date.now() - started) / 1000)}s; summary backfill skipped this run (story combining still ran)`);
+  // The AI is back on for combining same-story reports from different outlets and for filling in summaries.
+  llm.resume?.(); clearTimeout(aiTimer);
+  const hardStop = started + budgetMs + tailMs + Number(process.env.RUN_EXTRA_SECONDS || 45) * 1000;
+  if (aiPausedAt && process.env.GITHUB_ACTIONS) console.log(`::notice title=Time budget::AI paused at ${Math.round((aiPausedAt - started) / 1000)}s; the rest went out headline-first, summaries follow on later passes`);
   // International News health: what happened to foreign-media reports about India over the last 9 days.
   if (process.env.GITHUB_ACTIONS) {
     const since = new Date(Date.now() - 9 * 86400_000).toISOString();
@@ -133,9 +139,13 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   } // any re-enrichment queued by maintenance
   const outOfScope = sweepOutOfScope(db);
   // Combining reports of the same story always runs (fewer AI checks when the pass is late); summary backfill can wait.
-  const lateMerged = await mergeLateDuplicates(db, llm, { limit: overBudget ? 2 : 4 });
+  const lateMerged = await mergeLateDuplicates(db, llm);
   // Backfill: give a few recent headline-only stories an AI summary each pass (keeps within free-tier quotas).
-  const summarised = overBudget ? 0 : await backfillSummaries(db, llm, config, Number(process.env.SUMMARY_BACKFILL_PER_RUN || 4));
+  // AI summaries for headline-first stories, newest first, for as long as this pass's time allows.
+  let summarised = 0;
+  for (let i = 0; i < Number(process.env.SUMMARY_BACKFILL_PER_RUN || 4) && Date.now() < hardStop; i++) {
+    const n = await backfillSummaries(db, llm, config, 1); if (!n) break; summarised += n;
+  }
   // Social media refreshes every SOCIAL_REFRESH_MINUTES (default 15), independent of the 5-minute news cycle.
   const lastSocial = db.get("SELECT v FROM meta WHERE k = 'social_last_poll'")?.v;
   // After a rate-limit (429) Meltwater is left alone until its quota resets, so retries don't burn the next day's allowance.

@@ -283,9 +283,13 @@ export function createLlm(db, cfg, transport) {
     db.run('INSERT INTO model_call(at, provider, model, purpose, input_tokens, output_tokens, cost_usd, ok, error, ref) VALUES (?,?,?,?,?,?,?,?,?,?)',
       new Date().toISOString(), r?.provider || cfg.llmProvider, model, purpose, inTok, outTok, cost, ok ? 1 : 0, error ? String(error).slice(0, 300) : null, ref ?? null);
   };
-  let circuitOpenUntil = 0, consecutiveFailures = 0;
+  let circuitOpenUntil = 0, consecutiveFailures = 0, paused = false;
   return {
-    get available() { return !!tr && Date.now() >= circuitOpenUntil && !budgetStatus(db, cfg).exceeded; },
+    get available() { return !paused && !!tr && Date.now() >= circuitOpenUntil && !budgetStatus(db, cfg).exceeded; },
+    /** Paused: this pass has used its AI time, so stories go out headline-first and the AI fills them in on a later pass. */
+    get paused() { return paused; },
+    pause() { paused = true; },
+    resume() { paused = false; },
     get model() { return tr?.label ? tr.label() : cfg.llmModel; },
     status() {
       return { configured: !!tr, circuitOpen: Date.now() < circuitOpenUntil, budget: budgetStatus(db, cfg), model: tr?.label ? tr.label() : cfg.llmModel };
@@ -293,6 +297,7 @@ export function createLlm(db, cfg, transport) {
     /** @returns {Promise<any>} validated object */
     async structured({ purpose, system, user, schema, maxTokens = 900, ref, timeoutMs }) {
       if (!tr) throw new LlmUnavailable('No LLM configured');
+      if (paused) throw new LlmUnavailable('LLM paused for this pass');
       if (Date.now() < circuitOpenUntil) throw new LlmUnavailable('LLM circuit open');
       if (budgetStatus(db, cfg).exceeded) throw new LlmUnavailable('LLM cost ceiling reached');
       let prompt = user;

@@ -46,10 +46,13 @@ jobs:
         env:
           NODE_ENV: production
           DATABASE_PATH: ./data/ipf.sqlite
-          # Keep each pass inside the 5-minute cycle: news work stops at 2 min (+30 s tail) and a slow AI call gives up after 20 s;
-          # anything unfinished stays queued for the next pass.
+          # Keep each pass inside the 5-minute cycle. The AI writes summaries for the first 75 s; after that new stories go out
+          # headline-first (nothing is dropped: stories only the AI can judge wait as 'deferred') and the AI fills them in later.
+          # Same-story combining and summary backfill get up to 40 s more. A slow AI call gives up after 20 s.
           RUN_BUDGET_MINUTES: '2'
-          RUN_TAIL_SECONDS: '30'
+          RUN_TAIL_SECONDS: '20'
+          AI_WINDOW_SECONDS: '75'
+          RUN_EXTRA_SECONDS: '40'
           LLM_TIMEOUT_MS: '20000'
           LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
