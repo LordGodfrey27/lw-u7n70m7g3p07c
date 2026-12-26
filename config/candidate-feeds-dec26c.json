@@ -1,0 +1,56 @@
+[
+ {
+  "id": "scroll-fb",
+  "name": "Scroll",
+  "url": "https://feeds.feedburner.com/ScrollinArticles.rss",
+  "language": "en",
+  "beat": "national_politics",
+  "tier": "medium",
+  "source_type": "publisher_rss"
+ },
+ {
+  "id": "tarunbharat",
+  "name": "Tarun Bharat",
+  "url": "https://www.tarunbharat.com/feed",
+  "language": "mr",
+  "beat": "state_politics",
+  "tier": "medium",
+  "source_type": "publisher_rss"
+ },
+ {
+  "id": "nayaindia",
+  "name": "Naya India",
+  "url": "https://www.nayaindia.com/feed",
+  "language": "hi",
+  "beat": "national_politics",
+  "tier": "medium",
+  "source_type": "publisher_rss"
+ },
+ {
+  "id": "udayavani",
+  "name": "Udayavani",
+  "url": "https://udayavani.com/feed",
+  "language": "kn",
+  "beat": "state_politics",
+  "tier": "medium",
+  "source_type": "publisher_rss"
+ },
+ {
+  "id": "air-kn",
+  "name": "AIR News Kannada",
+  "url": "https://newsonair.gov.in/kn/feed/",
+  "language": "kn",
+  "beat": "state_politics",
+  "tier": "medium",
+  "source_type": "publisher_rss"
+ },
+ {
+  "id": "opindia",
+  "name": "OpIndia",
+  "url": "https://www.opindia.com/feed/",
+  "language": "en",
+  "beat": "politics",
+  "tier": "medium",
+  "source_type": "publisher_rss"
+ }
+]

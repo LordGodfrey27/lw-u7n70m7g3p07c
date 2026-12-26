@@ -31,7 +31,16 @@ export function parseFeed(xmlText) {
   if (head.startsWith('<!doctype html') || head.startsWith('<html')) throw new FeedParseError('Response is HTML, not RSS/Atom');
   let root;
   try { root = parseXml(String(xmlText)); } catch (e) {
-    throw new FeedParseError(`Invalid XML: ${e instanceof XmlError ? e.message : 'parse failure'}`, e);
+    // Two common publisher glitches, repaired rather than losing the whole feed: junk before the XML starts (a stray
+    // byte-order mark or blank text), and a second copy of the document appended after the first one ends
+    // ("Multiple root elements"; Scroll's FeedBurner feed does this). Only the first complete document is read.
+    let fixed = null;
+    const txt = String(xmlText);
+    if (e instanceof XmlError && /Multiple root elements/.test(e.message) && Number.isInteger(e.pos) && e.pos > 0) fixed = txt.slice(0, e.pos);
+    else if (e instanceof XmlError && /Text outside root element/.test(e.message) && txt.indexOf('<') > 0) fixed = txt.slice(txt.indexOf('<'));
+    try { if (fixed === null) throw e; root = parseXml(fixed); } catch {
+      throw new FeedParseError(`Invalid XML: ${e instanceof XmlError ? e.message : 'parse failure'}`, e);
+    }
   }
   const rootName = localName(root.name).toLowerCase();
   let format, rawItems, feedTitle = '';
