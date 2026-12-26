@@ -1,0 +1,326 @@
+[
+ {
+  "id": "air-hi",
+  "name": "AIR News Hindi",
+  "url": "https://newsonair.gov.in/hi/feed/",
+  "language": "hi",
+  "beat": "governance",
+  "tier": "medium",
+  "source_type": "publisher_rss"
+ },
+ {
+  "id": "air-mr",
+  "name": "AIR News Marathi",
+  "url": "https://newsonair.gov.in/mr/feed/",
+  "language": "mr",
+  "beat": "state_politics",
+  "tier": "medium",
+  "source_type": "publisher_rss"
+ },
+ {
+  "id": "air-ta",
+  "name": "AIR News Tamil",
+  "url": "https://newsonair.gov.in/ta/feed/",
+  "language": "ta",
+  "beat": "state_politics",
+  "tier": "medium",
+  "source_type": "publisher_rss"
+ },
+ {
+  "id": "air-te",
+  "name": "AIR News Telugu",
+  "url": "https://newsonair.gov.in/te/feed/",
+  "language": "te",
+  "beat": "state_politics",
+  "tier": "medium",
+  "source_type": "publisher_rss"
+ },
+ {
+  "id": "air-kn",
+  "name": "AIR News Kannada",
+  "url": "https://newsonair.gov.in/kn/feed/",
+  "language": "kn",
+  "beat": "state_politics",
+  "tier": "medium",
+  "source_type": "publisher_rss"
+ },
+ {
+  "id": "air-bn",
+  "name": "AIR News Bengali",
+  "url": "https://newsonair.gov.in/bn/feed/",
+  "language": "bn",
+  "beat": "state_politics",
+  "tier": "medium",
+  "source_type": "publisher_rss"
+ },
+ {
+  "id": "air-ml",
+  "name": "AIR News Malayalam",
+  "url": "https://newsonair.gov.in/ml/feed/",
+  "language": "ml",
+  "beat": "state_politics",
+  "tier": "medium",
+  "source_type": "publisher_rss"
+ },
+ {
+  "id": "air-gu",
+  "name": "AIR News Gujarati",
+  "url": "https://newsonair.gov.in/gu/feed/",
+  "language": "gu",
+  "beat": "state_politics",
+  "tier": "medium",
+  "source_type": "publisher_rss"
+ },
+ {
+  "id": "air-or",
+  "name": "AIR News Odia",
+  "url": "https://newsonair.gov.in/or/feed/",
+  "language": "or",
+  "beat": "state_politics",
+  "tier": "medium",
+  "source_type": "publisher_rss"
+ },
+ {
+  "id": "air-as",
+  "name": "AIR News Assamese",
+  "url": "https://newsonair.gov.in/as/feed/",
+  "language": "as",
+  "beat": "state_politics",
+  "tier": "medium",
+  "source_type": "publisher_rss"
+ },
+ {
+  "id": "air-pa",
+  "name": "AIR News Punjabi",
+  "url": "https://newsonair.gov.in/pa/feed/",
+  "language": "pa",
+  "beat": "state_politics",
+  "tier": "medium",
+  "source_type": "publisher_rss"
+ },
+ {
+  "id": "lokmat-mh",
+  "name": "Lokmat — Maharashtra",
+  "url": "https://www.lokmat.com/rss/maharashtra.xml",
+  "language": "mr",
+  "beat": "state_politics",
+  "tier": "medium",
+  "source_type": "publisher_rss"
+ },
+ {
+  "id": "lokmat-nat",
+  "name": "Lokmat — National",
+  "url": "https://www.lokmat.com/rss/national.xml",
+  "language": "mr",
+  "beat": "national_politics",
+  "tier": "medium",
+  "source_type": "publisher_rss"
+ },
+ {
+  "id": "lokmat-pol",
+  "name": "Lokmat — Politics",
+  "url": "https://www.lokmat.com/rss/politics.xml",
+  "language": "mr",
+  "beat": "politics",
+  "tier": "medium",
+  "source_type": "publisher_rss"
+ },
+ {
+  "id": "kaumudi-in",
+  "name": "Kerala Kaumudi — India",
+  "url": "https://keralakaumudi.com/rss/en/india",
+  "language": "en",
+  "beat": "national_politics",
+  "tier": "medium",
+  "source_type": "publisher_rss"
+ },
+ {
+  "id": "kaumudi-kl",
+  "name": "Kerala Kaumudi — Kerala",
+  "url": "https://keralakaumudi.com/rss/en/kerala",
+  "language": "en",
+  "beat": "state_politics",
+  "tier": "medium",
+  "source_type": "publisher_rss"
+ },
+ {
+  "id": "hornbill-nat",
+  "name": "Hornbill TV — National",
+  "url": "https://www.hornbilltv.com/rss/national_news",
+  "language": "en",
+  "beat": "national_politics",
+  "tier": "medium",
+  "source_type": "publisher_rss"
+ },
+ {
+  "id": "hornbill-ng",
+  "name": "Hornbill TV — Nagaland",
+  "url": "https://www.hornbilltv.com/rss/nagaland",
+  "language": "en",
+  "beat": "state_politics",
+  "tier": "medium",
+  "source_type": "publisher_rss"
+ },
+ {
+  "id": "tarunbharat",
+  "name": "Tarun Bharat",
+  "url": "https://tarunbharat.com/feed",
+  "language": "mr",
+  "beat": "state_politics",
+  "tier": "medium",
+  "source_type": "publisher_rss"
+ },
+ {
+  "id": "vishvasnews",
+  "name": "Vishvas News (fact-checks)",
+  "url": "https://www.vishvasnews.com/feed",
+  "language": "hi",
+  "beat": "politics",
+  "tier": "medium",
+  "source_type": "publisher_rss"
+ },
+ {
+  "id": "nayaindia",
+  "name": "Naya India",
+  "url": "https://nayaindia.com/feed",
+  "language": "hi",
+  "beat": "national_politics",
+  "tier": "medium",
+  "source_type": "publisher_rss"
+ },
+ {
+  "id": "ani-national",
+  "name": "ANI — National",
+  "url": "https://aninews.in/rss/national-news.xml",
+  "language": "en",
+  "beat": "national_politics",
+  "tier": "medium",
+  "source_type": "publisher_rss"
+ },
+ {
+  "id": "nbt-top",
+  "name": "Navbharat Times — Top",
+  "url": "https://navbharattimes.indiatimes.com/rssfeedstopstories.cms",
+  "language": "hi",
+  "beat": "national_politics",
+  "tier": "medium",
+  "source_type": "publisher_rss"
+ },
+ {
+  "id": "mt-top",
+  "name": "Maharashtra Times — Top",
+  "url": "https://maharashtratimes.com/rssfeedstopstories.cms",
+  "language": "mr",
+  "beat": "state_politics",
+  "tier": "medium",
+  "source_type": "publisher_rss"
+ },
+ {
+  "id": "vk-top",
+  "name": "Vijay Karnataka — Top",
+  "url": "https://vijaykarnataka.com/rssfeedstopstories.cms",
+  "language": "kn",
+  "beat": "state_politics",
+  "tier": "medium",
+  "source_type": "publisher_rss"
+ },
+ {
+  "id": "eisamay-top",
+  "name": "Ei Samay — Top",
+  "url": "https://eisamay.com/rssfeedstopstories.cms",
+  "language": "bn",
+  "beat": "state_politics",
+  "tier": "medium",
+  "source_type": "publisher_rss"
+ },
+ {
+  "id": "samayam-te",
+  "name": "Samayam Telugu",
+  "url": "https://telugu.samayam.com/rssfeedstopstories.cms",
+  "language": "te",
+  "beat": "state_politics",
+  "tier": "medium",
+  "source_type": "publisher_rss"
+ },
+ {
+  "id": "samayam-ta",
+  "name": "Samayam Tamil",
+  "url": "https://tamil.samayam.com/rssfeedstopstories.cms",
+  "language": "ta",
+  "beat": "state_politics",
+  "tier": "medium",
+  "source_type": "publisher_rss"
+ },
+ {
+  "id": "udayavani-www",
+  "name": "Udayavani",
+  "url": "https://www.udayavani.com/feed",
+  "language": "kn",
+  "beat": "state_politics",
+  "tier": "medium",
+  "source_type": "publisher_rss"
+ },
+ {
+  "id": "boomlive",
+  "name": "BOOM (fact-checks)",
+  "url": "https://www.boomlive.in/feeds/rss",
+  "language": "en",
+  "beat": "politics",
+  "tier": "medium",
+  "source_type": "publisher_rss"
+ },
+ {
+  "id": "factly",
+  "name": "Factly (fact-checks)",
+  "url": "https://factly.in/feed/",
+  "language": "en",
+  "beat": "politics",
+  "tier": "medium",
+  "source_type": "publisher_rss"
+ },
+ {
+  "id": "newschecker",
+  "name": "Newschecker (fact-checks)",
+  "url": "https://newschecker.in/feed",
+  "language": "en",
+  "beat": "politics",
+  "tier": "medium",
+  "source_type": "publisher_rss"
+ },
+ {
+  "id": "prs",
+  "name": "PRS Legislative Research",
+  "url": "https://prsindia.org/rss",
+  "language": "en",
+  "beat": "governance",
+  "tier": "medium",
+  "source_type": "publisher_rss"
+ },
+ {
+  "id": "theprint-hi",
+  "name": "ThePrint Hindi",
+  "url": "https://hindi.theprint.in/feed/",
+  "language": "hi",
+  "beat": "politics",
+  "tier": "medium",
+  "source_type": "publisher_rss"
+ },
+ {
+  "id": "orissapost",
+  "name": "Orissa POST",
+  "url": "https://www.orissapost.com/feed/",
+  "language": "en",
+  "beat": "state_politics",
+  "tier": "medium",
+  "source_type": "publisher_rss"
+ },
+ {
+  "id": "risingkashmir",
+  "name": "Rising Kashmir",
+  "url": "https://risingkashmir.com/feed",
+  "language": "en",
+  "beat": "state_politics",
+  "tier": "medium",
+  "source_type": "publisher_rss"
+ }
+]
