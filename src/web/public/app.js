@@ -177,6 +177,11 @@
 
   // ── Header: wordmark, quiet live status, clock. Staleness is plain text, not a band. ──
   // ── Left menu: Live Wire's sections, indexed, plus the two desk tools. Collapses to a slim rail; a drawer on phones. ──
+  // Theme: light or dark, remembered in this browser.
+  const THEME = (() => { let t = 'light'; try { t = localStorage.getItem('lw-theme') || 'light'; } catch { /* storage unavailable */ } return t === 'dark' ? 'dark' : 'light'; })();
+  let theme = THEME; document.documentElement.dataset.theme = theme;
+  const setTheme = (t) => { theme = t; document.documentElement.dataset.theme = t; try { localStorage.setItem('lw-theme', t); } catch { /* storage unavailable */ }
+    const sd = document.querySelector('.side'); if (sd) sd.replaceWith(sidebar()); };
   const SIDE = (() => { let c = false; try { c = localStorage.getItem('lw-side') === 'rail'; } catch { /* storage unavailable */ } return { collapsed: c, open: false }; })();
   const TOOLS = [['Fore See', 'Early warning: issues that can become political triggers', 'https://claude.ai/artifact/5CBvit4GZzw1b6hzxfcPVp', 'eye'],
     ['OSD Desk', 'Minister Sir updates, ready to send', 'https://claude.ai/artifact/SFSaigFM2KouhmeuoVcRUH', 'note']];
@@ -186,7 +191,7 @@
     youtube: 'M3 7.5C3 6 4 5 5.5 5h13C20 5 21 6 21 7.5v9c0 1.5-1 2.5-2.5 2.5h-13C4 19 3 18 3 16.5zM10 9v6l5-3z', briefing: 'M6 3h9l4 4v14H6zM14 3v5h5M9 12h7M9 16h7',
     analytics: 'M4 20V10M10 20V4M16 20v-7M22 20H2', eye: 'M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12zM12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6',
     note: 'M5 4h14v12l-4 4H5zM15 20v-4h4M8 9h8M8 13h5', status: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M12 8v5l3 2', out: 'M14 4h6v6M20 4l-9 9M18 14v6H4V6h6',
-    menu: 'M4 6h16M4 12h16M4 18h16', dl: 'M12 4v11M7 10l5 5l5-5M5 20h14', fold: 'M15 6l-6 6l6 6' };
+    menu: 'M4 6h16M4 12h16M4 18h16', moon: 'M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z', sun: 'M12 8a4 4 0 1 0 0 8a4 4 0 1 0 0-8M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4', dl: 'M12 4v11M7 10l5 5l5-5M5 20h14', fold: 'M15 6l-6 6l6 6' };
   const icon = (k) => { const NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg'), p = document.createElementNS(NS, 'path');
     svg.setAttribute('viewBox', '0 0 24 24'); svg.setAttribute('aria-hidden', 'true'); svg.setAttribute('class', 'ic'); p.setAttribute('d', ICON[k]); svg.append(p); return svg; };
   const chakra = (cls) => { const NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg'); svg.setAttribute('viewBox', '0 0 400 400'); svg.setAttribute('class', cls); svg.setAttribute('aria-hidden', 'true');
@@ -197,7 +202,7 @@
   // Tabs inside the page (YouTube, Analytics, Leaders) change state without a full render: keep the menu's highlight in step.
   document.addEventListener('click', (e) => { if (e.target.closest('main')) setTimeout(() => { const sd = document.querySelector('.side'); if (sd) { const nx = sidebar(); sd.replaceWith(nx); } }, 0); }, true);
   function sidebar() {
-    const go = (fn) => () => { fn(); SIDE.open = false; render(); window.scrollTo({ top: 0 }); };
+    const go = (fn) => () => { fn(); SIDE.open = false; if (/sources/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search); render(); window.scrollTo({ top: 0 }); };
     const Y = () => (state.yt ||= { tab: 'from', leader: '', group: '', sort: 'latest', kind: 'media', win: 24 });
     const sections = [
       ['india', '1', 'India News', () => state.view === 'all', () => { state.view = 'all'; }],
@@ -214,10 +219,11 @@
         [['media', 'Media Intelligence'], ['map', 'State map'], ['weekly', 'Weekly report'], ['tables', 'Coverage tables']]
           .map(([v, l]) => [l, () => state.view === 'trends' && (state.analytics || 'media') === v, () => { state.view = 'trends'; state.analytics = v; }])],
     ];
-    const item = ([ic, n, label, on, set, subs]) => h('li', {},
+    const onSrc = /sources/.test(location.hash) || location.pathname === '/sources';
+    const item = ([ic, n, label, on0, set, subs]) => { const on = () => !onSrc && on0(); return h('li', {},
       h('button', { type: 'button', class: `si${on() ? ' on' : ''}`, 'aria-current': on() ? 'page' : null, title: label, onclick: go(set) },
         icon(ic), h('span', { class: 'sl' }, label)),
-      subs && on() ? h('ul', { class: 'sub' }, ...subs.map(([l, a, set2], i) => h('li', {}, h('button', { type: 'button', class: a() ? 'on' : '', onclick: go(set2) }, l)))) : null);
+      subs && on() ? h('ul', { class: 'sub' }, ...subs.map(([l, a, set2], i) => h('li', {}, h('button', { type: 'button', class: a() ? 'on' : '', onclick: go(set2) }, l)))) : null); };
     const fold = () => { SIDE.collapsed = !SIDE.collapsed; try { localStorage.setItem('lw-side', SIDE.collapsed ? 'rail' : 'full'); } catch { /* storage unavailable */ } render(); };
     return h('aside', { class: `side${SIDE.open ? ' open' : ''}`, 'aria-label': 'Live Wire menu' },
       h('div', { class: 'side-top' }, chakra('chk'), h('div', { class: 'side-name' }, h('b', {}, 'Live Wire'), h('span', {}, 'Political Intelligence Desk')),
@@ -231,7 +237,9 @@
         isList() ? h('ul', {}, h('li', {}, h('button', { type: 'button', class: 'si', title: 'Download the stories shown (current dates and search) as an Excel file', onclick: (e) => excelDownload(e.currentTarget) },
           icon('dl'), h('span', { class: 'sl' }, 'Download Excel', h('small', {}, 'Stories on screen, with your filters'))))) : null,
         h('p', { class: 'sh' }, 'System'),
-        h('ul', {}, h('li', {}, h('a', { class: 'si', href: '#/sources', title: 'Sources & status', onclick: () => { SIDE.open = false; } }, icon('status'), h('span', { class: 'sl' }, 'Sources & status'))))),
+        h('ul', {}, h('li', {}, h('a', { class: `si${onSrc ? ' on' : ''}`, href: '#/sources', title: 'Sources & status', onclick: () => { SIDE.open = false; } }, icon('status'), h('span', { class: 'sl' }, 'Sources & status'))),
+          h('li', {}, h('button', { type: 'button', class: 'si', 'aria-pressed': String(theme === 'dark'), title: theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode', onclick: () => setTheme(theme === 'dark' ? 'light' : 'dark') },
+            icon(theme === 'dark' ? 'sun' : 'moon'), h('span', { class: 'sl' }, theme === 'dark' ? 'Light mode' : 'Dark mode'))))),
       h('p', { class: 'side-note' }, 'Fore See and OSD Desk open in Claude.'));
   }
 
@@ -1662,7 +1670,7 @@
 
   // ── Sources & status (linked from footer only) ──
   async function renderSources() {
-    app.replaceChildren(h('div', { class: 'page' }, header(), stateLine(), h('main', { id: 'src' }, h('p', { class: 'empty' }, 'Loading…')), footer()));
+    app.replaceChildren(h('div', { class: `shell${SIDE.collapsed ? ' rail' : ''}` }, sidebar(), h('div', { class: 'page' }, header(), stateLine(), h('main', { id: 'src' }, h('p', { class: 'empty' }, 'Loading…')), footer())));
     const box = document.getElementById('src');
     try {
       const [src, st] = await Promise.all([api('/api/sources'), api('/api/status')]);
@@ -1677,7 +1685,13 @@
           h('div', { class: 'row' }, h('dt', {}, 'Healthy feeds'), h('dd', {}, `${st.feeds.healthy} of ${st.feeds.enabled}`)),
           h('div', { class: 'row' }, h('dt', {}, 'Data'), h('dd', {}, st.stale ? 'Stale' : 'Fresh'))),
         h('h3', { class: 'day' }, 'Sources'),
-        h('ul', { class: 'reports src-list' }, ...src.sources.map((s) => h('li', {}, ext(s.url, s.name),
+        (() => { const k = (s) => !s.enabled ? 'off' : s.health === 'ok' ? 'ok' : 'warn', c = { ok: 0, warn: 0, off: 0 }; src.sources.forEach((s) => c[k(s)]++);
+          return h('p', { class: 'src-sum' }, h('span', {}, h('i', { class: 'sig ok', 'aria-hidden': 'true' }), h('b', {}, String(c.ok)), ' live'),
+            h('span', {}, h('i', { class: 'sig warn', 'aria-hidden': 'true' }), h('b', {}, String(c.warn)), ' retrying'),
+            h('span', {}, h('i', { class: 'sig off', 'aria-hidden': 'true' }), h('b', {}, String(c.off)), ' switched off')); })(),
+        h('ul', { class: 'reports src-list' }, ...[...src.sources].sort((a, b) => (!a.enabled) - (!b.enabled) || (a.enabled && a.health !== 'ok') - (b.enabled && b.health !== 'ok')).map((s, n) => h('li', {},
+          h('i', { class: `sig ${!s.enabled ? 'off' : s.health === 'ok' ? 'ok' : 'warn'}`, style: `--d:${((n * 0.37) % 2.4).toFixed(2)}s`, title: !s.enabled ? 'Switched off' : s.health === 'ok' ? 'Working' : 'Retrying', 'aria-label': !s.enabled ? 'Switched off' : s.health === 'ok' ? 'Working' : 'Retrying' }),
+          ext(s.url, s.name),
           h('small', {}, `${LANG_LABEL[s.language] || s.language} · ${s.tier} tier · ${s.enabled ? s.health : 'disabled'}${s.last_success_at ? ` · updated ${ago(s.last_success_at)}` : ''}`)))),
         h('p', { class: 'note' }, 'Tier is an editorial classification, not a fact check. Outlets with the same owner count as one source for verification.'));
     } catch (e) {
