@@ -642,9 +642,11 @@ table.rank td.go { color: var(--navy); font-size: 13px; text-align: right; white
 /* ── Dark mode (switch in the left menu; remembered per browser) ── */
 [data-theme=dark] {
   color-scheme: dark;
-  --navy: #9cc2ff; --ink: #e8ecf3; --ink-2: #c3cad6; --muted: #8f99aa; --faint: #5f6a7b;
-  --line: #222a38; --line-2: #2f3949; --red: #ff6b5f; --bg: #0e1320; --bg-2: #161d2c; --on: #0e1320;
-  --fs-ink: #e9edf7; --fs-mut: #a5b0c9; --fs-line: #263250; --fs-sel: #17213c; --fs-saf: #f3a052; --fs-blu: #9db3ff;
+  /* OSD Desk's dark palette: near-black navy with one bright blue (#3d6be0) for anything you press */
+  --navy: #8fabff; --ink: #e9edf5; --ink-2: #c5cde0; --muted: #9aa4b8; --faint: #5f6a80;
+  --line: #262d3d; --line-2: #303a4f; --red: #e0473f; --bg: #0b0e16; --bg-2: #131826; --on: #fff;
+  --blue: #3d6be0; --blue-h: #5a83ee;
+  --fs-ink: #e9edf5; --fs-mut: #9aa4b8; --fs-line: #262d3d; --fs-sel: rgba(61, 107, 224, .16); --fs-saf: #f3a052; --fs-blu: #5a83ee;
 }
 [data-theme=dark] body, [data-theme=dark] html { background: var(--bg); }
 [data-theme=dark] .side { border-image: linear-gradient(90deg, #f09a4a 0 33.33%, #e9edf7 0 66.66%, #5fbe85 0) 1; }
@@ -679,3 +681,25 @@ table.rank td.go { color: var(--navy); font-size: 13px; text-align: right; white
 .src-list li small { grid-column: 2; }
 @media (prefers-reduced-motion: reduce) { .sig.ok::after, .sig.warn { animation: none; } }
 [data-theme=dark] .mi-theme[aria-pressed] { display: none; }
+
+/* Dark mode, bright-blue controls (as in OSD Desk): pressed = filled blue, the rest outlined in blue */
+[data-theme=dark] .pill, [data-theme=dark] .seg button[aria-pressed="true"], [data-theme=dark] .chip.sel, [data-theme=dark] .focus .tag,
+[data-theme=dark] .pchips button[aria-pressed="true"], [data-theme=dark] .yt-kinds button[aria-pressed="true"], [data-theme=dark] .ltabs button[aria-pressed="true"] {
+  background: var(--blue); border-color: var(--blue); color: #fff; }
+[data-theme=dark] .seg { border-color: #2a3f7a; }
+[data-theme=dark] .seg button:not([aria-pressed="true"]), [data-theme=dark] .pchips button:not([aria-pressed="true"]),
+[data-theme=dark] .yt-kinds button:not([aria-pressed="true"]) { color: var(--blue-h); }
+[data-theme=dark] .pchips button:not([aria-pressed="true"]), [data-theme=dark] .yt-kinds button:not([aria-pressed="true"]) { border-color: var(--blue); background: transparent; }
+[data-theme=dark] a.dl, [data-theme=dark] .dl, [data-theme=dark] .dates button.dl, [data-theme=dark] button.watch[aria-pressed=true], [data-theme=dark] .explore-btn[aria-expanded="true"] { background: var(--blue); color: #fff !important; border-color: var(--blue); }
+[data-theme=dark] .explore-btn { border-color: var(--blue); color: var(--blue-h); }
+[data-theme=dark] .dates { background: #101524; border-color: #262d3d; border-left-color: var(--blue); }
+[data-theme=dark] .dates .dstate { color: var(--blue-h); border-color: #2a3f7a; }
+[data-theme=dark] .dates input[type=date] { border-color: #303a4f !important; }
+[data-theme=dark] .dates .go { background: var(--blue); } [data-theme=dark] .dates .go:hover:not(:disabled) { background: var(--blue-h); }
+[data-theme=dark] .dates .go:disabled { background: #1c2a52; color: #7d8bb3; }
+[data-theme=dark] .si.on { background: var(--fs-sel); color: #fff; } [data-theme=dark] .si.on .ic { color: var(--blue-h); }
+[data-theme=dark] .sub button.on { color: #fff; }
+[data-theme=dark] .flash h2 a:hover { color: #b3c6ff; }
+[data-theme=dark] .searchline { border-bottom-color: #303a4f; } [data-theme=dark] .searchline:focus-within { border-bottom-color: var(--blue); }
+[data-theme=dark] :focus-visible { outline-color: var(--blue-h); }
+[data-theme=dark] .ltabs button[aria-selected="true"] { border-bottom-color: var(--blue); }
