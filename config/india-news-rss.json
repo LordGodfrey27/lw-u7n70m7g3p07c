@@ -163,9 +163,10 @@
    "beat": "politics",
    "tier": "medium",
    "poll_interval_minutes": 5,
-   "enabled": true,
+   "enabled": false,
    "source_type": "publisher_rss",
-   "verification_state": "candidate_verify_on_deploy"
+   "verification_state": "candidate_verify_on_deploy",
+   "note": "Retired 26 Dec 2026: the site returns HTTP 404 for both feeds."
   },
   {
    "id": "inn-diplomacy",
@@ -175,9 +176,10 @@
    "beat": "foreign_policy",
    "tier": "medium",
    "poll_interval_minutes": 5,
-   "enabled": true,
+   "enabled": false,
    "source_type": "publisher_rss",
-   "verification_state": "candidate_verify_on_deploy"
+   "verification_state": "candidate_verify_on_deploy",
+   "note": "Retired 26 Dec 2026: the site returns HTTP 404 for both feeds."
   },
   {
    "id": "bbc-hindi",
@@ -271,9 +273,10 @@
    "beat": "politics",
    "tier": "high",
    "poll_interval_minutes": 5,
-   "enabled": true,
+   "enabled": false,
    "source_type": "publisher_rss",
-   "verification_state": "probe_ok_2026-12-04"
+   "verification_state": "probe_ok_2026-12-04",
+   "note": "Retired 26 Dec 2026: returns a web page instead of a feed to automated readers; ThePrint — India and ThePrint Hindi cover it."
   },
   {
    "id": "et-politics",
@@ -1493,6 +1496,110 @@
    "expect_domain": "country:!in",
    "verification_state": "candidate_verify_on_deploy",
    "note": "Newsflash API; needs NEWSFLASH_API_KEY. Foreign outlets' India stories, each attributed to its publisher."
+  },
+  {
+   "id": "theprint-hindi",
+   "name": "ThePrint Hindi",
+   "url": "https://hindi.theprint.in/feed/",
+   "language": "hi",
+   "beat": "politics",
+   "tier": "high",
+   "ownership_group": "theprint.in",
+   "poll_interval_minutes": 5,
+   "enabled": true,
+   "source_type": "publisher_rss",
+   "verification_state": "probe_ok_2026-12-26"
+  },
+  {
+   "id": "vishvasnews",
+   "name": "Vishvas News (fact-checks)",
+   "url": "https://www.vishvasnews.com/feed",
+   "language": "hi",
+   "beat": "politics",
+   "tier": "medium",
+   "ownership_group": "jagran.com",
+   "poll_interval_minutes": 5,
+   "enabled": true,
+   "source_type": "publisher_rss",
+   "verification_state": "probe_ok_2026-12-26"
+  },
+  {
+   "id": "factly",
+   "name": "Factly (fact-checks)",
+   "url": "https://factly.in/feed/",
+   "language": "en",
+   "beat": "politics",
+   "tier": "medium",
+   "ownership_group": "factly.in",
+   "poll_interval_minutes": 5,
+   "enabled": true,
+   "source_type": "publisher_rss",
+   "verification_state": "probe_ok_2026-12-26"
+  },
+  {
+   "id": "newschecker",
+   "name": "Newschecker (fact-checks)",
+   "url": "https://newschecker.in/feed",
+   "language": "en",
+   "beat": "politics",
+   "tier": "medium",
+   "ownership_group": "newschecker.in",
+   "poll_interval_minutes": 5,
+   "enabled": true,
+   "source_type": "publisher_rss",
+   "verification_state": "probe_ok_2026-12-26"
+  },
+  {
+   "id": "orissapost",
+   "name": "Orissa POST",
+   "url": "https://www.orissapost.com/feed/",
+   "language": "en",
+   "beat": "state_politics",
+   "tier": "medium",
+   "ownership_group": "orissapost.com",
+   "poll_interval_minutes": 5,
+   "enabled": true,
+   "source_type": "publisher_rss",
+   "verification_state": "probe_ok_2026-12-26"
+  },
+  {
+   "id": "risingkashmir",
+   "name": "Rising Kashmir",
+   "url": "https://risingkashmir.com/feed",
+   "language": "en",
+   "beat": "state_politics",
+   "tier": "medium",
+   "ownership_group": "risingkashmir.com",
+   "poll_interval_minutes": 5,
+   "enabled": true,
+   "source_type": "publisher_rss",
+   "verification_state": "probe_ok_2026-12-26"
+  },
+  {
+   "id": "tarunbharat",
+   "name": "Tarun Bharat",
+   "url": "https://www.tarunbharat.com/feed",
+   "language": "mr",
+   "beat": "state_politics",
+   "tier": "medium",
+   "ownership_group": "tarunbharat.com",
+   "poll_interval_minutes": 5,
+   "enabled": true,
+   "source_type": "publisher_rss",
+   "verification_state": "probe_ok_2026-12-26"
+  },
+  {
+   "id": "nayaindia",
+   "name": "Naya India",
+   "url": "https://www.nayaindia.com/feed",
+   "language": "hi",
+   "beat": "national_politics",
+   "tier": "medium",
+   "ownership_group": "nayaindia.com",
+   "poll_interval_minutes": 5,
+   "enabled": true,
+   "source_type": "publisher_rss",
+   "verification_state": "probe_ok_2026-12-26"
   }
  ],
  "optional_fallbacks": [

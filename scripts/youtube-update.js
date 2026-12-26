@@ -5,7 +5,7 @@
 //   - combined searches (English, Hindi, regional — all five leaders): each asks only for videos since it last ran,
 //     newest first, up to 3 pages; paced to spend the rest of the free daily quota evenly (100 units a page)
 //   - view counts: videos under a day old every hour, older ones every 6 hours (1 unit per 50 videos)
-// Free quota: 10,000 units a day, reset at midnight Pacific (13:30 IST). We plan for 9,200 and stop on "quota exceeded".
+// Free quota: 10,000 units a day, reset at midnight Pacific (13:30 IST). We plan for 8,400 and stop on "quota exceeded".
 // Usage: node scripts/youtube-update.js <state.json> <site/youtube.json>
 import fs from 'node:fs';
 import path from 'node:path';
@@ -13,7 +13,7 @@ import { youtubeClient, resolveChannel, latestUploads, searchVideos, videoDetail
 
 const [statePath = 'data/youtube-state.json', outPath = 'site/youtube.json'] = process.argv.slice(2);
 const key = process.env.YOUTUBE_API_KEY;
-const DAILY = 9_200;
+const DAILY = 8_400; // 26 Dec: 9,200 left too little room (the day ended at about 10,600 by our count, past the 10,000 limit)
 const write = (p, o) => { fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, JSON.stringify(o)); };
 const cfg = JSON.parse(fs.readFileSync('config/youtube.json', 'utf8'));
 let S = {};
