@@ -1,5 +1,5 @@
 name: snapshot-fetch
-# Copies the already-public site data (data.json, trends.json, archive) into this branch, for offline previews and analysis. (refresh 2026-12-26, dark mode demo)
+# Copies the already-public site data (data.json, trends.json, archive) into this branch, for offline previews and analysis. (refresh 2026-12-26 blue dark demo)
 on:
   push:
     branches: [snapshot-fetch]
