@@ -29,12 +29,13 @@ export async function readFeed(f, { hosts, prev = {}, fetchImpl, lookup, robots 
 export function pickStories(f, items, now = Date.now()) {
   const out = [];
   for (const it of items) {
-    const at = parseFeedDate(it.rawDate)?.getTime() ?? now;
+    let at = parseFeedDate(it.rawDate)?.getTime() ?? now;
+    if (at - now > 3600_000 && at - now < 5.75 * 3600_000) at -= 5.5 * 3600_000; // Indian time labelled as GMT
     if (now - at > 3 * DAY || at - now > 3600_000) continue;
     const g = grievance({ title: it.title, description: it.description, language: f.language });
     if (!g) continue;
     out.push({ d: new Date(Math.min(at, now)).toISOString(), h: it.title.slice(0, 260), u: canonicalUrl(it.link) || it.link, o: f.name, l: f.language,
-      st: statesFor(`${it.title} ${it.description || ''}`, f.state, extractStates), g: g.groups, k: g.kind, p: g.points });
+      st: statesFor(it.title, f.state, extractStates), g: g.groups, k: g.kind, p: g.points });
   }
   return out;
 }

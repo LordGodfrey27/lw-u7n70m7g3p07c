@@ -85,6 +85,7 @@ jobs:
           node --disable-warning=ExperimentalWarning src/worker/run-once.js --export site/data.json
           node --disable-warning=ExperimentalWarning scripts/youtube-update.js data/youtube-state.json site/youtube.json || echo "YouTube update failed; site continues"
           node --disable-warning=ExperimentalWarning scripts/build-standalone.js --static site
+          timeout 110 node --disable-warning=ExperimentalWarning scripts/local-watch.js data/local-watch.json site || echo "Local watch failed; site continues"
           cp src/web/public/favicon.svg site/
           touch site/.nojekyll
 

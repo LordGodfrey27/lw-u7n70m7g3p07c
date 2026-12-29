@@ -9,7 +9,7 @@ const ACTION = {
     'bandh', 'hartal', 'shutdown call', 'chakka jam', 'rasta roko', 'rail roko', 'road blockade', 'highway blockade', 'economic blockade', 'blockade',
     'gherao', 'gheraoed', 'agitation', 'agitate', 'agitating', 'on strike', 'go on strike', 'indefinite strike', 'strike call', 'strike enters', 'token strike', 'pen-down', 'cease work',
     'mass leave', 'boycott', 'lathicharge', 'lathi-charge', 'lathi charge', 'mahapanchayat', 'block road', 'block highway', 'blocked road', 'blocked highway', 'torch rally', 'candle march', 'protest march', 'stir', 'demonstration', 'demonstrations'],
-  hi: ['धरना', 'धरने', 'प्रदर्शन', 'आंदोलन', 'हड़ताल', 'भूख हड़ताल', 'आमरण अनशन', 'अनशन', 'चक्का जाम', 'चक्काजाम', 'सड़क जाम', 'हाईवे जाम', 'मार्ग जाम', 'रेल रोको', 'रास्ता रोको', 'घेराव', 'घेरा',
+  hi: ['धरना', 'धरने', 'प्रदर्शन', 'प्रदर्शनकारी', 'प्रदर्शनकारियों', 'आंदोलन', 'आंदोलनकारी', 'आंदोलनकारियों', 'हड़ताल', 'भूख हड़ताल', 'आमरण अनशन', 'अनशन', 'चक्का जाम', 'चक्काजाम', 'सड़क जाम', 'हाईवे जाम', 'मार्ग जाम', 'रेल रोको', 'रास्ता रोको', 'घेराव', 'कार्यबहिष्कार',
     'तालाबंदी', 'महापंचायत', 'बंद का ऐलान', 'बंद का आह्वान', 'बंद का असर', 'लाठीचार्ज', 'कार्य बहिष्कार', 'बहिष्कार', 'कलमबंद', 'मशाल जुलूस', 'कैंडल मार्च', 'पैदल मार्च', 'सड़क पर उतरे', 'सड़कों पर उतरे', 'नारेबाजी', 'हल्ला बोल', 'पुतला फूंका', 'पुतला दहन', 'जेल भरो'],
   mr: ['आंदोलन', 'उपोषण', 'मोर्चा', 'रास्ता रोको', 'धरणे', 'संप', 'बंदची हाक', 'घेराव', 'चक्काजाम', 'निदर्शने', 'लाठीमार'],
   gu: ['આંદોલન', 'ધરણાં', 'ધરણા', 'હડતાળ', 'વિરોધ પ્રદર્શન', 'ચક્કાજામ', 'ઉપવાસ', 'બંધનું એલાન', 'રેલી', 'ઘેરાવ', 'લાઠીચાર્જ'],
@@ -26,8 +26,8 @@ const DISPUTE = {
   en: ['eviction', 'evicted', 'evict', 'demolition', 'demolished', 'bulldozer', 'displaced', 'displacement', 'land acquisition', 'compensation', 'unpaid', 'not paid', 'pending dues', 'arrears', 'pending wages', 'pending salary', 'without salary',
     'paper leak', 'exam cancelled', 'irregularities', 'recruitment row', 'custodial death', 'encounter', 'atrocity', 'water crisis', 'contaminated water', 'negligence', 'denied', 'terminated', 'laid off', 'layoff',
     'detained', 'demand action', 'demand justice', 'seek justice', 'memorandum', 'ultimatum', 'resentment', 'outrage', 'anger over', 'oppose', 'opposes', 'opposition to', 'resist'],
-  hi: ['बेदखल', 'बुलडोजर', 'अतिक्रमण', 'विस्थापित', 'मुआवजा', 'मुआवजे', 'भूमि अधिग्रहण', 'जमीन अधिग्रहण', 'वेतन नहीं', 'मानदेय', 'बकाया', 'पेपर लीक', 'परीक्षा रद्द', 'धांधली', 'भर्ती', 'लापरवाही', 'हिरासत में मौत', 'जलसंकट', 'पानी की किल्लत',
-    'ज्ञापन', 'अल्टीमेटम', 'आक्रोश', 'विरोध', 'मांगों को लेकर', 'चेतावनी', 'न्याय की मांग', 'हिरासत में', 'नौकरी से निकाला', 'ठप'],
+  hi: ['बेदखल', 'बुलडोजर', 'अतिक्रमण', 'विस्थापित', 'मुआवजा', 'मुआवजे', 'भूमि अधिग्रहण', 'जमीन अधिग्रहण', 'वेतन नहीं', 'मानदेय', 'बकाया', 'पेपर लीक', 'परीक्षा रद्द', 'धांधली', 'गड़बड़ी', 'हंगामा', 'बवाल', 'हिरासत में मौत', 'जलसंकट', 'पानी की किल्लत',
+    'ज्ञापन', 'अल्टीमेटम', 'आक्रोश', 'विरोध', 'मांगों को लेकर', 'चेतावनी', 'न्याय की मांग', 'हिरासत में', 'नौकरी से निकाला', 'भड़के', 'मांग को लेकर'],
 };
 // Who is affected.
 export const GROUPS = {
@@ -45,17 +45,18 @@ export const GROUPS = {
   'Political Call': ['bandh', 'hartal', 'congress', 'bjp', 'aap', 'tmc', 'dmk', 'samajwadi', 'cpi', 'cpm', 'rjd', 'statehood', 'opposition', 'mla', 'mp', 'कांग्रेस', 'भाजपा', 'सपा', 'आप', 'बसपा', 'राजद', 'विधायक', 'सांसद', 'बंद', 'কংগ্রেস', 'বিজেপি', 'তৃণমূল'],
 };
 // Signs that it is large, spreading or turning serious.
-const SERIOUS = ['killed', 'dead', 'death', 'deaths', 'suicide', 'detained', 'arrested', 'lathicharge', 'lathi charge', 'lathi-charge', 'tear gas', 'firing', 'curfew', 'internet', 'clash', 'clashes', 'indefinite', 'statewide', 'state-wide', 'nationwide', 'bharat bandh',
+export const SERIOUS = ['killed', 'dead', 'death', 'deaths', 'suicide', 'detained', 'arrested', 'lathicharge', 'lathi charge', 'lathi-charge', 'tear gas', 'firing', 'curfew', 'internet', 'clash', 'clashes', 'indefinite', 'statewide', 'state-wide', 'nationwide', 'bharat bandh',
   'thousands', 'highway', 'national highway', 'secretariat', 'assembly', 'high court', 'supreme court', 'hunger strike', 'fast unto death', 'mahapanchayat', 'delhi chalo',
   'मौत', 'हिरासत', 'गिरफ्तार', 'लाठीचार्ज', 'फायरिंग', 'कर्फ्यू', 'इंटरनेट', 'झड़प', 'अनिश्चितकालीन', 'प्रदेशव्यापी', 'राज्यव्यापी', 'देशव्यापी', 'भारत बंद', 'हजारों', 'हाईवे', 'विधानसभा', 'सचिवालय', 'हाईकोर्ट', 'सुप्रीम कोर्ट', 'आमरण अनशन', 'महापंचायत', 'आत्महत्या', 'दिल्ली कूच'];
 // Headlines where these words mean something else.
-const NOISE = /\b(cricket|football|ipl|t20|odi|test match|striker|strike rate|box office|bollywood|movie|film|trailer|horoscope|recipe|sensex|nifty|stock|lightning|airstrike|air strike|drone strike|missile|iran|israel|gaza|ukraine|russia|bangladesh|pakistan|nepal|hormuz|trump|tennis|badminton|hockey|chess)\b|क्रिकेट|फिल्म|बॉलीवुड|राशिफल|मैच|शेयर बाजार|शानदार प्रदर्शन|बेहतरीन प्रदर्शन|खराब प्रदर्शन|प्रदर्शन किया शानदार|ईरान|इजरायल|पाकिस्तान|बांग्लादेश|नेपाल|यूक्रेन|मौसम/iu;
+const NOISE = /\b(cricket|football|ipl|t20|odi|test match|striker|strike rate|box office|bollywood|movie|film|trailer|horoscope|recipe|sensex|nifty|stock|lightning|airstrike|air strike|drone strike|missile|cuba|iran|israel|gaza|ukraine|russia|bangladesh|pakistan|nepal|hormuz|trump|tennis|badminton|hockey|chess)\b|क्रिकेट|फिल्म|बॉलीवुड|राशिफल|मैच|शेयर बाजार|शानदार प्रदर्शन|बेहतरीन प्रदर्शन|खराब प्रदर्शन|प्रदर्शन किया शानदार|शक्ति प्रदर्शन|क्यूबा|ईरान|इजरायल|पाकिस्तान|बांग्लादेश|नेपाल|यूक्रेन|मौसम/iu;
 
 const ascii = /^[\x20-\x7e]+$/;
 const cache = new Map();
 function has(text, kw) {
-  if (!ascii.test(kw)) return text.includes(kw);
   let re = cache.get(kw);
+  // Indic words must start a word; Hindi and Marathi words must also end there ('प्रदर्शन' is a protest, 'प्रदर्शनी' an exhibition).
+  if (!re && !ascii.test(kw)) { re = new RegExp(`(?<![\\p{L}\\p{M}])${kw}${/[\u0900-\u097f]/.test(kw) ? '(?![\\p{L}\\p{M}])' : ''}`, 'u'); cache.set(kw, re); }
   if (!re) { re = new RegExp(`(^|[^a-z0-9])${kw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}([^a-z0-9]|$)`); cache.set(kw, re); }
   return re.test(text);
 }
