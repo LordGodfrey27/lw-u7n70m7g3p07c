@@ -1668,16 +1668,29 @@
     }
   }
 
+  // Coverage box (as shown in Fore See): main feeds, district and State feeds (media/local-status.json), Fore See's web search.
+  function coverage(src, local) {
+    const item = (k, big, sub, note) => h('li', {}, h('span', { class: 'cov-k' }, k), h('b', {}, big), h('span', { class: 'cov-s' }, sub), h('small', {}, note));
+    const n = (x) => x.toLocaleString('en-IN'), lf = Array.isArray(local?.feeds) ? local.feeds : [];
+    const natOk = src.sources.filter((s) => s.enabled && s.health === 'ok').length, lfRun = lf.filter((f) => f.health === 'ok' || f.health === 'quiet').length;
+    return [h('h3', { class: 'day' }, 'Coverage'),
+      h('ul', { class: 'cov' },
+        item('National & Regional', `${n(src.sources.length)} feeds`, `${n(natOk)} working now`, 'The main Live Wire news feed'),
+        lf.length ? item('District & State', `${n(lf.length)} feeds`, `${n(lfRun)} running now`, 'New local feeds for grievances and protests; kept off the front page') : null,
+        item('Fore See web search', '12 States/UTs', 'checked separately in every scan', 'Every State and UT gets its turn twice a day'))];
+  }
   // ── Sources & status (linked from footer only) ──
   async function renderSources() {
     app.replaceChildren(h('div', { class: `shell${SIDE.collapsed ? ' rail' : ''}` }, sidebar(), h('div', { class: 'page' }, header(), stateLine(), h('main', { id: 'src' }, h('p', { class: 'empty' }, 'Loading…')), footer())));
     const box = document.getElementById('src');
     try {
-      const [src, st] = await Promise.all([api('/api/sources'), api('/api/status')]);
+      const localStatus = () => fetch(`media/local-status.json?t=${Date.now()}`, { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+      const [src, st, local] = await Promise.all([api('/api/sources'), api('/api/status'), localStatus()]);
       applyStatus(st);
       box.replaceChildren(h('div', { class: 'view-head' },
           h('div', {}, h('h2', {}, 'Sources & status'), h('p', { class: 'meta' }, `${src.sources.filter((x) => x.enabled).length} active feeds · ${st.feeds.healthy} healthy`)),
           h('a', { class: 'back', href: '/' }, '← Back to news')),
+        ...coverage(src, local),
         h('h3', { class: 'day' }, 'Status'),
         h('dl', { class: 'facts' },
           h('div', { class: 'row' }, h('dt', {}, 'Update service'), h('dd', {}, st.worker_ok ? 'Running' : 'Not reporting')),

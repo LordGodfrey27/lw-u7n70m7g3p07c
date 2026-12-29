@@ -676,6 +676,13 @@ table.rank td.go { color: var(--navy); font-size: 13px; text-align: right; white
 [data-theme=dark] .sig.ok { background: #34d27b; } [data-theme=dark] .sig.ok::after { border-color: #34d27b; }
 .src-sum { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 14px 0 4px; font-size: 15px; color: var(--ink-2); }
 .src-sum span { display: inline-flex; align-items: center; gap: 8px; } .src-sum b { color: var(--ink); font-variant-numeric: tabular-nums; }
+.cov { list-style: none; margin: 10px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 20px; }
+.cov li { padding: 12px 0 6px; border-top: 2px solid var(--navy); }
+.cov .cov-k { display: block; font-size: 12.5px; font-weight: 600; color: var(--muted); }
+.cov b { display: block; font-size: 24px; font-weight: 600; line-height: 1.25; color: var(--ink); font-variant-numeric: tabular-nums; }
+.cov .cov-s { display: block; font-size: 14px; color: var(--ink-2); }
+.cov small { display: block; font-size: 12.5px; color: var(--muted); margin-top: 4px; line-height: 1.4; }
+@media (max-width: 640px) { .cov { grid-template-columns: 1fr; } }
 .src-list li { display: grid; grid-template-columns: 18px minmax(0, 1fr); column-gap: 8px; align-items: baseline; }
 .src-list li > .sig { align-self: center; margin-top: 2px; grid-row: span 2; }
 .src-list li small { grid-column: 2; }
