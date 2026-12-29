@@ -1,0 +1,19 @@
+# Tests local-watch candidate feeds from GitHub's network.
+name: Probe local feeds
+on:
+  workflow_dispatch: {}
+  push:
+    branches: [local-watch]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - run: node --disable-warning=ExperimentalWarning scripts/local-watch.js --probe config/local-candidates.json
+        env:
+          FEED_USER_AGENT: IndiaPoliticsFlashBot/1.0 (+https://github.com/${{ github.repository }})

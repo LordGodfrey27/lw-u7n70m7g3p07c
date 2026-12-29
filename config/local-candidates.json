@@ -1,0 +1,2138 @@
+[
+ {
+  "id": "lw-amar-ujala-uttar-pradesh",
+  "name": "Amar Ujala uttar-pradesh",
+  "url": "https://www.amarujala.com/rss/uttar-pradesh.xml",
+  "language": "hi",
+  "state": "Uttar Pradesh",
+  "scope": "district"
+ },
+ {
+  "id": "lw-amar-ujala-delhi-ncr",
+  "name": "Amar Ujala delhi-ncr",
+  "url": "https://www.amarujala.com/rss/delhi-ncr.xml",
+  "language": "hi",
+  "state": "Delhi",
+  "scope": "district"
+ },
+ {
+  "id": "lw-amar-ujala-noida",
+  "name": "Amar Ujala noida",
+  "url": "https://www.amarujala.com/rss/noida.xml",
+  "language": "hi",
+  "state": "Uttar Pradesh",
+  "scope": "district"
+ },
+ {
+  "id": "lw-amar-ujala-ghaziabad",
+  "name": "Amar Ujala ghaziabad",
+  "url": "https://www.amarujala.com/rss/ghaziabad.xml",
+  "language": "hi",
+  "state": "Uttar Pradesh",
+  "scope": "district"
+ },
+ {
+  "id": "lw-amar-ujala-lucknow",
+  "name": "Amar Ujala lucknow",
+  "url": "https://www.amarujala.com/rss/lucknow.xml",
+  "language": "hi",
+  "state": "Uttar Pradesh",
+  "scope": "district"
+ },
+ {
+  "id": "lw-amar-ujala-kanpur",
+  "name": "Amar Ujala kanpur",
+  "url": "https://www.amarujala.com/rss/kanpur.xml",
+  "language": "hi",
+  "state": "Uttar Pradesh",
+  "scope": "district"
+ },
+ {
+  "id": "lw-amar-ujala-agra",
+  "name": "Amar Ujala agra",
+  "url": "https://www.amarujala.com/rss/agra.xml",
+  "language": "hi",
+  "state": "Uttar Pradesh",
+  "scope": "district"
+ },
+ {
+  "id": "lw-amar-ujala-varanasi",
+  "name": "Amar Ujala varanasi",
+  "url": "https://www.amarujala.com/rss/varanasi.xml",
+  "language": "hi",
+  "state": "Uttar Pradesh",
+  "scope": "district"
+ },
+ {
+  "id": "lw-amar-ujala-allahabad",
+  "name": "Amar Ujala allahabad",
+  "url": "https://www.amarujala.com/rss/allahabad.xml",
+  "language": "hi",
+  "state": "Uttar Pradesh",
+  "scope": "district"
+ },
+ {
+  "id": "lw-amar-ujala-prayagraj",
+  "name": "Amar Ujala prayagraj",
+  "url": "https://www.amarujala.com/rss/prayagraj.xml",
+  "language": "hi",
+  "state": "Uttar Pradesh",
+  "scope": "district"
+ },
+ {
+  "id": "lw-amar-ujala-meerut",
+  "name": "Amar Ujala meerut",
+  "url": "https://www.amarujala.com/rss/meerut.xml",
+  "language": "hi",
+  "state": "Uttar Pradesh",
+  "scope": "district"
+ },
+ {
+  "id": "lw-amar-ujala-gorakhpur",
+  "name": "Amar Ujala gorakhpur",
+  "url": "https://www.amarujala.com/rss/gorakhpur.xml",
+  "language": "hi",
+  "state": "Uttar Pradesh",
+  "scope": "district"
+ },
+ {
+  "id": "lw-amar-ujala-bareilly",
+  "name": "Amar Ujala bareilly",
+  "url": "https://www.amarujala.com/rss/bareilly.xml",
+  "language": "hi",
+  "state": "Uttar Pradesh",
+  "scope": "district"
+ },
+ {
+  "id": "lw-amar-ujala-moradabad",
+  "name": "Amar Ujala moradabad",
+  "url": "https://www.amarujala.com/rss/moradabad.xml",
+  "language": "hi",
+  "state": "Uttar Pradesh",
+  "scope": "district"
+ },
+ {
+  "id": "lw-amar-ujala-jhansi",
+  "name": "Amar Ujala jhansi",
+  "url": "https://www.amarujala.com/rss/jhansi.xml",
+  "language": "hi",
+  "state": "Uttar Pradesh",
+  "scope": "district"
+ },
+ {
+  "id": "lw-amar-ujala-aligarh",
+  "name": "Amar Ujala aligarh",
+  "url": "https://www.amarujala.com/rss/aligarh.xml",
+  "language": "hi",
+  "state": "Uttar Pradesh",
+  "scope": "district"
+ },
+ {
+  "id": "lw-amar-ujala-uttarakhand",
+  "name": "Amar Ujala uttarakhand",
+  "url": "https://www.amarujala.com/rss/uttarakhand.xml",
+  "language": "hi",
+  "state": "Uttarakhand",
+  "scope": "district"
+ },
+ {
+  "id": "lw-amar-ujala-dehradun",
+  "name": "Amar Ujala dehradun",
+  "url": "https://www.amarujala.com/rss/dehradun.xml",
+  "language": "hi",
+  "state": "Uttarakhand",
+  "scope": "district"
+ },
+ {
+  "id": "lw-amar-ujala-haryana",
+  "name": "Amar Ujala haryana",
+  "url": "https://www.amarujala.com/rss/haryana.xml",
+  "language": "hi",
+  "state": "Haryana",
+  "scope": "district"
+ },
+ {
+  "id": "lw-amar-ujala-gurgaon",
+  "name": "Amar Ujala gurgaon",
+  "url": "https://www.amarujala.com/rss/gurgaon.xml",
+  "language": "hi",
+  "state": "Haryana",
+  "scope": "district"
+ },
+ {
+  "id": "lw-amar-ujala-faridabad",
+  "name": "Amar Ujala faridabad",
+  "url": "https://www.amarujala.com/rss/faridabad.xml",
+  "language": "hi",
+  "state": "Haryana",
+  "scope": "district"
+ },
+ {
+  "id": "lw-amar-ujala-punjab",
+  "name": "Amar Ujala punjab",
+  "url": "https://www.amarujala.com/rss/punjab.xml",
+  "language": "hi",
+  "state": "Punjab",
+  "scope": "district"
+ },
+ {
+  "id": "lw-amar-ujala-chandigarh",
+  "name": "Amar Ujala chandigarh",
+  "url": "https://www.amarujala.com/rss/chandigarh.xml",
+  "language": "hi",
+  "state": "Chandigarh",
+  "scope": "district"
+ },
+ {
+  "id": "lw-amar-ujala-himachal-pradesh",
+  "name": "Amar Ujala himachal-pradesh",
+  "url": "https://www.amarujala.com/rss/himachal-pradesh.xml",
+  "language": "hi",
+  "state": "Himachal Pradesh",
+  "scope": "district"
+ },
+ {
+  "id": "lw-amar-ujala-shimla",
+  "name": "Amar Ujala shimla",
+  "url": "https://www.amarujala.com/rss/shimla.xml",
+  "language": "hi",
+  "state": "Himachal Pradesh",
+  "scope": "district"
+ },
+ {
+  "id": "lw-amar-ujala-jammu-and-kashmir",
+  "name": "Amar Ujala jammu-and-kashmir",
+  "url": "https://www.amarujala.com/rss/jammu-and-kashmir.xml",
+  "language": "hi",
+  "state": "Jammu and Kashmir",
+  "scope": "district"
+ },
+ {
+  "id": "lw-amar-ujala-jammu",
+  "name": "Amar Ujala jammu",
+  "url": "https://www.amarujala.com/rss/jammu.xml",
+  "language": "hi",
+  "state": "Jammu and Kashmir",
+  "scope": "district"
+ },
+ {
+  "id": "lw-amar-ujala-rajasthan",
+  "name": "Amar Ujala rajasthan",
+  "url": "https://www.amarujala.com/rss/rajasthan.xml",
+  "language": "hi",
+  "state": "Rajasthan",
+  "scope": "district"
+ },
+ {
+  "id": "lw-amar-ujala-jaipur",
+  "name": "Amar Ujala jaipur",
+  "url": "https://www.amarujala.com/rss/jaipur.xml",
+  "language": "hi",
+  "state": "Rajasthan",
+  "scope": "district"
+ },
+ {
+  "id": "lw-amar-ujala-bihar",
+  "name": "Amar Ujala bihar",
+  "url": "https://www.amarujala.com/rss/bihar.xml",
+  "language": "hi",
+  "state": "Bihar",
+  "scope": "district"
+ },
+ {
+  "id": "lw-amar-ujala-patna",
+  "name": "Amar Ujala patna",
+  "url": "https://www.amarujala.com/rss/patna.xml",
+  "language": "hi",
+  "state": "Bihar",
+  "scope": "district"
+ },
+ {
+  "id": "lw-amar-ujala-madhya-pradesh",
+  "name": "Amar Ujala madhya-pradesh",
+  "url": "https://www.amarujala.com/rss/madhya-pradesh.xml",
+  "language": "hi",
+  "state": "Madhya Pradesh",
+  "scope": "district"
+ },
+ {
+  "id": "lw-amar-ujala-chhattisgarh",
+  "name": "Amar Ujala chhattisgarh",
+  "url": "https://www.amarujala.com/rss/chhattisgarh.xml",
+  "language": "hi",
+  "state": "Chhattisgarh",
+  "scope": "district"
+ },
+ {
+  "id": "lw-amar-ujala-jharkhand",
+  "name": "Amar Ujala jharkhand",
+  "url": "https://www.amarujala.com/rss/jharkhand.xml",
+  "language": "hi",
+  "state": "Jharkhand",
+  "scope": "district"
+ },
+ {
+  "id": "lw-ht-noida",
+  "name": "HT noida",
+  "url": "https://www.hindustantimes.com/feeds/rss/cities/noida-news/rssfeed.xml",
+  "language": "en",
+  "state": "Uttar Pradesh",
+  "scope": "district"
+ },
+ {
+  "id": "lw-ht-lucknow",
+  "name": "HT lucknow",
+  "url": "https://www.hindustantimes.com/feeds/rss/cities/lucknow-news/rssfeed.xml",
+  "language": "en",
+  "state": "Uttar Pradesh",
+  "scope": "district"
+ },
+ {
+  "id": "lw-ht-gurugram",
+  "name": "HT gurugram",
+  "url": "https://www.hindustantimes.com/feeds/rss/cities/gurugram-news/rssfeed.xml",
+  "language": "en",
+  "state": "Haryana",
+  "scope": "district"
+ },
+ {
+  "id": "lw-ht-chandigarh",
+  "name": "HT chandigarh",
+  "url": "https://www.hindustantimes.com/feeds/rss/cities/chandigarh-news/rssfeed.xml",
+  "language": "en",
+  "state": "Chandigarh",
+  "scope": "district"
+ },
+ {
+  "id": "lw-ht-patna",
+  "name": "HT patna",
+  "url": "https://www.hindustantimes.com/feeds/rss/cities/patna-news/rssfeed.xml",
+  "language": "en",
+  "state": "Bihar",
+  "scope": "district"
+ },
+ {
+  "id": "lw-ht-ranchi",
+  "name": "HT ranchi",
+  "url": "https://www.hindustantimes.com/feeds/rss/cities/ranchi-news/rssfeed.xml",
+  "language": "en",
+  "state": "Jharkhand",
+  "scope": "district"
+ },
+ {
+  "id": "lw-ht-jaipur",
+  "name": "HT jaipur",
+  "url": "https://www.hindustantimes.com/feeds/rss/cities/jaipur-news/rssfeed.xml",
+  "language": "en",
+  "state": "Rajasthan",
+  "scope": "district"
+ },
+ {
+  "id": "lw-ht-bhopal",
+  "name": "HT bhopal",
+  "url": "https://www.hindustantimes.com/feeds/rss/cities/bhopal-news/rssfeed.xml",
+  "language": "en",
+  "state": "Madhya Pradesh",
+  "scope": "district"
+ },
+ {
+  "id": "lw-ht-indore",
+  "name": "HT indore",
+  "url": "https://www.hindustantimes.com/feeds/rss/cities/indore-news/rssfeed.xml",
+  "language": "en",
+  "state": "Madhya Pradesh",
+  "scope": "district"
+ },
+ {
+  "id": "lw-ht-dehradun",
+  "name": "HT dehradun",
+  "url": "https://www.hindustantimes.com/feeds/rss/cities/dehradun-news/rssfeed.xml",
+  "language": "en",
+  "state": "Uttarakhand",
+  "scope": "district"
+ },
+ {
+  "id": "lw-ht-kolkata",
+  "name": "HT kolkata",
+  "url": "https://www.hindustantimes.com/feeds/rss/cities/kolkata-news/rssfeed.xml",
+  "language": "en",
+  "state": "West Bengal",
+  "scope": "district"
+ },
+ {
+  "id": "lw-ht-delhi",
+  "name": "HT delhi",
+  "url": "https://www.hindustantimes.com/feeds/rss/cities/delhi-news/rssfeed.xml",
+  "language": "en",
+  "state": "Delhi",
+  "scope": "district"
+ },
+ {
+  "id": "lw-ht-mumbai",
+  "name": "HT mumbai",
+  "url": "https://www.hindustantimes.com/feeds/rss/cities/mumbai-news/rssfeed.xml",
+  "language": "en",
+  "state": "Maharashtra",
+  "scope": "district"
+ },
+ {
+  "id": "lw-ht-pune",
+  "name": "HT pune",
+  "url": "https://www.hindustantimes.com/feeds/rss/cities/pune-news/rssfeed.xml",
+  "language": "en",
+  "state": "Maharashtra",
+  "scope": "district"
+ },
+ {
+  "id": "lw-ht-bengaluru",
+  "name": "HT bengaluru",
+  "url": "https://www.hindustantimes.com/feeds/rss/cities/bengaluru-news/rssfeed.xml",
+  "language": "en",
+  "state": "Karnataka",
+  "scope": "district"
+ },
+ {
+  "id": "lw-ht-ahmedabad",
+  "name": "HT ahmedabad",
+  "url": "https://www.hindustantimes.com/feeds/rss/cities/ahmedabad-news/rssfeed.xml",
+  "language": "en",
+  "state": "Gujarat",
+  "scope": "district"
+ },
+ {
+  "id": "lw-ht-others",
+  "name": "HT others",
+  "url": "https://www.hindustantimes.com/feeds/rss/cities/others/rssfeed.xml",
+  "language": "en",
+  "state": "",
+  "scope": "district"
+ },
+ {
+  "id": "lw-toi-noida",
+  "name": "TOI Noida",
+  "url": "https://timesofindia.indiatimes.com/rssfeeds/8021716.cms",
+  "language": "en",
+  "state": "Uttar Pradesh",
+  "scope": "district"
+ },
+ {
+  "id": "lw-toi-lucknow",
+  "name": "TOI Lucknow",
+  "url": "https://timesofindia.indiatimes.com/rssfeeds/-2128819658.cms",
+  "language": "en",
+  "state": "Uttar Pradesh",
+  "scope": "district"
+ },
+ {
+  "id": "lw-toi-kanpur",
+  "name": "TOI Kanpur",
+  "url": "https://timesofindia.indiatimes.com/rssfeeds/3947067.cms",
+  "language": "en",
+  "state": "Uttar Pradesh",
+  "scope": "district"
+ },
+ {
+  "id": "lw-toi-varanasi",
+  "name": "TOI Varanasi",
+  "url": "https://timesofindia.indiatimes.com/rssfeeds/3947071.cms",
+  "language": "en",
+  "state": "Uttar Pradesh",
+  "scope": "district"
+ },
+ {
+  "id": "lw-toi-allahabad",
+  "name": "TOI Allahabad",
+  "url": "https://timesofindia.indiatimes.com/rssfeeds/3947060.cms",
+  "language": "en",
+  "state": "Uttar Pradesh",
+  "scope": "district"
+ },
+ {
+  "id": "lw-toi-gurgaon",
+  "name": "TOI Gurgaon",
+  "url": "https://timesofindia.indiatimes.com/rssfeeds/6547154.cms",
+  "language": "en",
+  "state": "Haryana",
+  "scope": "district"
+ },
+ {
+  "id": "lw-toi-chandigarh",
+  "name": "TOI Chandigarh",
+  "url": "https://timesofindia.indiatimes.com/rssfeeds/-2128816762.cms",
+  "language": "en",
+  "state": "Chandigarh",
+  "scope": "district"
+ },
+ {
+  "id": "lw-toi-ludhiana",
+  "name": "TOI Ludhiana",
+  "url": "https://timesofindia.indiatimes.com/rssfeeds/3947051.cms",
+  "language": "en",
+  "state": "Punjab",
+  "scope": "district"
+ },
+ {
+  "id": "lw-toi-patna",
+  "name": "TOI Patna",
+  "url": "https://timesofindia.indiatimes.com/rssfeeds/-2128817995.cms",
+  "language": "en",
+  "state": "Bihar",
+  "scope": "district"
+ },
+ {
+  "id": "lw-toi-ranchi",
+  "name": "TOI Ranchi",
+  "url": "https://timesofindia.indiatimes.com/rssfeeds/4118245.cms",
+  "language": "en",
+  "state": "Jharkhand",
+  "scope": "district"
+ },
+ {
+  "id": "lw-toi-jaipur",
+  "name": "TOI Jaipur",
+  "url": "https://timesofindia.indiatimes.com/rssfeeds/3012544.cms",
+  "language": "en",
+  "state": "Rajasthan",
+  "scope": "district"
+ },
+ {
+  "id": "lw-toi-nagpur",
+  "name": "TOI Nagpur",
+  "url": "https://timesofindia.indiatimes.com/rssfeeds/442002.cms",
+  "language": "en",
+  "state": "Maharashtra",
+  "scope": "district"
+ },
+ {
+  "id": "lw-toi-pune",
+  "name": "TOI Pune",
+  "url": "https://timesofindia.indiatimes.com/rssfeeds/-2128821991.cms",
+  "language": "en",
+  "state": "Maharashtra",
+  "scope": "district"
+ },
+ {
+  "id": "lw-toi-mumbai",
+  "name": "TOI Mumbai",
+  "url": "https://timesofindia.indiatimes.com/rssfeeds/-2128838597.cms",
+  "language": "en",
+  "state": "Maharashtra",
+  "scope": "district"
+ },
+ {
+  "id": "lw-toi-goa",
+  "name": "TOI Goa",
+  "url": "https://timesofindia.indiatimes.com/rssfeeds/3012535.cms",
+  "language": "en",
+  "state": "Goa",
+  "scope": "district"
+ },
+ {
+  "id": "lw-toi-ahmedabad",
+  "name": "TOI Ahmedabad",
+  "url": "https://timesofindia.indiatimes.com/rssfeeds/-2128821153.cms",
+  "language": "en",
+  "state": "Gujarat",
+  "scope": "district"
+ },
+ {
+  "id": "lw-toi-surat",
+  "name": "TOI Surat",
+  "url": "https://timesofindia.indiatimes.com/rssfeeds/3942660.cms",
+  "language": "en",
+  "state": "Gujarat",
+  "scope": "district"
+ },
+ {
+  "id": "lw-toi-rajkot",
+  "name": "TOI Rajkot",
+  "url": "https://timesofindia.indiatimes.com/rssfeeds/3942663.cms",
+  "language": "en",
+  "state": "Gujarat",
+  "scope": "district"
+ },
+ {
+  "id": "lw-toi-vadodara",
+  "name": "TOI Vadodara",
+  "url": "https://timesofindia.indiatimes.com/rssfeeds/3942666.cms",
+  "language": "en",
+  "state": "Gujarat",
+  "scope": "district"
+ },
+ {
+  "id": "lw-toi-bhubaneswar",
+  "name": "TOI Bhubaneswar",
+  "url": "https://timesofindia.indiatimes.com/rssfeeds/4118235.cms",
+  "language": "en",
+  "state": "Odisha",
+  "scope": "district"
+ },
+ {
+  "id": "lw-toi-guwahati",
+  "name": "TOI Guwahati",
+  "url": "https://timesofindia.indiatimes.com/rssfeeds/4118215.cms",
+  "language": "en",
+  "state": "Assam",
+  "scope": "district"
+ },
+ {
+  "id": "lw-toi-kolkata",
+  "name": "TOI Kolkata",
+  "url": "https://timesofindia.indiatimes.com/rssfeeds/-2128830821.cms",
+  "language": "en",
+  "state": "West Bengal",
+  "scope": "district"
+ },
+ {
+  "id": "lw-toi-hubli",
+  "name": "TOI Hubli",
+  "url": "https://timesofindia.indiatimes.com/rssfeeds/3942695.cms",
+  "language": "en",
+  "state": "Karnataka",
+  "scope": "district"
+ },
+ {
+  "id": "lw-toi-mangalore",
+  "name": "TOI Mangalore",
+  "url": "https://timesofindia.indiatimes.com/rssfeeds/3942690.cms",
+  "language": "en",
+  "state": "Karnataka",
+  "scope": "district"
+ },
+ {
+  "id": "lw-toi-mysore",
+  "name": "TOI Mysore",
+  "url": "https://timesofindia.indiatimes.com/rssfeeds/3942693.cms",
+  "language": "en",
+  "state": "Karnataka",
+  "scope": "district"
+ },
+ {
+  "id": "lw-toi-bangalore",
+  "name": "TOI Bangalore",
+  "url": "https://timesofindia.indiatimes.com/rssfeeds/-2128833038.cms",
+  "language": "en",
+  "state": "Karnataka",
+  "scope": "district"
+ },
+ {
+  "id": "lw-toi-hyderabad",
+  "name": "TOI Hyderabad",
+  "url": "https://timesofindia.indiatimes.com/rssfeeds/-2128816011.cms",
+  "language": "en",
+  "state": "Telangana",
+  "scope": "district"
+ },
+ {
+  "id": "lw-toi-chennai",
+  "name": "TOI Chennai",
+  "url": "https://timesofindia.indiatimes.com/rssfeeds/2950623.cms",
+  "language": "en",
+  "state": "Tamil Nadu",
+  "scope": "district"
+ },
+ {
+  "id": "lw-toi-coimbatore",
+  "name": "TOI Coimbatore",
+  "url": "https://timesofindia.indiatimes.com/rssfeeds/7503091.cms",
+  "language": "en",
+  "state": "Tamil Nadu",
+  "scope": "district"
+ },
+ {
+  "id": "lw-toi-thiruvananthapuram",
+  "name": "TOI Thiruvananthapuram",
+  "url": "https://timesofindia.indiatimes.com/rssfeeds/878156304.cms",
+  "language": "en",
+  "state": "Kerala",
+  "scope": "district"
+ },
+ {
+  "id": "lw-toi-delhi",
+  "name": "TOI Delhi",
+  "url": "https://timesofindia.indiatimes.com/rssfeeds/-2128839596.cms",
+  "language": "en",
+  "state": "Delhi",
+  "scope": "district"
+ },
+ {
+  "id": "lw-the-hindu-delhi",
+  "name": "The Hindu Delhi",
+  "url": "https://www.thehindu.com/news/cities/Delhi/feeder/default.rss",
+  "language": "en",
+  "state": "Delhi",
+  "scope": "district"
+ },
+ {
+  "id": "lw-the-hindu-madurai",
+  "name": "The Hindu Madurai",
+  "url": "https://www.thehindu.com/news/cities/Madurai/feeder/default.rss",
+  "language": "en",
+  "state": "Tamil Nadu",
+  "scope": "district"
+ },
+ {
+  "id": "lw-the-hindu-coimbatore",
+  "name": "The Hindu Coimbatore",
+  "url": "https://www.thehindu.com/news/cities/Coimbatore/feeder/default.rss",
+  "language": "en",
+  "state": "Tamil Nadu",
+  "scope": "district"
+ },
+ {
+  "id": "lw-the-hindu-tiruchirapalli",
+  "name": "The Hindu Tiruchirapalli",
+  "url": "https://www.thehindu.com/news/cities/Tiruchirapalli/feeder/default.rss",
+  "language": "en",
+  "state": "Tamil Nadu",
+  "scope": "district"
+ },
+ {
+  "id": "lw-the-hindu-puducherry",
+  "name": "The Hindu puducherry",
+  "url": "https://www.thehindu.com/news/cities/puducherry/feeder/default.rss",
+  "language": "en",
+  "state": "Puducherry",
+  "scope": "district"
+ },
+ {
+  "id": "lw-the-hindu-vijayawada",
+  "name": "The Hindu Vijayawada",
+  "url": "https://www.thehindu.com/news/cities/Vijayawada/feeder/default.rss",
+  "language": "en",
+  "state": "Andhra Pradesh",
+  "scope": "district"
+ },
+ {
+  "id": "lw-the-hindu-visakhapatnam",
+  "name": "The Hindu Visakhapatnam",
+  "url": "https://www.thehindu.com/news/cities/Visakhapatnam/feeder/default.rss",
+  "language": "en",
+  "state": "Andhra Pradesh",
+  "scope": "district"
+ },
+ {
+  "id": "lw-the-hindu-kochi",
+  "name": "The Hindu Kochi",
+  "url": "https://www.thehindu.com/news/cities/Kochi/feeder/default.rss",
+  "language": "en",
+  "state": "Kerala",
+  "scope": "district"
+ },
+ {
+  "id": "lw-the-hindu-thiruvananthapuram",
+  "name": "The Hindu Thiruvananthapuram",
+  "url": "https://www.thehindu.com/news/cities/Thiruvananthapuram/feeder/default.rss",
+  "language": "en",
+  "state": "Kerala",
+  "scope": "district"
+ },
+ {
+  "id": "lw-the-hindu-kozhikode",
+  "name": "The Hindu kozhikode",
+  "url": "https://www.thehindu.com/news/cities/kozhikode/feeder/default.rss",
+  "language": "en",
+  "state": "Kerala",
+  "scope": "district"
+ },
+ {
+  "id": "lw-the-hindu-mangalore",
+  "name": "The Hindu Mangalore",
+  "url": "https://www.thehindu.com/news/cities/Mangalore/feeder/default.rss",
+  "language": "en",
+  "state": "Karnataka",
+  "scope": "district"
+ },
+ {
+  "id": "lw-the-hindu-bangalore",
+  "name": "The Hindu bangalore",
+  "url": "https://www.thehindu.com/news/cities/bangalore/feeder/default.rss",
+  "language": "en",
+  "state": "Karnataka",
+  "scope": "district"
+ },
+ {
+  "id": "lw-the-hindu-chennai",
+  "name": "The Hindu chennai",
+  "url": "https://www.thehindu.com/news/cities/chennai/feeder/default.rss",
+  "language": "en",
+  "state": "Tamil Nadu",
+  "scope": "district"
+ },
+ {
+  "id": "lw-the-hindu-hyderabad",
+  "name": "The Hindu Hyderabad",
+  "url": "https://www.thehindu.com/news/cities/Hyderabad/feeder/default.rss",
+  "language": "en",
+  "state": "Telangana",
+  "scope": "district"
+ },
+ {
+  "id": "lw-the-hindu-kolkata",
+  "name": "The Hindu kolkata",
+  "url": "https://www.thehindu.com/news/cities/kolkata/feeder/default.rss",
+  "language": "en",
+  "state": "West Bengal",
+  "scope": "district"
+ },
+ {
+  "id": "lw-the-hindu-mumbai",
+  "name": "The Hindu mumbai",
+  "url": "https://www.thehindu.com/news/cities/mumbai/feeder/default.rss",
+  "language": "en",
+  "state": "Maharashtra",
+  "scope": "district"
+ },
+ {
+  "id": "lw-indian-express-chandigarh",
+  "name": "Indian Express chandigarh",
+  "url": "https://indianexpress.com/section/cities/chandigarh/feed/",
+  "language": "en",
+  "state": "Chandigarh",
+  "scope": "district"
+ },
+ {
+  "id": "lw-indian-express-ahmedabad",
+  "name": "Indian Express ahmedabad",
+  "url": "https://indianexpress.com/section/cities/ahmedabad/feed/",
+  "language": "en",
+  "state": "Gujarat",
+  "scope": "district"
+ },
+ {
+  "id": "lw-indian-express-pune",
+  "name": "Indian Express pune",
+  "url": "https://indianexpress.com/section/cities/pune/feed/",
+  "language": "en",
+  "state": "Maharashtra",
+  "scope": "district"
+ },
+ {
+  "id": "lw-indian-express-kolkata",
+  "name": "Indian Express kolkata",
+  "url": "https://indianexpress.com/section/cities/kolkata/feed/",
+  "language": "en",
+  "state": "West Bengal",
+  "scope": "district"
+ },
+ {
+  "id": "lw-indian-express-lucknow",
+  "name": "Indian Express lucknow",
+  "url": "https://indianexpress.com/section/cities/lucknow/feed/",
+  "language": "en",
+  "state": "Uttar Pradesh",
+  "scope": "district"
+ },
+ {
+  "id": "lw-indian-express-delhi",
+  "name": "Indian Express delhi",
+  "url": "https://indianexpress.com/section/cities/delhi/feed/",
+  "language": "en",
+  "state": "Delhi",
+  "scope": "district"
+ },
+ {
+  "id": "lw-indian-express-mumbai",
+  "name": "Indian Express mumbai",
+  "url": "https://indianexpress.com/section/cities/mumbai/feed/",
+  "language": "en",
+  "state": "Maharashtra",
+  "scope": "district"
+ },
+ {
+  "id": "lw-abp-up-uk",
+  "name": "ABP up-uk",
+  "url": "https://www.abplive.com/states/up-uk/feed",
+  "language": "hi",
+  "state": "",
+  "scope": "district"
+ },
+ {
+  "id": "lw-abp-bihar",
+  "name": "ABP bihar",
+  "url": "https://www.abplive.com/states/bihar/feed",
+  "language": "hi",
+  "state": "Bihar",
+  "scope": "district"
+ },
+ {
+  "id": "lw-abp-punjab",
+  "name": "ABP punjab",
+  "url": "https://www.abplive.com/states/punjab/feed",
+  "language": "hi",
+  "state": "Punjab",
+  "scope": "district"
+ },
+ {
+  "id": "lw-abp-haryana",
+  "name": "ABP haryana",
+  "url": "https://www.abplive.com/states/haryana/feed",
+  "language": "hi",
+  "state": "Haryana",
+  "scope": "district"
+ },
+ {
+  "id": "lw-abp-rajasthan",
+  "name": "ABP rajasthan",
+  "url": "https://www.abplive.com/states/rajasthan/feed",
+  "language": "hi",
+  "state": "Rajasthan",
+  "scope": "district"
+ },
+ {
+  "id": "lw-abp-madhya-pradesh",
+  "name": "ABP madhya-pradesh",
+  "url": "https://www.abplive.com/states/madhya-pradesh/feed",
+  "language": "hi",
+  "state": "Madhya Pradesh",
+  "scope": "district"
+ },
+ {
+  "id": "lw-abp-chhattisgarh",
+  "name": "ABP chhattisgarh",
+  "url": "https://www.abplive.com/states/chhattisgarh/feed",
+  "language": "hi",
+  "state": "Chhattisgarh",
+  "scope": "district"
+ },
+ {
+  "id": "lw-abp-jharkhand",
+  "name": "ABP jharkhand",
+  "url": "https://www.abplive.com/states/jharkhand/feed",
+  "language": "hi",
+  "state": "Jharkhand",
+  "scope": "district"
+ },
+ {
+  "id": "lw-abp-delhi-ncr",
+  "name": "ABP delhi-ncr",
+  "url": "https://www.abplive.com/states/delhi-ncr/feed",
+  "language": "hi",
+  "state": "Delhi",
+  "scope": "district"
+ },
+ {
+  "id": "lw-abp-himachal-pradesh",
+  "name": "ABP himachal-pradesh",
+  "url": "https://www.abplive.com/states/himachal-pradesh/feed",
+  "language": "hi",
+  "state": "Himachal Pradesh",
+  "scope": "district"
+ },
+ {
+  "id": "lw-abp-jammu-and-kashmir",
+  "name": "ABP jammu-and-kashmir",
+  "url": "https://www.abplive.com/states/jammu-and-kashmir/feed",
+  "language": "hi",
+  "state": "Jammu and Kashmir",
+  "scope": "district"
+ },
+ {
+  "id": "lw-tv9-uttar-pradesh",
+  "name": "TV9 uttar-pradesh",
+  "url": "https://www.tv9hindi.com/state/uttar-pradesh/feed",
+  "language": "hi",
+  "state": "Uttar Pradesh",
+  "scope": "district"
+ },
+ {
+  "id": "lw-tv9-bihar",
+  "name": "TV9 bihar",
+  "url": "https://www.tv9hindi.com/state/bihar/feed",
+  "language": "hi",
+  "state": "Bihar",
+  "scope": "district"
+ },
+ {
+  "id": "lw-tv9-punjab",
+  "name": "TV9 punjab",
+  "url": "https://www.tv9hindi.com/state/punjab/feed",
+  "language": "hi",
+  "state": "Punjab",
+  "scope": "district"
+ },
+ {
+  "id": "lw-tv9-haryana",
+  "name": "TV9 haryana",
+  "url": "https://www.tv9hindi.com/state/haryana/feed",
+  "language": "hi",
+  "state": "Haryana",
+  "scope": "district"
+ },
+ {
+  "id": "lw-tv9-rajasthan",
+  "name": "TV9 rajasthan",
+  "url": "https://www.tv9hindi.com/state/rajasthan/feed",
+  "language": "hi",
+  "state": "Rajasthan",
+  "scope": "district"
+ },
+ {
+  "id": "lw-tv9-madhya-pradesh",
+  "name": "TV9 madhya-pradesh",
+  "url": "https://www.tv9hindi.com/state/madhya-pradesh/feed",
+  "language": "hi",
+  "state": "Madhya Pradesh",
+  "scope": "district"
+ },
+ {
+  "id": "lw-tv9-chhattisgarh",
+  "name": "TV9 chhattisgarh",
+  "url": "https://www.tv9hindi.com/state/chhattisgarh/feed",
+  "language": "hi",
+  "state": "Chhattisgarh",
+  "scope": "district"
+ },
+ {
+  "id": "lw-tv9-jharkhand",
+  "name": "TV9 jharkhand",
+  "url": "https://www.tv9hindi.com/state/jharkhand/feed",
+  "language": "hi",
+  "state": "Jharkhand",
+  "scope": "district"
+ },
+ {
+  "id": "lw-tv9-delhi-ncr",
+  "name": "TV9 delhi-ncr",
+  "url": "https://www.tv9hindi.com/state/delhi-ncr/feed",
+  "language": "hi",
+  "state": "Delhi",
+  "scope": "district"
+ },
+ {
+  "id": "lw-tv9-uttarakhand",
+  "name": "TV9 uttarakhand",
+  "url": "https://www.tv9hindi.com/state/uttarakhand/feed",
+  "language": "hi",
+  "state": "Uttarakhand",
+  "scope": "district"
+ },
+ {
+  "id": "lw-tv9-himachal-pradesh",
+  "name": "TV9 himachal-pradesh",
+  "url": "https://www.tv9hindi.com/state/himachal-pradesh/feed",
+  "language": "hi",
+  "state": "Himachal Pradesh",
+  "scope": "district"
+ },
+ {
+  "id": "lw-eastmojo",
+  "name": "EastMojo",
+  "url": "https://eastmojo.com/feed/",
+  "language": "en",
+  "state": "",
+  "scope": "state"
+ },
+ {
+  "id": "lw-assam-tribune",
+  "name": "Assam Tribune",
+  "url": "https://assamtribune.com/feed",
+  "language": "en",
+  "state": "Assam",
+  "scope": "state"
+ },
+ {
+  "id": "lw-pratidin-time",
+  "name": "Pratidin Time",
+  "url": "https://www.pratidintime.com/stories.rss",
+  "language": "en",
+  "state": "Assam",
+  "scope": "state"
+ },
+ {
+  "id": "lw-imphal-free-press",
+  "name": "Imphal Free Press",
+  "url": "https://www.ifp.co.in/feed",
+  "language": "en",
+  "state": "Manipur",
+  "scope": "state"
+ },
+ {
+  "id": "lw-ukhrul-times",
+  "name": "Ukhrul Times",
+  "url": "https://ukhrultimes.com/feed/",
+  "language": "en",
+  "state": "Manipur",
+  "scope": "state"
+ },
+ {
+  "id": "lw-the-sangai-express",
+  "name": "The Sangai Express",
+  "url": "https://www.thesangaiexpress.com/feed",
+  "language": "en",
+  "state": "Manipur",
+  "scope": "state"
+ },
+ {
+  "id": "lw-morung-express",
+  "name": "Morung Express",
+  "url": "https://morungexpress.com/feed",
+  "language": "en",
+  "state": "Nagaland",
+  "scope": "state"
+ },
+ {
+  "id": "lw-nagaland-post",
+  "name": "Nagaland Post",
+  "url": "https://nagalandpost.com/feed/",
+  "language": "en",
+  "state": "Nagaland",
+  "scope": "state"
+ },
+ {
+  "id": "lw-eastern-mirror",
+  "name": "Eastern Mirror",
+  "url": "https://easternmirrornagaland.com/feed/",
+  "language": "en",
+  "state": "Nagaland",
+  "scope": "state"
+ },
+ {
+  "id": "lw-nagaland-tribune",
+  "name": "Nagaland Tribune",
+  "url": "https://nagalandtribune.in/feed/",
+  "language": "en",
+  "state": "Nagaland",
+  "scope": "state"
+ },
+ {
+  "id": "lw-shillong-times",
+  "name": "Shillong Times",
+  "url": "https://theshillongtimes.com/feed/",
+  "language": "en",
+  "state": "Meghalaya",
+  "scope": "state"
+ },
+ {
+  "id": "lw-highland-post",
+  "name": "Highland Post",
+  "url": "https://highlandpost.com/feed/",
+  "language": "en",
+  "state": "Meghalaya",
+  "scope": "state"
+ },
+ {
+  "id": "lw-hub-news",
+  "name": "Hub News",
+  "url": "https://hubnetwork.in/feed/",
+  "language": "en",
+  "state": "Meghalaya",
+  "scope": "state"
+ },
+ {
+  "id": "lw-arunachal-times",
+  "name": "Arunachal Times",
+  "url": "https://arunachaltimes.in/index.php/feed/",
+  "language": "en",
+  "state": "Arunachal Pradesh",
+  "scope": "state"
+ },
+ {
+  "id": "lw-arunachal24",
+  "name": "Arunachal24",
+  "url": "https://arunachal24.in/feed/",
+  "language": "en",
+  "state": "Arunachal Pradesh",
+  "scope": "state"
+ },
+ {
+  "id": "lw-tripura-times",
+  "name": "Tripura Times",
+  "url": "https://tripuratimes.com/feed",
+  "language": "en",
+  "state": "Tripura",
+  "scope": "state"
+ },
+ {
+  "id": "lw-tripura-india",
+  "name": "Tripura India",
+  "url": "https://www.tripuraindia.in/rss",
+  "language": "en",
+  "state": "Tripura",
+  "scope": "state"
+ },
+ {
+  "id": "lw-tripura-chronicle",
+  "name": "Tripura Chronicle",
+  "url": "https://www.tripurachronicle.in/feed/",
+  "language": "en",
+  "state": "Tripura",
+  "scope": "state"
+ },
+ {
+  "id": "lw-sikkim-express",
+  "name": "Sikkim Express",
+  "url": "https://www.sikkimexpress.com/rss",
+  "language": "en",
+  "state": "Sikkim",
+  "scope": "state"
+ },
+ {
+  "id": "lw-sikkim-chronicle",
+  "name": "Sikkim Chronicle",
+  "url": "https://www.thesikkimchronicle.com/feed/",
+  "language": "en",
+  "state": "Sikkim",
+  "scope": "state"
+ },
+ {
+  "id": "lw-mizoram-post",
+  "name": "Mizoram Post",
+  "url": "https://www.mizorampost.net/feed/",
+  "language": "en",
+  "state": "Mizoram",
+  "scope": "state"
+ },
+ {
+  "id": "lw-the-mizoram-post",
+  "name": "The Mizoram Post",
+  "url": "https://themizorampost.com/feed/",
+  "language": "en",
+  "state": "Mizoram",
+  "scope": "state"
+ },
+ {
+  "id": "lw-dipr-mizoram",
+  "name": "DIPR Mizoram",
+  "url": "https://dipr.mizoram.gov.in/feed",
+  "language": "en",
+  "state": "Mizoram",
+  "scope": "state"
+ },
+ {
+  "id": "lw-andaman-sheekha",
+  "name": "Andaman Sheekha",
+  "url": "https://www.andamansheekha.com/feed/",
+  "language": "en",
+  "state": "Andaman and Nicobar Islands",
+  "scope": "state"
+ },
+ {
+  "id": "lw-andaman-chronicle",
+  "name": "Andaman Chronicle",
+  "url": "https://www.andamanchronicle.net/index.php?format=feed&type=rss",
+  "language": "en",
+  "state": "Andaman and Nicobar Islands",
+  "scope": "state"
+ },
+ {
+  "id": "lw-nicobar-times",
+  "name": "Nicobar Times",
+  "url": "https://nicobartimes.com/feed/",
+  "language": "en",
+  "state": "Andaman and Nicobar Islands",
+  "scope": "state"
+ },
+ {
+  "id": "lw-reach-ladakh",
+  "name": "Reach Ladakh",
+  "url": "https://www.reachladakh.com/feed",
+  "language": "en",
+  "state": "Ladakh",
+  "scope": "state"
+ },
+ {
+  "id": "lw-voice-of-ladakh",
+  "name": "Voice of Ladakh",
+  "url": "https://www.voiceofladakh.in/feed/",
+  "language": "en",
+  "state": "Ladakh",
+  "scope": "state"
+ },
+ {
+  "id": "lw-daily-excelsior",
+  "name": "Daily Excelsior",
+  "url": "https://www.dailyexcelsior.com/feed/",
+  "language": "en",
+  "state": "Jammu and Kashmir",
+  "scope": "state"
+ },
+ {
+  "id": "lw-kashmir-life",
+  "name": "Kashmir Life",
+  "url": "https://kashmirlife.net/feed/",
+  "language": "en",
+  "state": "Jammu and Kashmir",
+  "scope": "state"
+ },
+ {
+  "id": "lw-himachal-watcher",
+  "name": "Himachal Watcher",
+  "url": "https://himachalwatcher.com/feed/",
+  "language": "en",
+  "state": "Himachal Pradesh",
+  "scope": "state"
+ },
+ {
+  "id": "lw-the-news-himachal",
+  "name": "The News Himachal",
+  "url": "https://thenewshimachal.com/feed/",
+  "language": "en",
+  "state": "Himachal Pradesh",
+  "scope": "state"
+ },
+ {
+  "id": "lw-divya-himachal",
+  "name": "Divya Himachal",
+  "url": "https://www.divyahimachal.com/feed/",
+  "language": "hi",
+  "state": "Himachal Pradesh",
+  "scope": "state"
+ },
+ {
+  "id": "lw-hill-post",
+  "name": "Hill Post",
+  "url": "https://hillpost.in/feed/",
+  "language": "en",
+  "state": "Himachal Pradesh",
+  "scope": "state"
+ },
+ {
+  "id": "lw-garhwal-post",
+  "name": "Garhwal Post",
+  "url": "https://garhwalpost.in/feed/",
+  "language": "en",
+  "state": "Uttarakhand",
+  "scope": "state"
+ },
+ {
+  "id": "lw-devbhoomi-darshan",
+  "name": "Devbhoomi Darshan",
+  "url": "https://devbhoomidarshan.in/feed/",
+  "language": "hi",
+  "state": "Uttarakhand",
+  "scope": "state"
+ },
+ {
+  "id": "lw-avikal-uttarakhand",
+  "name": "Avikal Uttarakhand",
+  "url": "https://avikaluttarakhand.com/feed/",
+  "language": "hi",
+  "state": "Uttarakhand",
+  "scope": "state"
+ },
+ {
+  "id": "lw-tribune-punjab",
+  "name": "Tribune Punjab",
+  "url": "https://www.tribuneindia.com/news/state/punjab/feed",
+  "language": "en",
+  "state": "Punjab",
+  "scope": "state"
+ },
+ {
+  "id": "lw-tribune-haryana",
+  "name": "Tribune Haryana",
+  "url": "https://www.tribuneindia.com/news/state/haryana/feed",
+  "language": "en",
+  "state": "Haryana",
+  "scope": "state"
+ },
+ {
+  "id": "lw-tribune-all",
+  "name": "Tribune All",
+  "url": "https://publish.tribuneindia.com/newscategory/punjab/feed/",
+  "language": "en",
+  "state": "Punjab",
+  "scope": "state"
+ },
+ {
+  "id": "lw-babushahi",
+  "name": "Babushahi",
+  "url": "https://www.babushahi.com/rss.php",
+  "language": "en",
+  "state": "Punjab",
+  "scope": "state"
+ },
+ {
+  "id": "lw-rozana-spokesman",
+  "name": "Rozana Spokesman",
+  "url": "https://www.rozanaspokesman.com/feed",
+  "language": "en",
+  "state": "Punjab",
+  "scope": "state"
+ },
+ {
+  "id": "lw-punjab-news-express",
+  "name": "Punjab News Express",
+  "url": "https://www.punjabnewsexpress.com/rss",
+  "language": "en",
+  "state": "Punjab",
+  "scope": "state"
+ },
+ {
+  "id": "lw-yes-punjab",
+  "name": "Yes Punjab",
+  "url": "https://yespunjab.com/feed/",
+  "language": "en",
+  "state": "Punjab",
+  "scope": "state"
+ },
+ {
+  "id": "lw-dainik-tribune",
+  "name": "Dainik Tribune",
+  "url": "https://www.dainiktribuneonline.com/feed",
+  "language": "hi",
+  "state": "Haryana",
+  "scope": "state"
+ },
+ {
+  "id": "lw-royal-bulletin",
+  "name": "Royal Bulletin",
+  "url": "https://royalbulletin.in/feed",
+  "language": "hi",
+  "state": "",
+  "scope": "state"
+ },
+ {
+  "id": "lw-royal-bulletin-rss",
+  "name": "Royal Bulletin RSS",
+  "url": "https://royalbulletin.in/rss",
+  "language": "hi",
+  "state": "",
+  "scope": "state"
+ },
+ {
+  "id": "lw-khabar-lahariya",
+  "name": "Khabar Lahariya",
+  "url": "https://khabarlahariya.org/feed/",
+  "language": "hi",
+  "state": "Uttar Pradesh",
+  "scope": "state"
+ },
+ {
+  "id": "lw-patrika",
+  "name": "Patrika",
+  "url": "https://www.patrika.com/rss",
+  "language": "hi",
+  "state": "",
+  "scope": "state"
+ },
+ {
+  "id": "lw-patrika-feed",
+  "name": "Patrika Feed",
+  "url": "https://www.patrika.com/googlefeeds/jaipur-news",
+  "language": "hi",
+  "state": "Rajasthan",
+  "scope": "state"
+ },
+ {
+  "id": "lw-live-hindustan-up",
+  "name": "Live Hindustan UP",
+  "url": "https://api.livehindustan.com/feeds/rss/uttar-pradesh/rssfeed.xml",
+  "language": "hi",
+  "state": "Uttar Pradesh",
+  "scope": "state"
+ },
+ {
+  "id": "lw-live-hindustan-bihar",
+  "name": "Live Hindustan Bihar",
+  "url": "https://api.livehindustan.com/feeds/rss/bihar/rssfeed.xml",
+  "language": "hi",
+  "state": "Bihar",
+  "scope": "state"
+ },
+ {
+  "id": "lw-live-hindustan-jharkhand",
+  "name": "Live Hindustan Jharkhand",
+  "url": "https://api.livehindustan.com/feeds/rss/jharkhand/rssfeed.xml",
+  "language": "hi",
+  "state": "Jharkhand",
+  "scope": "state"
+ },
+ {
+  "id": "lw-live-hindustan-ncr",
+  "name": "Live Hindustan NCR",
+  "url": "https://api.livehindustan.com/feeds/rss/ncr/rssfeed.xml",
+  "language": "hi",
+  "state": "Delhi",
+  "scope": "state"
+ },
+ {
+  "id": "lw-live-hindustan-uttarakhand",
+  "name": "Live Hindustan Uttarakhand",
+  "url": "https://api.livehindustan.com/feeds/rss/uttarakhand/rssfeed.xml",
+  "language": "hi",
+  "state": "Uttarakhand",
+  "scope": "state"
+ },
+ {
+  "id": "lw-jagran-up",
+  "name": "Jagran UP",
+  "url": "https://rss.jagran.com/rss/news/state/uttar-pradesh.xml",
+  "language": "hi",
+  "state": "Uttar Pradesh",
+  "scope": "state"
+ },
+ {
+  "id": "lw-jagran-local-up",
+  "name": "Jagran Local UP",
+  "url": "https://rss.jagran.com/local/uttar-pradesh.xml",
+  "language": "hi",
+  "state": "Uttar Pradesh",
+  "scope": "state"
+ },
+ {
+  "id": "lw-jagran-local-bihar",
+  "name": "Jagran Local Bihar",
+  "url": "https://rss.jagran.com/local/bihar.xml",
+  "language": "hi",
+  "state": "Bihar",
+  "scope": "state"
+ },
+ {
+  "id": "lw-lagatar",
+  "name": "Lagatar",
+  "url": "https://lagatar.in/feed",
+  "language": "hi",
+  "state": "Jharkhand",
+  "scope": "state"
+ },
+ {
+  "id": "lw-avenue-mail",
+  "name": "Avenue Mail",
+  "url": "https://avenuemail.in/feed/",
+  "language": "en",
+  "state": "Jharkhand",
+  "scope": "state"
+ },
+ {
+  "id": "lw-the-followup",
+  "name": "The Followup",
+  "url": "https://thefollowup.in/feed",
+  "language": "hi",
+  "state": "Jharkhand",
+  "scope": "state"
+ },
+ {
+  "id": "lw-live-dainik",
+  "name": "Live Dainik",
+  "url": "https://livedainik.com/feed/",
+  "language": "hi",
+  "state": "Jharkhand",
+  "scope": "state"
+ },
+ {
+  "id": "lw-first-bihar",
+  "name": "First Bihar",
+  "url": "https://firstbihar.com/feed",
+  "language": "hi",
+  "state": "Bihar",
+  "scope": "state"
+ },
+ {
+  "id": "lw-live-cities",
+  "name": "Live Cities",
+  "url": "https://livecities.in/feed/",
+  "language": "hi",
+  "state": "Bihar",
+  "scope": "state"
+ },
+ {
+  "id": "lw-ibc24",
+  "name": "IBC24",
+  "url": "https://www.ibc24.in/feed",
+  "language": "hi",
+  "state": "Chhattisgarh",
+  "scope": "state"
+ },
+ {
+  "id": "lw-lalluram",
+  "name": "Lalluram",
+  "url": "https://lalluram.com/feed/",
+  "language": "hi",
+  "state": "Chhattisgarh",
+  "scope": "state"
+ },
+ {
+  "id": "lw-cg-wall",
+  "name": "CG Wall",
+  "url": "https://www.cgwall.com/feed/",
+  "language": "hi",
+  "state": "Chhattisgarh",
+  "scope": "state"
+ },
+ {
+  "id": "lw-bastar-talkies",
+  "name": "Bastar Talkies",
+  "url": "https://bastartalkies.com/feed/",
+  "language": "hi",
+  "state": "Chhattisgarh",
+  "scope": "state"
+ },
+ {
+  "id": "lw-the-sootr",
+  "name": "The Sootr",
+  "url": "https://thesootr.com/rss",
+  "language": "hi",
+  "state": "Madhya Pradesh",
+  "scope": "state"
+ },
+ {
+  "id": "lw-khabar-bhopal",
+  "name": "Khabar Bhopal",
+  "url": "https://www.bhopalsamachar.com/feeds/posts/default?alt=rss",
+  "language": "hi",
+  "state": "Madhya Pradesh",
+  "scope": "state"
+ },
+ {
+  "id": "lw-goa-herald",
+  "name": "Goa Herald",
+  "url": "https://www.heraldgoa.in/feed",
+  "language": "en",
+  "state": "Goa",
+  "scope": "state"
+ },
+ {
+  "id": "lw-navhind-times",
+  "name": "Navhind Times",
+  "url": "https://www.navhindtimes.in/feed/",
+  "language": "en",
+  "state": "Goa",
+  "scope": "state"
+ },
+ {
+  "id": "lw-goemkarponn",
+  "name": "Goemkarponn",
+  "url": "https://goemkarponn.com/feed/",
+  "language": "en",
+  "state": "Goa",
+  "scope": "state"
+ },
+ {
+  "id": "lw-goa-news-hub",
+  "name": "Goa News Hub",
+  "url": "https://goanewshub.com/feed/",
+  "language": "en",
+  "state": "Goa",
+  "scope": "state"
+ },
+ {
+  "id": "lw-deshgujarat",
+  "name": "DeshGujarat",
+  "url": "https://deshgujarat.com/feed/",
+  "language": "en",
+  "state": "Gujarat",
+  "scope": "state"
+ },
+ {
+  "id": "lw-vibes-of-india",
+  "name": "Vibes of India",
+  "url": "https://www.vibesofindia.com/feed/",
+  "language": "en",
+  "state": "Gujarat",
+  "scope": "state"
+ },
+ {
+  "id": "lw-gujarat-samachar",
+  "name": "Gujarat Samachar",
+  "url": "https://www.gujaratsamachar.com/rss/top-stories",
+  "language": "gu",
+  "state": "Gujarat",
+  "scope": "state"
+ },
+ {
+  "id": "lw-lokmat",
+  "name": "Lokmat",
+  "url": "https://www.lokmat.com/rss/maharashtra.xml",
+  "language": "mr",
+  "state": "Maharashtra",
+  "scope": "state"
+ },
+ {
+  "id": "lw-loksatta-maharashtra",
+  "name": "Loksatta Maharashtra",
+  "url": "https://www.loksatta.com/maharashtra/feed/",
+  "language": "mr",
+  "state": "Maharashtra",
+  "scope": "state"
+ },
+ {
+  "id": "lw-loksatta-pune",
+  "name": "Loksatta Pune",
+  "url": "https://www.loksatta.com/pune/feed/",
+  "language": "mr",
+  "state": "Maharashtra",
+  "scope": "state"
+ },
+ {
+  "id": "lw-loksatta-vidarbha",
+  "name": "Loksatta Vidarbha",
+  "url": "https://www.loksatta.com/nagpur/feed/",
+  "language": "mr",
+  "state": "Maharashtra",
+  "scope": "state"
+ },
+ {
+  "id": "lw-sakal",
+  "name": "Sakal",
+  "url": "https://www.esakal.com/stories.rss",
+  "language": "mr",
+  "state": "Maharashtra",
+  "scope": "state"
+ },
+ {
+  "id": "lw-pudhari",
+  "name": "Pudhari",
+  "url": "https://pudhari.news/stories.rss",
+  "language": "mr",
+  "state": "Maharashtra",
+  "scope": "state"
+ },
+ {
+  "id": "lw-kalinga-tv",
+  "name": "Kalinga TV",
+  "url": "https://kalingatv.com/feed/",
+  "language": "en",
+  "state": "Odisha",
+  "scope": "state"
+ },
+ {
+  "id": "lw-sambad-english",
+  "name": "Sambad English",
+  "url": "https://sambadenglish.com/feed/",
+  "language": "en",
+  "state": "Odisha",
+  "scope": "state"
+ },
+ {
+  "id": "lw-pragativadi",
+  "name": "Pragativadi",
+  "url": "https://pragativadi.com/feed/",
+  "language": "en",
+  "state": "Odisha",
+  "scope": "state"
+ },
+ {
+  "id": "lw-odisha-bytes",
+  "name": "Odisha Bytes",
+  "url": "https://odishabytes.com/feed/",
+  "language": "en",
+  "state": "Odisha",
+  "scope": "state"
+ },
+ {
+  "id": "lw-ommcom",
+  "name": "Ommcom",
+  "url": "https://ommcomnews.com/feed/",
+  "language": "en",
+  "state": "Odisha",
+  "scope": "state"
+ },
+ {
+  "id": "lw-millennium-post",
+  "name": "Millennium Post",
+  "url": "https://www.millenniumpost.in/feed",
+  "language": "en",
+  "state": "West Bengal",
+  "scope": "state"
+ },
+ {
+  "id": "lw-siliguri-times",
+  "name": "Siliguri Times",
+  "url": "https://siliguritimes.com/feed/",
+  "language": "en",
+  "state": "West Bengal",
+  "scope": "state"
+ },
+ {
+  "id": "lw-uttarbanga-sambad",
+  "name": "Uttarbanga Sambad",
+  "url": "https://uttarbangasambad.com/feed/",
+  "language": "bn",
+  "state": "West Bengal",
+  "scope": "state"
+ },
+ {
+  "id": "lw-ei-samay",
+  "name": "Ei Samay",
+  "url": "https://eisamay.com/stories.rss",
+  "language": "bn",
+  "state": "West Bengal",
+  "scope": "state"
+ },
+ {
+  "id": "lw-the-hans-india",
+  "name": "The Hans India",
+  "url": "https://www.thehansindia.com/feed",
+  "language": "en",
+  "state": "",
+  "scope": "state"
+ },
+ {
+  "id": "lw-hans-ap",
+  "name": "Hans AP",
+  "url": "https://www.thehansindia.com/andhra-pradesh/feed",
+  "language": "en",
+  "state": "Andhra Pradesh",
+  "scope": "state"
+ },
+ {
+  "id": "lw-deccan-chronicle",
+  "name": "Deccan Chronicle",
+  "url": "https://www.deccanchronicle.com/google_feeds.xml",
+  "language": "en",
+  "state": "",
+  "scope": "state"
+ },
+ {
+  "id": "lw-great-andhra",
+  "name": "Great Andhra",
+  "url": "https://www.greatandhra.com/feed",
+  "language": "en",
+  "state": "Andhra Pradesh",
+  "scope": "state"
+ },
+ {
+  "id": "lw-sakshi",
+  "name": "Sakshi",
+  "url": "https://www.sakshi.com/rss.xml",
+  "language": "te",
+  "state": "Andhra Pradesh",
+  "scope": "state"
+ },
+ {
+  "id": "lw-andhra-jyothy",
+  "name": "Andhra Jyothy",
+  "url": "https://www.andhrajyothy.com/rss/feed.xml",
+  "language": "te",
+  "state": "Andhra Pradesh",
+  "scope": "state"
+ },
+ {
+  "id": "lw-namasthe-telangana",
+  "name": "Namasthe Telangana",
+  "url": "https://www.ntnews.com/feed",
+  "language": "te",
+  "state": "Telangana",
+  "scope": "state"
+ },
+ {
+  "id": "lw-mission-telangana",
+  "name": "Mission Telangana",
+  "url": "https://missiontelangana.com/feed/",
+  "language": "en",
+  "state": "Telangana",
+  "scope": "state"
+ },
+ {
+  "id": "lw-udayavani",
+  "name": "Udayavani",
+  "url": "https://www.udayavani.com/feed",
+  "language": "kn",
+  "state": "Karnataka",
+  "scope": "state"
+ },
+ {
+  "id": "lw-vijaya-karnataka",
+  "name": "Vijaya Karnataka",
+  "url": "https://vijaykarnataka.com/rssfeedsdefault.cms",
+  "language": "kn",
+  "state": "Karnataka",
+  "scope": "state"
+ },
+ {
+  "id": "lw-star-of-mysore",
+  "name": "Star of Mysore",
+  "url": "https://starofmysore.com/feed/",
+  "language": "en",
+  "state": "Karnataka",
+  "scope": "state"
+ },
+ {
+  "id": "lw-daijiworld",
+  "name": "Daijiworld",
+  "url": "https://www.daijiworld.com/rss.xml",
+  "language": "en",
+  "state": "Karnataka",
+  "scope": "state"
+ },
+ {
+  "id": "lw-coastal-digest",
+  "name": "Coastal Digest",
+  "url": "https://www.coastaldigest.com/rss.xml",
+  "language": "en",
+  "state": "Karnataka",
+  "scope": "state"
+ },
+ {
+  "id": "lw-dinamalar",
+  "name": "Dinamalar",
+  "url": "https://rss.dinamalar.com/?cat=ara1",
+  "language": "ta",
+  "state": "Tamil Nadu",
+  "scope": "state"
+ },
+ {
+  "id": "lw-vikatan",
+  "name": "Vikatan",
+  "url": "https://www.vikatan.com/stories.rss",
+  "language": "ta",
+  "state": "Tamil Nadu",
+  "scope": "state"
+ },
+ {
+  "id": "lw-simplicity-coimbatore",
+  "name": "Simplicity Coimbatore",
+  "url": "https://simplicity.in/rss",
+  "language": "en",
+  "state": "Tamil Nadu",
+  "scope": "state"
+ },
+ {
+  "id": "lw-kerala-kaumudi",
+  "name": "Kerala Kaumudi",
+  "url": "https://keralakaumudi.com/rss/",
+  "language": "ml",
+  "state": "Kerala",
+  "scope": "state"
+ },
+ {
+  "id": "lw-madhyamam",
+  "name": "Madhyamam",
+  "url": "https://www.madhyamam.com/feed",
+  "language": "ml",
+  "state": "Kerala",
+  "scope": "state"
+ },
+ {
+  "id": "lw-newsclick",
+  "name": "Newsclick",
+  "url": "https://www.newsclick.in/rss.xml",
+  "language": "en",
+  "state": "",
+  "scope": "all"
+ },
+ {
+  "id": "lw-workers-unity",
+  "name": "Workers Unity",
+  "url": "https://workersunity.com/feed/",
+  "language": "hi",
+  "state": "",
+  "scope": "all"
+ },
+ {
+  "id": "lw-groundxero",
+  "name": "GroundXero",
+  "url": "https://www.groundxero.in/feed/",
+  "language": "en",
+  "state": "",
+  "scope": "all"
+ },
+ {
+  "id": "lw-sabrang-india",
+  "name": "Sabrang India",
+  "url": "https://sabrangindia.in/feed/",
+  "language": "en",
+  "state": "",
+  "scope": "all"
+ },
+ {
+  "id": "lw-maktoob",
+  "name": "Maktoob",
+  "url": "https://maktoobmedia.com/feed/",
+  "language": "en",
+  "state": "",
+  "scope": "all"
+ },
+ {
+  "id": "lw-gaon-connection",
+  "name": "Gaon Connection",
+  "url": "https://www.gaonconnection.com/feed",
+  "language": "hi",
+  "state": "",
+  "scope": "all"
+ },
+ {
+  "id": "lw-gaon-connection-en",
+  "name": "Gaon Connection EN",
+  "url": "https://en.gaonconnection.com/feed/",
+  "language": "en",
+  "state": "",
+  "scope": "all"
+ },
+ {
+  "id": "lw-rural-voice",
+  "name": "Rural Voice",
+  "url": "https://www.ruralvoice.in/rss/latest-posts",
+  "language": "hi",
+  "state": "",
+  "scope": "all"
+ },
+ {
+  "id": "lw-the-mooknayak",
+  "name": "The Mooknayak",
+  "url": "https://www.themooknayak.com/stories.rss",
+  "language": "hi",
+  "state": "",
+  "scope": "all"
+ },
+ {
+  "id": "lw-mongabay-india",
+  "name": "Mongabay India",
+  "url": "https://india.mongabay.com/feed/",
+  "language": "en",
+  "state": "",
+  "scope": "all"
+ },
+ {
+  "id": "lw-down-to-earth",
+  "name": "Down To Earth",
+  "url": "https://www.downtoearth.org.in/stories.rss",
+  "language": "en",
+  "state": "",
+  "scope": "all"
+ },
+ {
+  "id": "lw-countercurrents",
+  "name": "Countercurrents",
+  "url": "https://countercurrents.org/feed/",
+  "language": "en",
+  "state": "",
+  "scope": "all"
+ },
+ {
+  "id": "lw-peoples-dispatch",
+  "name": "Peoples Dispatch",
+  "url": "https://peoplesdispatch.org/feed/",
+  "language": "en",
+  "state": "",
+  "scope": "all"
+ },
+ {
+  "id": "lw-careers360",
+  "name": "Careers360",
+  "url": "https://news.careers360.com/feed",
+  "language": "en",
+  "state": "",
+  "scope": "all"
+ },
+ {
+  "id": "lw-the-peoples-board",
+  "name": "The Peoples Board",
+  "url": "https://www.thepeoplesboard.com/feed",
+  "language": "en",
+  "state": "Punjab",
+  "scope": "state"
+ },
+ {
+  "id": "lw-india-today-ne",
+  "name": "India Today NE",
+  "url": "https://www.indiatodayne.in/rss/home",
+  "language": "en",
+  "state": "",
+  "scope": "state"
+ },
+ {
+  "id": "lw-northeast-today",
+  "name": "Northeast Today",
+  "url": "https://www.northeasttoday.in/feed/",
+  "language": "en",
+  "state": "",
+  "scope": "state"
+ },
+ {
+  "id": "lw-land-conflict-watch",
+  "name": "Land Conflict Watch",
+  "url": "https://www.landconflictwatch.org/feed",
+  "language": "en",
+  "state": "",
+  "scope": "all"
+ },
+ {
+  "id": "lw-uni",
+  "name": "UNI",
+  "url": "https://www.uniindia.com/rss",
+  "language": "en",
+  "state": "",
+  "scope": "all"
+ },
+ {
+  "id": "lw-the-statesman",
+  "name": "The Statesman",
+  "url": "https://www.thestatesman.com/feed",
+  "language": "en",
+  "state": "",
+  "scope": "all"
+ },
+ {
+  "id": "lw-the-pioneer",
+  "name": "The Pioneer",
+  "url": "https://www.dailypioneer.com/rss.xml",
+  "language": "en",
+  "state": "",
+  "scope": "all"
+ },
+ {
+  "id": "lw-free-press-bhopal",
+  "name": "Free Press Bhopal",
+  "url": "https://www.freepressjournal.in/stories.rss?section=bhopal",
+  "language": "en",
+  "state": "Madhya Pradesh",
+  "scope": "state"
+ },
+ {
+  "id": "lw-free-press-indore",
+  "name": "Free Press Indore",
+  "url": "https://www.freepressjournal.in/stories.rss?section=indore",
+  "language": "en",
+  "state": "Madhya Pradesh",
+  "scope": "state"
+ },
+ {
+  "id": "lw-nie-andhra",
+  "name": "NIE Andhra",
+  "url": "https://www.newindianexpress.com/stories.rss?section=andhra-pradesh",
+  "language": "en",
+  "state": "Andhra Pradesh",
+  "scope": "state"
+ },
+ {
+  "id": "lw-nie-odisha",
+  "name": "NIE Odisha",
+  "url": "https://www.newindianexpress.com/stories.rss?section=odisha",
+  "language": "en",
+  "state": "Odisha",
+  "scope": "state"
+ },
+ {
+  "id": "lw-nie-telangana",
+  "name": "NIE Telangana",
+  "url": "https://www.newindianexpress.com/stories.rss?section=telangana",
+  "language": "en",
+  "state": "Telangana",
+  "scope": "state"
+ },
+ {
+  "id": "lw-nie-kerala",
+  "name": "NIE Kerala",
+  "url": "https://www.newindianexpress.com/stories.rss?section=kerala",
+  "language": "en",
+  "state": "Kerala",
+  "scope": "state"
+ },
+ {
+  "id": "lw-nie-karnataka",
+  "name": "NIE Karnataka",
+  "url": "https://www.newindianexpress.com/stories.rss?section=karnataka",
+  "language": "en",
+  "state": "Karnataka",
+  "scope": "state"
+ },
+ {
+  "id": "lw-deccan-herald-karnataka",
+  "name": "Deccan Herald Karnataka",
+  "url": "https://www.deccanherald.com/stories.rss?section=karnataka",
+  "language": "en",
+  "state": "Karnataka",
+  "scope": "state"
+ },
+ {
+  "id": "lw-free-press-daman",
+  "name": "Free Press Daman",
+  "url": "https://www.damanganga.com/feed/",
+  "language": "gu",
+  "state": "Dadra and Nagar Haveli and Daman and Diu",
+  "scope": "state"
+ }
+]
