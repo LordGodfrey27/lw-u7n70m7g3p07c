@@ -1,0 +1,371 @@
+{
+ "summaries_as_of": "1 January 2027",
+ "narratives": [
+  {
+   "k": "D",
+   "n": "Delimitation",
+   "a": "n",
+   "p": [
+    "Critics",
+    "The Delimitation Commission is fixed in the BJP’s favour."
+   ],
+   "q": [
+    "Government",
+    "The Commission follows past practice and delivers the women’s quota."
+   ],
+   "f": [
+    "Until 27 December the story was the Opposition’s own split. Once the Commission was named, “pre-cooked exercise” replaced it overnight.",
+    "Replies cover only why the CEC is on the panel. The two-year timeline and the chairman’s record are unanswered.",
+    "3 January: mahadharna in Jharkhand."
+   ],
+   "match": "delimitation|परिसीमन|redraw.*(map|boundar)",
+   "not": "ward delimitation|panchayat|पंचायत"
+  },
+  {
+   "k": "W",
+   "n": "Centre’s drought money",
+   "a": "t",
+   "p": [
+    "Critics",
+    "The Centre is slow and short with drought relief."
+   ],
+   "q": [
+    "Government",
+    "The Centre has paid more than the UPA did; the State should spend first."
+   ],
+   "f": [
+    "“Release the funds” became “the funds are inadequate” once the Centre paid. Karnataka now points to the Supreme Court.",
+    "Three figures are running for Karnataka: ₹3,957, ₹3,227 and ₹2,762 crore. The State had asked for ₹22,400 crore.",
+    "Karnataka decides on going to court. Tamil Nadu has asked for ₹8,000 crore."
+   ],
+   "match": "(drought|सूखा|दुष्काळ)(?=.*(cent(re|ral)|modi|amit shah|union|NDRF|karnataka|shivakumar|ashoka|केंद्र|केन्द्र|मोदी|शाह|कर्नाटक))|(cent(re|ral)|modi|amit shah|union|NDRF|karnataka|shivakumar|ashok|केंद्र|केन्द्र|मोदी|कर्नाटक).*(drought|सूखा)"
+  },
+  {
+   "k": "T",
+   "n": "Adivasi rights",
+   "a": "n",
+   "p": [
+    "Critics",
+    "Adivasi land and identity are under attack."
+   ],
+   "q": [
+    "Government",
+    "The Opposition pays lip service; its lies stand exposed."
+   ],
+   "f": [
+    "The “Vanvasi” clash on 28 December turned a debate on rights into one on identity. Coverage dropped once Parliament rose.",
+    "10 lakh forest rights claims pending, and 86% of hostels incomplete.",
+    "Congress wants the Forest Rights Act verdict reviewed."
+   ],
+   "match": "tribal (rights|welfare|debate|issue|unrest|mp)|adivasi|vanvasi|forest rights|kharsawan|आदिवासी|वनवासी|வனவாசி"
+  },
+  {
+   "k": "V",
+   "n": "Voter rolls, “vote chori”",
+   "a": "n",
+   "p": [
+    "Critics",
+    "Genuine voters are being deleted to win elections."
+   ],
+   "q": [
+    "Government",
+    "The roll revision is sound, and every party agreed to it."
+   ],
+   "f": [
+    "On 28 December Kharge tied it to delimitation: from “vote chori” to “seat chori”.",
+    "Reports that deleted voters in Telangana did not get the written orders they need to appeal.",
+    "4 January: Puducherry’s final voter roll."
+   ],
+   "match": "\\bSIR\\b(?!,? ?we)|vote chori|vote theft|voter (list|roll|deletion)|electoral roll|मतदाता सूची|वोट चोरी",
+   "not": "sonia|panchayat|सोनिया",
+   "case": true
+  },
+  {
+   "k": "R",
+   "n": "Railways",
+   "a": "s",
+   "p": [
+    "Critics",
+    "Bills are pushed through without scrutiny, and the bullet train is late."
+   ],
+   "q": [
+    "Government",
+    "Railways are modernising, and they held up when Kashmir was cut off."
+   ],
+   "f": [
+    "Trains running through Kashmir snow gave the story its pictures. Criticism came almost entirely on 29 December.",
+    "On 23 December the bullet train’s final cost was not yet known. On 1 January ₹399 crore per km is running.",
+    "May 2027: bullet train trials expected."
+   ],
+   "match": "railways? \\(?amendment|bullet train|vande bharat|amrit bharat|वंदे भारत|बुलेट ट्रेन|rail safety|railways?.*vaishnaw|vaishnaw.*(rail|train|coach|bullet)|वैष्णव|42,000|43,000 in 3",
+   "not": "\\bPOK\\b|पीओके|social media|online|digital|ऑनलाइन|सोशल|डिजिटल|algorithm"
+  },
+  {
+   "k": "X",
+   "n": "Trade deals",
+   "a": "n",
+   "p": [
+    "Critics",
+    "Farmers carry the risk of the US deal."
+   ],
+   "q": [
+    "Government",
+    "The deals open half the world’s economy to India."
+   ],
+   "f": [
+    "Critics went quiet after 24 December, as other fights took over.",
+    "Critics want the full text of the US pact and an answer on farm imports.",
+    "5 January: Government outreach on trade deals begins."
+   ],
+   "match": "trade deals?|\\bFTAs?\\b|व्यापार समझौ"
+  },
+  {
+   "k": "U",
+   "n": "Uniform Civil Code",
+   "a": "n",
+   "p": [
+    "BJP State governments",
+    "One civil law for everyone, brought in State by State through 2027."
+   ],
+   "q": [
+    "Critics",
+    "It interferes with personal law, and the national promise is still unmet."
+   ],
+   "f": [
+    "Delhi formed an expert committee on 1 January and Assam said it will roll out its law this year. Bengal and Madhya Pradesh gave dates days earlier.",
+    "How separate State laws will add up to the nationwide code the BJP promised (BBC Hindi).",
+    "February: Bengal’s target for passing its Bill."
+   ],
+   "match": "\\bUCC\\b|uniform civil code|समान नागरिक"
+  },
+  {
+   "k": "J",
+   "n": "UGC equity rules",
+   "a": "n",
+   "p": [
+    "Upper caste groups",
+    "The UGC equity rules are unfair to general category students."
+   ],
+   "q": [
+    "Centre",
+    "A committee is already reviewing the rules."
+   ],
+   "f": [
+    "Protesters clashed with police in Lucknow on 31 December. The anger had already surfaced at a BJP meet and an RSS camp in the days before.",
+    "What the review will change. The Supreme Court asked for a report on 7 December, within eight weeks.",
+    "10 January: Karni Sena has warned of an agitation in Delhi."
+   ],
+   "match": "\\bUGC\\b.*(protest|rule|regulation|equity|bill)|यूजीसी"
+  },
+  {
+   "k": "E",
+   "n": "UP teacher exams",
+   "a": "t",
+   "p": [
+    "Candidates and Opposition",
+    "The TGT-PGT exam must be held again."
+   ],
+   "q": [
+    "UP Government",
+    "No reply found in the Live Wire headlines."
+   ],
+   "f": [
+    "A sit-in by candidates became political on 30 December, when Rahul Gandhi took it up. Akhilesh Yadav followed with a promise to cancel the exams.",
+    "The State Government’s answer on a re-exam.",
+    "Any move to extend the sit-in beyond Prayagraj and Lucknow."
+   ],
+   "match": "TGT|PGT|teachers?.? recruit|शिक्षक भर्ती|69,?000|68,?500|paper leak|पेपर लीक"
+  },
+  {
+   "k": "O",
+   "n": "Online safety law",
+   "a": "s",
+   "p": [
+    "Ashwini Vaishnaw",
+    "Platforms must answer for the safety of their users."
+   ],
+   "q": [
+    "Platforms",
+    "No reply found in the Live Wire headlines."
+   ],
+   "f": [
+    "It began as a consultation paper on 24 December. By 1 January the Minister was saying a new law must come in 2027.",
+    "How the platforms respond, and what happens to those that fail.",
+    "31 January: public comments close."
+   ],
+   "match": "(vaishnaw|वैष्णव).*(social media|online|digital|platform|algorithm|user safety|ऑनलाइन|सोशल|डिजिटल)|(online safety|social media (law|rules|compan|platform)|digital services).*|ऑनलाइन सुरक्षा",
+   "not": "ransomware|restores"
+  },
+  {
+   "k": "C",
+   "n": "Chips and an Indian phone brand",
+   "a": "s",
+   "p": [
+    "Government",
+    "India will have its own phone brand and more chip plants in 2027."
+   ],
+   "q": [
+    "Critics",
+    "No reply found in the Live Wire headlines."
+   ],
+   "f": [
+    "The phone brand announcement on 1 January drew wide coverage in one day. Assam also cleared a second semiconductor project.",
+    "Which company is behind the phone brand. The headlines do not say.",
+    "April 2027: Assam’s target for chip exports from Jagiroad."
+   ],
+   "match": "semiconductor|\\bchips?\\b.*(india|assam|plant|tata|vaishnaw|make)|mobile (phone )?brand|सेमीकंडक्टर|मोबाइल ब्रांड"
+  },
+  {
+   "k": "Q",
+   "n": "Vaishnaw’s PoK remark",
+   "a": "s",
+   "p": [
+    "Ashwini Vaishnaw",
+    "The day is not far when PoK is part of India again."
+   ],
+   "q": [
+    "Others",
+    "No reply found in the Live Wire headlines."
+   ],
+   "f": [
+    "One remark on 31 December, still being replayed on 1 January. Hindi outlets are carrying it most.",
+    "Whether Pakistan or the Opposition will respond.",
+    "A reply from Pakistan could restart it."
+   ],
+   "match": "\\bPOK\\b|पीओके"
+  },
+  {
+   "k": "A",
+   "n": "SP and Congress in UP",
+   "a": "t",
+   "p": [
+    "Samajwadi Party",
+    "The talks are positive, and the seats offered are fair."
+   ],
+   "q": [
+    "Congress",
+    "An alliance must be respectable. 44 weak seats is not."
+   ],
+   "f": [
+    "On 30 December the talks were “very, very positive”. A day later Congress rejected 44 seats, and by 1 January it was preparing for all 403.",
+    "The final number of seats, and who gets the winnable ones.",
+    "Congress’s decision on the offer."
+   ],
+   "match": "(akhilesh|samajwadi|\\bSP\\b|सपा|अखिलेश).*(alliance|seat|गठबंधन|सीट|offer|deal|403|compromise|कम्प्रोमाइज|congress)"
+  },
+  {
+   "k": "P",
+   "n": "Punjab election",
+   "a": "t",
+   "p": [
+    "AAP",
+    "Our record on crime and drugs deserves a second term."
+   ],
+   "q": [
+    "Opponents",
+    "AAP is losing its own candidates."
+   ],
+   "f": [
+    "Several AAP nominees have quit since 30 December. Congress has its own trouble after releasing its first list.",
+    "Whether the exits stop once all candidates are named.",
+    "The Election Commission has finished its review. Poll dates come next."
+   ],
+   "match": "punjab.*(poll|election|candidate|congress list|ticket|sad\\b|akali|alliance)|पंजाब.*(चुनाव|कांग्रेस|आप)"
+  },
+  {
+   "k": "H",
+   "n": "Mahanadi water",
+   "a": "t",
+   "p": [
+    "Odisha and Chhattisgarh",
+    "The dispute is being settled through talks."
+   ],
+   "q": [
+    "BJD and Congress",
+    "Odisha has given in and accepted illegal barrages."
+   ],
+   "f": [
+    "Amit Shah’s meeting on 28 December produced an agreement in two days. The fight then moved inside Odisha, where Naveen Patnaik is leading the attack.",
+    "A guaranteed flow for Odisha in the dry months.",
+    "Before 13 January: final order of the tribunal."
+   ],
+   "match": "mahanadi|महानदी"
+  },
+  {
+   "k": "B",
+   "n": "Hasina and Bangladesh ties",
+   "a": "n",
+   "p": [
+    "Dhaka",
+    "India helped stage Hasina’s return and should extradite her."
+   ],
+   "q": [
+    "MEA",
+    "She came legally and is free to go home."
+   ],
+   "f": [
+    "Three days of anger after the failed border crossing on 28 December gave way to a New Year gift and a call for a “reset”.",
+    "Dhaka’s extradition request.",
+    "Hasina says she will try to return again."
+   ],
+   "match": "hasina|हसीना|হাসিনা|bangladesh.*(envoy|high commissioner|ties|reset)"
+  },
+  {
+   "k": "K",
+   "n": "Mekedatu dam",
+   "a": "t",
+   "p": [
+    "Tamil Nadu",
+    "The dam will take away our Cauvery water."
+   ],
+   "q": [
+    "Karnataka",
+    "The Supreme Court cleared the way. Let us talk."
+   ],
+   "f": [
+    "Tamil Nadu’s all-party meeting on 28 December opposed the dam. Karnataka’s Chief Minister offered talks, and coverage stopped after 30 December.",
+    "The Environment Ministry says only a survey is approved. The project itself has no forest clearance.",
+    "Tamil Nadu’s all-party team wants to meet the Prime Minister."
+   ],
+   "match": "mekedatu|मेकेदातु|மேகதாது"
+  },
+  {
+   "k": "S",
+   "n": "Sonia Gandhi voter case",
+   "a": "n",
+   "p": [
+    "BJP",
+    "She was on the voter list before she was a citizen."
+   ],
+   "q": [
+    "Congress",
+    "It is an old conspiracy that has failed before."
+   ],
+   "f": [
+    "It peaked around the FIR on 22 December and has almost disappeared since.",
+    "The case itself is with the courts.",
+    "The next court date."
+   ],
+   "match": "sonia.*(voter|citizen|\\bFIR\\b|electoral)"
+  },
+  {
+   "k": "M",
+   "n": "Mine deaths, Bengal and Meghalaya",
+   "a": "t",
+   "p": [
+    "Opposition",
+    "Governments must answer for these deaths."
+   ],
+   "q": [
+    "State governments",
+    "Bodies are identified and those responsible will be booked."
+   ],
+   "f": [
+    "Bengal’s coal mine blast led the coverage until 25 December. A second blast at a suspected illegal mine in Meghalaya then took over.",
+    "The Calcutta High Court has asked for details of the compensation.",
+    "Action against those running illegal mines in Meghalaya."
+   ],
+   "match": "(coal )?mine (blast|tragedy|accident|fire|explosion|disaster)|खदान हादस"
+  }
+ ]
+}
