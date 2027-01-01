@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { applyEdits } from '../scripts/claude-desk.js';
 import { matcher } from '../scripts/narratives.js';
-import { applyNarratives, applyRecord, dueNarratives } from '../scripts/desk-ai.js';
+import { applyNarratives, applyRecord, dueNarratives, V } from '../scripts/desk-ai.js';
 import { build } from '../scripts/on-record.js';
 
 const st = (k, h, o) => ({ k, h, o: [o], d: '2027-01-02T06:00:00.000Z', u: `https://x.test/${k}`, l: 'en' });
@@ -36,7 +36,7 @@ test('a figure that is not in the headline is refused in an added statement', ()
 test('the newer summary is shown, and the backup AI waits after a Claude run', () => {
   const now = Date.parse('2027-01-02T08:00:00Z'), ai = { p: ['x', 'backup'], q: ['y', 'z'], f: ['1', '2', '3'], sa: 'x' };
   const data = { generated_at: new Date(now).toISOString(), st: { D: [[5, 'a', 'o', 'u1'], [6, 'b', 'o', 'u2'], [7, 'c', 'o', 'u3']] }, list: [{ k: 'D', n: 'Delimitation', p: ['x', 'claude'], q: ['y', 'z'], f: ['1', '2', '3'], as_of_utc: '2027-01-02T07:00:00Z' }] };
-  const shown = (at) => applyNarratives(data, { rows: {}, nar: { D: { ...ai, at: Date.parse(at) } } }).list[0].p[1];
+  const shown = (at) => applyNarratives(data, { rows: {}, nar: { D: { ...ai, v: V, at: Date.parse(at) } } }).list[0].p[1];
   assert.equal(shown('2027-01-02T06:00:00Z'), 'claude'); assert.equal(shown('2027-01-02T07:30:00Z'), 'backup');
   assert.equal(dueNarratives(data, { nar: {}, tried: {} }, now).length, 0); assert.equal(dueNarratives(data, { nar: {}, tried: {} }, now + 4 * 36e5).length, 1);
   assert.equal(applyRecord({ rows: [{ k: 'a', cd: 1, h: 'mine' }] }, { rows: { a: { ok: false } } }).rows[0].h, 'mine');

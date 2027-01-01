@@ -9,7 +9,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { collect } from '../src/pipeline/statements.js';
 
-const V = 2; // raise when a prompt changes, so that summaries written by the older prompt are redone
+export const V = 2; // raise when a prompt changes, so that summaries written by the older prompt are redone
 const HOUR = 36e5, DAY = 864e5, MAX_CALLS = 4, str = (n, min = 1) => ({ type: 'string', minLength: min, maxLength: n });
 const obj = (properties, required = Object.keys(properties)) => ({ type: 'object', properties, required });
 const list = (items, maxItems) => ({ type: 'array', items, maxItems });
@@ -105,11 +105,11 @@ export function dueNarratives(data, state, now) {
 export async function runDeskAi({ llm, best = null, budgetMs = 110_000, record, narratives, pool, state, names, now = Date.now(), maxCalls = MAX_CALLS, log = console.log }) {
   state.rows ||= {}; state.nar ||= {}; state.tried ||= {};
   if (state.v !== V) { state.v = V; state.tried = {}; delete state.sum; delete state.sumSig; }
-  const began = Date.now(); let calls = 0, ok = 0, strong = 0; const notes = [];
+  const began = Date.now(); let calls = 0, ok = 0, strong = 0, weak = ''; const notes = [];
   const ask = async (purpose, system, input, schema, maxTokens) => {
     if (calls >= maxCalls || !llm?.available || Date.now() - began > budgetMs) return null;
     calls++;
-    if (best?.available) { try { const r = await best.structured({ purpose, system, user: JSON.stringify(input), schema, maxTokens: maxTokens * 2, timeoutMs: 35_000 }); ok++; strong++; return r.value; } catch { /* the lighter model answers instead */ } }
+    if (best?.available) { try { const r = await best.structured({ purpose, system, user: JSON.stringify(input), schema, maxTokens: maxTokens * 2, timeoutMs: 35_000 }); ok++; strong++; return r.value; } catch (e) { weak ||= String(e.message).slice(0, 130); } } // the lighter model answers instead
     try { const r = await llm.structured({ purpose, system, user: JSON.stringify(input), schema, maxTokens, timeoutMs: 25_000 }); ok++; return r.value; }
     catch (e) { notes.push(`${purpose}: ${String(e.message).slice(0, 140)}`); return null; }
   };
@@ -168,7 +168,7 @@ export async function runDeskAi({ llm, best = null, budgetMs = 110_000, record, 
   const live = new Set(record.rows.map((r) => r.k)), keys = new Set(narratives.list.map((n) => n.k));
   for (const k of Object.keys(state.rows)) if (!live.has(k) && now - state.rows[k].at > 12 * DAY) delete state.rows[k];
   for (const k of Object.keys(state.nar)) if (!keys.has(k) && now - state.nar[k].at > 12 * DAY) delete state.nar[k];
-  log(`Desk AI: ${ok}/${calls} calls ok (${strong} by the stronger model); statements checked ${record.rows.filter((r) => state.rows[r.k]).length}/${record.rows.length}, dropped ${record.rows.filter((r) => state.rows[r.k]?.ok === false).length}; narratives with an AI summary ${narratives.list.filter((n) => state.nar[n.k]?.p).length}/${narratives.list.length}${notes.length ? `; notes: ${notes.join(' | ')}` : ''}`);
+  log(`Desk AI: ${ok}/${calls} calls ok (${strong} by the stronger model); statements checked ${record.rows.filter((r) => state.rows[r.k]).length}/${record.rows.length}, dropped ${record.rows.filter((r) => state.rows[r.k]?.ok === false).length}; narratives with an AI summary ${narratives.list.filter((n) => state.nar[n.k]?.p).length}/${narratives.list.length}${weak ? `; stronger model: ${weak}` : ''}${notes.length ? `; notes: ${notes.join(' | ')}` : ''}`);
   return { calls, ok, notes };
 }
 
