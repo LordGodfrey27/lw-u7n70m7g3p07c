@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { applyNarratives, applyRecord, dueNarratives, figuresOk, runDeskAi } from '../scripts/desk-ai.js';
+import { applyNarratives, applyRecord, dueNarratives, figuresOk, hinglishOk, runDeskAi } from '../scripts/desk-ai.js';
 
 const now = Date.parse('2027-01-02T12:00:00Z'), names = { rg: ['Rahul Gandhi', 'LoP', 'Congress'], as: ['Amit Shah', 'HM', 'BJP'], ng: ['Nitin Gadkari', 'Minister', 'BJP'] };
 const row = (k, l, s, h = 10) => ({ k, l, s, at: new Date(now - (20 - h) * 36e5).toISOString(), d: '2027-01-02', tm: '10:00', ty: 'Stand', tp: 'Other', o: ['X'], u: `https://x.test/${k}`, ks: [k] });
@@ -37,4 +37,18 @@ test('a narrative summary is refreshed, off-topic stories leave, and a failed ca
 test('never more than four AI calls in a run', async () => {
   const list = 'ABCDEFGH'.split('').map((k) => ({ k, n: k })), st = Object.fromEntries(list.map((n) => [n.k, Array.from({ length: 5 }, (_, i) => [i, 'h', 'X', `https://x.test/${n.k}${i}`])]));
   const llm = llmOf({}); await go({ narratives: { ...empty, list, st }, llm }); assert.equal(llm.asked.length, 4);
+});
+test('romanised Hindi is refused, and an earlier reply is kept when new headlines do not repeat it', async () => {
+  assert.ok(hinglishOk('D.K. Shivakumar ने Drought Relief को कम बताया।')); assert.ok(!hinglishOk('Shivakumar ne drought relief ko kam bataya.'));
+  const st = { D: Array.from({ length: 6 }, (_, i) => [i * 10, `Panel story ${i}`, 'X', `https://x.test/${i}`]) }, none = 'No reply found in the Live Wire headlines.';
+  const ans = { off: [], p: ['Critics', 'The panel is unfair.'], q: [none, none], moved: 'The panel met again.', open: 'Nothing specific in the headlines.', next: 'No date in the headlines.' };
+  for (const [old, want] of [[['Government', 'It is fair.'], ['Government', 'It is fair.']], [['Critics', none], ['Other side', none]]]) {
+    const data = { ...empty, list: [{ k: 'D', n: 'Panel', p: ['A', 'old'], q: old, f: ['a', 'b', 'c'] }], st }, state = {};
+    await go({ narratives: data, state, llm: llmOf({ narrative: ans }) }); assert.deepEqual(applyNarratives(data, state).list[0].q, want);
+  }
+});
+test('the stronger model answers first and the usual one steps in when it fails', async () => {
+  const rec = { rows: [row('a', 'rg', 'Rahul Gandhi says panel is unfair')] }, a = { on_record_check: (q) => ({ items: [{ id: q.check[0].id, ok: true, line: 'Panel को unfair बताया गया।' }] }) };
+  const best = llmOf(a), usual = llmOf(a); await go({ record: rec, llm: usual, best }); assert.deepEqual([best.asked.length, usual.asked.length], [1, 0]);
+  const down = llmOf({}), s = {}; await go({ record: rec, llm: usual, best: down, state: s }); assert.equal(usual.asked.length, 1); assert.ok(s.rows.a.ok);
 });

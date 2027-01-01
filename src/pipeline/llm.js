@@ -112,7 +112,7 @@ export function clampToSchema(v, schema) {
 }
 
 /** Pick the newest stable Flash-Lite (else Flash) text model this key can call. */
-export function pickGeminiModels(models) {
+export function pickGeminiModels(models, best = false) {
   const ok = models.filter((m) => (m.supportedGenerationMethods || []).includes('generateContent'))
     .map((m) => String(m.name || '').replace(/^models\//, ''))
     .filter((n) => /^gemini-[\d.]+-flash/.test(n) && !/preview|exp|image|tts|live|audio|thinking|embed|latest|-\d{3,}$/.test(n));
@@ -120,6 +120,7 @@ export function pickGeminiModels(models) {
   const rank = (n) => (/flash-lite/.test(n) ? 0 : 1);
   ok.sort((a, b) => rank(a) - rank(b) || ver(b) - ver(a) || a.length - b.length);
   const lite = ok.filter((n) => /flash-lite/.test(n));
+  if (best) { const full = ok.filter((n) => !/flash-lite/.test(n)); if (full.length) return full.slice(0, 1); }
   return lite.length ? lite.slice(0, 2) : ok.slice(0, 1);
 }
 export const pickGeminiModel = (models) => pickGeminiModels(models)[0] || null;
@@ -134,7 +135,7 @@ export function geminiTransport(cfg, fetchImpl = fetch) {
     if (models) return models;
     const res = await timed(cfg, (signal) => fetchImpl(`${GEMINI_BASE}/models?pageSize=1000`, { headers: { 'x-goog-api-key': key }, signal }));
     if (!res.ok) throw new LlmUnavailable(`Gemini models HTTP ${res.status}${await errDetail(res)}`);
-    models = pickGeminiModels((await res.json()).models || []);
+    models = pickGeminiModels((await res.json()).models || [], cfg.geminiBest);
     if (!models.length) throw new LlmUnavailable('Gemini: no usable Flash model for this key');
     return models;
   };
