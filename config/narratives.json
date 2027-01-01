@@ -83,14 +83,14 @@
    "f": [
     "On 28 December Kharge tied it to delimitation: from “vote chori” to “seat chori”.",
     "Reports that deleted voters in Telangana did not get the written orders they need to appeal.",
-    "4 January: Puducherry’s final voter roll."
+    "4 January: Supreme Court hears 14 pleas on welfare benefits denied to deleted voters in Bengal. Puducherry’s final voter roll is due the same day."
    ],
    "match": "\\bSIR\\b(?!,? ?we)|vote chori|vote theft|voter (list|roll|deletion)|electoral roll|मतदाता सूची|वोट चोरी",
    "not": "sonia|panchayat|सोनिया",
    "case": true,
    "also": "एसआयआर|मतदार यादी|मतचोरी|व्होट चोरी|ఓటర్ల జాబితా|ఓటు చోరీ|ఓట్ చోరీ|ಮತದಾರರ ಪಟ್ಟಿ|ಮತಗಳ್ಳತನ|ಮತ ಕಳವು|വോട്ടർ പട്ടിക|വോട്ടർപട്ടിക|വോട്ട് കൊള്ള|મતદાર યાદી|વોટ ચોરી|ਵੋਟਰ ਸੂਚੀ|ਵੋਟ ਚੋਰੀ|ଭୋଟର ତାଲିକା|ଭୋଟ ଚୋରି|ভোটাৰ তালিকা|ভোটার তালিকা|ভোট চুরি|வாக்காளர் பட்டியல்|வாக்கு திருட்டு|எஸ்.ஐ.ஆர்|ووٹر لسٹ|ووٹ چوری",
-   "as_of": "1 Jan, 7:25 pm",
-   "as_of_utc": "2027-01-01T13:38:00.000Z"
+   "as_of": "1 Jan, 9:41 pm",
+   "as_of_utc": "2027-01-01T16:06:49.188Z"
   },
   {
    "k": "R",
@@ -349,14 +349,14 @@
     "She came legally and is free to go home."
    ],
    "f": [
-    "Anger over Hasina’s failed border crossing on 28 December gave way to a New Year gift and a call for a “reset”. PM Modi has replied, calling the two countries close neighbours.",
+    "Anger over Hasina’s failed border crossing on 28 December gave way to a New Year gift, a call for a “reset” and a warm reply from PM Modi. India also condemned Pakistan for “baseless” allegations that it helped her return bid.",
     "Dhaka’s extradition request.",
     "Hasina says she will try to return again."
    ],
    "match": "hasina|हसीना|হাসিনা|bangladesh.*(envoy|high commissioner|ties|reset)",
    "also": "हसीना|హసీనా|ಹಸೀನಾ|ഹസീന|હસીના|ਹਸੀਨਾ|ହସିନା|হাছিনা|ஹசீனா|حسینہ|(बांगलादेश|బంగ్లాదేశ్|ಬಾಂಗ್ಲಾ|ബംഗ്ലാദേശ്|બાંગ્લાદેશ|বাংলাদেশ|வங்கதேச|வங்காளதேச).*(मोदी|మోదీ|ಮೋದಿ|മോദി|મોદી|মোদি|மோடி)",
-   "as_of": "1 Jan, 9:05 pm",
-   "as_of_utc": "2027-01-01T15:27:48.521Z"
+   "as_of": "1 Jan, 9:41 pm",
+   "as_of_utc": "2027-01-01T16:06:49.188Z"
   },
   {
    "k": "K",
@@ -514,6 +514,30 @@
    "also": "40,000.*(അഖിലേഷ്|സ്ത്രീ)|40,000 രൂപ|୪୦,୦୦୦",
    "as_of": "1 Jan, 9:05 pm",
    "as_of_utc": "2027-01-01T15:27:48.521Z",
+   "by": "ai"
+  },
+  {
+   "k": "tmcsplit",
+   "n": "Split in the Trinamool Congress",
+   "a": "t",
+   "p": [
+    "Mamata Banerjee",
+    "Trinamool will come back, and dissident leaders will pay for their mistake."
+   ],
+   "q": [
+    "Ritabrata, from the other side",
+    "She is knowingly saying things that are not true."
+   ],
+   "f": [
+    "The party turned 29 on 1 January with its two camps marking the day separately. Headlines spoke of rebellion and of a possible merger with the Congress. A TMC MLA then offered to give up a seat so that Mamata can return to the Assembly.",
+    "Whether the merger talk is real, and which seat Mamata would contest.",
+    "Any decision on a seat for Mamata, and the Speaker’s response to Kirti Azad’s complaint against Mahua Moitra."
+   ],
+   "match": "(TMC|Trinamool|तृणमूल).*(foundation day|anniversary|rebel|crisis|two camps|factional|feud|merger|vacate seat|dissident|स्थापना दिवस|बगावत|बागी|विलय|सीट छोड़ने)|(rebel|feud|factional|merger|बागी|बगावत).*(TMC|Trinamool|तृणमूल)|Mamata.?Ritabr?ata|Ritabrata|Kirti Azad.*Mahua|Chandrima Bhattacharya",
+   "also": "তৃণমূলের প্রতিষ্ঠা দিবস|ঋতব্রত|মহুয়া.?কীর্তি|TMCৰ বিসম্বাদী|চন্দ্রিমা",
+   "not": "TMC dam",
+   "as_of": "1 Jan, 9:41 pm",
+   "as_of_utc": "2027-01-01T16:06:49.188Z",
    "by": "ai"
   }
  ]

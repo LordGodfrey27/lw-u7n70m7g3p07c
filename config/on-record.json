@@ -1,6 +1,7 @@
 {
  "drop": [
-  "20270101-train-loot-35-lakh-bedsheets-64-a7ee15"
+  "20270101-train-loot-35-lakh-bedsheets-64-a7ee15",
+  "20270101-jamdani-diplomacy-tarique-rahman-borrows-sheikh-b23af0"
  ],
  "x": [],
  "pm": [
@@ -63,6 +64,13 @@
     "Union Minister",
     "BJP"
    ]
+  },
+  {
+   "k": "20270101-मह-आर-सह-यत-जन-कर-f8a87d",
+   "l": "bm",
+   "ty": "Announcement",
+   "tp": "Punjab Women’s Aid",
+   "s": "महिलाओं की financial assistance scheme को लेकर Punjab Government Supreme Court जाएगी"
   }
  ],
  "fix": {},
