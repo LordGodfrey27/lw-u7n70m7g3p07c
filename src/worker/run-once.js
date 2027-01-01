@@ -81,7 +81,10 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   if (catalog.errors.length) { catalog.errors.forEach((e) => logger.error('catalog error', { error: e })); process.exit(1); }
   const db = openDb(config.databasePath, 'run-once');
   syncCatalog(db, catalog.feeds);
-  const llm = createLlm(db, config);
+  // AI_NEWS=off: a stand-in that is never available, so no step of the news pipeline can spend AI allowance.
+  const llm = config.aiNews === false
+    ? { available: false, paused: false, model: 'off', pause() {}, resume() {}, status: () => ({ configured: false, circuitOpen: false }), structured() { throw new Error('AI is switched off for news'); } }
+    : createLlm(db, config);
   const worker = createWorker({ db, cfg: config, catalog, llm, workerId: `run-once-${process.env.GITHUB_RUN_ID || process.pid}` });
   const started = Date.now();
   worker.heartbeat();
@@ -183,7 +186,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
         console.log(`::notice title=Summary sample::new-style summaries=${read.n} (article text used=${read.t || 0}, bylines=${read.au || 0}) | ${clean(pl.headline_en || '')} | by ${clean(ex.author || 'n/a')} | sentiment=${pl.sentiment} | ${clean((pl.key_points || []).join(' // '))}`);
       }
     }
-    console.log(`::notice title=Worker pass::LLM configured=${llm.status().configured ? 'yes' : 'NO (no GEMINI_API_KEY / GROQ_API_KEY / LLM_API_KEY)'} providers=${llm.model} gemini_key=${describeKey(config.geminiApiKey)} xai_key=${describeKey(config.xaiApiKey)} anthropic_key=${describeKey(config.llmApiKey)}; ai_summaries=${config.aiSummaries === false ? 'off' : 'on'}; model calls ok=${mc.ok}/${mc.n}${lastErr ? `; last LLM error: ${clean(lastErr.error)}` : ''}${okModel ? `; answered_by=${okModel.provider}:${okModel.model}` : ''}; summaries_backfilled=${summarised}; out_of_scope_hidden=${outOfScope}; late_duplicates_merged=${lateMerged}; new articles by outcome=${clean(JSON.stringify(arts))}`);
+    console.log(`::notice title=Worker pass::AI for news=${config.aiNews === false ? 'OFF' : 'on'}; LLM configured=${llm.status().configured ? 'yes' : 'NO (no GEMINI_API_KEY / GROQ_API_KEY / LLM_API_KEY)'} providers=${llm.model} gemini_key=${describeKey(config.geminiApiKey)} xai_key=${describeKey(config.xaiApiKey)} anthropic_key=${describeKey(config.llmApiKey)}; ai_summaries=${config.aiSummaries === false ? 'off' : 'on'}; model calls ok=${mc.ok}/${mc.n}${lastErr ? `; last LLM error: ${clean(lastErr.error)}` : ''}${okModel ? `; answered_by=${okModel.provider}:${okModel.model}` : ''}; summaries_backfilled=${summarised}; out_of_scope_hidden=${outOfScope}; late_duplicates_merged=${lateMerged}; new articles by outcome=${clean(JSON.stringify(arts))}`);
     for (const f of db.all("SELECT id, consecutive_failures, last_error, disabled_reason FROM feed_source WHERE id NOT LIKE 'demo-%' AND (consecutive_failures > 0 OR disabled_reason IS NOT NULL) AND is_fallback = 0")) {
       console.log(`::warning title=Feed ${f.id}::${clean(f.disabled_reason || `${f.consecutive_failures} consecutive failures: ${f.last_error}`)}`);
     }
@@ -204,7 +207,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     const al = await runAlerts(db, config);
     if (process.env.GITHUB_ACTIONS) console.log(`::notice title=Watchlist alerts::${Object.entries(al).map(([k, v]) => `${k}=${v}`).join(' ').replace(/[\r\n%]/g, ' ')}`);
     // AI summaries off: the daily brief is the plain edition (top stories and counts), with no AI call.
-    const br = await runBriefing(db, config.aiSummaries === false ? null : llm, path.dirname(exportPath));
+    const br = await runBriefing(db, config.aiSummaries === false ? null : llm, path.dirname(exportPath), { headlinesOnly: config.aiSummaries === false });
     if (process.env.GITHUB_ACTIONS) console.log(`::notice title=Daily briefing::${br.generated ? `generated ${br.generated}` : "no new edition this run"}; available=${br.available}`);
     if (process.env.GITHUB_ACTIONS) console.log(`::notice title=Archive::days=${arc.days} stories=${arc.stories} restored_from_site=${arc.seeded} (keeps ${ARCHIVE_DAYS} days)`);
   }

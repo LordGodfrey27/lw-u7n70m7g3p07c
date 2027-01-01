@@ -5,7 +5,7 @@ import { ENRICH_SYSTEM, LlmUnavailable } from './llm.js';
 import { assignEvent, headlineMatch, matchLateReport } from './cluster.js';
 import { buildFlash } from './flash.js';
 import { logger } from '../lib/logger.js';
-import { languageName } from './classify.js';
+import { languageName, isForeignRegional, isIntlPolitical } from './classify.js';
 import { readArticle } from './article.js';
 import { isLeaderStory, LEADER_FEED_BEATS } from '../lib/leaders.js';
 
@@ -88,6 +88,9 @@ export async function processArticle(db, articleId, { llm, cfg = {}, reenrich = 
   }
 
   // Cheap prefilter before spending model tokens.
+  // AI switched off for news (AI_NEWS=off): nothing waits for the AI, keywords decide every story.
+  const noAi = cfg.aiNews === false;
+  a.regionalKeywords = noAi;
   const h = heuristicRelevance({ ...a, beat: feed.beat });
   // Stories naming one of the five leaders, or about Ashwini Vaishnaw's ministries, are kept even when they are not
   // political (Leaders tabs). Ones the keyword check would drop skip the model, to save its daily allowance.
@@ -105,8 +108,13 @@ export async function processArticle(db, articleId, { llm, cfg = {}, reenrich = 
   // ("India's top court", "New Delhi warns"): an India-related report from an international feed is judged by the
   // model rather than dropped on keywords, and waits as 'deferred' while the model is unavailable.
   const intlIndia = feed?.scope === 'international' && !h.nonPolitical.length && isIndiaRelated(`${a.title} ${a.description || ''}`);
-  const needsModel = modelOnlyLang || (intlIndia && h.score === 0);
-  if (!reenrich && h.score === 0 && !h.nonPolitical.length && !llm?.available && (modelOnlyLang || intlIndia)) {
+  const intlKeep = noAi && intlIndia && h.score === 0 && isIntlPolitical(a.title);
+  const needsModel = !noAi && (modelOnlyLang || (intlIndia && h.score === 0));
+  if (noAi && modelOnlyLang && !leaderHit && isForeignRegional(a.title)) {
+    db.run("UPDATE raw_article SET enrich_status='irrelevant', relevance=0 WHERE id=?", a.id);
+    return { outcome: 'not_india' };
+  }
+  if (!noAi && !reenrich && h.score === 0 && !h.nonPolitical.length && !llm?.available && (modelOnlyLang || intlIndia)) {
     db.run("UPDATE raw_article SET enrich_status='deferred' WHERE id=?", a.id);
     return { outcome: 'deferred' };
   }
@@ -115,7 +123,7 @@ export async function processArticle(db, articleId, { llm, cfg = {}, reenrich = 
     db.run("UPDATE raw_article SET enrich_status='deferred' WHERE id=?", a.id);
     return { outcome: 'deferred' };
   }
-  if (!reenrich && h.score === 0 && (h.nonPolitical.length || !llm?.available || (a.language === 'en' && !intlIndia))) {
+  if (!reenrich && !intlKeep && h.score === 0 && (h.nonPolitical.length || !llm?.available || (a.language === 'en' && !intlIndia))) {
     if (leaderHit) return keepLeaderStory(db, a, feed, { mode: 'fallback', enr: fallbackEnrichment(a, feed.name), cfg, llm, reenrich });
     db.run("UPDATE raw_article SET enrich_status='irrelevant', relevance=0 WHERE id=?", a.id);
     return { outcome: 'irrelevant' };
@@ -128,6 +136,7 @@ export async function processArticle(db, articleId, { llm, cfg = {}, reenrich = 
     return { outcome: 'not_india' };
   }
   const { enr, mode } = await enrichArticle(a, feed, llm, { cfg, db, needsModel });
+  if (intlKeep) enr.politics_relevance = Math.max(enr.politics_relevance, FALLBACK_RELEVANCE_THRESHOLD);
   const threshold = mode === 'done' ? LLM_RELEVANCE_THRESHOLD : FALLBACK_RELEVANCE_THRESHOLD;
   if (mode !== 'done' && needsModel && enr.politics_relevance < threshold) {
     db.run("UPDATE raw_article SET enrich_status='deferred' WHERE id=?", a.id);

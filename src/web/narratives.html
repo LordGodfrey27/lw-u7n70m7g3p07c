@@ -13,7 +13,7 @@ h1,h2,h3,p,ul,dl,dd{margin:0;padding:0}ul{list-style:none}a{color:inherit}button
 <style>
 .app{display:grid;grid-template:auto minmax(0,1fr)/clamp(340px,calc(22vw + 105px),550px) minmax(0,1fr);height:100vh;height:100dvh}
 .bar{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;padding:12px 24px;border-bottom:1px solid var(--line)}
-.lg{display:flex;align-items:center;gap:9px;font-size:21px;font-weight:700;letter-spacing:-.02em}.lg i{width:10px;height:10px;border-radius:50%;background:#d7263d}.lg b{color:#d7263d;color:var(--red)}.lg span{font-weight:400;color:var(--mut);font-size:18px;letter-spacing:0}
+.lg{text-decoration:none;display:flex;align-items:center;gap:9px;font-size:21px;font-weight:700;letter-spacing:-.02em}.lg i{width:10px;height:10px;border-radius:50%;background:#d7263d}.lg b{color:#d7263d;color:var(--red)}.lg span{font-weight:400;color:var(--mut);font-size:18px;letter-spacing:0}
 .seg{display:flex;gap:2px;margin-left:auto;background:var(--sel);border-radius:10px;padding:3px}.seg button{padding:7px 13px;border-radius:8px;font-size:16px;min-height:38px;white-space:nowrap}.sh{display:none}.seg button[aria-pressed=true]{background:var(--nv);color:var(--pf);font-weight:600}
 select,input[type=date]{background:var(--bg);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:6px 10px;font-size:16px}
 #cu{display:flex;align-items:center;gap:8px;width:100%;justify-content:flex-end;color:var(--mut)}
@@ -32,7 +32,7 @@ select,input[type=date]{background:var(--bg);border:1px solid var(--line);border
 @media(max-width:860px){.bar::after{display:none}.app{display:block;height:auto}.bar{padding:12px 16px}.lo{display:none}.sh{display:inline}.seg{margin:0;width:100%}.seg button{flex:1;text-align:center;padding:7px 9px}.lg{order:-2}.lg span{display:none}.ls{overflow:visible;padding:4px 4px 30px}#cu{justify-content:flex-start;flex-wrap:wrap}#ar{max-width:46%}.lg span{display:none}.cw{margin-left:auto}.lv{width:100%;order:1;margin:0}.lv button{margin-left:auto}#ar{margin:0}}
 </style>
 <div class="app" id="app">
-<header class="bar"><div class="lg"><i></i><div>Live <b>Wire</b> <span>Narratives</span></div></div>
+<header class="bar"><a class="lg" href="./" aria-label="Back to Live Wire"><i></i><div>Live <b>Wire</b> <span>Narratives</span></div></a>
 <div class="lv" id="lv"><span class="dot" id="dot"></span><span id="ls" role="status">Loading</span><button id="rf" aria-label="Refresh now"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 6.3"/><path d="M20 4v7h-7"/></svg>Refresh</button></div>
 <div class="seg" id="tf" role="group" aria-label="Time frame"></div>
 <select id="ar" aria-label="Area"><option value="">All areas</option><option value="s">Railways, IT and I&amp;B</option><option value="n">National</option><option value="t">States</option></select>
@@ -123,7 +123,7 @@ const check=async hand=>{if(busy)return;busy=true;const b=$('rf');if(hand)b.clas
 $('rf').onclick=()=>check(true);setInterval(()=>{stat();if(!DEMO&&!document.hidden)check()},15000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!DEMO)check()});
 // ---- interface colour
 const CO=[['Navy','#14294f'],['Maroon','#561528'],['Forest','#0f3b2e'],['Plum','#3b1d4f'],['Teal','#0b4650'],['Slate','#2b323d'],['Saffron','#f3b25e'],['White','#f3f5f9']];
-let pc='#14294f',md='';try{pc=localStorage.getItem('nv-col')||pc;md=localStorage.getItem('nv-mode')||''}catch{}if(!/^#[0-9a-f]{6}$/i.test(pc))pc='#14294f';
+let pc='#14294f',md='';try{pc=localStorage.getItem('nv-col')||pc;md=localStorage.getItem('nv-mode')||(localStorage.getItem('lw-theme')==='dark'?'dark':'')}catch{}if(!/^#[0-9a-f]{6}$/i.test(pc))pc='#14294f';
 const paint=()=>{const v=[1,3,5].map(i=>{const c=parseInt(pc.slice(i,i+2),16)/255;return c<=.03928?c/12.92:((c+.055)/1.055)**2.4}),L=.2126*v[0]+.7152*v[1]+.0722*v[2],lt=L>.2,s=document.documentElement.style;
  s.setProperty('--nv',pc);s.setProperty('--pf',lt?'#131a26':'#ffffff');s.setProperty('--up',lt?'#b5122f':'#ff9dab');s.setProperty('--dn',lt?'#234a91':'#a3c5ff');
  if(md)document.documentElement.dataset.theme=md;

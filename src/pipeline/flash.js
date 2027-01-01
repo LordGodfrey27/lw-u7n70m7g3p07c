@@ -91,7 +91,7 @@ async function maybeSynthesize(db, event, sources, llm, cfg = {}) {
  * Build or update the flash for an event.
  * @returns {Promise<{flashId:number|null, changed:boolean, status?:string, revision?:number, errors?:string[]}>}
  */
-import { isIndiaRelated } from './classify.js';
+import { isIndiaRelated, isForeignRegional } from './classify.js';
 
 /** Hide recent published flashes that fail the India scope check (keeps an auditable revision). */
 export function sweepOutOfScope(db, days = 7) {
@@ -101,6 +101,8 @@ export function sweepOutOfScope(db, days = 7) {
     const p = JSON.parse(f.payload_json);
     const text = [p.headline_en, p.original_headline, p.summary_en, ...p.states, ...Object.values(p.entities).flat(),
       ...p.related_sources.map((r) => r.headline)].join(' ');
+    // Headline-only stories in regional languages carry no English or Hindi words for this check; they were judged on their own word lists.
+    if (!['en', 'hi', 'ta', 'bn'].includes(p.original_language) && p.headline_en === String(p.original_headline || '').slice(0, 160) && !isForeignRegional(p.original_headline)) continue;
     if (isIndiaRelated(text)) continue;
     db.tx(() => {
       const payload = { ...p, status: 'out_of_scope', revision: f.current_revision + 1, updated_at: new Date().toISOString() };

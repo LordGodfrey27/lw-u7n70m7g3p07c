@@ -58,6 +58,9 @@ jobs:
           # regional-language and foreign-media stories, which keyword checks cannot judge. Set the repository variable
           # AI_SUMMARIES to 'on' to bring AI summaries back.
           AI_SUMMARIES: ${{ vars.AI_SUMMARIES || 'off' }}
+          # No AI at all in the news pipeline (owner's choice, 1 Jan 2027): headlines only, judged by keywords in every language.
+          # Set the repository variable AI_NEWS to 'on' to let the AI judge regional-language and foreign-media stories again.
+          AI_NEWS: ${{ vars.AI_NEWS || 'off' }}
           LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}

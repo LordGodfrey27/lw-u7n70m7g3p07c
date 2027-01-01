@@ -60,6 +60,8 @@ export function getConfig() {
     llmTimeoutMs: num('LLM_TIMEOUT_MS', 30000),
     // AI_SUMMARIES=off: no AI story summaries, combined write-ups or AI daily brief (the AI only judges stories keywords cannot).
     aiSummaries: bool('AI_SUMMARIES', true),
+    // AI_NEWS=off: the news pipeline makes no AI calls at all. Headlines only; every story is judged by keywords.
+    aiNews: bool('AI_NEWS', true),
     llmInputUsdPerMTok: num('LLM_INPUT_USD_PER_MTOK', 1),
     llmOutputUsdPerMTok: num('LLM_OUTPUT_USD_PER_MTOK', 5),
     llmDailyBudgetUsd: num('LLM_DAILY_BUDGET_USD', 5),

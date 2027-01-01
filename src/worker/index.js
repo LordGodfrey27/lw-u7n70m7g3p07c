@@ -109,6 +109,13 @@ export function createWorker({ db, cfg = config, catalog, llm, fetchImpl, lookup
         reenrich++;
       }
     }
+    // AI switched off for news: stories that were still waiting for the AI are judged by keywords instead.
+    if (cfg.aiNews === false) {
+      for (const a of db.all("SELECT id FROM raw_article WHERE enrich_status = 'deferred' AND COALESCE(published_at, fetched_at) >= ? ORDER BY id DESC LIMIT 200", iso(24))) {
+        enqueue(db, 'process_article', { articleId: a.id, reenrich: true }, { dedupeKey: `noai:${a.id}`, maxAttempts: 2 });
+        reenrich++;
+      }
+    }
     // Tone re-rating: stories from the last 9 days read before per-subject tones existed (or never read by the AI)
     // get a full AI read, a few per run and only when no fresh stories are waiting, so new coverage always comes first.
     let toneQueued = 0;

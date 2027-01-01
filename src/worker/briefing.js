@@ -170,7 +170,7 @@ export function briefingDocx(b) {
  * Generate the due briefing if missing (retries analysis until noon IST, then settles for a basic edition),
  * then write site/briefing/{index.json, DAY.json, DAY.docx}. Missing days are restored from the published site.
  */
-export async function runBriefing(db, llm, siteDir, { now = new Date(), seedUrl = siteUrlFromEnv(), fetchImpl = fetch } = {}) {
+export async function runBriefing(db, llm, siteDir, { now = new Date(), seedUrl = siteUrlFromEnv(), fetchImpl = fetch, headlinesOnly = false } = {}) {
   const generated = [];
   const hour = Number(istParts(now).hour);
   const today = istDate(now);
@@ -178,7 +178,8 @@ export async function runBriefing(db, llm, siteDir, { now = new Date(), seedUrl 
   const save = (b) => db.run('INSERT OR REPLACE INTO daily_briefing(day, created_at, mode, json) VALUES (?,?,?,?)', b.day, b.generated_at, b.mode, JSON.stringify(b));
   const flashesFor = (d) => (buildArchive(db, { days: 3, now: now.getTime() }).byDay.get(d) || []).filter((f) => !f.leader_only);
   // When the model is unavailable, keep the last analysis rather than drop to a stats-only edition.
-  const carry = (b, prev) => (b && b.mode === 'basic' && prev?.analysis
+  // With AI briefs switched off, the old analysis is not carried forward: the brief is headlines and counts.
+  const carry = (b, prev) => (!headlinesOnly && b && b.mode === 'basic' && prev?.analysis
     ? { ...b, mode: 'analysis', analysis: prev.analysis, analysis_as_of: prev.analysis_as_of || prev.generated_at } : b);
   const hourly = (key) => {
     const last = db.get('SELECT v FROM meta WHERE k = ?', key);
@@ -203,7 +204,7 @@ export async function runBriefing(db, llm, siteDir, { now = new Date(), seedUrl 
   }
   // 2) Today so far: refreshed about every hour while the day is in progress.
   const trow = getRow(today);
-  if (!trow || now.getTime() - Date.parse(trow.created_at) >= 55 * 60_000) {
+  if (!trow || (headlinesOnly && trow.j.analysis) || now.getTime() - Date.parse(trow.created_at) >= 55 * 60_000) {
     const fl = flashesFor(today);
     if (fl.length) {
       const b = carry(await makeBriefing(fl, today, llm, { allowBasic: true, partial: true, now }), trow?.j);

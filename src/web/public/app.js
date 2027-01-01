@@ -183,14 +183,15 @@
   const setTheme = (t) => { theme = t; document.documentElement.dataset.theme = t; try { localStorage.setItem('lw-theme', t); } catch { /* storage unavailable */ }
     const sd = document.querySelector('.side'); if (sd) sd.replaceWith(sidebar()); };
   const SIDE = (() => { let c = false; try { c = localStorage.getItem('lw-side') === 'rail'; } catch { /* storage unavailable */ } return { collapsed: c, open: false }; })();
-  const TOOLS = [['Fore See', 'Early warning: issues that can become political triggers', 'https://claude.ai/artifact/5CBvit4GZzw1b6hzxfcPVp', 'eye'],
+  const TOOLS = [['Narratives', 'What is rising and what is ongoing', 'narratives.html', 'trend'],
+    ['Fore See', 'Early warning: issues that can become political triggers', 'https://claude.ai/artifact/5CBvit4GZzw1b6hzxfcPVp', 'eye'],
     ['OSD Desk', 'Minister Sir updates, ready to send', 'https://claude.ai/artifact/SFSaigFM2KouhmeuoVcRUH', 'note']];
   const ICON = {
     india: 'M4 5h16v14H4zM4 9h16M9 9v10', world: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18',
     leaders: 'M9 11a3.5 3.5 0 1 0 0-7a3.5 3.5 0 1 0 0 7M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 4.5a3.5 3.5 0 0 1 0 6.5M18 14c2 .8 3 3 3 6', social: 'M4 5h16v11H9l-5 4z',
     youtube: 'M3 7.5C3 6 4 5 5.5 5h13C20 5 21 6 21 7.5v9c0 1.5-1 2.5-2.5 2.5h-13C4 19 3 18 3 16.5zM10 9v6l5-3z', briefing: 'M6 3h9l4 4v14H6zM14 3v5h5M9 12h7M9 16h7',
     analytics: 'M4 20V10M10 20V4M16 20v-7M22 20H2', eye: 'M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12zM12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6',
-    note: 'M5 4h14v12l-4 4H5zM15 20v-4h4M8 9h8M8 13h5', status: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M12 8v5l3 2', out: 'M14 4h6v6M20 4l-9 9M18 14v6H4V6h6',
+    trend: 'M3 17l6-6l4 4l8-8M15 7h6v6', note: 'M5 4h14v12l-4 4H5zM15 20v-4h4M8 9h8M8 13h5', status: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M12 8v5l3 2', out: 'M14 4h6v6M20 4l-9 9M18 14v6H4V6h6',
     menu: 'M4 6h16M4 12h16M4 18h16', moon: 'M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z', sun: 'M12 8a4 4 0 1 0 0 8a4 4 0 1 0 0-8M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4', dl: 'M12 4v11M7 10l5 5l5-5M5 20h14', fold: 'M15 6l-6 6l6 6' };
   const icon = (k) => { const NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg'), p = document.createElementNS(NS, 'path');
     svg.setAttribute('viewBox', '0 0 24 24'); svg.setAttribute('aria-hidden', 'true'); svg.setAttribute('class', 'ic'); p.setAttribute('d', ICON[k]); svg.append(p); return svg; };
@@ -231,8 +232,8 @@
       h('nav', { class: 'side-nav' },
         h('p', { class: 'sh' }, 'Live Wire'), h('ul', {}, ...sections.map(item)),
         h('p', { class: 'sh' }, 'Desk tools'),
-        h('ul', {}, ...TOOLS.map(([name, sub, url, ic], i) => h('li', {}, h('a', { class: 'si tool', href: url, target: '_blank', rel: 'noopener', title: `${name}: opens in Claude` },
-          icon(ic), h('span', { class: 'sl' }, name, h('small', {}, sub)), icon('out'))))),
+        h('ul', {}, ...TOOLS.map(([name, sub, url, ic], i) => h('li', {}, h('a', { class: 'si tool', href: url, ...(/^https:/.test(url) ? { target: '_blank', rel: 'noopener', title: `${name}: opens in Claude` } : { title: name }) },
+          icon(ic), h('span', { class: 'sl' }, name, h('small', {}, sub)), /^https:/.test(url) ? icon('out') : null)))),
         isList() ? h('p', { class: 'sh' }, 'Export') : null,
         isList() ? h('ul', {}, h('li', {}, h('button', { type: 'button', class: 'si', title: 'Download the stories shown (current dates and search) as an Excel file', onclick: (e) => excelDownload(e.currentTarget) },
           icon('dl'), h('span', { class: 'sl' }, 'Download Excel', h('small', {}, 'Stories on screen, with your filters'))))) : null,
@@ -289,6 +290,9 @@
   // Fallback text used when no AI summary exists; not worth showing on every card.
   const isPlaceholderSummary = (f) => /AI summary is unavailable|English translation is pending/.test(f.summary_en || '');
 
+  // Headlines only: the site is built with this on while AI summaries are switched off.
+  const HEADLINES_ONLY = !!window.LW_HEADLINES_ONLY;
+
   // ── Flash ──
   function flashItem(f, { detail = false } = {}) {
     const strong = f.verification_status === 'disputed';
@@ -303,7 +307,7 @@
     const known = (v) => v && !/^unknown/i.test(String(v));
     const noteText = (f.caveat || '').split(/(?<=\.)\s+/).filter((x) => x && !/Publication time unknown|Automated summary unavailable|English translation pending|replaced with the fetch time|UNVERIFIED high-stakes/i.test(x)).join(' ');
     const more = h('dl', { class: 'facts' },
-      known(f.why_it_matters) && !/automated analysis unavailable|Unknown from available reporting/i.test(f.why_it_matters) ? row('Why it matters', f.why_it_matters) : null,
+      !HEADLINES_ONLY && known(f.why_it_matters) && !/AI summaries are switched off|automated analysis unavailable|Unknown from available reporting/i.test(f.why_it_matters) ? row('Why it matters', f.why_it_matters) : null,
       showOrig ? row(`Original (${LANG_LABEL[f.original_language] || f.original_language})`, h('span', { lang: f.original_language }, f.original_headline)) : null,
       f.published_at ? row('Published', fmt(f.published_at)) : null,
       f.event_at ? row('Event time', fmt(f.event_at)) : null,
@@ -339,9 +343,9 @@
           f.is_demo ? h('span', { class: 'demo', title: 'Fictional sample data, not news' }, 'Demo') : null,
 ),
         h('h2', { id: `h-${f.event_key}` }, detail ? f.headline_en : h('a', { href: `/flash/${encodeURIComponent(f.event_key)}` }, f.headline_en)),
-        isPlaceholderSummary(f) ? null : h('p', { class: 'summary' }, f.summary_en),
+        HEADLINES_ONLY || isPlaceholderSummary(f) ? null : h('p', { class: 'summary' }, f.summary_en),
         strong ? h('p', { class: 'caution' }, (f.caveat || '').split(/(?<=\.)\s+/).filter((x) => !/Automated summary unavailable|Publication time unknown|English translation pending|replaced with the fetch time|UNVERIFIED high-stakes/i.test(x)).join(' ')) : null,
-        f.key_points?.length ? h('details', { class: 'kp', open: detail || null }, h('summary', {}, 'Summary'),
+        !HEADLINES_ONLY && f.key_points?.length ? h('details', { class: 'kp', open: detail || null }, h('summary', {}, 'Summary'),
           h('ul', { class: 'points' }, ...f.key_points.map((k) => h('li', {}, k)))) : null,
         detail ? more : h('details', {}, h('summary', {}, 'Details'), more),
         h('button', { type: 'button', class: 'addb', 'aria-pressed': String(basket.has(f.event_key)), onclick: (e) => toggleBasket(f, e.currentTarget) }, basket.has(f.event_key) ? '✓ In brief' : '+ Add to brief')));

@@ -299,6 +299,7 @@ ${css}
 <body class="public">
 <div id="app"></div>
 ${staticDir ? '<script>if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));</script>\n' : ''}<script>
+window.LW_HEADLINES_ONLY = ${/^(off|false|0|no)$/i.test(process.env.AI_SUMMARIES || '') ? 'true' : 'false'}; // headlines only while AI summaries are switched off
 // ───────────────────────── SETTINGS (edit me) ─────────────────────────
 const CONFIG = {
   API_BASE: '',             // live server mode: e.g. 'https://flash.example.in' (realtime stream)
