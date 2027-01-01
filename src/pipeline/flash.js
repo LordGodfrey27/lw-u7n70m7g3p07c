@@ -67,9 +67,11 @@ function majorityStance(sources) {
   return top[0][0];
 }
 
-async function maybeSynthesize(db, event, sources, llm) {
+async function maybeSynthesize(db, event, sources, llm, cfg = {}) {
   if (sources.length < 2) return null;
   const cached = event.synth_json ? JSON.parse(event.synth_json) : null;
+  // AI summaries switched off: no new combined write-up; one written earlier is kept.
+  if (cfg.aiSummaries === false) return cached;
   if (cached && event.synth_source_count >= sources.length && (cached.kp_v >= 2 || !llm?.available)) return cached;
   if (!llm?.available) return cached;
   const user = sources.slice(0, 8).map((s, i) =>
@@ -165,7 +167,7 @@ export async function buildFlash(db, eventId, { llm = null, cfg = {}, reason = '
   // outlet) join it as "+N" and never move it to the top of the wire.
   const primary = [...sources].sort((a, b) => String(a.published_at || a.fetched_at).localeCompare(String(b.published_at || b.fetched_at))
     || (TIER_RANK[a.feed_tier] ?? 3) - (TIER_RANK[b.feed_tier] ?? 3))[0];
-  const synth = await maybeSynthesize(db, event, sources, llm);
+  const synth = await maybeSynthesize(db, event, sources, llm, cfg);
   const evidence = db.all('SELECT kind, url FROM claim_evidence WHERE event_id = ?', eventId);
   const sensitivity = {};
   for (const s of sources) for (const [k, v] of Object.entries(s.enr.sensitivity || {})) sensitivity[k] = sensitivity[k] || v;

@@ -97,10 +97,12 @@ export function createWorker({ db, cfg = config, catalog, llm, fetchImpl, lookup
     if (llm?.available) {
       // International (foreign-media) reports are few, so they get first call and a 9-day window (the 7-day page plus margin).
       const intl = "feed_id IN (SELECT id FROM feed_source WHERE scope = 'international')";
-      const due = db.all(`SELECT id FROM raw_article WHERE (enrich_status = 'fallback' AND fetched_at >= ? AND json_extract(enrichment_json, '$.leader_only') IS NULL)
+      // With AI summaries off, headline-first stories are not sent back to the AI; only stories it must judge are.
+      const fb = cfg.aiSummaries === false ? '0' : "(enrich_status = 'fallback' AND fetched_at >= ? AND json_extract(enrichment_json, '$.leader_only') IS NULL)";
+      const due = db.all(`SELECT id FROM raw_article WHERE ${fb}
         OR (enrich_status = 'deferred' AND COALESCE(published_at, fetched_at) >= ?)
         OR (enrich_status = 'deferred' AND ${intl} AND COALESCE(published_at, fetched_at) >= ?)
-        ORDER BY (${intl}) DESC, id DESC LIMIT 50`, iso(6), iso(12), iso(9 * 24));
+        ORDER BY (${intl}) DESC, id DESC LIMIT 50`, ...(cfg.aiSummaries === false ? [] : [iso(6)]), iso(12), iso(9 * 24));
       for (const a of due) {
         // requeueIfFinished: an earlier attempt that ran while the AI was down left the item waiting; try again now.
         enqueue(db, 'process_article', { articleId: a.id, reenrich: true }, { dedupeKey: `reenrich:${a.id}`, maxAttempts: 2, requeueIfFinished: true });

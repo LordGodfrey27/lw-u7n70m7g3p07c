@@ -61,7 +61,7 @@ export function backfillSince(now = Date.now()) {
 }
 
 export async function backfillSummaries(db, llm, cfg, limit) {
-  if (!llm?.available || limit <= 0) return 0;
+  if (!llm?.available || limit <= 0 || cfg?.aiSummaries === false) return 0;
   // One report per story whose summary predates the current briefing style (or has none), newest stories first.
   const rows = db.all(`SELECT MIN(a.id) AS id FROM raw_article a JOIN flash f ON f.event_id = a.event_id
       WHERE a.enrich_status IN ('fallback','done') AND IFNULL(json_extract(a.enrichment_json, '$.kp_v'), 0) < ? AND json_extract(a.enrichment_json, '$.leader_only') IS NULL
@@ -183,7 +183,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
         console.log(`::notice title=Summary sample::new-style summaries=${read.n} (article text used=${read.t || 0}, bylines=${read.au || 0}) | ${clean(pl.headline_en || '')} | by ${clean(ex.author || 'n/a')} | sentiment=${pl.sentiment} | ${clean((pl.key_points || []).join(' // '))}`);
       }
     }
-    console.log(`::notice title=Worker pass::LLM configured=${llm.status().configured ? 'yes' : 'NO (no GEMINI_API_KEY / GROQ_API_KEY / LLM_API_KEY)'} providers=${llm.model} gemini_key=${describeKey(config.geminiApiKey)} xai_key=${describeKey(config.xaiApiKey)} anthropic_key=${describeKey(config.llmApiKey)}; model calls ok=${mc.ok}/${mc.n}${lastErr ? `; last LLM error: ${clean(lastErr.error)}` : ''}${okModel ? `; answered_by=${okModel.provider}:${okModel.model}` : ''}; summaries_backfilled=${summarised}; out_of_scope_hidden=${outOfScope}; late_duplicates_merged=${lateMerged}; new articles by outcome=${clean(JSON.stringify(arts))}`);
+    console.log(`::notice title=Worker pass::LLM configured=${llm.status().configured ? 'yes' : 'NO (no GEMINI_API_KEY / GROQ_API_KEY / LLM_API_KEY)'} providers=${llm.model} gemini_key=${describeKey(config.geminiApiKey)} xai_key=${describeKey(config.xaiApiKey)} anthropic_key=${describeKey(config.llmApiKey)}; ai_summaries=${config.aiSummaries === false ? 'off' : 'on'}; model calls ok=${mc.ok}/${mc.n}${lastErr ? `; last LLM error: ${clean(lastErr.error)}` : ''}${okModel ? `; answered_by=${okModel.provider}:${okModel.model}` : ''}; summaries_backfilled=${summarised}; out_of_scope_hidden=${outOfScope}; late_duplicates_merged=${lateMerged}; new articles by outcome=${clean(JSON.stringify(arts))}`);
     for (const f of db.all("SELECT id, consecutive_failures, last_error, disabled_reason FROM feed_source WHERE id NOT LIKE 'demo-%' AND (consecutive_failures > 0 OR disabled_reason IS NOT NULL) AND is_fallback = 0")) {
       console.log(`::warning title=Feed ${f.id}::${clean(f.disabled_reason || `${f.consecutive_failures} consecutive failures: ${f.last_error}`)}`);
     }
@@ -203,7 +203,8 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     const arc = await writeArchive(db, path.dirname(exportPath));
     const al = await runAlerts(db, config);
     if (process.env.GITHUB_ACTIONS) console.log(`::notice title=Watchlist alerts::${Object.entries(al).map(([k, v]) => `${k}=${v}`).join(' ').replace(/[\r\n%]/g, ' ')}`);
-    const br = await runBriefing(db, llm, path.dirname(exportPath));
+    // AI summaries off: the daily brief is the plain edition (top stories and counts), with no AI call.
+    const br = await runBriefing(db, config.aiSummaries === false ? null : llm, path.dirname(exportPath));
     if (process.env.GITHUB_ACTIONS) console.log(`::notice title=Daily briefing::${br.generated ? `generated ${br.generated}` : "no new edition this run"}; available=${br.available}`);
     if (process.env.GITHUB_ACTIONS) console.log(`::notice title=Archive::days=${arc.days} stories=${arc.stories} restored_from_site=${arc.seeded} (keeps ${ARCHIVE_DAYS} days)`);
   }

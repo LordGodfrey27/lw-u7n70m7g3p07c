@@ -17,9 +17,29 @@ export const FALLBACK_RELEVANCE_THRESHOLD = 0.3;
 /** Languages with keyword relevance/India-scope signals; others need the model. */
 export const KEYWORD_LANGS = ['en', 'hi', 'ta', 'bn'];
 
-export async function enrichArticle(article, feed, llm, { cfg = {}, db = null } = {}) {
+/** AI story summaries switched off by the owner (AI_SUMMARIES=off, 1 Jan 2027): the AI is then asked only about stories
+ * that keyword checks cannot judge (regional languages without keyword lists, foreign-media reports about India). */
+export const aiSummariesOff = (cfg = {}) => cfg.aiSummaries === false;
+
+/** Story card text without an AI summary: the publisher's own English teaser when there is one. */
+export function teaserSummary(article, feedName) {
+  const t = String(article.description || '').replace(/\s+/g, ' ').trim();
+  if (article.language === 'en' && t.length >= 20 && t.toLowerCase() !== String(article.title || '').trim().toLowerCase()) return t.length > 420 ? `${t.slice(0, 417).replace(/\s+\S*$/, '')}…` : t;
+  return article.language === 'en'
+    ? `${feedName} reports this development. An AI summary is unavailable; see the publisher link for details.`
+    : `${languageName(article.language)}-language report from ${feedName}. An AI summary is unavailable; see the publisher link for details.`;
+}
+
+export async function enrichArticle(article, feed, llm, { cfg = {}, db = null, needsModel = false } = {}) {
+  const off = aiSummariesOff(cfg);
+  if (off && !(llm?.available && needsModel)) {
+    const enr = fallbackEnrichment(article, feed.name);
+    if (article.language === 'en') enr.summary_en = teaserSummary(article, feed.name);
+    return { enr, mode: 'fallback' };
+  }
   if (llm?.available) {
-    const art = await readArticle(article, feed, cfg);
+    // With summaries off the AI only judges the story, so the publisher's page is not read (fewer tokens).
+    const art = off ? null : await readArticle(article, feed, cfg);
     if (art?.author && db && !article.author) { db.run('UPDATE raw_article SET author=? WHERE id=?', art.author, article.id); article.author = art.author; }
     const user = [
       `Publisher: ${feed.name}`, `Language: ${languageName(article.language)} (${article.language})`,
@@ -34,6 +54,13 @@ export async function enrichArticle(article, feed, llm, { cfg = {}, db = null } 
       value.wire_agency = value.wire_agency || detectWireAgency(article);
       value.kp_v = KP_VERSION;
       value.from_article_text = !!art?.text;
+      if (off) {
+        // Keep the AI's judgement (relevance, topics, tone) and its English headline; drop its summary text.
+        value.summary_en = teaserSummary(article, feed.name);
+        value.key_points = [];
+        value.why_it_matters = 'Unknown — AI summaries are switched off.';
+        value.ai_summary_off = true;
+      }
       return { enr: value, mode: 'done' };
     } catch (e) {
       logger.warn('LLM enrichment failed; using fallback', { article: article.id, error: e.message, kind: e.name });
@@ -100,7 +127,7 @@ export async function processArticle(db, articleId, { llm, cfg = {}, reenrich = 
     db.run("UPDATE raw_article SET enrich_status='irrelevant', relevance=0 WHERE id=?", a.id);
     return { outcome: 'not_india' };
   }
-  const { enr, mode } = await enrichArticle(a, feed, llm, { cfg, db });
+  const { enr, mode } = await enrichArticle(a, feed, llm, { cfg, db, needsModel });
   const threshold = mode === 'done' ? LLM_RELEVANCE_THRESHOLD : FALLBACK_RELEVANCE_THRESHOLD;
   if (mode !== 'done' && needsModel && enr.politics_relevance < threshold) {
     db.run("UPDATE raw_article SET enrich_status='deferred' WHERE id=?", a.id);

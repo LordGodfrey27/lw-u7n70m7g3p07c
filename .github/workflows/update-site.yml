@@ -54,6 +54,10 @@ jobs:
           AI_WINDOW_SECONDS: '75'
           RUN_EXTRA_SECONDS: '40'
           LLM_TIMEOUT_MS: '20000'
+          # AI summaries and the AI daily brief are switched off (owner's choice, 1 Jan 2027). The AI is still asked about
+          # regional-language and foreign-media stories, which keyword checks cannot judge. Set the repository variable
+          # AI_SUMMARIES to 'on' to bring AI summaries back.
+          AI_SUMMARIES: ${{ vars.AI_SUMMARIES || 'off' }}
           LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}

@@ -58,6 +58,8 @@ export function getConfig() {
     xaiInputUsdPerMTok: Number(str('XAI_INPUT_USD_PER_MTOK', '0.2')),
     xaiOutputUsdPerMTok: Number(str('XAI_OUTPUT_USD_PER_MTOK', '0.5')),
     llmTimeoutMs: num('LLM_TIMEOUT_MS', 30000),
+    // AI_SUMMARIES=off: no AI story summaries, combined write-ups or AI daily brief (the AI only judges stories keywords cannot).
+    aiSummaries: bool('AI_SUMMARIES', true),
     llmInputUsdPerMTok: num('LLM_INPUT_USD_PER_MTOK', 1),
     llmOutputUsdPerMTok: num('LLM_OUTPUT_USD_PER_MTOK', 5),
     llmDailyBudgetUsd: num('LLM_DAILY_BUDGET_USD', 5),

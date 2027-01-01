@@ -287,7 +287,7 @@
   }
 
   // Fallback text used when no AI summary exists; not worth showing on every card.
-  const isPlaceholderSummary = (f) => !f.ai_generated && /AI summary is unavailable|English translation is pending/.test(f.summary_en || '');
+  const isPlaceholderSummary = (f) => /AI summary is unavailable|English translation is pending/.test(f.summary_en || '');
 
   // ── Flash ──
   function flashItem(f, { detail = false } = {}) {
