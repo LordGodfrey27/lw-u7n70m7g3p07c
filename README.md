@@ -90,5 +90,7 @@ Limits compared with a server deployment:
 ## On Record
 `on-record.html` (menu: Desk tools → On Record) shows what political leaders said, who replied and what they promised. On every run
 `scripts/on-record.js` picks statements from the last 10 days of `site/media` with the keyword rules in `src/pipeline/statements.js`
-(no AI) and writes `site/on-record.json`; the page checks that file every minute. To remove a wrong entry, add its story key to
+and writes `site/on-record.json`; the page checks that file every minute. `scripts/desk-ai.js` then uses AI for On Record and
+Narratives only (at most 4 calls a run, within the LLM budget): it checks speakers, writes short lines, pairs replies and refreshes
+narrative summaries. Any answer with a figure that is not in the headlines is rejected. Set the variable `AI_DESK` to `off` to stop it. To remove a wrong entry, add its story key to
 `drop` in `config/on-record.json`.

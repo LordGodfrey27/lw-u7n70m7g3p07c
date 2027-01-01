@@ -61,6 +61,8 @@ jobs:
           # No AI at all in the news pipeline (owner's choice, 1 Jan 2027): headlines only, judged by keywords in every language.
           # Set the repository variable AI_NEWS to 'on' to let the AI judge regional-language and foreign-media stories again.
           AI_NEWS: ${{ vars.AI_NEWS || 'off' }}
+          # AI for the two desk tools only: On Record and Narratives (owner's choice, 1 Jan 2027). Set AI_DESK to 'off' to stop it.
+          AI_DESK: ${{ vars.AI_DESK || 'on' }}
           LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
@@ -95,6 +97,7 @@ jobs:
           timeout 110 node --disable-warning=ExperimentalWarning scripts/local-watch.js data/local-watch.json site || echo "Local watch failed; site continues"
           node scripts/narratives.js site || echo "Narratives failed; site continues"
           node scripts/on-record.js site || echo "On Record failed; site continues"
+          timeout 170 node --disable-warning=ExperimentalWarning scripts/desk-ai.js data/desk-ai.json site || echo "Desk AI failed; site continues"
           cp src/web/public/favicon.svg site/
           touch site/.nojekyll
 
