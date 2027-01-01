@@ -94,3 +94,14 @@ and writes `site/on-record.json`; the page checks that file every minute. `scrip
 Narratives only (at most 4 calls a run, within the LLM budget): it checks speakers, writes short lines, pairs replies and refreshes
 narrative summaries. Any answer with a figure that is not in the headlines is rejected. Set the variable `AI_DESK` to `off` to stop it. To remove a wrong entry, add its story key to
 `drop` in `config/on-record.json`.
+
+## Claude desk (Narratives and On Record)
+
+The news pipeline makes no AI calls. Judgement comes from a scheduled Claude run instead, using the owner's Claude plan and no API key:
+
+1. `node scripts/claude-desk.js prepare /tmp/claude-desk` reads the live site and writes `brief.md` (what is new since the last run).
+2. Claude writes `/tmp/claude-desk/edits.json`.
+3. `node scripts/claude-desk.js apply /tmp/claude-desk/edits.json` checks it (lengths, keys, patterns that are too broad, private wording) and updates `config/narratives.json`, `config/on-record.json` and `config/claude-desk.json`. Anything wrong stops the whole run, so a bad answer never reaches the site.
+4. Pushing those three files publishes them with the next site update.
+
+The two AIs share the work: whichever summary is newer is shown, and `scripts/desk-ai.js` (API key) leaves a narrative alone for three hours after a Claude run, so it acts as the backup. Statements added by the Claude desk are not re-judged.

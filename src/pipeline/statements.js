@@ -24,4 +24,4 @@ r=rows.find(r=>r.l===w[0]&&Math.abs(Date.parse(r.at)-Date.parse(s.d))<1296e5&&ne
 rows.push({k:s.k,at:s.d,l:w[0],d:t.slice(0,10),tm:t.slice(11,16),ty:cls(h,TY,'Stand'),tp:cls(h,TP,'Other'),s:h,o:[...new Set(O)],u:s.u.split('?utm')[0].split('#publisher')[0],ks:[s.k],...(w[1]?{p:w[1]}:{})})});return rows}
 /** Statements before this moment are already in on-record.html, checked by hand. */
 export const AFTER = '2027-01-01T14:41:00.000Z';
-export { collect, speaker };
+export { collect, speaker, out as outletName, ist };

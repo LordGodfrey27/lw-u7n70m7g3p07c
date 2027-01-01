@@ -62,7 +62,7 @@ const brief = (r, id, names) => ({ id, speaker: r.p?.[0] || names[r.l]?.[0] || r
 export function applyRecord(data, state) {
   const rows = [], drop = new Set(data.drop || []), x = [...(data.x || [])], pm = [...(data.pm || [])];
   for (const r of data.rows) {
-    const a = state.rows[r.k];
+    const a = r.cd ? null : state.rows[r.k]; // cd: written by the Claude desk, leave as it is
     if (a && !a.ok) { drop.add(r.k); continue; }
     rows.push(a ? { ...r, ai: 1, ...(a.h ? { h: a.h } : {}), ...(a.rail ? { rl: 1 } : {}) } : r);
     if (a?.re) x.push({ t: a.re.t, a: a.re.k, au: a.re.u, b: r.k, bu: r.u });
@@ -78,7 +78,8 @@ export function applyNarratives(data, state) {
     const a = state.nar[n.k];
     if (a?.real === false) { delete st[n.k]; continue; }
     if (a?.off?.length) { const off = new Set(a.off); st[n.k] = st[n.k].filter((s) => !off.has(s[3])); }
-    out.push(a?.p ? { ...n, ...(n.auto && a.name ? { n: a.name } : {}), p: a.p, q: a.q, f: a.f, sa: a.sa } : n);
+    // A Claude desk summary (scripts/claude-desk.js) written later than this one wins.
+    out.push(a?.p && !(Date.parse(n.as_of_utc || 0) >= a.at) ? { ...n, ...(n.auto && a.name ? { n: a.name } : {}), p: a.p, q: a.q, f: a.f, sa: a.sa } : n);
   }
   return { ...data, list: out, st };
 }
@@ -87,11 +88,11 @@ export function applyNarratives(data, state) {
 export function dueNarratives(data, state, now) {
   const gen = Date.parse(data.generated_at);
   return data.list.map((n) => {
-    const a = state.nar[n.k], s = data.st[n.k] || [], since = a?.at || 0;
+    const a = state.nar[n.k], s = data.st[n.k] || [], since = Math.max(a?.at || 0, Date.parse(n.as_of_utc || 0) || 0);
     const fresh = s.filter((r) => gen - r[0] * 6e4 > since).length, recent = s.filter((r) => r[0] < 3 * 1440).length;
     return { n, fresh, recent, wait: now - since };
   }).filter((c) => c.recent >= 3 && c.fresh >= 2 && c.wait > 3 * HOUR && now - (state.tried[c.n.k] || 0) > HOUR)
-    .sort((a, b) => !!state.nar[a.n.k] - !!state.nar[b.n.k] || b.fresh - a.fresh);
+    .sort((a, b) => !!(state.nar[a.n.k] || a.n.as_of_utc) - !!(state.nar[b.n.k] || b.n.as_of_utc) || b.fresh - a.fresh);
 }
 
 export async function runDeskAi({ llm, record, narratives, pool, state, names, now = Date.now(), maxCalls = MAX_CALLS, log = console.log }) {
@@ -105,7 +106,7 @@ export async function runDeskAi({ llm, record, narratives, pool, state, names, n
   };
 
   // 1. Check new statements
-  const todo = record.rows.filter((r) => !state.rows[r.k]).sort((a, b) => (a.at < b.at ? 1 : -1)).slice(0, 14);
+  const todo = record.rows.filter((r) => !state.rows[r.k] && !r.cd).sort((a, b) => (a.at < b.at ? 1 : -1)).slice(0, 14);
   if (todo.length) {
     const ids = new Map(todo.map((r, i) => [`n${i + 1}`, r])), rec = pool.filter((r) => !state.rows[r.k] || state.rows[r.k].ok).slice(0, 70), rid = new Map(rec.map((r, i) => [`r${i + 1}`, r]));
     const v = await ask('on_record_check', CHECK, { today: day(now), check: [...ids].map(([i, r]) => brief(r, i, names)), recent: [...rid].map(([i, r]) => brief(r, i, names)) }, CHECK_SCHEMA, 2200);

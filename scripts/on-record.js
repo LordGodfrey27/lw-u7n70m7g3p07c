@@ -4,12 +4,19 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { AFTER, collect } from '../src/pipeline/statements.js';
+import { AFTER, collect, ist, outletName } from '../src/pipeline/statements.js';
 
 export function build(days, config, now) {
   const from = new Date(now - 10 * 864e5).toISOString();
   const stories = days.flatMap((d) => d.stories || []).filter((s) => s.h && s.d && s.k && Array.isArray(s.o) && s.o.length && /^https?:/.test(s.u || ''));
   const rows = collect(stories, [], config.drop || [], from > AFTER ? from : AFTER);
+  // The AI desk's work (scripts/claude-desk.js): statements the rules missed, and corrected topics or types. Links always come from the story.
+  const byKey = new Map(stories.map((s) => [s.k, s])), gone = new Set(config.drop || []);
+  for (const a of config.add || []) {
+    const s = byKey.get(a.k); if (!s || gone.has(a.k) || rows.some((r) => r.ks.includes(a.k))) continue;
+    const t = ist(s.d); rows.push({ k: s.k, at: s.d, l: a.l, d: t.slice(0, 10), tm: t.slice(11, 16), ty: a.ty, tp: a.tp, s: s.h, h: a.s, ai: 1, cd: 1, o: [...new Set(s.o.map(outletName))], u: s.u.split('?utm')[0], ks: [s.k], ...(a.p ? { p: a.p } : {}) });
+  }
+  for (const r of rows) Object.assign(r, (config.fix || {})[r.k] || {});
   return { at: new Date(now).toISOString(), last: stories.reduce((m, s) => (s.d > m ? s.d : m), ''), rows, drop: config.drop || [], x: config.x || [], pm: config.pm || [] };
 }
 

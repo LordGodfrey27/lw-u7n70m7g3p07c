@@ -9,6 +9,12 @@ const DAY = 1440, KEEP = 30 * DAY;
 const STOP = new Set(('the a an of to in on for and with is are by from as at over after says say said his her has have be will not it that amid against new its who was were their this he she they into up out more before during party minister chief india indian state government govt year years day days top know news live updates update tells calls call seeks union pm cm mla mp mps mlas his how why what when your you all no two three four five one first last high court supreme lok rajya sabha video watch full list check details today tomorrow ahead amp crore lakh rs per cent month months week evening morning brief bjp congress january december happy extends greetings death dead killed dies').split(' '));
 const rx = (n, key) => n[key] ? new RegExp(n[key], n.case && key === 'match' ? '' : 'i') : null;
 
+/** Headline test for one narrative: `match` (English, Hindi), `also` (other Indian languages), minus `not`. */
+export function matcher(n) {
+  const yes = rx(n, 'match'), also = rx(n, 'also'), no = rx(n, 'not');
+  return (text) => (yes.test(text) || !!also?.test(text)) && !(no && no.test(text));
+}
+
 /** Every story once (newest version wins), newest first: { m: minutes before `now`, h, o, u, x: text used for matching }. */
 export function loadStories(siteDir, now) {
   const dir = path.join(siteDir, 'archive'), seen = new Map();
@@ -50,9 +56,9 @@ export function spot(stories, covered, max = 4) {
 export function build(stories, config, now) {
   const row = (s) => [s.m, s.h, s.o, s.u], st = {}, covered = new Set();
   const list = config.narratives.map((n) => {
-    const yes = rx(n, 'match'), no = rx(n, 'not'), hit = stories.filter((s) => yes.test(s.x) && !(no && no.test(s.x)));
+    const test = matcher(n), hit = stories.filter((s) => test(s.x));
     hit.forEach((s) => covered.add(s.u)); st[n.k] = hit.map(row);
-    const { match, not, case: c, ...show } = n; return show;
+    const { match, also, not, case: c, ...show } = n; return show;
   });
   for (const a of spot(stories, covered)) { const k = 'auto-' + a.p.replace(/[^a-z]+/g, '-'); list.push({ k, n: a.n, auto: true }); st[k] = stories.filter((s) => a.re.test(s.x)).map(row); }
   return { generated_at: new Date(now).toISOString(), summaries_as_of: config.summaries_as_of, list, tot: stories.map((s) => s.m), st };

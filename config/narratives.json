@@ -14,12 +14,15 @@
     "The Commission follows past practice and delivers the women’s quota."
    ],
    "f": [
-    "Until 27 December the story was the Opposition’s own split. Once the Commission was named, “pre-cooked exercise” replaced it overnight.",
+    "Until 27 December the story was the Opposition’s own split. Once the Commission was named, “pre-cooked exercise” replaced it overnight. The Commission has now started work and asked Parliament and the States for associate members.",
     "Replies cover only why the CEC is on the panel. The two-year timeline and the chairman’s record are unanswered.",
-    "3 January: mahadharna in Jharkhand."
+    "3 January: mahadharna in Jharkhand. Then, who each House names as associate members."
    ],
    "match": "delimitation|परिसीमन|redraw.*(map|boundar)",
-   "not": "ward delimitation|panchayat|पंचायत"
+   "not": "ward delimitation|panchayat|पंचायत",
+   "also": "सीमांकन|पुनर्रचना आयोग|డీలిమిటేషన్|నియోజకవర్గాల పునర్విభజన|పునర్విభజన|ಕ್ಷೇತ್ರ ಪುನರ್ವಿಂಗಡಣೆ|ಪುನರ್ ವಿಂಗಡಣೆ|ಪುನರ್‌ವಿಂಗಡಣೆ|ಡಿಲಿಮಿಟೇಶನ್|മണ്ഡലപുനർനിർണയ|മണ്ഡല പുനർനിർണയ|സീമാങ്കൻ|સીમાંકન|ਹੱਦਬੰਦੀ|ਪਰਿਸੀਮਨ|ସୀମା ପୁନଃନିର୍ଦ୍ଧାରଣ|ପରିସୀମନ|সীমা পুনৰ|ডিলিমিটেচন|ডিলিমিটেশন|আসন পুনর্বিন্যাস|தொகுதி மறுவரையறை|தொகுதி மறுசீரமைப்பு|மறுவரையறை|حد بندی|حلقہ بندی",
+   "as_of": "1 Jan, 9:05 pm",
+   "as_of_utc": "2027-01-01T15:27:48.521Z"
   },
   {
    "k": "W",
@@ -34,11 +37,14 @@
     "The Centre has paid more than the UPA did; the State should spend first."
    ],
    "f": [
-    "“Release the funds” became “the funds are inadequate” once the Centre paid. Karnataka now points to the Supreme Court.",
+    "“Release the funds” became “the funds are inadequate” once the Centre paid. CM Shivakumar now calls the amount an insult to farmers and points to the Supreme Court.",
     "Three figures are running for Karnataka: ₹3,957, ₹3,227 and ₹2,762 crore. The State had asked for ₹22,400 crore.",
-    "Karnataka decides on going to court. Tamil Nadu has asked for ₹8,000 crore."
+    "Karnataka’s decision on going to court. Tamil Nadu has asked for ₹8,000 crore."
    ],
-   "match": "(drought|सूखा|दुष्काळ)(?=.*(cent(re|ral)|modi|amit shah|union|NDRF|karnataka|shivakumar|ashoka|केंद्र|केन्द्र|मोदी|शाह|कर्नाटक))|(cent(re|ral)|modi|amit shah|union|NDRF|karnataka|shivakumar|ashok|केंद्र|केन्द्र|मोदी|कर्नाटक).*(drought|सूखा)"
+   "match": "(drought|सूखा|दुष्काळ)(?=.*(cent(re|ral)|modi|amit shah|union|NDRF|karnataka|shivakumar|ashoka|केंद्र|केन्द्र|मोदी|शाह|कर्नाटक))|(cent(re|ral)|modi|amit shah|union|NDRF|karnataka|shivakumar|ashok|केंद्र|केन्द्र|मोदी|कर्नाटक).*(drought|सूखा)",
+   "also": "(दुष्काळ|ಬರ ಪರಿಹಾರ|ಬರಗಾಲ|ಬರ ಪೀಡಿತ|కరువు|வறட்சி|വരൾച്ച).*(केंद्र|मोदी|शाह|ಕೇಂದ್ರ|ಮೋದಿ|ಶಾ|కేంద్ర|మోదీ|மத்திய|மோடி|பிரதமர்|കേന്ദ്ര)|(केंद्र|मोदी|शाह|ಕೇಂದ್ರ|ಮೋದಿ|కేంద్ర|మోదీ|மத்திய|மோடி|பிரதமர்|കേന്ദ്ര).*(दुष्काळ|ಬರ ಪರಿಹಾರ|ಬರಗಾಲ|కరువు|வறட்சி|വരൾച്ച)|ಬರ ಪರಿಹಾರ",
+   "as_of": "1 Jan, 9:05 pm",
+   "as_of_utc": "2027-01-01T15:27:48.521Z"
   },
   {
    "k": "T",
@@ -57,7 +63,10 @@
     "10 lakh forest rights claims pending, and 86% of hostels incomplete.",
     "Congress wants the Forest Rights Act verdict reviewed."
    ],
-   "match": "tribal (rights|welfare|debate|issue|unrest|mp)|adivasi|vanvasi|forest rights|kharsawan|आदिवासी|वनवासी|வனவாசி"
+   "match": "tribal (rights|welfare|debate|issue|unrest|mp)|adivasi|vanvasi|forest rights|kharsawan|आदिवासी|वनवासी|வனவாசி",
+   "also": "वनवासी|आदिवासीं|ఆదివాసీ|గిరిజన|ಆದಿವಾಸಿ|ಬುಡಕಟ್ಟು|ആദിവാസി|વનવાસી|આદિવાસી|ਆਦਿਵਾਸੀ|ଆଦିବାସୀ|ଜନଜାତି|জনজাতি|আদিবাসী|பழங்குடி|ஆதிவாசி|آدیواسی|قبائلی",
+   "as_of": "1 Jan, 7:25 pm",
+   "as_of_utc": "2027-01-01T13:38:00.000Z"
   },
   {
    "k": "V",
@@ -78,7 +87,10 @@
    ],
    "match": "\\bSIR\\b(?!,? ?we)|vote chori|vote theft|voter (list|roll|deletion)|electoral roll|मतदाता सूची|वोट चोरी",
    "not": "sonia|panchayat|सोनिया",
-   "case": true
+   "case": true,
+   "also": "एसआयआर|मतदार यादी|मतचोरी|व्होट चोरी|ఓటర్ల జాబితా|ఓటు చోరీ|ఓట్ చోరీ|ಮತದಾರರ ಪಟ್ಟಿ|ಮತಗಳ್ಳತನ|ಮತ ಕಳವು|വോട്ടർ പട്ടിക|വോട്ടർപട്ടിക|വോട്ട് കൊള്ള|મતદાર યાદી|વોટ ચોરી|ਵੋਟਰ ਸੂਚੀ|ਵੋਟ ਚੋਰੀ|ଭୋଟର ତାଲିକା|ଭୋଟ ଚୋରି|ভোটাৰ তালিকা|ভোটার তালিকা|ভোট চুরি|வாக்காளர் பட்டியல்|வாக்கு திருட்டு|எஸ்.ஐ.ஆர்|ووٹر لسٹ|ووٹ چوری",
+   "as_of": "1 Jan, 7:25 pm",
+   "as_of_utc": "2027-01-01T13:38:00.000Z"
   },
   {
    "k": "R",
@@ -93,12 +105,15 @@
     "Railways are modernising, and they held up when Kashmir was cut off."
    ],
    "f": [
-    "Trains running through Kashmir snow gave the story its pictures. Criticism came almost entirely on 29 December.",
-    "On 23 December the bullet train’s final cost was not yet known. On 1 January ₹399 crore per km is running.",
-    "May 2027: bullet train trials expected."
+    "The story moved from Kashmir snow to new promises: 24 Amrit Bharat trains in a year and a new booking system to replace one that is 40 years old.",
+    "Reports differ on when the new booking system starts: 15 May or June. The bullet train’s final cost is also described in two ways.",
+    "May 2027: bullet train trials and the new booking system are expected."
    ],
    "match": "railways? \\(?amendment|bullet train|vande bharat|amrit bharat|वंदे भारत|बुलेट ट्रेन|rail safety|railways?.*vaishnaw|vaishnaw.*(rail|train|coach|bullet)|वैष्णव|42,000|43,000 in 3",
-   "not": "\\bPOK\\b|पीओके|social media|online|digital|ऑनलाइन|सोशल|डिजिटल|algorithm"
+   "not": "\\bPOK\\b|पीओके|social media|online|digital|ऑनलाइन|सोशल|डिजिटल|algorithm",
+   "also": "वंदे भारत|बुलेट ट्रेन|रेल्वेमंत्री|रेल्वे मंत्री|వందే భారత్|బుల్లెట్ ట్రైన్|బుల్లెట్ రైలు|రైల్వే మంత్రి|ವಂದೇ ಭಾರತ್|ಬುಲೆಟ್ ರೈಲು|ರೈಲ್ವೆ ಸಚಿವ|വന്ദേ ഭാരത്|വന്ദേഭാരത്|ബുള്ളറ്റ് ട്രെയിൻ|റെയിൽവേ മന്ത്രി|વંદે ભારત|બુલેટ ટ્રેન|રેલવે મંત્રી|ਵੰਦੇ ਭਾਰਤ|ਬੁਲੇਟ ਟਰੇਨ|ਰੇਲ ਮੰਤਰੀ|ବନ୍ଦେ ଭାରତ|ବୁଲେଟ୍ ଟ୍ରେନ|ରେଳମନ୍ତ୍ରୀ|ৰেলমন্ত্ৰী|বন্দে ভাৰত|বন্দে ভারত|বুলেট ট্রেন|রেলমন্ত্রী|வந்தே பாரத்|புல்லட் ரயில்|ரயில்வே அமைச்சர்|وندے بھارت|بلٹ ٹرین|وزیر ریل",
+   "as_of": "1 Jan, 9:05 pm",
+   "as_of_utc": "2027-01-01T15:27:48.521Z"
   },
   {
    "k": "X",
@@ -117,7 +132,10 @@
     "Critics want the full text of the US pact and an answer on farm imports.",
     "5 January: Government outreach on trade deals begins."
    ],
-   "match": "trade deals?|\\bFTAs?\\b|व्यापार समझौ"
+   "match": "trade deals?|\\bFTAs?\\b|व्यापार समझौ",
+   "also": "व्यापार करार|వాణిజ్య ఒప్పంద|ವ್ಯಾಪಾರ ಒಪ್ಪಂದ|വ്യാപാര കരാർ|വ്യാപാരക്കരാർ|ટ્રેડ ડીલ|વેપાર કરાર|વેપાર સમજૂતી|ਵਪਾਰ ਸਮਝੌਤ|ବାଣିଜ୍ୟ ଚୁକ୍ତି|বাণিজ্য চুক্তি|வர்த்தக ஒப்பந்த|تجارتی معاہد",
+   "as_of": "1 Jan, 7:25 pm",
+   "as_of_utc": "2027-01-01T13:38:00.000Z"
   },
   {
    "k": "U",
@@ -132,11 +150,14 @@
     "It interferes with personal law, and the national promise is still unmet."
    ],
    "f": [
-    "Delhi formed an expert committee on 1 January and Assam said it will roll out its law this year. Bengal and Madhya Pradesh gave dates days earlier.",
-    "How separate State laws will add up to the nationwide code the BJP promised (BBC Hindi).",
+    "The Delhi cabinet approved a panel under Justice Ranjana Desai, and Assam said it will roll out its law this year. Bengal and Madhya Pradesh gave dates days earlier.",
+    "How separate State laws will add up to the nationwide code the BJP promised.",
     "February: Bengal’s target for passing its Bill."
    ],
-   "match": "\\bUCC\\b|uniform civil code|समान नागरिक"
+   "match": "\\bUCC\\b|uniform civil code|समान नागरिक",
+   "also": "समान नागरी कायदा|యూసీసీ|ఉమ్మడి పౌరస్మృతి|ಏಕರೂಪ ನಾಗರಿಕ ಸಂಹಿತೆ|ഏക സിവിൽ കോഡ്|ഏകീകൃത സിവിൽ കോഡ്|સમાન નાગરિક|યુસીસી|ਸਾਂਝਾ ਸਿਵਲ ਕੋਡ|ਯੂਸੀਸੀ|ସମାନ ନାଗରିକ|একে নাগৰিক সংহিতা|অভিন্ন দেওয়ানি বিধি|পৌৰ সংহিতা|பொது சிவில் சட்ட|یکساں سول کوڈ",
+   "as_of": "1 Jan, 9:05 pm",
+   "as_of_utc": "2027-01-01T15:27:48.521Z"
   },
   {
    "k": "J",
@@ -155,7 +176,10 @@
     "What the review will change. The Supreme Court asked for a report on 7 December, within eight weeks.",
     "10 January: Karni Sena has warned of an agitation in Delhi."
    ],
-   "match": "\\bUGC\\b.*(protest|rule|regulation|equity|bill)|यूजीसी"
+   "match": "\\bUGC\\b.*(protest|rule|regulation|equity|bill)|यूजीसी",
+   "also": "(यूजीसी|युजीसी|యూజీసీ|ಯುಜಿಸಿ|യുജിസി|યુજીસી|ਯੂਜੀਸੀ|ୟୁଜିସି|ইউজিসি|யுஜிசி|یو جی سی)",
+   "as_of": "1 Jan, 7:25 pm",
+   "as_of_utc": "2027-01-01T13:38:00.000Z"
   },
   {
    "k": "E",
@@ -167,14 +191,17 @@
    ],
    "q": [
     "UP Government",
-    "No reply found in the Live Wire headlines."
+    "A five-member panel will look into the use of AI in the exams."
    ],
    "f": [
-    "A sit-in by candidates became political on 30 December, when Rahul Gandhi took it up. Akhilesh Yadav followed with a promise to cancel the exams.",
-    "The State Government’s answer on a re-exam.",
-    "Any move to extend the sit-in beyond Prayagraj and Lucknow."
+    "Rahul Gandhi and Akhilesh Yadav took up the candidates’ sit-in. As protests grew, the Yogi Government formed a five-member panel on 1 January.",
+    "Whether the exam will be held again, which is what candidates are asking for.",
+    "The panel’s findings."
    ],
-   "match": "TGT|PGT|teachers?.? recruit|शिक्षक भर्ती|69,?000|68,?500|paper leak|पेपर लीक"
+   "match": "TGT|PGT|teachers?.? recruit|शिक्षक भर्ती|69,?000|68,?500|paper leak|पेपर लीक",
+   "also": "शिक्षक भरती.*(उत्तर प्रदेश|यूपी)",
+   "as_of": "1 Jan, 9:05 pm",
+   "as_of_utc": "2027-01-01T15:27:48.521Z"
   },
   {
    "k": "O",
@@ -194,7 +221,10 @@
     "31 January: public comments close."
    ],
    "match": "(vaishnaw|वैष्णव).*(social media|online|digital|platform|algorithm|user safety|ऑनलाइन|सोशल|डिजिटल)|(online safety|social media (law|rules|compan|platform)|digital services).*|ऑनलाइन सुरक्षा",
-   "not": "ransomware|restores"
+   "not": "ransomware|restores",
+   "also": "ऑनलाइन सुरक्षा|ऑनलाईन सुरक्षा|ఆన్‌లైన్ భద్రత|ಆನ್‌ಲೈನ್ ಸುರಕ್ಷತೆ|ഓൺലൈൻ സുരക്ഷ|ઓનલાઈન સુરક્ષા|ਆਨਲਾਈਨ ਸੁਰੱਖਿਆ|ଅନଲାଇନ୍ ସୁରକ୍ଷା|ஆன்லைன் பாதுகாப்பு|অনলাইন নিরাপত্তা",
+   "as_of": "1 Jan, 7:25 pm",
+   "as_of_utc": "2027-01-01T13:38:00.000Z"
   },
   {
    "k": "C",
@@ -213,7 +243,10 @@
     "Which company is behind the phone brand. The headlines do not say.",
     "April 2027: Assam’s target for chip exports from Jagiroad."
    ],
-   "match": "semiconductor|\\bchips?\\b.*(india|assam|plant|tata|vaishnaw|make)|mobile (phone )?brand|सेमीकंडक्टर|मोबाइल ब्रांड"
+   "match": "semiconductor|\\bchips?\\b.*(india|assam|plant|tata|vaishnaw|make)|mobile (phone )?brand|सेमीकंडक्टर|मोबाइल ब्रांड",
+   "also": "सेमीकंडक्टर|सेमिकंडक्टर|సెమీకండక్టర్|ಸೆಮಿಕಂಡಕ್ಟರ್|സെമികണ്ടക്ടർ|സെമി കണ്ടക്ടർ|સેમિકન્ડક્ટર|સેમીકન્ડક્ટર|ਸੈਮੀਕੰਡਕਟਰ|ସେମିକଣ୍ଡକ୍ଟର|চেমিকণ্ডাক্টৰ|সেমিকন্ডাক্টর|செமிகண்டக்டர்|மொபைல் பிராண்ட்",
+   "as_of": "1 Jan, 7:25 pm",
+   "as_of_utc": "2027-01-01T13:38:00.000Z"
   },
   {
    "k": "Q",
@@ -232,7 +265,10 @@
     "Whether Pakistan or the Opposition will respond.",
     "A reply from Pakistan could restart it."
    ],
-   "match": "\\bPOK\\b|पीओके"
+   "match": "\\bPOK\\b|पीओके",
+   "also": "पीओके|పీఓకే|పీవోకే|ಪಿಒಕೆ|പാക് അധീന|પીઓકે|ਪੀਓਕੇ|ପିଓକେ|পিঅ’কে|পিওকে|பாக். ஆக்கிரமிப்பு|پی او کے",
+   "as_of": "1 Jan, 7:25 pm",
+   "as_of_utc": "2027-01-01T13:38:00.000Z"
   },
   {
    "k": "A",
@@ -251,7 +287,10 @@
     "The final number of seats, and who gets the winnable ones.",
     "Congress’s decision on the offer."
    ],
-   "match": "(akhilesh|samajwadi|\\bSP\\b|सपा|अखिलेश).*(alliance|seat|गठबंधन|सीट|offer|deal|403|compromise|कम्प्रोमाइज|congress)"
+   "match": "(akhilesh|samajwadi|\\bSP\\b|सपा|अखिलेश).*(alliance|seat|गठबंधन|सीट|offer|deal|403|compromise|कम्प्रोमाइज|congress)",
+   "also": "(सपा|अखिलेश|అఖిలేశ్|అఖిలేష్|ಅಖಿಲೇಶ್|അഖിലേഷ്|എസ്പി|અખિલેશ|ਅਖਿਲੇਸ਼|ଅଖିଳେଶ|অখিলেশ|அகிலேஷ்).*(काँग्रेस|जागा|కాంగ్రెస్|సీట్ల|ಕಾಂಗ್ರೆಸ್|കോൺഗ്രസ|സീറ്റ|કોંગ્રેસ|બેઠક|ਕਾਂਗਰਸ|ਸੀਟ|କଂଗ୍ରେସ|কংগ্রেস|কংগ্ৰেছ|காங்கிரஸ்)|44 സീറ്റ",
+   "as_of": "1 Jan, 7:25 pm",
+   "as_of_utc": "2027-01-01T13:38:00.000Z"
   },
   {
    "k": "P",
@@ -270,7 +309,10 @@
     "Whether the exits stop once all candidates are named.",
     "The Election Commission has finished its review. Poll dates come next."
    ],
-   "match": "punjab.*(poll|election|candidate|congress list|ticket|sad\\b|akali|alliance)|पंजाब.*(चुनाव|कांग्रेस|आप)"
+   "match": "punjab.*(poll|election|candidate|congress list|ticket|sad\\b|akali|alliance)|पंजाब.*(चुनाव|कांग्रेस|आप)",
+   "also": "ਪੰਜਾਬ.*(ਚੋਣ|ਉਮੀਦਵਾਰ|ਟਿਕਟ)|(ਚੋਣ|ਉਮੀਦਵਾਰ|ਟਿਕਟ).*(ਪੰਜਾਬ|‘ਆਪ’|'ਆਪ'|ਅਕਾਲੀ|ਕਾਂਗਰਸ|ਭਾਜਪਾ)|(पंजाब|పంజాబ్|ಪಂಜಾಬ್|പഞ്ചാബ്|પંજાબ|ପଞ୍ଜାବ|পঞ্জাব|পাঞ্জাব|பஞ்சாப்).*(निवडणूक|ఎన్నిక|ಚುನಾವಣೆ|തിരഞ്ഞെടുപ്പ്|ચૂંટણી|ନିର୍ବାଚନ|নির্বাচন|தேர்தல்)",
+   "as_of": "1 Jan, 7:25 pm",
+   "as_of_utc": "2027-01-01T13:38:00.000Z"
   },
   {
    "k": "H",
@@ -289,7 +331,10 @@
     "A guaranteed flow for Odisha in the dry months.",
     "Before 13 January: final order of the tribunal."
    ],
-   "match": "mahanadi|महानदी"
+   "match": "mahanadi|महानदी",
+   "also": "ମହାନଦୀ|মহানদী|మహానది|ಮಹಾನದಿ|മഹാനദി|મહાનદી|மகாநதி",
+   "as_of": "1 Jan, 7:25 pm",
+   "as_of_utc": "2027-01-01T13:38:00.000Z"
   },
   {
    "k": "B",
@@ -304,11 +349,14 @@
     "She came legally and is free to go home."
    ],
    "f": [
-    "Three days of anger after the failed border crossing on 28 December gave way to a New Year gift and a call for a “reset”.",
+    "Anger over Hasina’s failed border crossing on 28 December gave way to a New Year gift and a call for a “reset”. PM Modi has replied, calling the two countries close neighbours.",
     "Dhaka’s extradition request.",
     "Hasina says she will try to return again."
    ],
-   "match": "hasina|हसीना|হাসিনা|bangladesh.*(envoy|high commissioner|ties|reset)"
+   "match": "hasina|हसीना|হাসিনা|bangladesh.*(envoy|high commissioner|ties|reset)",
+   "also": "हसीना|హసీనా|ಹಸೀನಾ|ഹസീന|હસીના|ਹਸੀਨਾ|ହସିନା|হাছিনা|ஹசீனா|حسینہ|(बांगलादेश|బంగ్లాదేశ్|ಬಾಂಗ್ಲಾ|ബംഗ്ലാദേശ്|બાંગ્લાદેશ|বাংলাদেশ|வங்கதேச|வங்காளதேச).*(मोदी|మోదీ|ಮೋದಿ|മോദി|મોદી|মোদি|மோடி)",
+   "as_of": "1 Jan, 9:05 pm",
+   "as_of_utc": "2027-01-01T15:27:48.521Z"
   },
   {
    "k": "K",
@@ -327,7 +375,10 @@
     "The Environment Ministry says only a survey is approved. The project itself has no forest clearance.",
     "Tamil Nadu’s all-party team wants to meet the Prime Minister."
    ],
-   "match": "mekedatu|मेकेदातु|மேகதாது"
+   "match": "mekedatu|मेकेदातु|மேகதாது",
+   "also": "మేకెదాటు|ಮೇಕೆದಾಟು|മേക്കേദാട്ടു|മേക്കെദാട്ടു|மேகதாது|மேகேதாட்டு|मेकेदाटू",
+   "as_of": "1 Jan, 7:25 pm",
+   "as_of_utc": "2027-01-01T13:38:00.000Z"
   },
   {
    "k": "S",
@@ -346,7 +397,10 @@
     "The case itself is with the courts.",
     "The next court date."
    ],
-   "match": "sonia.*(voter|citizen|\\bFIR\\b|electoral)"
+   "match": "sonia.*(voter|citizen|\\bFIR\\b|electoral)",
+   "also": "(सोनिया|సోనియా|ಸೋನಿಯಾ|സോണിയ|સોનિયા|ਸੋਨੀਆ|ସୋନିଆ|সোনিয়া|சோனியா).*(मतदार|ఓటర్|ಮತದಾರ|വോട്ടർ|મતદાર|ਵੋਟਰ|ଭୋଟର|ভোটার|வாக்காளர்)",
+   "as_of": "1 Jan, 7:25 pm",
+   "as_of_utc": "2027-01-01T13:38:00.000Z"
   },
   {
    "k": "M",
@@ -365,7 +419,102 @@
     "The Calcutta High Court has asked for details of the compensation.",
     "Action against those running illegal mines in Meghalaya."
    ],
-   "match": "(coal )?mine (blast|tragedy|accident|fire|explosion|disaster)|खदान हादस"
+   "match": "(coal )?mine (blast|tragedy|accident|fire|explosion|disaster)|खदान हादस",
+   "also": "खाण दुर्घटना|గని ప్రమాద|బొగ్గు గని|ಗಣಿ ದುರಂತ|ഖനി അപകട|ખાણ દુર્ઘટના|ଖଣି ବିସ୍ଫୋରଣ|খনি বিস্ফোরণ|কয়লা খনি|কয়লাখনি|খনি দুর্ঘটনা|நிலக்கரி சுரங்க",
+   "as_of": "1 Jan, 7:25 pm",
+   "as_of_utc": "2027-01-01T13:38:00.000Z"
+  },
+  {
+   "k": "reportertv",
+   "n": "Reporter TV taken off air",
+   "a": "s",
+   "p": [
+    "CPI(M), Opposition and journalists",
+    "The ban on the channel is an attack on the press."
+   ],
+   "q": [
+    "I&B Ministry",
+    "The channel’s broadcasting permission stands cancelled."
+   ],
+   "f": [
+    "The Centre cancelled the Malayalam channel’s licence on 31 December. Left leaders and the journalists’ union condemned it, and the channel went to court the next day.",
+    "The Ministry’s reason does not appear in the headlines so far.",
+    "4 January: Kerala High Court takes up the plea for a stay."
+   ],
+   "match": "Reporter TV",
+   "also": "റിപ്പോർട്ടർ (ചാനൽ|ടി|ടിവി)",
+   "as_of": "1 Jan, 9:05 pm",
+   "as_of_utc": "2027-01-01T15:27:48.521Z",
+   "by": "ai"
+  },
+  {
+   "k": "haryanagov",
+   "n": "Haryana Governor’s removal",
+   "a": "n",
+   "p": [
+    "Congress",
+    "The public has a right to know why he was removed."
+   ],
+   "q": [
+    "Rashtrapati Bhavan",
+    "He ceases to hold office; Governor Kataria takes charge."
+   ],
+   "f": [
+    "Ashim Kumar Ghosh was removed on 31 December before finishing his term. Congress turned it into a question of constitutional propriety.",
+    "No reason for the removal appears in the headlines.",
+    "Any official reason, or the naming of a full-time Governor."
+   ],
+   "match": "haryana.{0,40}(governor|guv)|governor.{0,30}haryana|ashim kumar ghosh|हरियाणा.{0,25}राज्यपाल",
+   "also": "ହରିୟାଣା.*ରାଜ୍ୟପାଳ|હરિયાણાના રાજ્યપાલ|హర్యానా గవర్నర్|राज्यपालांना पदावरून",
+   "as_of": "1 Jan, 9:05 pm",
+   "as_of_utc": "2027-01-01T15:27:48.521Z",
+   "by": "ai"
+  },
+  {
+   "k": "gurez",
+   "n": "Gurez avalanche response",
+   "a": "t",
+   "p": [
+    "Residents and Opposition",
+    "Help came late, and the probe must be independent."
+   ],
+   "q": [
+    "J&K Government",
+    "Every effort is being made; heavy snow slowed the rescue."
+   ],
+   "f": [
+    "Grief is turning into anger. Residents confronted the Omar Government over the delay, and MP Engineer Rashid asked the Prime Minister for a judicial probe.",
+    "Why approval to install pit plates was delayed. A minister has ordered an inquiry.",
+    "The result of that inquiry, and whether a judicial probe is ordered."
+   ],
+   "match": "gurez|गुरेज|गुरेज़",
+   "also": "குரேஸ்|গুরেজ",
+   "as_of": "1 Jan, 9:05 pm",
+   "as_of_utc": "2027-01-01T15:27:48.521Z",
+   "by": "ai"
+  },
+  {
+   "k": "upcash",
+   "n": "Cash for women in UP",
+   "a": "t",
+   "p": [
+    "Samajwadi Party",
+    "Women will get ₹40,000, with free healthcare and jobs for youth."
+   ],
+   "q": [
+    "Yogi Government",
+    "CM Kamal Yojana already promises women ₹10,000."
+   ],
+   "f": [
+    "Akhilesh Yadav answered the Government’s ₹10,000 scheme with a promise four times as large, and said the Yogi Government is nervous.",
+    "How ₹40,000 for each woman would be paid for.",
+    "The next welfare promise from either side before the UP polls."
+   ],
+   "match": "(akhilesh|samajwadi|अखिलेश|योगी).*(40,?000|40 हजार)|kamal yojana|(40,?000|40 हजार).*(akhilesh|अखिलेश|women)",
+   "also": "40,000.*(അഖിലേഷ്|സ്ത്രീ)|40,000 രൂപ|୪୦,୦୦୦",
+   "as_of": "1 Jan, 9:05 pm",
+   "as_of_utc": "2027-01-01T15:27:48.521Z",
+   "by": "ai"
   }
  ]
 }

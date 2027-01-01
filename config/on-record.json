@@ -1,74 +1,404 @@
 {
-  "drop": [],
-  "x": [],
-  "pm": [],
-  "leaders": {
-    "nm": ["Narendra Modi","Prime Minister","BJP"],
-    "as": ["Amit Shah","Union Home Minister","BJP"],
-    "rs": ["Rajnath Singh","Union Defence Minister","BJP"],
-    "nd": ["J.P. Nadda","Union Minister","BJP"],
-    "nn": ["Nitin Nabin","BJP National President","BJP"],
-    "av": ["Ashwini Vaishnaw","Union Minister, Railways and IT","BJP"],
-    "ns": ["Nirmala Sitharaman","Union Finance Minister","BJP"],
-    "pg": ["Piyush Goyal","Union Commerce Minister","BJP"],
-    "kr": ["Kiren Rijiju","Union Parliamentary Affairs Minister","BJP"],
-    "sj": ["S. Jaishankar","External Affairs Minister","BJP"],
-    "ng": ["Nitin Gadkari","Union Minister, Road Transport","BJP"],
-    "sc": ["Shivraj Singh Chouhan","Union Agriculture Minister","BJP"],
-    "dp": ["Dharmendra Pradhan","BJP MP","BJP"],
-    "js": ["Jyotiraditya Scindia","BJP MP","BJP"],
-    "jo": ["Jual Oram","Union Minister","BJP"],
-    "gk": ["G. Kishan Reddy","Union Coal Minister","BJP"],
-    "so": ["Sarbananda Sonowal","Union Minister","BJP"],
-    "jp": ["Jitin Prasada","Union Minister","BJP"],
-    "js2": ["Jitendra Singh","Union Minister","BJP"],
-    "ya": ["Yogi Adityanath","Uttar Pradesh CM","BJP"],
-    "hb": ["Himanta Biswa Sarma","Assam CM","BJP"],
-    "df": ["Devendra Fadnavis","Maharashtra CM","BJP"],
-    "re": ["Rekha Gupta","Delhi CM","BJP"],
-    "su": ["Suvendu Adhikari","West Bengal CM","BJP"],
-    "nu": ["Nishikant Dubey","BJP MP","BJP"],
-    "pb": ["Pradeep Bhandari","BJP National Spokesperson","BJP"],
-    "rk": ["Ravi Kishan","BJP MP","BJP"],
-    "rc": ["Raghav Chadha","Rajya Sabha MP","BJP"],
-    "rg": ["Rahul Gandhi","LoP, Lok Sabha","Congress"],
-    "kh": ["Mallikarjun Kharge","Congress President, LoP Rajya Sabha","Congress"],
-    "pr": ["Priyanka Gandhi Vadra","Congress MP","Congress"],
-    "sg": ["Sonia Gandhi","Congress MP","Congress"],
-    "kv": ["K.C. Venugopal","Congress General Secretary","Congress"],
-    "jr": ["Jairam Ramesh","Congress General Secretary","Congress"],
-    "pk": ["Pawan Khera","Congress Leader","Congress"],
-    "st": ["Shashi Tharoor","Congress MP","Congress"],
-    "im": ["Imran Masood","Congress MP","Congress"],
-    "dk": ["D.K. Shivakumar","Karnataka CM","Congress"],
-    "rr": ["A. Revanth Reddy","Telangana CM","Congress"],
-    "vs": ["V.D. Satheesan","Keralam CM","Congress"],
-    "si": ["Siddaramaiah","Congress Leader","Congress"],
-    "gg": ["Gaurav Gogoi","Congress MP","Congress"],
-    "cc": ["Charanjit Singh Channi","Former Punjab CM","Congress"],
-    "ak": ["Arvind Kejriwal","AAP National Convenor","AAP"],
-    "bm": ["Bhagwant Mann","Punjab CM","AAP"],
-    "ss": ["Sanjay Singh","AAP MP","AAP"],
-    "ms2": ["Manish Sisodia","AAP Leader","AAP"],
-    "at": ["Atishi","AAP Leader","AAP"],
-    "sb": ["Saurabh Bharadwaj","AAP Leader","AAP"],
-    "aa": ["Aman Arora","AAP Leader","AAP"],
-    "my": ["Mayawati","BSP National President","BSP"],
-    "an": ["Akash Anand","BSP Leader","BSP"],
-    "mb": ["M.A. Baby","CPI(M) General Secretary","CPI(M)"],
-    "jb": ["John Brittas","CPI(M) MP","CPI(M)"],
-    "pv": ["Pinarayi Vijayan","LoP, Keralam Assembly","CPI(M)"],
-    "bk": ["Brinda Karat","CPI(M) Leader","CPI(M)"],
-    "cs": ["Conrad Sangma","Meghalaya CM, NPP President","NPP"],
-    "ad": ["Abhijeet Dipke","CJP Founder","CJP"],
-    "ar": ["Ashutosh Ranka","CJP Leader","CJP"],
-    "ay": ["Akhilesh Yadav","SP President","SP"],
-    "ms": ["M.K. Stalin","DMK President","DMK"],
-    "jv": ["C. Joseph Vijay","Tamil Nadu CM","TVK"],
-    "kt": ["K.T. Rama Rao","BRS Leader","BRS"],
-    "sr": ["Sanjay Raut","Shiv Sena (UBT) MP","Shiv Sena (UBT)"],
-    "ch": ["Chirag Paswan","LJP (Ram Vilas) Leader","LJP (RV)"],
-    "mm": ["Mamata Banerjee","TMC Leader","TMC"],
-    "ty": ["Tejashwi Yadav","RJD Leader","RJD"]
+ "drop": [],
+ "x": [],
+ "pm": [
+  {
+   "i": "20270101-अगल-12-मह-24-अम-रत-fffbd9",
+   "due": "2027-12-31",
+   "t": "24 Amrit Bharat trains",
+   "k": "सभी 24 trains चलीं या नहीं"
   }
+ ],
+ "add": [
+  {
+   "k": "20270101-अगल-12-मह-24-अम-रत-fffbd9",
+   "l": "av",
+   "ty": "Announcement",
+   "tp": "Railways",
+   "s": "अगले 12 महीनों में 24 Amrit Bharat trains शुरू की जाएंगी"
+  },
+  {
+   "k": "20270101-रत-सम-लक-आग-बढ-उत-6ceaca",
+   "l": "nm",
+   "ty": "Reply",
+   "tp": "Foreign Affairs",
+   "s": "India और Bangladesh की शांति और समृद्धि के साझा लक्ष्यों को आगे बढ़ाने के लिए उत्सुक"
+  },
+  {
+   "k": "20270101-ಕಟ-ರತ-ಯರ-ಪರ-ರದ-ಯಕ-5225b1",
+   "l": "dk",
+   "ty": "Criticism",
+   "tp": "Drought Relief",
+   "s": "Tax भरते समय हम भारतीय हैं, तो राहत देते समय Karnataka से भेदभाव क्यों?"
+  },
+  {
+   "k": "20270101-नए-आपर-करन-असम-लग-सर-630832",
+   "l": "hb",
+   "ty": "Stand",
+   "tp": "Internal Security",
+   "s": "नए criminal laws लागू करने में Assam लगातार दूसरे साल सबसे आगे"
+  },
+  {
+   "k": "20270101-उत-तर-रद-ववर-सरक-अपर-ec1c97",
+   "l": "xnayabsaini",
+   "ty": "Criticism",
+   "tp": "UP Election",
+   "s": "UP की पिछली सरकारों में अपराध के कारण लोग परेशान थे",
+   "p": [
+    "Nayab Singh Saini",
+    "Chief Minister, Haryana",
+    "BJP"
+   ]
+  },
+  {
+   "k": "20270101-murugan-criticises-tvk-led-government-administrative-8dbeb9",
+   "l": "xlmurugan",
+   "ty": "Criticism",
+   "tp": "Tamil Nadu",
+   "s": "TVK Government प्रशासन में विफल रही और taxpayers का पैसा बर्बाद कर रही है",
+   "p": [
+    "L. Murugan",
+    "Union Minister",
+    "BJP"
+   ]
+  }
+ ],
+ "fix": {},
+ "leaders": {
+  "nm": [
+   "Narendra Modi",
+   "Prime Minister",
+   "BJP"
+  ],
+  "as": [
+   "Amit Shah",
+   "Union Home Minister",
+   "BJP"
+  ],
+  "rs": [
+   "Rajnath Singh",
+   "Union Defence Minister",
+   "BJP"
+  ],
+  "nd": [
+   "J.P. Nadda",
+   "Union Minister",
+   "BJP"
+  ],
+  "nn": [
+   "Nitin Nabin",
+   "BJP National President",
+   "BJP"
+  ],
+  "av": [
+   "Ashwini Vaishnaw",
+   "Union Minister, Railways and IT",
+   "BJP"
+  ],
+  "ns": [
+   "Nirmala Sitharaman",
+   "Union Finance Minister",
+   "BJP"
+  ],
+  "pg": [
+   "Piyush Goyal",
+   "Union Commerce Minister",
+   "BJP"
+  ],
+  "kr": [
+   "Kiren Rijiju",
+   "Union Parliamentary Affairs Minister",
+   "BJP"
+  ],
+  "sj": [
+   "S. Jaishankar",
+   "External Affairs Minister",
+   "BJP"
+  ],
+  "ng": [
+   "Nitin Gadkari",
+   "Union Minister, Road Transport",
+   "BJP"
+  ],
+  "sc": [
+   "Shivraj Singh Chouhan",
+   "Union Agriculture Minister",
+   "BJP"
+  ],
+  "dp": [
+   "Dharmendra Pradhan",
+   "BJP MP",
+   "BJP"
+  ],
+  "js": [
+   "Jyotiraditya Scindia",
+   "BJP MP",
+   "BJP"
+  ],
+  "jo": [
+   "Jual Oram",
+   "Union Minister",
+   "BJP"
+  ],
+  "gk": [
+   "G. Kishan Reddy",
+   "Union Coal Minister",
+   "BJP"
+  ],
+  "so": [
+   "Sarbananda Sonowal",
+   "Union Minister",
+   "BJP"
+  ],
+  "jp": [
+   "Jitin Prasada",
+   "Union Minister",
+   "BJP"
+  ],
+  "js2": [
+   "Jitendra Singh",
+   "Union Minister",
+   "BJP"
+  ],
+  "ya": [
+   "Yogi Adityanath",
+   "Uttar Pradesh CM",
+   "BJP"
+  ],
+  "hb": [
+   "Himanta Biswa Sarma",
+   "Assam CM",
+   "BJP"
+  ],
+  "df": [
+   "Devendra Fadnavis",
+   "Maharashtra CM",
+   "BJP"
+  ],
+  "re": [
+   "Rekha Gupta",
+   "Delhi CM",
+   "BJP"
+  ],
+  "su": [
+   "Suvendu Adhikari",
+   "West Bengal CM",
+   "BJP"
+  ],
+  "nu": [
+   "Nishikant Dubey",
+   "BJP MP",
+   "BJP"
+  ],
+  "pb": [
+   "Pradeep Bhandari",
+   "BJP National Spokesperson",
+   "BJP"
+  ],
+  "rk": [
+   "Ravi Kishan",
+   "BJP MP",
+   "BJP"
+  ],
+  "rc": [
+   "Raghav Chadha",
+   "Rajya Sabha MP",
+   "BJP"
+  ],
+  "rg": [
+   "Rahul Gandhi",
+   "LoP, Lok Sabha",
+   "Congress"
+  ],
+  "kh": [
+   "Mallikarjun Kharge",
+   "Congress President, LoP Rajya Sabha",
+   "Congress"
+  ],
+  "pr": [
+   "Priyanka Gandhi Vadra",
+   "Congress MP",
+   "Congress"
+  ],
+  "sg": [
+   "Sonia Gandhi",
+   "Congress MP",
+   "Congress"
+  ],
+  "kv": [
+   "K.C. Venugopal",
+   "Congress General Secretary",
+   "Congress"
+  ],
+  "jr": [
+   "Jairam Ramesh",
+   "Congress General Secretary",
+   "Congress"
+  ],
+  "pk": [
+   "Pawan Khera",
+   "Congress Leader",
+   "Congress"
+  ],
+  "st": [
+   "Shashi Tharoor",
+   "Congress MP",
+   "Congress"
+  ],
+  "im": [
+   "Imran Masood",
+   "Congress MP",
+   "Congress"
+  ],
+  "dk": [
+   "D.K. Shivakumar",
+   "Karnataka CM",
+   "Congress"
+  ],
+  "rr": [
+   "A. Revanth Reddy",
+   "Telangana CM",
+   "Congress"
+  ],
+  "vs": [
+   "V.D. Satheesan",
+   "Keralam CM",
+   "Congress"
+  ],
+  "si": [
+   "Siddaramaiah",
+   "Congress Leader",
+   "Congress"
+  ],
+  "gg": [
+   "Gaurav Gogoi",
+   "Congress MP",
+   "Congress"
+  ],
+  "cc": [
+   "Charanjit Singh Channi",
+   "Former Punjab CM",
+   "Congress"
+  ],
+  "ak": [
+   "Arvind Kejriwal",
+   "AAP National Convenor",
+   "AAP"
+  ],
+  "bm": [
+   "Bhagwant Mann",
+   "Punjab CM",
+   "AAP"
+  ],
+  "ss": [
+   "Sanjay Singh",
+   "AAP MP",
+   "AAP"
+  ],
+  "ms2": [
+   "Manish Sisodia",
+   "AAP Leader",
+   "AAP"
+  ],
+  "at": [
+   "Atishi",
+   "AAP Leader",
+   "AAP"
+  ],
+  "sb": [
+   "Saurabh Bharadwaj",
+   "AAP Leader",
+   "AAP"
+  ],
+  "aa": [
+   "Aman Arora",
+   "AAP Leader",
+   "AAP"
+  ],
+  "my": [
+   "Mayawati",
+   "BSP National President",
+   "BSP"
+  ],
+  "an": [
+   "Akash Anand",
+   "BSP Leader",
+   "BSP"
+  ],
+  "mb": [
+   "M.A. Baby",
+   "CPI(M) General Secretary",
+   "CPI(M)"
+  ],
+  "jb": [
+   "John Brittas",
+   "CPI(M) MP",
+   "CPI(M)"
+  ],
+  "pv": [
+   "Pinarayi Vijayan",
+   "LoP, Keralam Assembly",
+   "CPI(M)"
+  ],
+  "bk": [
+   "Brinda Karat",
+   "CPI(M) Leader",
+   "CPI(M)"
+  ],
+  "cs": [
+   "Conrad Sangma",
+   "Meghalaya CM, NPP President",
+   "NPP"
+  ],
+  "ad": [
+   "Abhijeet Dipke",
+   "CJP Founder",
+   "CJP"
+  ],
+  "ar": [
+   "Ashutosh Ranka",
+   "CJP Leader",
+   "CJP"
+  ],
+  "ay": [
+   "Akhilesh Yadav",
+   "SP President",
+   "SP"
+  ],
+  "ms": [
+   "M.K. Stalin",
+   "DMK President",
+   "DMK"
+  ],
+  "jv": [
+   "C. Joseph Vijay",
+   "Tamil Nadu CM",
+   "TVK"
+  ],
+  "kt": [
+   "K.T. Rama Rao",
+   "BRS Leader",
+   "BRS"
+  ],
+  "sr": [
+   "Sanjay Raut",
+   "Shiv Sena (UBT) MP",
+   "Shiv Sena (UBT)"
+  ],
+  "ch": [
+   "Chirag Paswan",
+   "LJP (Ram Vilas) Leader",
+   "LJP (RV)"
+  ],
+  "mm": [
+   "Mamata Banerjee",
+   "TMC Leader",
+   "TMC"
+  ],
+  "ty": [
+   "Tejashwi Yadav",
+   "RJD Leader",
+   "RJD"
+  ]
+ }
 }
