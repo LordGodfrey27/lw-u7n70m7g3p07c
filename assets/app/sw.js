@@ -12,7 +12,7 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('fetch', (e) => {
   const url = new URL(e.request.url);
   if (e.request.method !== 'GET' || url.origin !== self.location.origin) return; // fonts, X embeds: browser default
-  if (url.pathname.endsWith('/version.json')) return; // always live; offline -> app shows it is not live
+  if (/\/(version|on-record)\.json$/.test(url.pathname)) return; // always live; offline -> app shows it is not live
   const key = url.pathname.endsWith('/data.json') ? new Request(url.origin + url.pathname) : e.request;
   e.respondWith(fetch(e.request).then((res) => {
     if (res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(key, copy)); }

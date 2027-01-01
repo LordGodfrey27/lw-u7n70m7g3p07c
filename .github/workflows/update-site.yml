@@ -94,6 +94,7 @@ jobs:
           node --disable-warning=ExperimentalWarning scripts/build-standalone.js --static site
           timeout 110 node --disable-warning=ExperimentalWarning scripts/local-watch.js data/local-watch.json site || echo "Local watch failed; site continues"
           node scripts/narratives.js site || echo "Narratives failed; site continues"
+          node scripts/on-record.js site || echo "On Record failed; site continues"
           cp src/web/public/favicon.svg site/
           touch site/.nojekyll
 

@@ -86,3 +86,9 @@ Limits compared with a server deployment:
 - `CONFIG.API_BASE = ''` opens from disk with fictional DEMO data.
 - Set `CONFIG.API_BASE` to a deployed server's URL for live data and realtime updates.
 - Set `CONFIG.DATA_URL` to a published `data.json` for the GitHub Pages mode.
+
+## On Record
+`on-record.html` (menu: Desk tools → On Record) shows what political leaders said, who replied and what they promised. On every run
+`scripts/on-record.js` picks statements from the last 10 days of `site/media` with the keyword rules in `src/pipeline/statements.js`
+(no AI) and writes `site/on-record.json`; the page checks that file every minute. To remove a wrong entry, add its story key to
+`drop` in `config/on-record.json`.
