@@ -46,22 +46,22 @@
     "The Centre has paid more than the UPA did; the State should spend first."
    ],
    "f": [
-    "CM Shivakumar called the amount an insult to farmers and said Karnataka may go to the Supreme Court. Tamil Nadu CM Vijay wrote to PM Modi asking for ₹8,000 crore in the first phase.",
-    "Whether Karnataka goes to court, and how the Centre answers Tamil Nadu’s request.",
+    "Karnataka’s CM Shivakumar called the amount an insult to farmers. On 2 January Pralhad Joshi called the Congress charge a pure lie and said ₹1,195 crore is still in the State’s account. B.Y. Vijayendra questioned the State’s moral right to protest.",
+    "Whether Karnataka goes to court, how it answers the ₹1,195 crore claim, and how the Centre answers Tamil Nadu’s request for ₹8,000 crore.",
     "The Karnataka Cabinet is to discuss moving the Supreme Court."
    ],
    "match": "(drought|सूखा|दुष्काळ)(?=.*(cent(re|ral)|modi|amit shah|union|NDRF|karnataka|shivakumar|ashoka|केंद्र|केन्द्र|मोदी|शाह|कर्नाटक))|(cent(re|ral)|modi|amit shah|union|NDRF|karnataka|shivakumar|ashok|केंद्र|केन्द्र|मोदी|कर्नाटक).*(drought|सूखा)",
    "also": "(दुष्काळ|ಬರ ಪರಿಹಾರ|ಬರಗಾಲ|ಬರ ಪೀಡಿತ|కరువు|வறட்சி|വരൾച്ച).*(केंद्र|मोदी|शाह|ಕೇಂದ್ರ|ಮೋದಿ|ಶಾ|కేంద్ర|మోదీ|மத்திய|மோடி|பிரதமர்|കേന്ദ്ര)|(केंद्र|मोदी|शाह|ಕೇಂದ್ರ|ಮೋದಿ|కేంద్ర|మోదీ|மத்திய|மோடி|பிரதமர்|കേന്ദ്ര).*(दुष्काळ|ಬರ ಪರಿಹಾರ|ಬರಗಾಲ|కరువు|வறட்சி|വരൾച്ച)|ಬರ ಪರಿಹಾರ",
-   "as_of": "2 Jan, 7:42 am",
-   "as_of_utc": "2027-01-02T02:07:02.970Z",
+   "as_of": "2 Jan, 3:42 pm",
+   "as_of_utc": "2027-01-02T10:07:33.294Z",
    "w": [
     "Karnataka और Tamil Nadu का कहना है कि Centre की Drought राहत कम है।",
-    "Centre: UPA के समय से ज़्यादा राशि दी गई। State पहले खर्च करे।",
-    "CM Shivakumar ने राशि को किसानों का अपमान बताया। Tamil Nadu ने ₹8,000 करोड़ मांगे।",
-    "Tamil Nadu की मांग पर Centre का जवाब Headlines में नहीं मिला।",
-    "Karnataka Cabinet, Supreme Court जाने पर चर्चा करेगी।"
+    "Pralhad Joshi ने Congress के आरोप को सरासर झूठ बताया। कहा कि State के खाते में ₹1,195 करोड़ बाकी हैं।",
+    "CM Shivakumar ने राशि को किसानों का अपमान बताया। B.Y. Vijayendra ने State Government के विरोध के नैतिक अधिकार पर सवाल उठाया।",
+    "₹1,195 करोड़ पर Karnataka का जवाब और Tamil Nadu की ₹8,000 करोड़ की मांग पर Centre का जवाब Headlines में नहीं मिला।",
+    "Karnataka Cabinet, Supreme Court जाने पर चर्चा करेगी। कोई तारीख तय नहीं।"
    ],
-   "wa": "2 Jan, 9:10 am",
+   "wa": "2 Jan, 3:42 pm",
    "gq": "\"drought relief\" (Karnataka OR \"Tamil Nadu\" OR centre)"
   },
   {
@@ -77,22 +77,22 @@
     "The Opposition pays lip service; its lies stand exposed."
    ],
    "f": [
-    "The “Vanvasi” clash on 28 December turned a debate on rights into one on identity. Congress also raised Adivasi land given to Adani projects. On 30 December the Adani Group rejected the claim of 1.5 lakh acres as misleading.",
-    "10 lakh forest rights claims pending, and 86% of hostels incomplete.",
-    "Congress wants the Forest Rights Act verdict reviewed."
+    "On 2 January Serv Adivasi Samaj questioned the Chhattisgarh Government’s committee and said its demands were not discussed. Adivasi groups are upset over their 15-point demands and warned of a big agitation.",
+    "Whether the Government will act on the 15-point demands.",
+    "The Samaj is preparing its next plan of protest. A 15-day ultimatum was given on 1 January."
    ],
    "match": "tribal (rights|welfare|debate|issue|unrest|mp)|adivasi|vanvasi|forest rights|kharsawan|आदिवासी|वनवासी|வனவாசி|आदिवासियों|adani.{0,60}lakh acres",
    "also": "वनवासी|आदिवासीं|ఆదివాసీ|గిరిజన|ಆದಿವಾಸಿ|ಬುಡಕಟ್ಟು|ആദിവാസി|વનવાસી|આદિવાસી|ਆਦਿਵਾਸੀ|ଆଦିବାସୀ|ଜନଜାତି|জনজাতি|আদিবাসী|பழங்குடி|ஆதிவாசி|آدیواسی|قبائلی",
-   "as_of": "2 Jan, 9:42 am",
-   "as_of_utc": "2027-01-02T04:06:49.900Z",
+   "as_of": "2 Jan, 3:42 pm",
+   "as_of_utc": "2027-01-02T10:07:33.294Z",
    "w": [
-    "Opposition का आरोप है कि Adivasi की ज़मीन और पहचान पर हमला हो रहा है।",
-    "Government: Opposition सिर्फ बातें करता है, उसके झूठ सामने आ गए हैं।",
-    "Congress ने Adani Projects को ज़मीन देने का मुद्दा उठाया। Adani Group ने 1.5 लाख Acres के दावे को भ्रामक बताया।",
-    "10 लाख Pending Forest Rights Claims और 86% अधूरे Hostels पर जवाब बाकी है।",
-    "Congress ने Forest Rights Act Verdict पर Review मांगा है। कोई तारीख तय नहीं।"
+    "Chhattisgarh में Serv Adivasi Samaj का आरोप है कि Government की Committee में उनकी मांगों पर चर्चा नहीं हुई।",
+    "Government का कहना है कि Opposition सिर्फ बातें करता है और उसके झूठ सामने आ गए हैं।",
+    "15 सूत्रीय मांगों पर Adivasi समाज नाराज़ है और बड़े आंदोलन की चेतावनी दी है।",
+    "15 सूत्रीय मांगों पर Government क्या करेगी, यह साफ नहीं।",
+    "1 Jan को 15 दिन का Ultimatum दिया गया था। समाज आंदोलन की अगली रणनीति बना रहा है।"
    ],
-   "wa": "2 Jan, 9:42 am",
+   "wa": "2 Jan, 3:42 pm",
    "gq": "(\"tribal rights\" OR adivasi OR vanvasi)"
   },
   {
@@ -141,23 +141,23 @@
     "Railways are modernising, and they held up when Kashmir was cut off."
    ],
    "f": [
-    "Ashwini Vaishnaw announced 24 Amrit Bharat trains for the next 12 months and a new system to replace the 40-year-old ticket booking one. Reports on 2 January say Kerala will benefit and the Delhi-Howrah fare may be a third of the Rajdhani’s.",
-    "Reports differ on when the new booking system starts: 15 May or June.",
-    "May 2027: the new booking system is targeted. Second half of 2027: first bullet train stretch."
+    "Ashwini Vaishnaw said 24 Amrit Bharat trains will start within 12 months, beginning with Delhi-Howrah, and a new ticket booking system is due by 15 May. On 2 January the President thanked the Railway Minister during her Odisha visit.",
+    "The routes of most of the 24 new trains. The headlines name Delhi-Howrah and say Kerala will also gain.",
+    "15 May: target for the new booking system. Second half of 2027: first stretch of the bullet train."
    ],
-   "match": "railways? \\(?amendment|bullet train|vande bharat|amrit bharat|वंदे भारत|बुलेट ट्रेन|rail safety|railways?.*vaishnaw|vaishnaw.*(rail|train|coach|bullet)|वैष्णव|42,000|43,000 in 3|(railways?|rail).{0,70}(reservation system|booking system|ticket booking|ticketing overhaul|booking capacity)",
+   "match": "railways? \\(?amendment|bullet train|vande bharat|amrit bharat|वंदे भारत|बुलेट ट्रेन|rail safety|railways?.*vaishnaw|vaishnaw.*(rail|train|coach|bullet)|वैष्णव|42,000|43,000 in 3|(railways?|rail).{0,70}(reservation system|booking system|ticket booking|ticketing overhaul|booking capacity)|अमृत भारत",
    "not": "\\bPOK\\b|पीओके|social media|online|digital|ऑनलाइन|सोशल|डिजिटल|algorithm|वॉट्सऐप|व्हाट्सऐप|ट्विटर|whatsapp|twitter",
    "also": "वंदे भारत|बुलेट ट्रेन|रेल्वेमंत्री|रेल्वे मंत्री|వందే భారత్|బుల్లెట్ ట్రైన్|బుల్లెట్ రైలు|రైల్వే మంత్రి|ವಂದೇ ಭಾರತ್|ಬುಲೆಟ್ ರೈಲು|ರೈಲ್ವೆ ಸಚಿವ|വന്ദേ ഭാരത്|വന്ദേഭാരത്|ബുള്ളറ്റ് ട്രെയിൻ|റെയിൽവേ മന്ത്രി|વંદે ભારત|બુલેટ ટ્રેન|રેલવે મંત્રી|ਵੰਦੇ ਭਾਰਤ|ਬੁਲੇਟ ਟਰੇਨ|ਰੇਲ ਮੰਤਰੀ|ବନ୍ଦେ ଭାରତ|ବୁଲେଟ୍ ଟ୍ରେନ|ରେଳମନ୍ତ୍ରୀ|ৰেলমন্ত্ৰী|বন্দে ভাৰত|বন্দে ভারত|বুলেট ট্রেন|রেলমন্ত্রী|வந்தே பாரத்|புல்லட் ரயில்|ரயில்வே அமைச்சர்|وندے بھارت|بلٹ ٹرین|وزیر ریل",
-   "as_of": "2 Jan, 11:42 am",
-   "as_of_utc": "2027-01-02T06:07:53.508Z",
+   "as_of": "2 Jan, 3:42 pm",
+   "as_of_utc": "2027-01-02T10:07:33.294Z",
    "w": [
-    "Critics: Railway Bills बिना Scrutiny पास हुए और Bullet Train में देरी है।",
-    "Government: Railways का Modernisation तेज़ है। 12 महीनों में 24 Amrit Bharat Trains आएंगी।",
-    "Reports के अनुसार Kerala को भी फायदा होगा और Delhi-Howrah किराया Rajdhani का एक तिहाई हो सकता है।",
-    "नया Booking System 15 May से शुरू होगा या June से, Reports में फर्क है।",
-    "May 2027 में नए Booking System का लक्ष्य। 2027 की दूसरी छमाही में Bullet Train का पहला हिस्सा।"
+    "Ashwini Vaishnaw: अगले 12 महीनों में 24 Amrit Bharat Trains शुरू होंगी और Ticket Booking System बदलेगा।",
+    "इन घोषणाओं पर Opposition का जवाब Live Wire की Headlines में नहीं मिला।",
+    "शुरुआत Delhi-Howrah Route से है। 2 Jan को राष्ट्रपति ने Odisha में Railway Minister को धन्यवाद दिया।",
+    "24 में से ज़्यादातर Trains के Route अभी Headlines में नहीं हैं। Kerala को भी फायदा मिलने की बात है।",
+    "15 May तक नया Booking System। 2027 की दूसरी छमाही में Bullet Train का पहला हिस्सा।"
    ],
-   "wa": "2 Jan, 11:42 am",
+   "wa": "2 Jan, 3:42 pm",
    "gq": "(\"Indian Railways\" OR \"bullet train\" OR \"Vande Bharat\" OR \"Amrit Bharat\")"
   },
   {
@@ -173,22 +173,22 @@
     "The deals open half the world’s economy to India."
    ],
    "f": [
-    "On 2 January PM Modi told the Rozgar Mela that trade deals will open markets abroad and create jobs at home. US President Trump listed the India deal among his achievements of 2026. Critics in India have been quiet since 24 December.",
-    "Critics want the full text of the US pact and an answer on farm imports.",
-    "5 January: Government outreach on trade deals begins."
+    "On 2 January PM Modi told the Rozgar Mela that trade deals will open markets abroad and create jobs at home. His meeting with Chief Ministers on the trade deals and exports was rescheduled because of the situation in West Asia.",
+    "Critics want the full text of the US pact and an answer on farm imports. The new date of the meeting with Chief Ministers is not in the headlines.",
+    "5 January: Government outreach on trade deals was due to begin."
    ],
    "match": "trade deals?|\\bFTAs?\\b|व्यापार समझौ",
    "also": "व्यापार करार|వాణిజ్య ఒప్పంద|ವ್ಯಾಪಾರ ಒಪ್ಪಂದ|വ്യാപാര കരാർ|വ്യാപാരക്കരാർ|ટ્રેડ ડીલ|વેપાર કરાર|વેપાર સમજૂતી|ਵਪਾਰ ਸਮਝੌਤ|ବାଣିଜ୍ୟ ଚୁକ୍ତି|বাণিজ্য চুক্তি|வர்த்தக ஒப்பந்த|تجارتی معاہد",
-   "as_of": "2 Jan, 1:42 pm",
-   "as_of_utc": "2027-01-02T08:07:26.848Z",
+   "as_of": "2 Jan, 3:42 pm",
+   "as_of_utc": "2027-01-02T10:07:33.294Z",
    "w": [
-    "PM Modi ने 2 Jan को Rozgar Mela में कहा कि Trade Deals से विदेश में बाज़ार खुलेंगे और देश में रोज़गार बढ़ेगा।",
+    "PM Modi: Trade Deals से विदेश में बाज़ार खुलेंगे और देश में रोज़गार बढ़ेगा।",
     "Critics: US Trade Deal का जोखिम किसानों पर है।",
-    "Trump ने भी India Trade Deal को 2026 की अपनी उपलब्धियों में गिनाया। 24 Dec के बाद India में आलोचना शांत है।",
-    "US Pact का पूरा Text और Farm Imports पर जवाब बाकी है।",
-    "5 Jan से Trade Deals पर Government का Outreach शुरू।"
+    "West Asia के हालात के कारण Chief Ministers के साथ PM Modi की Trade Deals और Exports पर बैठक का समय बदला गया।",
+    "US Pact का पूरा Text और Farm Imports पर जवाब बाकी है। बैठक की नई तारीख Headlines में नहीं है।",
+    "5 Jan से Trade Deals पर Government का Outreach शुरू होना था।"
    ],
-   "wa": "2 Jan, 1:42 pm",
+   "wa": "2 Jan, 3:42 pm",
    "gq": "\"trade deal\" India farmers"
   },
   {
@@ -204,22 +204,22 @@
     "It interferes with personal law, and the national promise is still unmet."
    ],
    "f": [
-    "The Delhi cabinet approved a panel under Justice Ranjana Desai, and Assam said it will roll out its law this year. Bengal and Madhya Pradesh gave dates days earlier.",
+    "Tripura formed a seven-member panel to examine the UCC, a report on 2 January says. Delhi’s cabinet has approved a panel under Justice Ranjana Desai, and Assam said it will roll out its law this year.",
     "How separate State laws will add up to the nationwide code the BJP promised.",
     "February: Bengal’s target for passing its Bill."
    ],
    "match": "\\bUCC\\b|uniform civil code|समान नागरिक",
    "also": "समान नागरी कायदा|యూసీసీ|ఉమ్మడి పౌరస్మృతి|ಏಕರೂಪ ನಾಗರಿಕ ಸಂಹಿತೆ|ഏക സിവിൽ കോഡ്|ഏകീകൃത സിവിൽ കോഡ്|સમાન નાગરિક|યુસીસી|ਸਾਂਝਾ ਸਿਵਲ ਕੋਡ|ਯੂਸੀਸੀ|ସମାନ ନାଗରିକ|একে নাগৰিক সংহিতা|অভিন্ন দেওয়ানি বিধি|পৌৰ সংহিতা|பொது சிவில் சட்ட|یکساں سول کوڈ",
-   "as_of": "1 Jan, 9:05 pm",
-   "as_of_utc": "2027-01-01T15:27:48.521Z",
+   "as_of": "2 Jan, 3:42 pm",
+   "as_of_utc": "2027-01-02T10:07:33.294Z",
    "w": [
     "BJP शासित States एक-एक करके UCC लागू करने की ओर बढ़ रहे हैं।",
     "Critics: यह Personal Law में दखल है और National वादा अधूरा है।",
-    "Delhi Cabinet ने Justice Ranjana Desai का Panel मंजूर किया। Assam इसी साल लागू करेगा।",
+    "Tripura ने सात सदस्यों का Panel बनाया। Delhi में Justice Ranjana Desai का Panel मंजूर हुआ। Assam इसी साल UCC लागू करेगा।",
     "States के अलग-अलग कानून से National Code कैसे बनेगा, यह साफ नहीं।",
     "Feb में Bengal का Bill पास करने का लक्ष्य।"
    ],
-   "wa": "2 Jan, 9:10 am",
+   "wa": "2 Jan, 3:42 pm",
    "gq": "\"uniform civil code\""
   },
   {
@@ -388,25 +388,25 @@
    ],
    "q": [
     "Congress",
-    "An alliance must be respectable. 44 weak seats is not."
+    "44 weak seats is not respectable. Its UP chief is still confident of an “auspicious alliance” with the SP."
    ],
    "f": [
-    "Akhilesh Yadav urged leaders on 2 January to put the alliance above ambition. The same day Congress’s Imran Masood reacted sharply to the SP’s offer and said they had bent as far as they could. Congress is preparing for all 403 seats.",
+    "On 2 January the UP Congress chief said he was confident of an “auspicious alliance” with the SP, while preparing for all 403 seats. The same day Imran Masood reacted sharply to the SP’s offer and said they had bent as far as they could.",
     "Whether the two parties reach a compromise or fight the election separately.",
     "No date in the headlines."
    ],
    "match": "(akhilesh|samajwadi|\\bSP\\b|सपा|अखिलेश).*(alliance|seat|गठबंधन|सीट|offer|deal|403|compromise|कम्प्रोमाइज|congress)|screening (panel|committee)|44 सीटों|स्क्रीनिंग कमेटी|कांग्रेस को थमा.{0,60}सपा|अखिलेश.{0,3}प्रियंका",
    "also": "(सपा|अखिलेश|అఖిలేశ్|అఖిలేష్|ಅಖಿಲೇಶ್|അഖിലേഷ്|എസ്പി|અખિલેશ|ਅਖਿਲੇਸ਼|ଅଖିଳେଶ|অখিলেশ|அகிலேஷ்).*(काँग्रेस|जागा|కాంగ్రెస్|సీట్ల|ಕಾಂಗ್ರೆಸ್|കോൺഗ്രസ|സീറ്റ|કોંગ્રેસ|બેઠક|ਕਾਂਗਰਸ|ਸੀਟ|କଂଗ୍ରେସ|কংগ্রেস|কংগ্ৰেছ|காங்கிரஸ்)|44 സീറ്റ",
-   "as_of": "2 Jan, 1:42 pm",
-   "as_of_utc": "2027-01-02T08:07:26.848Z",
+   "as_of": "2 Jan, 3:42 pm",
+   "as_of_utc": "2027-01-02T10:07:33.294Z",
    "w": [
-    "SP ने UP में Congress को 44 सीटें देने की बात रखी। Akhilesh Yadav का कहना है कि Alliance निजी महत्वाकांक्षा से ऊपर है।",
+    "UP में Seat Sharing पर खींचतान। SP ने Congress को 44 सीटें देने की बात रखी। Akhilesh Yadav का कहना है कि Alliance निजी महत्वाकांक्षा से ऊपर है।",
     "Congress को 44 सीटें मंजूर नहीं। Imran Masood ने कहा कि जितना झुक सकते थे, उतना झुके।",
-    "Congress सभी 403 सीटों की तैयारी कर रही है। Akhilesh Yadav का ज़ोर Winnability पर है।",
+    "2 Jan को UP Congress प्रमुख ने SP के साथ Alliance का भरोसा जताया, पर सभी 403 सीटों की तैयारी की बात भी कही।",
     "सीटों की अंतिम संख्या क्या होगी और दोनों साथ लड़ेंगे या अलग, यह साफ नहीं।",
     "कोई तारीख तय नहीं।"
    ],
-   "wa": "2 Jan, 1:42 pm",
+   "wa": "2 Jan, 3:42 pm",
    "gq": "Akhilesh Congress seats alliance"
   },
   {
@@ -515,22 +515,22 @@
     "The Supreme Court cleared the way. Let us talk."
    ],
    "f": [
-    "Reports on 2 January say the Centre has given its nod for a Mekedatu survey. Anbumani urged Tamil Nadu to move the Supreme Court against it. M.K. Stalin mocked the TVK government for being slow on the issue.",
+    "The Centre has given its nod for a Mekedatu survey, reports on 2 January say. Edappadi Palaniswami demanded that it be cancelled, and Anbumani urged Tamil Nadu to move the Supreme Court. M.K. Stalin mocked the TVK Government as slow.",
     "Whether Tamil Nadu goes to court. Reports also differ on what was cleared: one speaks of a green signal, another of a survey only.",
     "Tamil Nadu’s all-party team wants to meet the Prime Minister. No date in the headlines."
    ],
    "match": "mekedatu|मेकेदातु|மேகதாது",
    "also": "మేకెదాటు|ಮೇಕೆದಾಟು|മേക്കേദാട്ടു|മേക്കെദാട്ടു|மேகதாது|மேகேதாட்டு|मेकेदाटू|மேக்கேதாட்டு|மேகேதாட்டு",
-   "as_of": "2 Jan, 1:42 pm",
-   "as_of_utc": "2027-01-02T08:07:26.848Z",
+   "as_of": "2 Jan, 3:42 pm",
+   "as_of_utc": "2027-01-02T10:07:33.294Z",
    "w": [
     "Mekedatu Dam पर विवाद। Tamil Nadu का कहना है कि इससे Cauvery का पानी कम होगा।",
     "Karnataka: Supreme Court ने रास्ता साफ किया है, बातचीत करें।",
-    "Centre ने Survey को मंजूरी दी है। Anbumani ने Tamil Nadu से Supreme Court जाने को कहा। M.K. Stalin ने TVK Government को सुस्त बताया।",
+    "Centre ने Survey को मंजूरी दी। Edappadi Palaniswami ने इसे रद्द करने की मांग की। Anbumani ने Tamil Nadu से Supreme Court जाने को कहा।",
     "Tamil Nadu Court जाएगा या नहीं, यह साफ नहीं। मंजूरी सिर्फ Survey की है या ज़्यादा की, इस पर Reports में फर्क है।",
     "Tamil Nadu की All-Party Team, PM से मिलना चाहती है। कोई तारीख तय नहीं।"
    ],
-   "wa": "2 Jan, 1:42 pm",
+   "wa": "2 Jan, 3:42 pm",
    "gq": "Mekedatu dam"
   },
   {
@@ -672,23 +672,23 @@
     "Every effort is being made; heavy snow slowed the rescue."
    ],
    "f": [
-    "A high-level review meeting was under way in Srinagar on 2 January. A day earlier CM Omar Abdullah faced angry residents in Bandipora, and MP Engineer Rashid asked the PM for a judicial probe. Reports put the toll at 72, with 10 missing.",
-    "Why approval to install pit plates was delayed. A minister has ordered an inquiry.",
-    "The outcome of the review meeting and of the inquiry, and whether a judicial probe is ordered. No date in the headlines."
+    "On 2 January LG Manoj Sinha chaired a high-level review in Srinagar and ordered swift evacuation of those affected. A report says eight teams walked through snow for 10 hours and 107 people were rescued.",
+    "Why approval to install pit plates was delayed, and what the inquiry ordered by a minister reveals.",
+    "No date in the headlines."
    ],
    "match": "gurez|गुरेज|गुरेज़|(avalanche|एवलांच|हिमस्खलन).{0,80}(J.?&?.?K\\b|jammu|kashmir|bandipora|जम्मू|कश्मीर|बांदीपोरा)|(J.?&?.?K\\b|jammu|kashmir|bandipora|जम्मू|कश्मीर|बांदीपोरा).{0,80}(avalanche|एवलांच|हिमस्खलन)",
    "also": "குரேஸ்|গুরেজ",
-   "as_of": "2 Jan, 11:42 am",
-   "as_of_utc": "2027-01-02T06:07:53.508Z",
+   "as_of": "2 Jan, 3:42 pm",
+   "as_of_utc": "2027-01-02T10:07:33.294Z",
    "by": "ai",
    "w": [
     "Gurez के लोग और Opposition: मदद देर से पहुंची, जांच स्वतंत्र हो।",
     "J&K Government: हर संभव प्रयास जारी है, भारी बर्फ से Rescue धीमा हुआ।",
-    "2 Jan को Srinagar में High-Level समीक्षा बैठक हुई। Reports में 72 मौतें और 10 लापता हैं।",
+    "2 Jan को LG Manoj Sinha ने समीक्षा बैठक की और प्रभावित लोगों को जल्द निकालने का आदेश दिया। एक Report के अनुसार 107 लोग बचाए गए।",
     "Pit Plates की मंजूरी में देरी क्यों हुई, इसकी जांच के आदेश हैं। जवाब बाकी है।",
     "जांच की Report और Judicial Probe की मांग पर फैसला। कोई तारीख तय नहीं।"
    ],
-   "wa": "2 Jan, 11:42 am",
+   "wa": "2 Jan, 3:42 pm",
    "gq": "Gurez avalanche"
   },
   {
@@ -762,30 +762,30 @@
    "a": "s",
    "p": [
     "CPI(M)",
-    "CM V.D. Satheesan is personally responsible; Pinarayi Vijayan says records show he saw the file."
+    "The entry reflects CM V.D. Satheesan’s “Sangh Parivar leanings”. Pinarayi Vijayan says he saw the file twice."
    ],
    "q": [
     "UDF Government",
     "It was a lapse by officials. A conspiracy is suspected, and a probe will identify those behind it."
    ],
    "f": [
-    "On 2 January Pinarayi Vijayan released records that he said show the Chief Minister saw the file. The government blamed officials and suspects the date was added on purpose. Reports say printing will stop and a new calendar will be printed.",
+    "On 2 January the government moved to suspend three officials, and Dr B. Ashok is to lead the conspiracy probe. Pinarayi Vijayan released records that he says show the Chief Minister saw the file twice. Reports say a new calendar will be printed.",
     "Who added the entry, and how the Chief Minister answers the records released by Pinarayi Vijayan.",
-    "The probe’s findings. Three officials may face action, a report says. No date in the headlines."
+    "The findings of the probe led by Dr B. Ashok. No date in the headlines."
    ],
    "match": "(Ayodhya|अयोध्या|consecration).*(calendar|कैलेंडर)|(calendar|कैलेंडर).*(Ayodhya|अयोध्या|consecration)|(Kerala|Keralam|Pinarayi).*calendar row|Keral(a|am) (govt\\.?|government|state) calendar|calendar row.{0,60}(government|officials|probe)",
    "also": "കലണ്ട(ർ|റ).*(അയോധ്യ|വിവാദ|പിണറായി)|അയോധ്യ.*കലണ്ട|സർക്കാർ കലണ്ട|ഔദ്യോഗിക കലണ്ട|കലണ്ടറി(ൽ|ന്റെ).{0,80}(ഗാന്ധി|ഗോവിന്ദ|മുഖ്യമന്ത്രി|മ​ഹാത്മാ)",
-   "as_of": "2 Jan, 1:42 pm",
-   "as_of_utc": "2027-01-02T08:07:26.848Z",
+   "as_of": "2 Jan, 3:42 pm",
+   "as_of_utc": "2027-01-02T10:07:33.294Z",
    "by": "ai",
    "w": [
-    "Kerala के सरकारी Calendar में Ayodhya Day दर्ज होने पर विवाद। CPI(M) इसके लिए CM V.D. Satheesan को ज़िम्मेदार बता रही है।",
-    "UDF Government: गलती अधिकारियों की है। साज़िश का शक है और जांच के आदेश दिए गए हैं।",
-    "Pinarayi Vijayan ने Records जारी कर दावा किया कि CM ने File देखी थी। Report के अनुसार अब नया Calendar छपेगा।",
+    "Kerala के सरकारी Calendar में Ayodhya Day दर्ज होने पर विवाद। CPI(M) इसे CM V.D. Satheesan के “Sangh Parivar” झुकाव का नतीजा बता रही है।",
+    "UDF Government: गलती अधिकारियों की है और साज़िश का शक है।",
+    "तीन अधिकारियों पर Suspension की कार्रवाई। Pinarayi Vijayan का दावा है कि CM ने File दो बार देखी थी। Report के अनुसार नया Calendar छपेगा।",
     "Entry किसने जोड़ी और Records पर CM का जवाब क्या है, यह साफ नहीं।",
-    "जांच की Report। तीन अधिकारियों पर कार्रवाई हो सकती है। कोई तारीख तय नहीं।"
+    "Dr B. Ashok की अगुवाई में साज़िश की जांच। कोई तारीख तय नहीं।"
    ],
-   "wa": "2 Jan, 1:42 pm",
+   "wa": "2 Jan, 3:42 pm",
    "gq": "Kerala calendar Ayodhya"
   },
   {
@@ -920,34 +920,34 @@
   },
   {
    "k": "partyfunds",
-   "n": "BJP’s share of political donations",
+   "n": "BJP’s donations and assets",
    "a": "n",
    "p": [
-    "Election Commission data",
-    "BJP received ₹2,414 crore in donations in FY26."
+    "Reports on party finances",
+    "The BJP’s assets are ₹13,587 crore, 16 times the Congress’s ₹851 crore."
    ],
    "q": [
     "BJP",
     "No reply found in the Live Wire headlines."
    ],
    "f": [
-    "Election Commission data showed the BJP got about 18 times what Congress did. Another report put its share at 72% of all donations, even as the total fell by 60%.",
+    "Reports on 2 January put the BJP’s assets at ₹13,587 crore against ₹851 crore for the Congress. Earlier, Election Commission data showed the BJP received ₹2,414 crore in donations in FY26, about 18 times what the Congress did.",
     "Who the biggest donors are. The headlines do not say.",
     "No date in the headlines."
    ],
    "w": [
-    "Election Commission के आंकड़ों के अनुसार BJP को FY26 में ₹2,414 करोड़ का Donation मिला।",
+    "2 Jan की Reports के अनुसार BJP की संपत्ति ₹13,587 करोड़ है, Congress की ₹851 करोड़ से 16 गुना।",
     "BJP का जवाब Live Wire की Headlines में नहीं मिला।",
-    "एक Report के अनुसार कुल Donations का 72% BJP को गया, जबकि कुल राशि 60% घटी।",
+    "Election Commission के आंकड़ों के अनुसार BJP को FY26 में ₹2,414 करोड़ का Donation भी मिला था।",
     "सबसे बड़े Donors कौन हैं, यह Headlines में नहीं है।",
     "कोई तारीख तय नहीं।"
    ],
-   "wa": "2 Jan, 9:10 am",
-   "match": "(political|BJP).{0,50}donation|donation.{0,40}(BJP|cong)|BJP (earned|draws).{0,30}Cong|(भाजपा|बीजेपी).{0,40}चंदा|चंदा.{0,40}(भाजपा|बीजेपी)",
+   "wa": "2 Jan, 3:42 pm",
+   "match": "(political|BJP).{0,50}donation|donation.{0,40}(BJP|cong)|BJP (earned|draws).{0,30}Cong|(भाजपा|बीजेपी).{0,40}चंदा|चंदा.{0,40}(भाजपा|बीजेपी)|BJP.{0,5}assets.{0,60}(crore|Cong)|(भाजपा|बीजेपी|BJP).{0,30}संपत्ति.{0,60}(करोड़|कांग्रेस)",
    "also": "ബിജെപിക്ക് സംഭാവന|ಬಿಜೆಪಿ.*ದೇಣಿಗೆ|బీజేపీ.*విరాళ|பாஜக.*நன்கொடை",
    "not": "ram temple|tidal",
-   "as_of": "2 Jan, 9:10 am",
-   "as_of_utc": "2027-01-02T03:27:02.336Z",
+   "as_of": "2 Jan, 3:42 pm",
+   "as_of_utc": "2027-01-02T10:07:33.294Z",
    "by": "ai",
    "gq": "BJP donations \"Election Commission\""
   },
@@ -996,22 +996,22 @@
     "Cadres should be ready for a move to the NDA."
    ],
    "f": [
-    "At the Shirdi meeting on 2 January Rohit Pawar ruled out a new party or a third front. He claims the support of 70% of district presidents. Congress’s Vijay Wadettiwar set a condition for his possible entry into the Congress.",
+    "At Shirdi on 2 January Rohit Pawar ruled out a new party or third front and said he stays with the Congress ideology. MLA Abhijit Patil called his claim of support from 70 to 80% of office-bearers false. Sanjay Raut met Sharad Pawar in hospital in Mumbai.",
     "What he will do if he forms no new party, whether he joins the Congress, and how many leaders go with him.",
     "3 January: Rohit Pawar is to announce his decision in the afternoon."
    ],
    "w": [
     "Sharad Pawar की NCP (SP) में टूट की स्थिति। Delimitation पर पार्टी के रुख से नाराज़ नेता Rohit Pawar के साथ जुट रहे हैं।",
-    "पार्टी नेताओं ने Cadre से NDA के साथ जाने के लिए तैयार रहने को कहा।",
-    "Rohit Pawar ने नई पार्टी और Third Front से इनकार किया। Congress में उनके आने की चर्चा पर Vijay Wadettiwar ने शर्त रखी।",
+    "MLA Abhijit Patil ने 70 से 80% पदाधिकारियों के समर्थन के Rohit Pawar के दावे को झूठा बताया।",
+    "Rohit Pawar ने नई पार्टी और Third Front से इनकार किया, कहा कि Congress की विचारधारा के साथ रहेंगे। Sanjay Raut ने अस्पताल में Sharad Pawar से मुलाकात की।",
     "नई पार्टी नहीं तो वे आगे क्या करेंगे और कितने नेता साथ जाएंगे, यह साफ नहीं।",
     "3 Jan की दोपहर Rohit Pawar बड़ा फैसला बताएंगे।"
    ],
-   "wa": "2 Jan, 1:42 pm",
+   "wa": "2 Jan, 3:42 pm",
    "match": "rohit pawar|NCP.?\\(?SP\\)?.{0,60}(NDA|split|quit|resign|faction)|रोहित पवार",
    "also": "रोहित पवारां|ரோஹித் பவார்|રોહિત પવાર|(राष्ट्रवादी|शरद पवार|NCP).{0,60}(एनडीए|राजीनाम|खिंडार)",
-   "as_of": "2 Jan, 1:42 pm",
-   "as_of_utc": "2027-01-02T08:07:26.848Z",
+   "as_of": "2 Jan, 3:42 pm",
+   "as_of_utc": "2027-01-02T10:07:33.294Z",
    "by": "ai",
    "gq": "\"Rohit Pawar\" NCP"
   },
@@ -1316,22 +1316,22 @@
     "It hit back at the Aurangzeb remark."
    ],
    "f": [
-    "On 31 December Himanta Biswa Sarma compared Akhilesh Yadav to Aurangzeb, and Rajnath Singh called Yogi Adityanath UP’s Lee Kuan Yew. On 1 January Samrat Choudhary called Akhilesh a “three-and-a-half number CM” at a rally.",
+    "On 2 January Bengal CM Suvendu Adhikari claimed Akhilesh Yadav’s political existence will end. Himanta Biswa Sarma had compared him to Aurangzeb on 31 December, and Samrat Choudhary called him a “three-and-a-half number CM” on 1 January.",
     "Whether the Samajwadi Party answers each charge or keeps to its welfare promises.",
     "No date in the headlines."
    ],
    "w": [
     "UP चुनाव से पहले BJP के बड़े नेता Akhilesh Yadav पर हमला कर रहे हैं। Himanta Biswa Sarma ने उनकी तुलना Aurangzeb से की।",
     "Samajwadi Party ने Aurangzeb वाली टिप्पणी पर पलटवार किया।",
-    "Rajnath Singh ने Yogi Adityanath को UP का Lee Kuan Yew बताया। Samrat Choudhary ने Akhilesh को “साढ़े तीन नंबर का CM” कहा।",
+    "2 Jan को Suvendu Adhikari ने दावा किया कि Akhilesh का राजनीतिक अस्तित्व खत्म होगा। Samrat Choudhary ने उन्हें “साढ़े तीन नंबर का CM” कहा।",
     "SP हर आरोप का जवाब देगी या Welfare वादों पर टिकेगी, यह साफ नहीं।",
     "कोई तारीख तय नहीं।"
    ],
-   "wa": "2 Jan, 9:42 am",
-   "match": "akhilesh.{0,80}aurangzeb|aurangzeb.{0,80}akhilesh|lee kuan yew|rajnath.{0,60}samajwadi|samrat.{0,60}akhilesh|अखिलेश.{0,60}(औरंगजेब|सम्राट चौधरी)",
-   "also": "అఖిలేశ్.{0,40}ఔరంగజేబు|આઝમ ખાન.{0,80}હિમંતા",
-   "as_of": "2 Jan, 9:42 am",
-   "as_of_utc": "2027-01-02T04:06:49.900Z",
+   "wa": "2 Jan, 3:42 pm",
+   "match": "akhilesh.{0,80}aurangzeb|aurangzeb.{0,80}akhilesh|lee kuan yew|rajnath.{0,60}samajwadi|samrat.{0,60}akhilesh|अखिलेश.{0,60}(औरंगजेब|सम्राट चौधरी)|कब्रिस्तान.{0,80}(योगी|सपा)|suvendu.{0,60}akhilesh|akhilesh.{0,60}suvendu",
+   "also": "అఖిలేశ్.{0,40}ఔరంగజేబు|આઝમ ખાન.{0,80}હિમંતા|અખિલેશ.{0,60}સુવેન્દુ",
+   "as_of": "2 Jan, 3:42 pm",
+   "as_of_utc": "2027-01-02T10:07:33.294Z",
    "by": "ai",
    "gq": "Akhilesh Aurangzeb Himanta"
   },
@@ -1463,34 +1463,34 @@
   },
   {
    "k": "dmktvk",
-   "n": "DMK against the Vijay Government",
+   "n": "Opposition against the Vijay Government",
    "a": "t",
    "p": [
-    "DMK",
-    "Vijay is a “dummy CM”. M.K. Stalin mocked him for giving up the water portfolio in a drought."
+    "DMK, AIADMK and BJP",
+    "The TVK Government is failing. Udhayanidhi calls it a “clown government”; the BJP cites the Madurai prison riot."
    ],
    "q": [
     "TVK",
     "Minister Nirmal Kumar says the DMK’s Arivalayam is one family’s property."
    ],
    "f": [
-    "On 30 December Udhayanidhi Stalin called Vijay a “dummy CM” over the secret appointment of two advisers. Vijay then handed the water portfolio to Aadhav Arjuna. The DMK has lodged breach of privilege complaints against Ministers and MLAs.",
-    "Why the water portfolio changed hands during a drought, and what becomes of the DMK’s complaints.",
+    "Udhayanidhi Stalin attacked CM Vijay on 1 January over the alleged sexual assault of a minor girl in Thanjavur. The BJP blamed the Government for the Madurai prison riot, and an AIADMK MP asked the NHRC to step in over the firing there.",
+    "How the Government answers on Thanjavur and the Madurai prison, and what becomes of the DMK’s breach of privilege complaints.",
     "No date in the headlines."
    ],
    "w": [
-    "DMK, Tamil Nadu की TVK Government पर हमलावर है। Udhayanidhi Stalin ने CM Vijay को “Dummy CM” कहा।",
-    "TVK Minister Nirmal Kumar ने पलटवार में कहा कि Arivalayam एक परिवार की संपत्ति है।",
-    "CM Vijay ने Water विभाग Aadhav Arjuna को सौंपा। M.K. Stalin ने सूखे के बीच इस कदम का मज़ाक उड़ाया।",
-    "सूखे के बीच विभाग क्यों बदला और DMK की Breach of Privilege शिकायतों का क्या होगा, यह साफ नहीं।",
+    "Tamil Nadu की TVK Government पर DMK, AIADMK और BJP हमलावर हैं। Udhayanidhi Stalin ने इसे “Clown Government” कहा।",
+    "TVK Minister Nirmal Kumar ने DMK पर पलटवार में कहा कि Arivalayam एक परिवार की संपत्ति है।",
+    "Thanjavur में नाबालिग से कथित यौन हिंसा और Madurai Prison की हिंसा पर Opposition ने Government को घेरा। AIADMK MP ने NHRC से दखल मांगा।",
+    "Thanjavur और Madurai Prison पर Government का जवाब Live Wire की Headlines में नहीं मिला।",
     "कोई तारीख तय नहीं।"
    ],
-   "wa": "2 Jan, 9:42 am",
-   "match": "(\\bDMK\\b|Stalin|Udhayanidhi).{0,90}(\\bTVK|breach of privilege)|\\bDMK lodges|Vijay.{0,40}water (portfolio|ministry)|dummy cm",
-   "also": "(?<!அ)திமுக.{0,60}தவெக|தவெக.{0,60}உதயநிதி|விக்னேஷ் மீது திமுக|அறிவாலயம்.{0,60}TVK|விஜய்.{0,60}ஆதவ் அர்ஜுனா.{0,40}(அதிகாரம்|மாற்றம்|துறைகள்)",
+   "wa": "2 Jan, 3:42 pm",
+   "match": "(\\bDMK\\b|Stalin|Udhayanidhi).{0,90}(\\bTVK|breach of privilege)|\\bDMK lodges|Vijay.{0,40}water (portfolio|ministry)|dummy cm|Udhayanidhi.{0,40}Vijay|Tamil Nadu government.{0,60}Thanjavur|Madurai.{0,30}prison|prison.{0,30}Madurai",
+   "also": "(?<!அ)திமுக.{0,60}தவெக|தவெக.{0,60}உதயநிதி|விக்னேஷ் மீது திமுக|அறிவாலயம்.{0,60}TVK|விஜய்.{0,60}ஆதவ் அர்ஜுனா.{0,40}(அதிகாரம்|மாற்றம்|துறைகள்)|மதுரை.{0,10}சிறை|சிறுமிகள்.{0,80}உதயநிதி",
    "not": "यौन शोषण|நன்கொடை|mekedatu",
-   "as_of": "2 Jan, 9:42 am",
-   "as_of_utc": "2027-01-02T04:06:49.900Z",
+   "as_of": "2 Jan, 3:42 pm",
+   "as_of_utc": "2027-01-02T10:07:33.294Z",
    "by": "ai",
    "gq": "DMK TVK Vijay Stalin"
   },
@@ -1669,24 +1669,24 @@
     "He condemned the US attacks on Iran. No national Opposition reply was found in the headlines."
    ],
    "f": [
-    "The US and Israel resumed strikes on Iran. On 2 January PM Modi said he was deeply concerned, flagged the effect on energy and trade, and called a CCS meeting. S. Jaishankar reviewed the situation. Some Indian airlines’ flights were hit.",
-    "What the CCS decides, and how far the fighting affects Indians in the region, energy supplies and trade.",
+    "The US and Israel resumed strikes on Iran. On 2 January PM Modi urged restraint and called a CCS meeting, and his meeting with Chief Ministers was rescheduled. An Indian was reported killed in a UAE city, and flights were cancelled.",
+    "What the CCS decides, and how far the fighting affects Indians in the region, energy supplies and trade. A report puts the number of Indians in the Gulf at 1.1 crore.",
     "2 January: the PM chairs the CCS. S. Jaishankar’s West Asia visit is being worked out, with no date in the headlines."
    ],
    "w": [
     "Iran पर US और Israel के हमले फिर शुरू होने पर PM Modi ने चिंता जताई। कहा कि सभी पक्ष संयम रखें और बातचीत करें।",
     "Budgam MLA Aga Syed Muntazir Mehdi ने US हमलों की निंदा की। National Opposition का जवाब Live Wire की Headlines में नहीं मिला।",
-    "PM Modi ने CCS की बैठक बुलाई और भारतीयों की सुरक्षा को सबसे बड़ी प्राथमिकता बताया। S. Jaishankar ने भी हालात की समीक्षा की।",
-    "Energy, Trade और वहां रह रहे भारतीयों पर कितना असर होगा, यह साफ नहीं।",
+    "UAE के एक शहर में एक भारतीय की मौत की खबर है और उड़ानें रद्द हुईं। Chief Ministers के साथ PM की बैठक का समय बदला गया।",
+    "Energy, Trade और खाड़ी देशों में रह रहे 1.1 करोड़ भारतीयों पर कितना असर होगा, यह साफ नहीं।",
     "2 Jan को CCS की बैठक। S. Jaishankar के West Asia दौरे की तारीख तय नहीं।"
    ],
-   "wa": "2 Jan, 1:42 pm",
+   "wa": "2 Jan, 3:42 pm",
    "gq": "India (Iran OR \"West Asia\") Modi CCS",
    "match": "(west asia|middle east|\\biran\\b).{0,140}(\\bmodi|jaishankar|\\bCCS\\b|safety of indians|indian airlines)|(\\bmodi\\b|jaishankar|\\bCCS\\b|\\bPM (expresses|urges)|indian airlines).{0,140}(west asia|middle east|\\biran\\b)|(ईरान|पश्चिम एशिया|मिडिल ईस्ट|वेस्ट एशिया).{0,120}(मोदी|जयशंकर|सीसीएस|प्रधानमंत्री|भारत)|भारत.{0,60}मिडिल ईस्ट|MLA.{0,60}attacks on Iran|ready to contribute (to|towards) (peace|restoring)",
-   "also": "इराण.{0,120}मोदी|इराणवर.{0,80}मोदी|ಪಶ್ಚಿಮ ಏಷ್ಯಾ.{0,80}ಮೋದಿ|ઈરાન.{0,60}મોદી|પશ્ચિમ એશિયા|ఇరాన్.{0,60}మోదీ|ஈரான்.{0,120}மோடி|மேற்காசியா|ইরান.{0,80}মোদি|ഇറാ.{0,80}മോദി",
+   "also": "इराण.{0,120}मोदी|इराणवर.{0,80}मोदी|ಪಶ್ಚಿಮ ಏಷ್ಯಾ.{0,80}ಮೋದಿ|ઈરાન.{0,60}મોદી|પશ્ચિમ એશિયા|ఇరాన్.{0,60}మోదీ|ஈரான்.{0,120}மோடி|மேற்காசியா|ইরান.{0,80}মোদি|ഇറാ.{0,80}മോദി|പശ്ചിമേഷ്യ.{0,80}പ്രധാനമന്ത്രി",
    "not": "foreign policy|cuba",
-   "as_of": "2 Jan, 1:42 pm",
-   "as_of_utc": "2027-01-02T08:07:26.848Z",
+   "as_of": "2 Jan, 3:42 pm",
+   "as_of_utc": "2027-01-02T10:07:33.294Z",
    "by": "ai"
   },
   {

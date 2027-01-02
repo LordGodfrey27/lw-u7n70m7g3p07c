@@ -4,13 +4,19 @@
   "20270101-jamdani-diplomacy-tarique-rahman-borrows-sheikh-b23af0",
   "20270101-uttar-pradesh-elections-2027-congress-calls-cead55",
   "20270102-24-amrit-bharat-train-services-introduced-e3efbe",
-  "20270102-जप-धमक-रब-धन-पर-उठ-b936a9"
+  "20270102-जप-धमक-रब-धन-पर-उठ-b936a9",
+  "20270102-us-israel-attack-iran-without-criticising-96b877"
  ],
  "x": [
   {
    "t": "Ayodhya day in Kerala’s calendar",
    "a": "20270101-ആര-എന-യമ-ജന-മദ-നത-35164f",
    "b": "20270102-കലണ-ടർ-കത-അയ-അടയ-ളപ-e36ae9"
+  },
+  {
+   "t": "Drought relief for Karnataka",
+   "a": "20270101-ಕಟ-ರತ-ಯರ-ಪರ-ರದ-ಯಕ-5225b1",
+   "b": "20270102-ಬರ-ಪರ-ರದಲ-ಆರ-ಯದ-ಯಲ-ff4324"
   }
  ],
  "pm": [
@@ -575,6 +581,173 @@
     "MLA, Budgam",
     "PDP"
    ]
+  },
+  {
+   "k": "20270102-इत-और-बल-पर-पर-भर-a70508",
+   "l": "as",
+   "ty": "Stand",
+   "tp": "Punjab",
+   "s": "Punjab का इतिहास सेवा और बलिदान की परंपरा से भरा हुआ है।"
+  },
+  {
+   "k": "20270102-पव-हण-75-टक-यक-80-550ce3",
+   "l": "xrohitpawar",
+   "ty": "Stand",
+   "tp": "Maharashtra",
+   "s": "Shirdi की बैठक में 75% जिलाध्यक्ष और 80% तालुका अध्यक्ष आए।",
+   "p": [
+    "Rohit Pawar",
+    "Leader, Maharashtra",
+    "NCP (SP)"
+   ]
+  },
+  {
+   "k": "20270102-appeals-peace-bjps-pratul-shah-deo-f0ee37",
+   "l": "xpratulshahdeo",
+   "ty": "Stand",
+   "tp": "West Asia War",
+   "s": "Oil Supply Crisis की चेतावनी दी।",
+   "p": [
+    "Pratul Shah Deo",
+    "Leader",
+    "BJP"
+   ]
+  },
+  {
+   "k": "20270102-sanjay-shirsat-ganesh-naik-आन-असत-d62b3b",
+   "l": "xsanjayshirsat",
+   "ty": "Criticism",
+   "tp": "Maharashtra",
+   "s": "Ganesh Naik से सवाल: क्या आनंद दिघे के रहते आप उनके खिलाफ बोले थे?",
+   "p": [
+    "Sanjay Shirsat",
+    "Leader, Maharashtra",
+    "Shiv Sena"
+   ]
+  },
+  {
+   "k": "20270102-devendra-fadnavis-pm-modi-10-वर-cbd967",
+   "l": "df",
+   "ty": "Stand",
+   "tp": "Economy",
+   "s": "PM Modi ने 10 साल में 17 करोड़ लोगों को नौकरियां दीं। उनकी कूटनीति से Europe समेत 36 देशों का बाज़ार India के लिए खुला।"
+  },
+  {
+   "k": "20270102-ಬರ-ಪರ-ರದಲ-ಆರ-ಯದ-ಯಲ-ff4324",
+   "l": "xpralhadjoshi",
+   "ty": "Reply",
+   "tp": "Drought Relief",
+   "s": "Drought राहत पर Congress का आरोप सरासर झूठ है। State के खाते में ही ₹1,195 करोड़ बाकी हैं।",
+   "p": [
+    "Pralhad Joshi",
+    "Union Minister",
+    "BJP"
+   ]
+  },
+  {
+   "k": "20270102-യമന-രണ-തവണ-ഫയല-കണ-ബന-666cb3",
+   "l": "pv",
+   "ty": "Allegation",
+   "tp": "Kerala Calendar Row",
+   "s": "Chief Minister ने File दो बार देखी थी। उनका Nagpur से Hotline संबंध है।"
+  },
+  {
+   "k": "20270102-vijayendra-questions-karnataka-governments-moral-authority-18fff1",
+   "l": "xbyvijayendra",
+   "ty": "Criticism",
+   "tp": "Drought Relief",
+   "s": "Drought राहत पर Centre के खिलाफ विरोध करने का Karnataka Government को क्या नैतिक अधिकार है?",
+   "p": [
+    "B.Y. Vijayendra",
+    "State President, Karnataka",
+    "BJP"
+   ]
+  },
+  {
+   "k": "20270102-want-devote-myself-philosophy-ex-union-a4be53",
+   "l": "xkaransingh",
+   "ty": "Announcement",
+   "tp": "Congress",
+   "s": "Congress से इस्तीफा दिया। कहा कि खुद को Indian Philosophy को समर्पित करना चाहते हैं, कोई राजनीतिक महत्वाकांक्षा नहीं है।",
+   "p": [
+    "Karan Singh",
+    "Former Union Minister",
+    "Ex-Congress"
+   ]
+  },
+  {
+   "k": "20270102-radhakrishna-vikhe-patil-rohit-pawar-sanjay-5ce961",
+   "l": "xvikhepatil",
+   "ty": "Criticism",
+   "tp": "Maharashtra",
+   "s": "Rohit Pawar और Sanjay Raut पर: अस्तित्व किसकी वजह से है, यह न भूलें। विचारमंथन के बाद आत्मचिंतन करें।",
+   "p": [
+    "Radhakrishna Vikhe Patil",
+    "Minister, Maharashtra",
+    "BJP"
+   ]
+  },
+  {
+   "k": "20270102-girish-mahajan-sanjay-raut-रख-आह-64dc29",
+   "l": "xgirishmahajan",
+   "ty": "Reply",
+   "tp": "Maharashtra",
+   "s": "Sanjay Raut के पत्र पर: रोज़ वही बात, क्या मैं उनके जैसा खाली बैठा हूं?",
+   "p": [
+    "Girish Mahajan",
+    "Minister, Maharashtra",
+    "BJP"
+   ]
+  },
+  {
+   "k": "20270102-udhayanidhi-ஜல-கட-கள-அள-தளர-3bcabd",
+   "l": "xudhayanidhistalin",
+   "ty": "Demand",
+   "tp": "Tamil Nadu",
+   "s": "Jallikattu के लिए DMK की दी हुई छूट TVK Government फिर से दे।",
+   "p": [
+    "Udhayanidhi Stalin",
+    "Leader, Tamil Nadu",
+    "DMK"
+   ]
+  },
+  {
+   "k": "20270102-up-congress-chief-confident-forming-auspicious-c480a7",
+   "l": "#Congress",
+   "ty": "Stand",
+   "tp": "INDIA Bloc",
+   "s": "UP Congress प्रमुख: SP के साथ “Auspicious Alliance” का भरोसा है, पर सभी 403 सीटों की तैयारी करेंगे।"
+  },
+  {
+   "k": "20270102-up-અખ-દવન-જક-અસ-થશ-c52d10",
+   "l": "su",
+   "ty": "Criticism",
+   "tp": "UP Election",
+   "s": "Akhilesh Yadav का राजनीतिक अस्तित्व खत्म हो जाएगा।"
+  },
+  {
+   "k": "20270102-70-80-टक-पव-आमद-अभ-5cdd88",
+   "l": "xabhijeetpatil",
+   "ty": "Criticism",
+   "tp": "Maharashtra",
+   "s": "Rohit Pawar का 70 से 80% समर्थन का दावा झूठा है।",
+   "p": [
+    "Abhijit Patil",
+    "MLA, Maharashtra",
+    "NCP (SP)"
+   ]
+  },
+  {
+   "k": "20270102-கத-அண-ஆய-வழங-அன-மத-ba418f",
+   "l": "xpalaniswami",
+   "ty": "Demand",
+   "tp": "Mekedatu",
+   "s": "Mekedatu Dam के Survey को दी गई मंजूरी रद्द की जाए।",
+   "p": [
+    "Edappadi K. Palaniswami",
+    "General Secretary",
+    "AIADMK"
+   ]
   }
  ],
  "fix": {
@@ -653,6 +826,41 @@
   "20270102-nss-should-establish-university-fulfil-mannath-8f51e3": {
    "tp": "Kerala",
    "ty": "Demand"
+  },
+  "20270102-amit-shah-punjab-cm-mann-intoxicated-eb4b6f": {
+   "tp": "Punjab Election",
+   "ty": "Criticism"
+  },
+  "20270102-रत-मतलब-और-कर-21व-जग-e6bd4e": {
+   "tp": "Economy"
+  },
+  "20270102-keralam-calendar-row-three-officials-face-16ef72": {
+   "tp": "Kerala Calendar Row"
+  },
+  "20270102-रत-सकत-10-ऑप-टर-अश-8061a3": {
+   "tp": "Technology"
+  },
+  "20270102-meghalaya-congress-announces-29-candidates-ghadc-f23e27": {
+   "tp": "Meghalaya"
+  },
+  "20270102-congress-accuses-modi-govt-trying-subvert-465c73": {
+   "tp": "Ladakh"
+  },
+  "20270102-keralam-calendar-row-cpi-ayodhya-inclusion-294777": {
+   "tp": "Kerala Calendar Row",
+   "ty": "Criticism"
+  },
+  "20270102-pm-modi-expresses-deep-concern-recent-4483ae": {
+   "tp": "West Asia War"
+  },
+  "20270102-west-asia-crisis-pm-modi-calls-265c3b": {
+   "tp": "West Asia War"
+  },
+  "20270102-west-asia-war-pm-modi-urges-ffa62a": {
+   "tp": "West Asia War"
+  },
+  "20270102-पश-एश-बढ-तन-पर-pm-dcb094": {
+   "tp": "West Asia War"
   }
  },
  "leaders": {
