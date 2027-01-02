@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { bigStories, build, loadStories, STATES } from '../scripts/narratives.js';
+import { bigStories, build, loadStories, sideKey, STATES } from '../scripts/narratives.js';
 
 const s = (m, h, os, st = [], g) => ({ m, h, os: [].concat(os), u: `https://x.test/${encodeURIComponent(h)}${m}`, st, l: 'en', ...(g ? { g } : {}) });
 const config = { summaries_as_of: 'x', narratives: [{ k: 'D', n: 'Delimitation', match: 'delimitation', not: 'ward delimitation' }] };
@@ -35,4 +35,10 @@ test('day files are read with outlets and States; district files keep every stor
 
 test('every pattern in the config is a valid expression', () => {
   for (const n of JSON.parse(fs.readFileSync('config/narratives.json', 'utf8')).narratives) { new RegExp(n.match); if (n.not) new RegExp(n.not); assert.ok(n.n && n.p && n.q && n.f.length === 3); }
+});
+
+test('sides come from the AI desk, near copies follow them, and district stories are left out', () => {
+  const a = s(5, 'Delimitation panel chairman resigns after Congress protest Delhi', 'A'), copy = s(4, 'Delimitation panel chairman resigns after huge Congress protest Delhi', 'B'), other = s(3, 'Delimitation letter reaches speakers', 'C');
+  const d = build([a, copy, other], config, 0, [s(6, 'Delimitation rally village', 'Local', [], ['x'])], {}, new Set(), { D: { who: ['G', 'C'], t: ['Panel'], at: '', s: { [sideKey(a.u, a.h)]: 'B0:Who said what.' } } });
+  assert.deepEqual(d.sd.D.r, [[1, 'B', 0], [2, 'B', 0, 'Who said what.']]); assert.equal(d.ol[0], 'en');
 });

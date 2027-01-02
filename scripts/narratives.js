@@ -4,6 +4,7 @@
 // Row: [minutes before generated_at, headline, outlet, link, [State numbers], [outlet numbers], 1 if from a district or State feed, 2 if a TV
 // channel's video (then also: views)]. Extra signals come from data/signals.json, written by scripts/signals.js.
 // Usage: node scripts/narratives.js site
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -94,15 +95,33 @@ const hourly = (stories) => {
   return { all, by };
 };
 
-export function build(stories, config, now, local = [], sig = {}, ours = new Set()) {
+/** Short stable name of a story in config/sides.json. */
+export const sideKey = (u, h) => crypto.createHash('sha1').update(u || h).digest('base64url').slice(0, 8);
+/**
+ * Which side each headline carries, from config/sides.json (written by the AI desk): rows of [row number, 'A' | 'B' | 'N', subject number, one line].
+ * A headline the desk has not seen takes the side of one it has, when they share most of their words (the same story in another outlet).
+ */
+export function sideRows(rows, sd) {
+  const out = [], known = [], rest = [];
+  rows.forEach((x, i) => { if (x[6] === 1) return; const v = sd.s[sideKey(x[3], x[1])]; if (v) { out.push([i, v[0], +v.slice(1, 2), ...(v.length > 3 ? [v.slice(3)] : [])]); known.push([words(x[1]), v]); } else rest.push(i); });
+  for (const i of rest) {
+    const w = words(rows[i][1]); if (w.size < 4) continue;
+    let best = .6, hit; for (const [k, v] of known) { if (k.size < 4) continue; let c = 0; for (const a of w) if (k.has(a)) c++; const j = c / (w.size + k.size - c); if (j >= best) { best = j; hit = v; } }
+    if (hit) out.push([i, hit[0], +hit.slice(1, 2)]);
+  }
+  return out.sort((a, b) => a[0] - b[0]);
+}
+
+export function build(stories, config, now, local = [], sig = {}, ours = new Set(), sides = {}) {
   const names = [], no = new Map(), num = (o) => { if (!no.has(o)) { no.set(o, names.length); names.push(o); } return no.get(o); };
   const row = (s) => [s.m, s.h, s.os.length > 1 ? `${s.os[0]} and ${s.os.length - 1} more` : s.os[0], s.u, s.st, s.os.map(num), ...(s.g ? [1] : [])];
-  const st = {}, covered = new Set(), both = [...stories, ...local].sort((a, b) => a.m - b.m);
+  const st = {}, sd = {}, covered = new Set(), both = [...stories, ...local].sort((a, b) => a.m - b.m);
   const list = config.narratives.map((n) => {
     const test = matcher(n), hit = both.filter((s) => test(s.h));
     hit.forEach((s) => covered.add(s)); st[n.k] = hit.map(row);
     const tv = tvRows(sig.tv, test, now).map((v) => [v.m, v.h, v.o, v.u, [], [num(v.o)], 2, v.v]), x = extras(sig, n, test, stories, ours);
     if (tv.length) st[n.k] = [...st[n.k], ...tv].sort((a, b) => a[0] - b[0]);
+    if (sides[n.k]) sd[n.k] = { who: sides[n.k].who, t: sides[n.k].t, at: sides[n.k].at, r: sideRows(st[n.k], sides[n.k]) };
     const { match, also, not, gq, case: c, ...show } = n; return x ? { ...show, x } : show;
   });
   bigStories(stories, covered).slice(0, 150).forEach((g, i) => {
@@ -111,7 +130,9 @@ export function build(stories, config, now, local = [], sig = {}, ours = new Set
     list.push({ k, n: g.lead.h, big: 1, ...(i < 3 ? { auto: true } : {}) }); st[k] = g.s.map(row);
   });
   for (const [g, n] of Object.entries(LOCAL)) { const hit = local.filter((s) => s.g.includes(g)); if (hit.length) { const k = `loc-${g.toLowerCase().replace(/[^a-z]+/g, '-')}`; list.push({ k, n, loc: 1 }); st[k] = hit.map(row); } }
-  return { generated_at: new Date(now).toISOString(), summaries_as_of: config.summaries_as_of, list, states: STATES, outlets: names, n: stories.length, hours: hourly(stories), local: { ...hourly(local), from: local.at(-1)?.m || 0 }, tv: sig.tv_from ? Math.floor((now - Date.parse(sig.tv_from)) / 60000) : 0, st };
+  const langs = new Map(); for (const s of both) for (const o of s.os) { const c = langs.get(o) || langs.set(o, {}).get(o); c[s.l || 'en'] = (c[s.l || 'en'] || 0) + 1; }
+  const ol = names.map((o) => Object.entries(langs.get(o) || {}).sort((a, b) => b[1] - a[1])[0]?.[0] || '');
+  return { generated_at: new Date(now).toISOString(), summaries_as_of: config.summaries_as_of, list, states: STATES, outlets: names, ol, sd, n: stories.length, hours: hourly(stories), local: { ...hourly(local), from: local.at(-1)?.m || 0 }, tv: sig.tv_from ? Math.floor((now - Date.parse(sig.tv_from)) / 60000) : 0, st };
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
@@ -120,7 +141,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const json = (f, d) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return d; } };
   const sig = json(process.argv[3] || 'data/signals.json', {}), feeds = ['india-news-rss.json', 'local-watch-feeds.json'].map((f) => json(path.join(root, 'config', f), {})).flatMap((d) => (Array.isArray(d) ? d : d.feeds || d.sources || []));
   const ours = new Set(feeds.map((f) => { try { return registrableDomain(f.publisher_domain || new URL(f.url).hostname); } catch { return ''; } }).filter(Boolean));
-  const out = build(loadStories(site, now), JSON.parse(fs.readFileSync(path.join(root, 'config', 'narratives.json'), 'utf8')), now, loadStories(site, now, true), sig, ours);
+  const out = build(loadStories(site, now), JSON.parse(fs.readFileSync(path.join(root, 'config', 'narratives.json'), 'utf8')), now, loadStories(site, now, true), sig, ours, json(path.join(root, 'config', 'sides.json'), {}));
   fs.writeFileSync(path.join(site, 'narratives.json'), JSON.stringify(out));
   fs.copyFileSync(path.join(root, 'src', 'web', 'narratives.html'), path.join(site, 'narratives.html'));
   const named = new Set(out.list.filter((n) => !n.big && !n.loc).flatMap((n) => out.st[n.k].map((r) => r[3])));

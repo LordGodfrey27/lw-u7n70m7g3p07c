@@ -48,3 +48,13 @@ test('every big story must be decided, a narrative can be widened, and notes nee
   const w = applyEdits({ widen: [{ k: 'D', add: 'tunnel collapse' }] }, b); assert.deepEqual(w.errors, []); assert.equal(w.narratives.narratives[0].match, 'delimitation|tunnel collapse');
   assert.match(applyEdits({ skip: ['big-1'], narratives: [{ k: 'D', w: ['x'] }] }, b).errors.join(' '), /5 lines/);
 });
+
+test('headlines are sorted by side, and a critical one needs a line that matches its headline', () => {
+  const b = () => ({ ...base(), data: { ...base().data, sort: { D: { aa: 'Party slams delimitation panel', bb: 'Panel meets' } } } });
+  const good = { sort: { D: { who: ['Government', 'Critics'], t: ['The panel'], s: { aa: ['B0', 'A party criticised the panel.'], bb: 'A0' } } } }, r = applyEdits(good, b());
+  assert.deepEqual(r.errors, []); assert.equal(r.sides.D.s.aa, 'B0:A party criticised the panel.'); assert.equal(r.sides.D.s.bb, 'A0');
+  const e = (s, x = {}) => applyEdits({ sort: { D: { ...good.sort.D, s, ...x } } }, b()).errors.join(' ');
+  assert.match(e({ aa: 'B0' }), /needs one line/); assert.match(e({ aa: 'A4' }), /subject number/); assert.match(e({ zz: 'A0' }), /unknown story/); assert.match(e({ aa: ['B0', '45 leaders criticised it.'] }), /figure/);
+  assert.match(applyEdits({ sort: { D: { t: ['Renamed'], s: {} } } }, { ...b(), sides: r.sides }).errors.join(' '), /keep the old subjects/);
+  const later = applyEdits({}, { ...b(), sides: r.sides, now: new Date('2027-01-20T07:05:00Z') }); assert.deepEqual(later.sides.D.s, {});
+});

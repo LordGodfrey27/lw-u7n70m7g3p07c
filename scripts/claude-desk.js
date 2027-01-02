@@ -1,18 +1,21 @@
 // AI desk: lets a scheduled Claude run keep Narratives and On Record current, without an API key.
 //   node scripts/claude-desk.js prepare <dir>        reads the live site, writes <dir>/brief.md (what is new and needs judging)
-//   node scripts/claude-desk.js apply <edits.json>   checks the answer and updates config/narratives.json, on-record.json, claude-desk.json
+//   node scripts/claude-desk.js apply <edits.json>   checks the answer and updates config/narratives.json, on-record.json, claude-desk.json, sides.json
 // Claude only ever writes edits.json. Links, outlets and times always come from the stories, never from the answer.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { figuresOk } from './desk-ai.js';
-import { matcher } from './narratives.js';
+import { matcher, sideKey } from './narratives.js';
 import { ist, outletName } from '../src/pipeline/statements.js';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = process.env.LIVE_SITE || 'https://lordgodfrey27.github.io/lw-u7n70m7g3p07c/';
 const C = (f) => path.join(ROOT, 'config', f);
 const read = (f) => JSON.parse(fs.readFileSync(f, 'utf8')), write = (f, v) => fs.writeFileSync(f, `${JSON.stringify(v, null, 1)}\n`);
+// sides.json: one story per line, { "key": { who: [side A, side B], t: [subjects], at, s: { story: "A0" | "N2" | "B1:what was said" }, d: { story: day } } }
+const writeSides = (f, v) => fs.writeFileSync(f, `{\n${Object.entries(v).map(([k, x]) => `${JSON.stringify(k)}: {"who": ${JSON.stringify(x.who)}, "t": ${JSON.stringify(x.t)}, "at": ${JSON.stringify(x.at)}, "s": {\n${Object.entries(x.s).map(([a, b]) => `${JSON.stringify(a)}: ${JSON.stringify(b)}`).join(',\n')}}, "d": ${JSON.stringify(x.d)}}`).join(',\n')}\n}\n`);
+const SORT_MAX = +process.env.SORT_MAX || 220;
 export const TYPES = ['Reply', 'Allegation', 'Criticism', 'Promise', 'Demand', 'Announcement', 'Stand'];
 const SPEECH = /\b(says?|said|slams?|accuses?|alleges?|claims?|warns?|vows?|asks|demands?|urges?|hits (?:out|back)|rejects|denies|calls|promises|announces|questions|criticis\w+|dismisses|defends|assures|asserts|mocks|condemns)\b|बोले|कहा|आरोप|पलटवार|तंज|मांग|म्हणाले|म्हणाल्या|అన్నారు|ವಾಗ್ದಾಳಿ|ಹೇಳಿದ|ಆಗ್ರಹ|പറഞ്ഞു|ആരോപിച്ചു|કહ્યું|ਕਿਹਾ|କହିଲେ|বললেন|ক'লে|கூறினார்|வலியுறுத்தல்|:/i;
 const clean = (s) => String(s || '').replace(/\s+/g, ' ').trim();
@@ -59,15 +62,24 @@ async function prepare(dir) {
   L.push('', '# 5. RECENT CHECKED STATEMENTS (to pair replies)');
   or.rows.filter((r) => seen.has(r.k)).slice(-50).forEach((r) => L.push(`${r.k} | ${r.l} | ${r.tp} | ${r.s}`));
   L.push('', '# 6. LEADER CODES', Object.entries(rec.leaders || {}).map(([k, v]) => `${k} ${v[0]}`).join('; '), '# TOPICS IN USE', [...new Set(or.rows.map((r) => r.tp))].join('; '));
+  // Headlines of the last 24 hours with no side yet. Near copies of a sorted one are already placed by the site build.
+  const sides = fs.existsSync(C('sides.json')) ? read(C('sides.json')) : {}, sort = {}; let left = SORT_MAX, waiting = 0;
+  const todo = cfg.narratives.map((n) => { const done = new Set((live.sd?.[n.k]?.r || []).map((r) => live.st[n.k][r[0]][1])), ids = new Set(); return [n, (live.st[n.k] || []).filter((r) => r[6] !== 1 && r[0] < 1440 && !done.has(r[1])).map((r) => [sideKey(r[3], r[1]), r]).filter(([id]) => !sides[n.k]?.s[id] && !ids.has(id) && ids.add(id))]; }).filter(([, a]) => a.length).sort((a, b) => a[1][0][1][0] - b[1][0][1][0]);
+  const S = []; for (const [n, a] of todo) { // newest first, at most 45 of one narrative in a run
+    const take = a.slice(0, Math.min(+process.env.SORT_EACH || 45, left)); waiting += a.length - take.length; if (!take.length) continue; left -= take.length; sort[n.k] = Object.fromEntries(take.map(([id, r]) => [id, r[1]]));
+    S.push('', `## ${n.k} | ${n.n} | ${sides[n.k] ? `who ${JSON.stringify(sides[n.k].who)} | subjects ${sides[n.k].t.map((t, i) => `${i} ${t}`).join('; ')}` : `NEW: give who and t (pushed by ${n.p[0]}, other side ${n.q[0]})`}`);
+    take.forEach(([id, r]) => S.push(`${id} | ${r[1]} (${r[2]}${r[6] === 2 ? ', TV' : ''})`));
+  }
+  L.push('', `# 7. SORT THE HEADLINES BY SIDE (${SORT_MAX - left}${waiting ? `, ${waiting} more wait for the next run` : ''})`, 'story id | headline (outlet)', ...S);
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, 'brief.md'), L.join('\n'));
-  write(path.join(dir, 'stories.json'), { at: version.generated_at, must, big: Object.fromEntries(must.map((k) => [k, live.st[k].map((r) => r[1])])), shown: [...fresh.map((r) => r.k), ...maybe.slice(0, 90).map((s) => s.k)], stories: stories.map(({ k, d, h, o, u, l }) => ({ k, d, h, o, u, l })), rows: or.rows.map((r) => r.k) });
-  const quiet = !must.length && cfg.narratives.every((n) => !(live.st[n.k] || []).some((r) => now - r[0] * 6e4 > since)) && !fresh.length && !maybe.length;
+  write(path.join(dir, 'stories.json'), { at: version.generated_at, must, sort, big: Object.fromEntries(must.map((k) => [k, live.st[k].map((r) => r[1])])), shown: [...fresh.map((r) => r.k), ...maybe.slice(0, 90).map((s) => s.k)], stories: stories.map(({ k, d, h, o, u, l }) => ({ k, d, h, o, u, l })), rows: or.rows.map((r) => r.k) });
+  const quiet = !must.length && cfg.narratives.every((n) => !(live.st[n.k] || []).some((r) => now - r[0] * 6e4 > since)) && !fresh.length && !maybe.length && !Object.keys(sort).length;
   console.log(`${quiet ? 'NOTHING NEW. ' : ''}Wrote ${path.join(dir, 'brief.md')}: ${Math.round(L.join('\n').length / 1000)} KB. Data is ${Math.round((Date.now() - now) / 6e4)} minutes old.`);
 }
 
 /** Checks the answer. Returns { errors, notes, narratives, record, state }; nothing is written here. */
-export function applyEdits(edits, { narratives, record, state, data, now = new Date() }) {
+export function applyEdits(edits, { narratives, record, state, data, sides = {}, now = new Date() }) {
   const errors = [], notes = [], bad = (m) => errors.push(m);
   const text = (v, max, where) => { const s = clean(v); if (!s || s.length > max) bad(`${where}: needs 1 to ${max} characters, has ${s.length}`); if (/https?:|<|\b(?:Minister Sir|for Sir|OSD)\b/.test(s)) bad(`${where}: no links, markup or office names on the public page`); return s; };
   const pair = (v, where) => (Array.isArray(v) && v.length === 2 ? [text(v[0], 45, `${where} who`), text(v[1], 120, `${where} claim`)] : (bad(`${where}: must be [who, claim]`), ['', '']));
@@ -103,6 +115,23 @@ export function applyEdits(edits, { narratives, record, state, data, now = new D
   const skip = new Set(e.skip || []), T = N.narratives.map((n) => { try { return matcher(n); } catch { return () => false; } });
   const open = (data.must || []).filter((k) => !skip.has(k) && !(data.big?.[k] || []).some((h) => T.some((t) => t(h))));
   if (open.length) bad(`undecided big stories (cover each with new or widen, or put it in skip): ${open.join(', ')}`);
+  const S = structuredClone(sides), today = Math.floor(now.getTime() / 864e5); let sorted = 0;
+  for (const [k, v] of Object.entries(e.sort || {})) {
+    if (!N.narratives.some((n) => n.k === k)) { bad(`sort ${k}: no such narrative`); continue; }
+    const t = S[k] ||= { who: null, t: [], at: '', s: {}, d: {} }, w = `sort ${k}`;
+    if (v.who) { if (Array.isArray(v.who) && v.who.length === 2) t.who = v.who.map((x) => text(x, 30, `${w} who`)); else bad(`${w}: who must be [side A, side B]`); }
+    if (v.t) { if (t.t.some((x, i) => x !== v.t[i])) bad(`${w}: keep the old subjects in their order and only add new ones at the end`); else t.t = v.t.map((x) => text(x, 32, `${w} subject`)); }
+    if (!t.who || !t.t.length || t.t.length > 8) { bad(`${w}: needs who and 1 to 8 subjects`); continue; }
+    for (const [id, x] of Object.entries(v.s || {})) {
+      const h = data.sort?.[k]?.[id], [c, line] = Array.isArray(x) ? x : [x]; if (!h) { bad(`${w}: unknown story ${id}`); continue; }
+      if (!/^[ABN]\d$/.test(c || '') || !t.t[+c[1]]) { bad(`${w} ${id}: must be A, B or N with a subject number, e.g. A0`); continue; }
+      if (c[0] === 'B' && !line) { bad(`${w} ${id}: a B story needs one line, ["${c}", "who said what"]`); continue; }
+      const g = line ? text(line, 130, `${w} ${id} line`) : ''; if (g && !figuresOk(g, h)) bad(`${w} ${id}: has a figure that is not in the headline`);
+      t.s[id] = g ? `${c}:${g}` : c; t.d[id] = today; t.at = data.at; sorted++;
+    }
+  }
+  for (const [k, t] of Object.entries(S)) { if (!N.narratives.some((n) => n.k === k)) { delete S[k]; continue; } for (const id of Object.keys(t.d)) if (t.d[id] < today - 12) { delete t.d[id]; delete t.s[id]; } }
+  if (sorted) notes.push(`${sorted} headlines sorted by side`);
   const r = e.record || {}, need = (k, where) => (known.has(k) ? true : (bad(`${where}: unknown key ${k}`), false));
   const topic = (v, w) => text(v, 28, `${w} topic`), type = (v, w) => (TYPES.includes(v) ? v : (bad(`${w}: type must be one of ${TYPES.join(', ')}`), v));
   for (const k of r.drop || []) if (need(k, 'drop') && !R.drop.includes(k)) R.drop.push(k);
@@ -120,7 +149,7 @@ export function applyEdits(edits, { narratives, record, state, data, now = new D
   const keep = now.getTime() - 14 * 864e5, recent = (k) => { const m = /^(\d{4})(\d{2})(\d{2})-/.exec(k); return !m || Date.parse(`${m[1]}-${m[2]}-${m[3]}`) > keep; };
   R.add = R.add.filter((a) => recent(a.k)); R.drop = R.drop.filter(recent); R.x = R.x.filter((x) => recent(x.a)); R.fix = Object.fromEntries(Object.entries(R.fix).filter(([k]) => recent(k)));
   notes.push(`On Record: ${(r.drop || []).length} removed, ${(r.add || []).length} added, ${Object.keys(r.fix || {}).length} corrected, ${(r.x || []).length} debates, ${(r.pm || []).length} promises`);
-  return { errors, notes, narratives: N, record: R, state: { last: data.at, ran: now.toISOString(), reviewed: [...new Set([...(state.reviewed || []), ...data.shown])].filter(recent), skipped: [...new Set([...(state.skipped || []), ...skip])].slice(-400) } };
+  return { errors, notes, narratives: N, record: R, sides: S, state: { last: data.at, ran: now.toISOString(), reviewed: [...new Set([...(state.reviewed || []), ...data.shown])].filter(recent), skipped: [...new Set([...(state.skipped || []), ...skip])].slice(-400) } };
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
@@ -128,9 +157,9 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   if (cmd === 'prepare') await prepare(arg || '/tmp/claude-desk');
   else if (cmd === 'apply') {
     const data = read(path.join(path.dirname(path.resolve(arg)), 'stories.json'));
-    const res = applyEdits(read(arg), { narratives: read(C('narratives.json')), record: read(C('on-record.json')), state: fs.existsSync(C('claude-desk.json')) ? read(C('claude-desk.json')) : {}, data });
+    const res = applyEdits(read(arg), { narratives: read(C('narratives.json')), record: read(C('on-record.json')), state: fs.existsSync(C('claude-desk.json')) ? read(C('claude-desk.json')) : {}, sides: fs.existsSync(C('sides.json')) ? read(C('sides.json')) : {}, data });
     if (res.errors.length) { console.error(`NOT APPLIED. Fix these in the answer and run again:\n- ${res.errors.join('\n- ')}`); process.exit(1); }
-    write(C('narratives.json'), res.narratives); write(C('on-record.json'), res.record); write(C('claude-desk.json'), res.state);
+    write(C('narratives.json'), res.narratives); write(C('on-record.json'), res.record); write(C('claude-desk.json'), res.state); writeSides(C('sides.json'), res.sides);
     console.log(`Applied.\n- ${res.notes.join('\n- ')}`);
   } else { console.error('Use: prepare <dir> | apply <edits.json>'); process.exit(1); }
 }
