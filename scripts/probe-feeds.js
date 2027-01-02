@@ -40,9 +40,9 @@ for (const c of list) {
 const line = out.map((r) => `${r.id}:${r.ok ? 'OK' : 'FAIL'}:${r.http ?? '-'}:${r.robots ?? '-'}:${r.items ?? 0}:${r.newest_h ?? '-'}h:${r.political_pct ?? 0}%${r.error ? `:${r.error.replace(/[:\r\n%]/g, ' ')}` : ''}`).join(' ; ');
 if (process.env.GITHUB_ACTIONS) console.log(`::notice title=Feed probe results::${line}`);
 
-// one-off: can the free signal sources be reached from here?
-const UA = { 'user-agent': config.feedUserAgent };
-for (const u of ['https://api.gdeltproject.org/robots.txt', 'https://api.gdeltproject.org/api/v2/doc/doc?query=' + encodeURIComponent('delimitation sourcecountry:IN') + '&mode=timelinetone&timespan=7d&format=json', 'https://api.gdeltproject.org/api/v2/doc/doc?query=' + encodeURIComponent('delimitation sourcecountry:IN') + '&mode=timelinevolraw&timespan=7d&format=json', 'https://api.gdeltproject.org/api/v2/doc/doc?query=' + encodeURIComponent('delimitation sourcecountry:IN') + '&mode=artlist&maxrecords=5&timespan=1d&format=json', 'https://trends.google.com/robots.txt', 'https://trends.google.com/trending/rss?geo=IN', 'https://factchecktools.googleapis.com/v1alpha1/claims:search?query=delimitation']) {
-  try { const r = await fetch(u, { headers: UA, signal: AbortSignal.timeout(30000) }); const t = await r.text(); console.log('SIGNAL', r.status, u.slice(0, 120), t.length, JSON.stringify(t.slice(0, 1500))); } catch (e) { console.log('SIGNAL ERR', u.slice(0, 120), e.message, e.cause?.code); }
-  await new Promise((r) => setTimeout(r, 7000));
+import { execFileSync } from 'node:child_process';
+const q = (m, x = '') => `https://api.gdeltproject.org/api/v2/doc/doc?query=${encodeURIComponent('delimitation sourcecountry:IN')}&mode=${m}&format=json${x}`;
+for (const u of [q('timelinetone', '&timespan=7d'), q('timelinevolraw', '&timespan=7d'), q('artlist', '&maxrecords=5&timespan=1d'), q('timelinetone', '&timespan=7d').replace('https', 'http'), 'http://data.gdeltproject.org/gdeltv2/lastupdate.txt', 'http://data.gdeltproject.org/gdeltv2/lastupdate-translation.txt']) {
+  try { const t = execFileSync('curl', ['-sS', '-4', '-m', '75', '-A', config.feedUserAgent, '-w', '\n%{http_code} %{time_total}', u]).toString(); console.log('SIGNAL', u.slice(0, 110), JSON.stringify(t.slice(0, 500)), t.slice(-20)); } catch (e) { console.log('SIGNAL ERR', u.slice(0, 110), String(e.stderr || e.message).slice(0, 150)); }
+  await new Promise((r) => setTimeout(r, 15000));
 }
