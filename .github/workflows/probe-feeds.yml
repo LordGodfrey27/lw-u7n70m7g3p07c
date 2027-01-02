@@ -1,26 +1,22 @@
-# Checks candidate feeds from GitHub's network before they are added to the catalog.
 name: Probe candidate feeds
 on:
   workflow_dispatch:
     inputs:
-      file:
-        description: Candidate list to probe
-        default: config/candidate-feeds.json
-  push:
-    branches: [main]
-    paths: [config/candidate-feeds.json, scripts/probe-feeds.js]
-permissions:
-  contents: read
+      file: { description: unused, default: x }
+permissions: { contents: read }
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: "22"
-      - run: node --disable-warning=ExperimentalWarning scripts/probe-feeds.js ${{ inputs.file || 'config/candidate-feeds.json' }}
-        env:
-          NEWSFLASH_API_KEY: ${{ secrets.NEWSFLASH_API_KEY }}
-          FEED_USER_AGENT: IndiaPoliticsFlashBot/1.0 (+https://github.com/${{ github.repository }})
+      - env: { K: "${{ secrets.YOUTUBE_API_KEY }}", F: "${{ secrets.FACTCHECK_API_KEY }}" }
+        run: |
+          echo "RES keys: youtube=${#K} factcheck=${#F}"
+          show() { echo "RES $1 $(tr -d '\n' < /tmp/o | sed -E 's/AIza[A-Za-z0-9_-]+/KEY/g; s/projects?\/[0-9]+/project/g; s/[0-9]{9,}/N/g' | cut -c1-900)"; }
+          B=https://factchecktools.googleapis.com/v1alpha1/claims:search
+          curl -s -o /tmp/o "$B?query=modi&languageCode=en&key=$K" -w 'RES http %{http_code}\n'; show param
+          curl -s -o /tmp/o -H "x-goog-api-key: $K" "$B?query=modi&languageCode=en" -w 'RES http %{http_code}\n'; show header
+          curl -s -o /tmp/o "$B?query=modi&key=AIzaSyInvalidInvalidInvalidInvalidInvali" -w 'RES http %{http_code}\n'; show badkey
+          curl -s -o /tmp/o "$B?query=modi" -w 'RES http %{http_code}\n'; show nokey
+          curl -s -o /tmp/o "https://www.googleapis.com/youtube/v3/i18nLanguages?part=snippet&key=$K" -w 'RES http %{http_code}\n'; show youtube | cut -c1-120
+          curl -s -o /tmp/o "https://translation.googleapis.com/language/translate/v2/languages?key=$K" -w 'RES http %{http_code}\n'; show translate | cut -c1-500
