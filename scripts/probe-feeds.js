@@ -39,3 +39,10 @@ for (const c of list) {
 }
 const line = out.map((r) => `${r.id}:${r.ok ? 'OK' : 'FAIL'}:${r.http ?? '-'}:${r.robots ?? '-'}:${r.items ?? 0}:${r.newest_h ?? '-'}h:${r.political_pct ?? 0}%${r.error ? `:${r.error.replace(/[:\r\n%]/g, ' ')}` : ''}`).join(' ; ');
 if (process.env.GITHUB_ACTIONS) console.log(`::notice title=Feed probe results::${line}`);
+
+// one-off: can the free signal sources be reached from here?
+const UA = { 'user-agent': config.feedUserAgent };
+for (const u of ['https://api.gdeltproject.org/robots.txt', 'https://api.gdeltproject.org/api/v2/doc/doc?query=' + encodeURIComponent('delimitation sourcecountry:IN') + '&mode=timelinetone&timespan=7d&format=json', 'https://api.gdeltproject.org/api/v2/doc/doc?query=' + encodeURIComponent('delimitation sourcecountry:IN') + '&mode=timelinevolraw&timespan=7d&format=json', 'https://api.gdeltproject.org/api/v2/doc/doc?query=' + encodeURIComponent('delimitation sourcecountry:IN') + '&mode=artlist&maxrecords=5&timespan=1d&format=json', 'https://trends.google.com/robots.txt', 'https://trends.google.com/trending/rss?geo=IN', 'https://factchecktools.googleapis.com/v1alpha1/claims:search?query=delimitation']) {
+  try { const r = await fetch(u, { headers: UA, signal: AbortSignal.timeout(30000) }); const t = await r.text(); console.log('SIGNAL', r.status, u.slice(0, 120), t.length, JSON.stringify(t.slice(0, 1500))); } catch (e) { console.log('SIGNAL ERR', u.slice(0, 120), e.message, e.cause?.code); }
+  await new Promise((r) => setTimeout(r, 7000));
+}
