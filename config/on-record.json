@@ -5,7 +5,8 @@
   "20270101-uttar-pradesh-elections-2027-congress-calls-cead55",
   "20270102-24-amrit-bharat-train-services-introduced-e3efbe",
   "20270102-जप-धमक-रब-धन-पर-उठ-b936a9",
-  "20270102-us-israel-attack-iran-without-criticising-96b877"
+  "20270102-us-israel-attack-iran-without-criticising-96b877",
+  "20270102-पश-एश-तन-pm-वल-रम-b461e8"
  ],
  "x": [
   {
@@ -17,6 +18,11 @@
    "t": "Drought relief for Karnataka",
    "a": "20270101-ಕಟ-ರತ-ಯರ-ಪರ-ರದ-ಯಕ-5225b1",
    "b": "20270102-ಬರ-ಪರ-ರದಲ-ಆರ-ಯದ-ಯಲ-ff4324"
+  },
+  {
+   "t": "Kerala Calendar: क्या CM ने File देखी",
+   "a": "20270102-യമന-രണ-തവണ-ഫയല-കണ-ബന-666cb3",
+   "b": "20270102-അവധ-കള-മറ-ഫയല-കൾ-കണ-18b895"
   }
  ],
  "pm": [
@@ -748,6 +754,132 @@
     "General Secretary",
     "AIADMK"
    ]
+  },
+  {
+   "k": "20270102-ഫയൽ-കണ-യമന-തവ-ധമ-രസ-5fada2",
+   "l": "vs",
+   "ty": "Demand",
+   "tp": "Kerala Calendar Row",
+   "s": "File नहीं देखी। Pinarayi Vijayan तथ्यों के विपरीत अपना बयान वापस लें। Calendar की गलतियां अधिकारियों के स्तर पर हुईं।"
+  },
+  {
+   "k": "20270102-അവധ-കള-മറ-ഫയല-കൾ-കണ-18b895",
+   "l": "vs",
+   "ty": "Reply",
+   "tp": "Kerala Calendar Row",
+   "s": "Public Holidays के अलावा दूसरी Files नहीं देखीं। Opposition Leader का आरोप सरासर झूठ है।"
+  },
+  {
+   "k": "20270102-അമ-രത-ഇന-അപലപ-കണമ-ഐഎ-a9474f",
+   "l": "#CPI(M)",
+   "ty": "Demand",
+   "tp": "West Asia War",
+   "s": "America Rogue State की तरह बर्ताव कर रहा है, India को इसकी निंदा करनी चाहिए।"
+  },
+  {
+   "k": "20270102-जग-सरक-रत-अव-बढ-रह-265a5c",
+   "l": "xashokgehlot",
+   "ty": "Criticism",
+   "tp": "Other",
+   "s": "NDA Government के प्रति लोगों का अविश्वास बढ़ता जा रहा है।",
+   "p": [
+    "Ashok Gehlot",
+    "Senior leader",
+    "Congress"
+   ]
+  },
+  {
+   "k": "20270102-पक-अपन-गठब-धन-कर-tv9-c5880f",
+   "l": "xanupriyapatel",
+   "ty": "Criticism",
+   "tp": "UP Election",
+   "s": "Opposition अपने गठबंधन की चिंता करे। Rahul Gandhi राजनीतिक पर्यटक हैं।",
+   "p": [
+    "Anupriya Patel",
+    "Party leader",
+    "Apna Dal (S)"
+   ]
+  },
+  {
+   "k": "20270102-2027-कर-अन-पट-बड-बय-70d871",
+   "l": "xanupriyapatel",
+   "ty": "Stand",
+   "tp": "UP Election",
+   "s": "पिछले साल संगठन बनाया, इस साल सरकार बनाएंगे।",
+   "p": [
+    "Anupriya Patel",
+    "Party leader",
+    "Apna Dal (S)"
+   ]
+  },
+  {
+   "k": "20270102-मह-आरक-षण-जनआश-यम-फडणव-8f1580",
+   "l": "df",
+   "ty": "Criticism",
+   "tp": "Women’s Reservation",
+   "s": "Rahul Gandhi बताएं कि Women’s Reservation का विरोध क्यों किया।"
+  },
+  {
+   "k": "20270102-வக-ரத-சட-டப-டத-அரச-13324d",
+   "l": "xministeranand",
+   "ty": "Promise",
+   "tp": "Mekedatu",
+   "s": "Mekedatu मामले में Government कानूनी लड़ाई और तेज़ करेगी।",
+   "p": [
+    "Anand",
+    "Minister, Tamil Nadu",
+    "TVK"
+   ]
+  },
+  {
+   "k": "20270102-laxman-hake-rohit-pawar-पव-गड-750204",
+   "l": "xlaxmanhake",
+   "ty": "Criticism",
+   "tp": "Maharashtra",
+   "s": "Rohit Pawar के विचार दिखावटी हैं। वे कारखानदारों की टोली बनाएं और उसका नेतृत्व करें।",
+   "p": [
+    "Laxman Hake",
+    "OBC leader",
+    "Maharashtra"
+   ]
+  },
+  {
+   "k": "20270102-ರದ-ಬದಲ-ತರ-ಕಷ-ಟಕ-ಜಯ-bad90d",
+   "l": "xbyvijayendra",
+   "ty": "Criticism",
+   "tp": "Drought Relief",
+   "s": "CM, Centre के खिलाफ सड़क पर उतरने के बजाय किसानों की तकलीफ पर ध्यान दें।",
+   "p": [
+    "B.Y. Vijayendra",
+    "State President, Karnataka",
+    "BJP"
+   ]
+  },
+  {
+   "k": "20270102-সত-এখন-রত-ঘটন-মল-মমত-10a5d7",
+   "l": "mm",
+   "ty": "Criticism",
+   "tp": "West Bengal",
+   "s": "Ranaghat में Church पर “हमले” की निंदा। ऐसी क्रूरता अब रोज़ की घटना हो गई है।"
+  },
+  {
+   "k": "20270102-தம-வறட-யப-டர-மத-அரச-16b5c6",
+   "l": "#CPI",
+   "ty": "Demand",
+   "tp": "Drought Relief",
+   "s": "Centre, Tamil Nadu के सूखे को National Disaster घोषित करे।"
+  },
+  {
+   "k": "20270102-मह-आरक-षण-कफ-पर-सरक-dfd56b",
+   "l": "xsamratchoudhary",
+   "ty": "Reply",
+   "tp": "Bihar",
+   "s": "महिलाओं के 35% Reservation में कोई बदलाव नहीं।",
+   "p": [
+    "Samrat Choudhary",
+    "Chief Minister, Bihar",
+    "BJP"
+   ]
   }
  ],
  "fix": {
@@ -861,6 +993,25 @@
   },
   "20270102-पश-एश-बढ-तन-पर-pm-dcb094": {
    "tp": "West Asia War"
+  },
+  "20270102-पश-एश-एम-अहम-ठक-रत-bbc7cc": {
+   "tp": "West Asia War"
+  },
+  "20270102-mekedatu-dam-row-stalin-slams-tvk-1e11b9": {
+   "tp": "Mekedatu"
+  },
+  "20270102-reviews-west-asia-situation-fresh-us-e29018": {
+   "tp": "West Asia War"
+  },
+  "20270102-national-killed-dubai-modi-urges-restraint-0d8cb0": {
+   "tp": "West Asia War"
+  },
+  "20270102-safety-our-citizens-including-seafarers-remains-757e25": {
+   "tp": "West Asia War"
+  },
+  "20270102-akhilesh-yadav-claims-239-seers-priests-0ec2de": {
+   "tp": "UP Election",
+   "ty": "Allegation"
   }
  },
  "leaders": {
