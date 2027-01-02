@@ -6,7 +6,13 @@
   "20270102-24-amrit-bharat-train-services-introduced-e3efbe",
   "20270102-जप-धमक-रब-धन-पर-उठ-b936a9"
  ],
- "x": [],
+ "x": [
+  {
+   "t": "Ayodhya day in Kerala’s calendar",
+   "a": "20270101-ആര-എന-യമ-ജന-മദ-നത-35164f",
+   "b": "20270102-കലണ-ടർ-കത-അയ-അടയ-ളപ-e36ae9"
+  }
+ ],
  "pm": [
   {
    "i": "20270101-अगल-12-मह-24-अम-रत-fffbd9",
@@ -223,6 +229,149 @@
     "Member of Parliament",
     "Awami Ittehad Party"
    ]
+  },
+  {
+   "k": "20270102-sanjay-raut-रत-पस-हर-सल-46ccbe",
+   "l": "sr",
+   "ty": "Stand",
+   "tp": "Maharashtra",
+   "s": "प्रतापसिंहराजे भोसले ही आखिरी छत्रपति थे, उनके बाद कोई छत्रपति नहीं हुआ।"
+  },
+  {
+   "k": "20270102-sanjay-raut-आण-आमच-वरत-खल-09654b",
+   "l": "sr",
+   "ty": "Demand",
+   "tp": "Maharashtra",
+   "s": "वे हम पर कीचड़ उछालने गए थे। अब Devendra Fadnavis को ही पहल करनी चाहिए।"
+  },
+  {
+   "k": "20270102-sanjay-raut-डग-कर-नक-आम-cc1233",
+   "l": "sr",
+   "ty": "Criticism",
+   "tp": "Maharashtra",
+   "s": "गुंडागर्दी की भाषा मत बोलिए, हम जन्म से ही गुंडे हैं। (Udayanraje और Shivendrasinhraje से)"
+  },
+  {
+   "k": "20270102-11-पय-मब-मह-तळ-बसव-69b844",
+   "l": "sr",
+   "ty": "Demand",
+   "tp": "Maharashtra",
+   "s": "11 लाख रुपये देता हूं, Reshimbagh में Sambhaji Maharaj की प्रतिमा लगाइए। (RSS से)"
+  },
+  {
+   "k": "20270102-cong-leader-hassan-demands-withdrawal-keralam-cd887f",
+   "l": "xmmhassan",
+   "ty": "Demand",
+   "tp": "Kerala Calendar Row",
+   "s": "Kerala Government का Calendar वापस लिया जाए।",
+   "p": [
+    "M.M. Hassan",
+    "Leader, Kerala",
+    "Congress"
+   ]
+  },
+  {
+   "k": "20270102-കലണ-ടർ-കത-അയ-അടയ-ളപ-e36ae9",
+   "l": "xvmuraleedharan",
+   "ty": "Stand",
+   "tp": "Kerala Calendar Row",
+   "s": "Calendar में Ayodhya Day दर्ज करने में गलत क्या है?",
+   "p": [
+    "V. Muraleedharan",
+    "Leader, Kerala",
+    "BJP"
+   ]
+  },
+  {
+   "k": "20270102-ശക-ആസ-സർക-കലണ-ടർ-ൻവല-689a07",
+   "l": "xkmshaji",
+   "ty": "Stand",
+   "tp": "Kerala Calendar Row",
+   "s": "गलती सोची-समझी थी, सरकारी Calendar वापस लिया जाएगा।",
+   "p": [
+    "K.M. Shaji",
+    "Leader, Kerala",
+    "IUML"
+   ]
+  },
+  {
+   "k": "20270102-rohit-pawar-पक-70-टक-यक-4db122",
+   "l": "xrohitpawar",
+   "ty": "Announcement",
+   "tp": "Maharashtra",
+   "s": "पार्टी के 70 प्रतिशत जिला अध्यक्ष और 80 प्रतिशत तालुका अध्यक्ष हमारे साथ हैं, कल दोपहर बड़ा फैसला बताएंगे।",
+   "p": [
+    "Rohit Pawar",
+    "Leader, Maharashtra",
+    "NCP (SP)"
+   ]
+  },
+  {
+   "k": "20270102-rohit-pawar-ईब-चरण-पव-नव-25635f",
+   "l": "xrohitpawar",
+   "ty": "Promise",
+   "tp": "Maharashtra",
+   "s": "जनता के सवालों के लिए आखिर तक लड़ते रहेंगे।",
+   "p": [
+    "Rohit Pawar",
+    "Leader, Maharashtra",
+    "NCP (SP)"
+   ]
+  },
+  {
+   "k": "20270102-करण-रश-चर-डव-दक-टप-31bd6d",
+   "l": "xpramodsawant",
+   "ty": "Stand",
+   "tp": "Goa",
+   "s": "खदानें बंद करने का विचार छोड़ दें और मुद्दा चर्चा से सुलझाएं। South Goa की खदानें भी चरणबद्ध तरीके से शुरू होंगी।",
+   "p": [
+    "Pramod Sawant",
+    "Chief Minister, Goa",
+    "BJP"
+   ]
+  },
+  {
+   "k": "20270102-manipur-kakching-mla-rameshwar-singh-quits-f68496",
+   "l": "xrameshwarsingh",
+   "ty": "Criticism",
+   "tp": "Manipur",
+   "s": "NPP Leadership ने State की अनदेखी की।",
+   "p": [
+    "M. Rameshwar Singh",
+    "MLA, Kakching",
+    "Formerly NPP"
+   ]
+  },
+  {
+   "k": "20270101-chandni-chowk-mp-urges-delhi-cm-4dd3db",
+   "l": "xkhandelwal",
+   "ty": "Demand",
+   "tp": "Delhi",
+   "s": "Delhi का नाम Indraprastha करने की प्रक्रिया शुरू की जाए।",
+   "p": [
+    "Praveen Khandelwal",
+    "MP, Chandni Chowk",
+    "BJP"
+   ]
+  },
+  {
+   "k": "20270101-ഘപര-രമത-സഹ-സമ-പന-യമന-6b3ba1",
+   "l": "pv",
+   "ty": "Criticism",
+   "tp": "Kerala",
+   "s": "CM का रुख Guru को Hijack करने की Sangh Parivar की कोशिश में मदद करता है।"
+  },
+  {
+   "k": "20270101-സത-ശന-സർക-ഷവ-മർശനവ-ജയര-7bc390",
+   "l": "xepjayarajan",
+   "ty": "Criticism",
+   "tp": "Kerala",
+   "s": "Government ने Sree Narayana Guru को RSS का संदेशवाहक बना दिया।",
+   "p": [
+    "E.P. Jayarajan",
+    "Leader, Kerala",
+    "CPI(M)"
+   ]
   }
  ],
  "fix": {
@@ -249,6 +398,12 @@
   },
   "20270102-expert-panel-examine-ucc-provisions-retired-15af77": {
    "ty": "Announcement"
+  },
+  "20270102-telangana-rising-2047-goals-receive-major-ac2758": {
+   "tp": "Telangana"
+  },
+  "20270102-akhilesh-yadav-promises-rs-40-000-2574bc": {
+   "tp": "UP Election"
   }
  },
  "leaders": {

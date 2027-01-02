@@ -141,23 +141,23 @@
     "Railways are modernising, and they held up when Kashmir was cut off."
    ],
    "f": [
-    "Ashwini Vaishnaw announced 24 Amrit Bharat trains in the next 12 months and a new system to replace the 40-year-old ticket booking one. The first stretch of the bullet train is now described as opening in the second half of 2027.",
+    "Ashwini Vaishnaw announced 24 Amrit Bharat trains for the next 12 months and a new system to replace the 40-year-old ticket booking one. Reports on 2 January say Kerala will benefit and the Delhi-Howrah fare may be a third of the Rajdhani’s.",
     "Reports differ on when the new booking system starts: 15 May or June.",
     "May 2027: the new booking system is targeted. Second half of 2027: first bullet train stretch."
    ],
    "match": "railways? \\(?amendment|bullet train|vande bharat|amrit bharat|वंदे भारत|बुलेट ट्रेन|rail safety|railways?.*vaishnaw|vaishnaw.*(rail|train|coach|bullet)|वैष्णव|42,000|43,000 in 3|(railways?|rail).{0,70}(reservation system|booking system|ticket booking|ticketing overhaul|booking capacity)",
    "not": "\\bPOK\\b|पीओके|social media|online|digital|ऑनलाइन|सोशल|डिजिटल|algorithm",
    "also": "वंदे भारत|बुलेट ट्रेन|रेल्वेमंत्री|रेल्वे मंत्री|వందే భారత్|బుల్లెట్ ట్రైన్|బుల్లెట్ రైలు|రైల్వే మంత్రి|ವಂದೇ ಭಾರತ್|ಬುಲೆಟ್ ರೈಲು|ರೈಲ್ವೆ ಸಚಿವ|വന്ദേ ഭാരത്|വന്ദേഭാരത്|ബുള്ളറ്റ് ട്രെയിൻ|റെയിൽവേ മന്ത്രി|વંદે ભારત|બુલેટ ટ્રેન|રેલવે મંત્રી|ਵੰਦੇ ਭਾਰਤ|ਬੁਲੇਟ ਟਰੇਨ|ਰੇਲ ਮੰਤਰੀ|ବନ୍ଦେ ଭାରତ|ବୁଲେଟ୍ ଟ୍ରେନ|ରେଳମନ୍ତ୍ରୀ|ৰেলমন্ত্ৰী|বন্দে ভাৰত|বন্দে ভারত|বুলেট ট্রেন|রেলমন্ত্রী|வந்தே பாரத்|புல்லட் ரயில்|ரயில்வே அமைச்சர்|وندے بھارت|بلٹ ٹرین|وزیر ریل",
-   "as_of": "2 Jan, 7:42 am",
-   "as_of_utc": "2027-01-02T02:07:02.970Z",
+   "as_of": "2 Jan, 11:42 am",
+   "as_of_utc": "2027-01-02T06:07:53.508Z",
    "w": [
+    "Critics: Railway Bills बिना Scrutiny पास हुए और Bullet Train में देरी है।",
     "Government: Railways का Modernisation तेज़ है। 12 महीनों में 24 Amrit Bharat Trains आएंगी।",
-    "Opposition: Bills बिना Scrutiny पास हुए और Bullet Train में देरी है।",
-    "40 साल पुराने Ticket Booking System की जगह नया System आएगा।",
+    "Reports के अनुसार Kerala को भी फायदा होगा और Delhi-Howrah किराया Rajdhani का एक तिहाई हो सकता है।",
     "नया Booking System 15 May से शुरू होगा या June से, Reports में फर्क है।",
-    "2027 की दूसरी छमाही में Bullet Train का पहला हिस्सा।"
+    "May 2027 में नए Booking System का लक्ष्य। 2027 की दूसरी छमाही में Bullet Train का पहला हिस्सा।"
    ],
-   "wa": "2 Jan, 9:10 am",
+   "wa": "2 Jan, 11:42 am",
    "gq": "(\"Indian Railways\" OR \"bullet train\" OR \"Vande Bharat\" OR \"Amrit Bharat\")"
   },
   {
@@ -173,22 +173,22 @@
     "The deals open half the world’s economy to India."
    ],
    "f": [
-    "Critics went quiet after 24 December, as other fights took over.",
+    "US President Trump listed the India trade deal among his achievements of 2026, a report on 2 January said. Critics in India have been quiet since 24 December.",
     "Critics want the full text of the US pact and an answer on farm imports.",
     "5 January: Government outreach on trade deals begins."
    ],
    "match": "trade deals?|\\bFTAs?\\b|व्यापार समझौ",
    "also": "व्यापार करार|వాణిజ్య ఒప్పంద|ವ್ಯಾಪಾರ ಒಪ್ಪಂದ|വ്യാപാര കരാർ|വ്യാപാരക്കരാർ|ટ્રેડ ડીલ|વેપાર કરાર|વેપાર સમજૂતી|ਵਪਾਰ ਸਮਝੌਤ|ବାଣିଜ୍ୟ ଚୁକ୍ତି|বাণিজ্য চুক্তি|வர்த்தக ஒப்பந்த|تجارتی معاہد",
-   "as_of": "1 Jan, 7:25 pm",
-   "as_of_utc": "2027-01-01T13:38:00.000Z",
+   "as_of": "2 Jan, 11:42 am",
+   "as_of_utc": "2027-01-02T06:07:53.508Z",
    "w": [
+    "Critics: US Trade Deal का जोखिम किसानों पर है।",
     "Government: Trade Deals से दुनिया की आधी Economy भारत के लिए खुली।",
-    "Critics: US Deal का जोखिम किसानों पर है।",
-    "24 Dec के बाद आलोचना शांत है।",
+    "Trump ने India Trade Deal को 2026 की अपनी उपलब्धियों में गिनाया। 24 Dec के बाद India में आलोचना शांत है।",
     "US Pact का पूरा Text और Farm Imports पर जवाब बाकी है।",
     "5 Jan से Government का Outreach शुरू।"
    ],
-   "wa": "2 Jan, 9:10 am",
+   "wa": "2 Jan, 11:42 am",
    "gq": "\"trade deal\" India farmers"
   },
   {
@@ -422,22 +422,22 @@
     "AAP is losing its own candidates."
    ],
    "f": [
-    "AAP lost another declared nominee on 1 January when Jasvir Singh Garhi quit. One report says he may join the BJP and contest against Charanjit Singh Channi. Congress faces discontent over its first list, and the BJP is waiting for its final one.",
+    "AAP lost another declared nominee on 1 January when Jasvir Singh Garhi quit. Arvind Kejriwal is now coming to Punjab for four days to take charge of poll preparations. Congress faces discontent over its first list.",
     "Whether the exits from AAP stop, where Garhi goes, and whether Congress can calm those left out.",
-    "Around Lohri: the BJP may announce its seat sharing."
+    "3 January: Kejriwal is due in Punjab. Around Lohri: the BJP may announce its seat sharing."
    ],
    "match": "punjab.*(poll|election|candidate|congress list|ticket|sad\\b|akali|alliance)|पंजाब.*(चुनाव|कांग्रेस|आप)|पंजाब में (AAP|आप)|सुखविंदर सिंह सुक्खी",
-   "also": "ਪੰਜਾਬ.*(ਚੋਣ|ਉਮੀਦਵਾਰ|ਟਿਕਟ)|(ਚੋਣ|ਉਮੀਦਵਾਰ|ਟਿਕਟ).*(ਪੰਜਾਬ|‘ਆਪ’|'ਆਪ'|ਅਕਾਲੀ|ਕਾਂਗਰਸ|ਭਾਜਪਾ)|(पंजाब|పంజాబ్|ಪಂಜಾಬ್|പഞ്ചാബ്|પંજાબ|ପଞ୍ଜାବ|পঞ্জাব|পাঞ্জাব|பஞ்சாப்).*(निवडणूक|ఎన్నిక|ಚುನಾವಣೆ|തിരഞ്ഞെടുപ്പ്|ચૂંટણી|ନିର୍ବାଚନ|নির্বাচন|தேர்தல்)",
-   "as_of": "2 Jan, 9:42 am",
-   "as_of_utc": "2027-01-02T04:06:49.900Z",
+   "also": "ਪੰਜਾਬ.*(ਚੋਣ|ਉਮੀਦਵਾਰ|ਟਿਕਟ)|(ਚੋਣ|ਉਮੀਦਵਾਰ|ਟਿਕਟ).*(ਪੰਜਾਬ|‘ਆਪ’|'ਆਪ'|ਅਕਾਲੀ|ਕਾਂਗਰਸ|ਭਾਜਪਾ)|(पंजाब|పంజాబ్|ಪಂಜಾಬ್|പഞ്ചാബ്|પંજાબ|ପଞ୍ଜାବ|পঞ্জাব|পাঞ্জাব|பஞ்சாப்).*(निवडणूक|ఎన్నిక|ಚುನಾವಣೆ|തിരഞ്ഞെടുപ്പ്|ચૂંટણી|ନିର୍ବାଚନ|নির্বাচন|தேர்தல்)|ਪੰਜਾਬ.{0,60}ਕੇਜਰੀਵਾਲ",
+   "as_of": "2 Jan, 11:42 am",
+   "as_of_utc": "2027-01-02T06:07:53.508Z",
    "w": [
     "AAP: Crime और Drugs पर काम के आधार पर दूसरा मौका मिलना चाहिए।",
     "Opponents: AAP के अपने उम्मीदवार पार्टी छोड़ रहे हैं।",
-    "1 Jan को Jasvir Singh Garhi ने AAP छोड़ी। एक Report के अनुसार वे BJP में जा सकते हैं। Congress में List पर नाराज़गी है।",
+    "1 Jan को Jasvir Singh Garhi ने AAP छोड़ी। अब Arvind Kejriwal चार दिन Punjab में रहकर चुनाव की तैयारी संभालेंगे।",
     "AAP से Exit रुकेंगे या नहीं और Garhi कहां जाएंगे, यह साफ नहीं।",
-    "Lohri के आसपास BJP की Seat Sharing का ऐलान हो सकता है।"
+    "3 Jan को Kejriwal Punjab पहुंचेंगे। Lohri के आसपास BJP की Seat Sharing का ऐलान हो सकता है।"
    ],
-   "wa": "2 Jan, 9:42 am",
+   "wa": "2 Jan, 11:42 am",
    "gq": "Punjab election AAP candidates"
   },
   {
@@ -453,22 +453,22 @@
     "Odisha has given in and accepted illegal barrages."
    ],
    "f": [
-    "Amit Shah’s meeting on 28 December produced an agreement in two days. The fight then moved inside Odisha, where Naveen Patnaik is leading the attack.",
+    "The tribunal has reserved its verdict after the two States reached an agreement. A report on 2 January says the award is likely on 6 January. The BJD and Congress attacked the Odisha government over the deal, and the BJP hit back.",
     "A guaranteed flow for Odisha in the dry months.",
-    "Before 13 January: final order of the tribunal."
+    "6 January: the tribunal’s award is likely. The final order is expected before 13 January."
    ],
    "match": "mahanadi|महानदी",
    "also": "ମହାନଦୀ|মহানদী|మహానది|ಮಹಾನದಿ|മഹാനദി|મહાનદી|மகாநதி",
-   "as_of": "1 Jan, 7:25 pm",
-   "as_of_utc": "2027-01-01T13:38:00.000Z",
+   "as_of": "2 Jan, 11:42 am",
+   "as_of_utc": "2027-01-02T06:07:53.508Z",
    "w": [
     "BJD और Congress का आरोप है कि Odisha Government Mahanadi पर State के हित नहीं बचा रही।",
-    "Odisha Government: Water-Sharing Agreement फायदेमंद है, पहले कुछ नहीं हुआ।",
-    "Tribunal ने फैसला सुरक्षित रखा है।",
-    "Agreement की शर्तें और गर्मी के पानी का बंटवारा साफ नहीं।",
-    "6 Jan को Tribunal का Award अपेक्षित।"
+    "Odisha और Chhattisgarh Governments: विवाद बातचीत से सुलझ रहा है। BJP ने आरोपों पर पलटवार किया।",
+    "समझौते के बाद Tribunal ने फैसला सुरक्षित रखा है।",
+    "सूखे महीनों में Odisha को कितना पानी पक्का मिलेगा, यह साफ नहीं।",
+    "6 Jan को Tribunal का Award आने की संभावना। अंतिम आदेश 13 Jan से पहले अपेक्षित।"
    ],
-   "wa": "2 Jan, 9:10 am",
+   "wa": "2 Jan, 11:42 am",
    "gq": "Mahanadi water dispute"
   },
   {
@@ -484,22 +484,22 @@
     "She came legally and is free to go home."
    ],
    "f": [
-    "Anger over Hasina’s failed border crossing on 28 December gave way to a New Year gift, a call for a “reset” and a warm reply from PM Modi. India also condemned Pakistan for “baseless” allegations that it helped her return bid.",
-    "Dhaka’s extradition request.",
-    "Hasina says she will try to return again."
+    "Bangladesh PM Tarique Rahman sent New Year wishes and asked for a reset, and PM Modi replied warmly. India hit back at Pakistan’s charge that it is trying to destabilise Bangladesh. The Awami League has called a strike there for 2 and 3 January.",
+    "Dhaka’s extradition request, and whether the warm words lead to a real reset.",
+    "3 January: second day of the Awami League strike. Hasina says she will try to return again."
    ],
-   "match": "hasina|हसीना|হাসিনা|bangladesh.*(envoy|high commissioner|ties|reset)|tarique rahman|तारिक रहमान",
-   "also": "हसीना|హసీనా|ಹಸೀನಾ|ഹസീന|હસીના|ਹਸੀਨਾ|ହସିନା|হাছিনা|ஹசீனா|حسینہ|(बांगलादेश|బంగ్లాదేశ్|ಬಾಂಗ್ಲಾ|ബംഗ്ലാദേശ്|બાંગ્લાદેશ|বাংলাদেশ|வங்கதேச|வங்காளதேச).*(मोदी|మోదీ|ಮೋದಿ|മോദി|મોદી|মোদি|மோடி)|তারেক রহমান|தாரிக் ரஹ்மான்|താരിഖ് റഹ്മാൻ",
-   "as_of": "1 Jan, 9:41 pm",
-   "as_of_utc": "2027-01-01T16:06:49.188Z",
+   "match": "hasina|हसीना|হাসিনা|bangladesh.*(envoy|high commissioner|ties|reset)|tarique rahman|तारिक रहमान|Bangladesh Situation",
+   "also": "हसीना|హసీనా|ಹಸೀನಾ|ഹസീന|હસીના|ਹਸੀਨਾ|ହସିନା|হাছিনা|ஹசீனா|حسینہ|(बांगलादेश|బంగ్లాదేశ్|ಬಾಂಗ್ಲಾ|ബംഗ്ലാദേശ്|બાંગ્લાદેશ|বাংলাদেশ|வங்கதேச|வங்காளதேச).*(मोदी|మోదీ|ಮೋದಿ|മോദി|મોદી|মোদি|மோடி)|তারেক রহমান|தாரிக் ரஹ்மான்|താരിഖ് റഹ്മാൻ|ಬಾಂಗ್ಲಾ.{0,60}(ಭಾರತ|ಪಾಕ್|ರೆಹಮಾನ್)|ସମ୍ପର୍କ.{0,60}ବାଂଲାଦେଶ",
+   "as_of": "2 Jan, 11:42 am",
+   "as_of_utc": "2027-01-02T06:07:53.508Z",
    "w": [
     "Dhaka का आरोप है कि India ने Sheikh Hasina की वापसी में मदद की। वह Extradition चाहता है।",
     "MEA: Hasina कानूनी तरीके से आईं और घर लौटने के लिए स्वतंत्र हैं।",
-    "1 Jan को PM Tarique Rahman ने रिश्ते Reset करने की बात की। PM Modi का जवाब सकारात्मक रहा।",
-    "Extradition की मांग पर फैसला बाकी है।",
-    "Hasina ने फिर लौटने की कोशिश की बात कही है।"
+    "PM Tarique Rahman ने रिश्ते Reset करने की बात की और PM Modi ने सकारात्मक जवाब दिया। Pakistan के आरोप पर India ने पलटवार किया।",
+    "Extradition की मांग पर फैसला बाकी है। रिश्ते सच में सुधरेंगे या नहीं, यह भी साफ नहीं।",
+    "2 और 3 Jan को Bangladesh में Awami League की हड़ताल।"
    ],
-   "wa": "2 Jan, 9:10 am",
+   "wa": "2 Jan, 11:42 am",
    "gq": "(\"Sheikh Hasina\" OR \"Tarique Rahman\") India"
   },
   {
@@ -515,22 +515,22 @@
     "The Supreme Court cleared the way. Let us talk."
    ],
    "f": [
-    "Tamil Nadu’s all-party meeting on 28 December opposed the dam. Karnataka’s Chief Minister offered talks, and coverage stopped after 30 December.",
-    "The Environment Ministry says only a survey is approved. The project itself has no forest clearance.",
-    "Tamil Nadu’s all-party team wants to meet the Prime Minister."
+    "One report on 2 January says the Centre has set aside Tamil Nadu’s opposition and given Mekedatu a green signal. Anbumani reacted angrily. Before that, Tamil Nadu’s all-party meeting had opposed the dam and Karnataka had offered talks.",
+    "What exactly the Centre has cleared. The Environment Ministry had earlier said that only a survey was approved.",
+    "Tamil Nadu’s all-party team wants to meet the Prime Minister. No date in the headlines."
    ],
    "match": "mekedatu|मेकेदातु|மேகதாது",
    "also": "మేకెదాటు|ಮೇಕೆದಾಟು|മേക്കേദാട്ടു|മേക്കെദാട്ടു|மேகதாது|மேகேதாட்டு|मेकेदाटू",
-   "as_of": "1 Jan, 7:25 pm",
-   "as_of_utc": "2027-01-01T13:38:00.000Z",
+   "as_of": "2 Jan, 11:42 am",
+   "as_of_utc": "2027-01-02T06:07:53.508Z",
    "w": [
-    "Tamil Nadu: Mekedatu Dam से Cauvery का पानी कम होगा।",
+    "Mekedatu Dam पर विवाद। Tamil Nadu का कहना है कि इससे Cauvery का पानी कम होगा।",
     "Karnataka: Supreme Court ने रास्ता साफ किया है, बातचीत करें।",
-    "30 Dec के बाद Coverage रुक गई।",
-    "Environment Ministry के अनुसार सिर्फ Survey मंजूर है, Forest Clearance नहीं।",
-    "Tamil Nadu की All-Party Team, PM से मिलना चाहती है।"
+    "2 Jan की एक Report के अनुसार Centre ने Mekedatu को हरी झंडी दी। Anbumani ने इस पर नाराज़गी जताई।",
+    "Centre ने ठीक-ठीक क्या मंजूर किया, यह साफ नहीं। पहले Environment Ministry ने सिर्फ Survey की मंजूरी बताई थी।",
+    "Tamil Nadu की All-Party Team, PM से मिलना चाहती है। कोई तारीख तय नहीं।"
    ],
-   "wa": "2 Jan, 9:10 am",
+   "wa": "2 Jan, 11:42 am",
    "gq": "Mekedatu dam"
   },
   {
@@ -672,23 +672,23 @@
     "Every effort is being made; heavy snow slowed the rescue."
    ],
    "f": [
-    "CM Omar Abdullah faced angry residents in Bandipora, some saying they trust the Army, not him. MP Engineer Rashid wrote to the PM for a judicial probe and a national disaster declaration. Reports put the toll at 72, with 10 missing.",
+    "A high-level review meeting was under way in Srinagar on 2 January. A day earlier CM Omar Abdullah faced angry residents in Bandipora, and MP Engineer Rashid asked the PM for a judicial probe. Reports put the toll at 72, with 10 missing.",
     "Why approval to install pit plates was delayed. A minister has ordered an inquiry.",
-    "The result of that inquiry, and whether a judicial probe is ordered."
+    "The outcome of the review meeting and of the inquiry, and whether a judicial probe is ordered. No date in the headlines."
    ],
    "match": "gurez|गुरेज|गुरेज़|(avalanche|एवलांच|हिमस्खलन).{0,80}(J.?&?.?K\\b|jammu|kashmir|bandipora|जम्मू|कश्मीर|बांदीपोरा)|(J.?&?.?K\\b|jammu|kashmir|bandipora|जम्मू|कश्मीर|बांदीपोरा).{0,80}(avalanche|एवलांच|हिमस्खलन)",
    "also": "குரேஸ்|গুরেজ",
-   "as_of": "2 Jan, 9:42 am",
-   "as_of_utc": "2027-01-02T04:06:49.900Z",
+   "as_of": "2 Jan, 11:42 am",
+   "as_of_utc": "2027-01-02T06:07:53.508Z",
    "by": "ai",
    "w": [
     "Gurez के लोग और Opposition: मदद देर से पहुंची, जांच स्वतंत्र हो।",
     "J&K Government: हर संभव प्रयास जारी है, भारी बर्फ से Rescue धीमा हुआ।",
-    "Bandipora में CM Omar Abdullah को लोगों की नाराज़गी झेलनी पड़ी। Reports में 72 मौतें और 10 लापता हैं।",
+    "2 Jan को Srinagar में High-Level समीक्षा बैठक हुई। Reports में 72 मौतें और 10 लापता हैं।",
     "Pit Plates की मंजूरी में देरी क्यों हुई, इसकी जांच के आदेश हैं। जवाब बाकी है।",
-    "जांच की Report। Engineer Rashid की Judicial Probe की मांग पर फैसला बाकी। कोई तारीख तय नहीं।"
+    "जांच की Report और Judicial Probe की मांग पर फैसला। कोई तारीख तय नहीं।"
    ],
-   "wa": "2 Jan, 9:42 am",
+   "wa": "2 Jan, 11:42 am",
    "gq": "Gurez avalanche"
   },
   {
@@ -736,24 +736,24 @@
     "She is knowingly saying things that are not true."
    ],
    "f": [
-    "The party turned 29 on 1 January with its two camps marking the day separately. Headlines spoke of rebellion and of a possible merger with the Congress. A TMC MLA then offered to give up a seat so that Mamata can return to the Assembly.",
-    "Whether the merger talk is real, and which seat Mamata would contest.",
-    "Any decision on a seat for Mamata, and the Speaker’s response to Kirti Azad’s complaint against Mahua Moitra."
+    "The two camps marked the party’s foundation day separately on 1 January. On 2 January Kalyan Banerjee was reported praising the Chief Minister while Kunal Ghosh criticised Trinamool, and Ritabrata spoke of a “door of possibility”.",
+    "Whether more leaders leave, whether the talk of a merger with the Congress is real, and which seat Mamata would contest.",
+    "Any decision on an Assembly seat for Mamata. No date in the headlines."
    ],
    "match": "(TMC|Trinamool|तृणमूल).*(foundation day|anniversary|rebel|crisis|two camps|factional|feud|merger|vacate seat|dissident|स्थापना दिवस|बगावत|बागी|विलय|सीट छोड़ने)|(rebel|feud|factional|merger|बागी|बगावत).*(TMC|Trinamool|तृणमूल)|Mamata.?Ritabr?ata|Ritabrata|Kirti Azad.*Mahua|Chandrima Bhattacharya",
    "also": "তৃণমূলের প্রতিষ্ঠা দিবস|ঋতব্রত|মহুয়া.?কীর্তি|TMCৰ বিসম্বাদী|চন্দ্রিমা",
    "not": "TMC dam",
-   "as_of": "1 Jan, 9:41 pm",
-   "as_of_utc": "2027-01-01T16:06:49.188Z",
+   "as_of": "2 Jan, 11:42 am",
+   "as_of_utc": "2027-01-02T06:07:53.508Z",
    "by": "ai",
    "w": [
     "Trinamool दो खेमों में बंटी है। Mamata Banerjee का कहना है कि पार्टी वापसी करेगी।",
     "दूसरे खेमे के Ritabrata का आरोप है कि वे जानबूझकर गलत बात कह रही हैं।",
-    "1 Jan को दोनों खेमों ने स्थापना दिवस अलग-अलग मनाया। Congress में Merger की चर्चा है।",
-    "Merger की बात सही है या नहीं, यह साफ नहीं।",
-    "Mamata के लिए Assembly Seat पर फैसला।"
+    "स्थापना दिवस अलग-अलग मना। 2 Jan की Report: Kalyan Banerjee ने CM की तारीफ की और Kunal Ghosh ने Trinamool की आलोचना।",
+    "और नेता टूटेंगे या नहीं और Congress में Merger की चर्चा सही है या नहीं, यह साफ नहीं।",
+    "Mamata के लिए Assembly Seat पर फैसला। कोई तारीख तय नहीं।"
    ],
-   "wa": "2 Jan, 9:10 am",
+   "wa": "2 Jan, 11:42 am",
    "gq": "Trinamool rebel Mamata"
   },
   {
@@ -761,31 +761,31 @@
    "n": "Ayodhya day in Kerala’s calendar",
    "a": "s",
    "p": [
-    "CPI(M)",
-    "Whom is the UDF Government trying to please by marking the Ayodhya day?"
+    "CPI(M) and some in the UDF",
+    "The calendar marks days that matter to the Sangh Parivar. Congress’s M.M. Hassan wants it withdrawn."
    ],
    "q": [
     "UDF Government",
     "The Chief Minister has sought an urgent report and ordered an inquiry."
    ],
    "f": [
-    "The State’s official calendar was found to mark the Ayodhya temple consecration day. Pinarayi Vijayan asked whom the entry was meant to please, and the SFI marched to the Secretariat at night.",
-    "Who approved the entry, and whether the calendar will be changed.",
-    "The report the Chief Minister has asked for. B. Ashok is in charge of the inquiry."
+    "On 2 January Congress leader M.M. Hassan demanded that the calendar be withdrawn. K.M. Shaji called the error planned and said the calendar will be taken back. V. Muraleedharan asked what is wrong with marking the Ayodhya day.",
+    "Who approved the entry, and when the calendar will actually be withdrawn.",
+    "The urgent report the Chief Minister has asked for. B. Ashok is in charge of the inquiry. No date in the headlines."
    ],
-   "match": "(Ayodhya|अयोध्या|consecration).*(calendar|कैलेंडर)|(calendar|कैलेंडर).*(Ayodhya|अयोध्या|consecration)|(Kerala|Keralam|Pinarayi).*calendar row",
-   "also": "കലണ്ട(ർ|റ).*(അയോധ്യ|വിവാദ|പിണറായി)|അയോധ്യ.*കലണ്ട",
-   "as_of": "2 Jan, 7:42 am",
-   "as_of_utc": "2027-01-02T02:07:02.970Z",
+   "match": "(Ayodhya|अयोध्या|consecration).*(calendar|कैलेंडर)|(calendar|कैलेंडर).*(Ayodhya|अयोध्या|consecration)|(Kerala|Keralam|Pinarayi).*calendar row|Keral(a|am) (govt\\.?|government|state) calendar",
+   "also": "കലണ്ട(ർ|റ).*(അയോധ്യ|വിവാദ|പിണറായി)|അയോധ്യ.*കലണ്ട|സർക്കാർ കലണ്ട|ഔദ്യോഗിക കലണ്ട",
+   "as_of": "2 Jan, 11:42 am",
+   "as_of_utc": "2027-01-02T06:07:53.508Z",
    "by": "ai",
    "w": [
-    "CPI(M) ने पूछा कि Kerala के सरकारी Calendar में Ayodhya Day किसे खुश करने के लिए है।",
-    "UDF Government: CM ने तुरंत Report मांगी और जांच के आदेश दिए।",
-    "SFI ने Secretariat तक March किया।",
-    "Entry किसने मंजूर की, यह साफ नहीं।",
-    "CM को मिलने वाली Report।"
+    "Kerala के सरकारी Calendar में Ayodhya Day दर्ज होने पर विवाद। CPI(M) ने पूछा कि यह किसे खुश करने के लिए है।",
+    "UDF Government: CM ने तुरंत Report मांगी और जांच के आदेश दिए। V. Muraleedharan ने पूछा कि इसमें गलत क्या है।",
+    "Congress के M.M. Hassan ने Calendar वापस लेने की मांग की। K.M. Shaji ने कहा कि गलती सोची-समझी थी और Calendar वापस होगा।",
+    "Entry किसने मंजूर की और Calendar कब वापस होगा, यह साफ नहीं।",
+    "CM को मिलने वाली जांच Report। कोई तारीख तय नहीं।"
    ],
-   "wa": "2 Jan, 9:10 am",
+   "wa": "2 Jan, 11:42 am",
    "gq": "Kerala calendar Ayodhya"
   },
   {
@@ -996,22 +996,22 @@
     "Cadres should be ready for a move to the NDA."
    ],
    "f": [
-    "Rohit Pawar’s two-day meeting at Shirdi opens on 2 January with those who quit over the party’s delimitation stand. He says 2,000 office bearers have resigned and may launch a new outfit. One report says Vidarbha leaders are staying away.",
-    "Whether Rohit Pawar forms a new party or an organisation, and how many leaders go with him.",
-    "3 January: the Shirdi meeting ends. Rohit Pawar has said he will decide within two days."
+    "The two-day Shirdi meeting opened on 2 January. Rohit Pawar claimed that 70% of the party’s district presidents and 80% of its taluka presidents are with him, and said a big decision will be announced the next afternoon.",
+    "Whether he forms a new party or an organisation, and how many leaders go with him. One report said Vidarbha leaders were staying away.",
+    "3 January: Rohit Pawar is to announce his decision in the afternoon."
    ],
    "w": [
     "Sharad Pawar की NCP (SP) में टूट की स्थिति। Delimitation पर पार्टी के रुख से नाराज़ नेता Rohit Pawar के साथ जुट रहे हैं।",
     "पार्टी नेताओं ने Cadre से NDA के साथ जाने के लिए तैयार रहने को कहा।",
-    "2 Jan से Shirdi में दो दिन की बैठक। एक Report के अनुसार Vidarbha के नेता इससे दूर हैं।",
-    "Rohit Pawar नई पार्टी बनाएंगे या संगठन, यह तय नहीं।",
-    "3 Jan को Shirdi बैठक का आखिरी दिन। उसी दौरान फैसला संभव।"
+    "2 Jan को Shirdi बैठक शुरू। Rohit Pawar का दावा है कि 70% जिला अध्यक्ष और 80% तालुका अध्यक्ष उनके साथ हैं।",
+    "वे नई पार्टी बनाएंगे या संगठन, यह साफ नहीं। एक Report के अनुसार Vidarbha के नेता बैठक से दूर हैं।",
+    "3 Jan की दोपहर Rohit Pawar बड़ा फैसला बताएंगे।"
    ],
-   "wa": "2 Jan, 9:42 am",
+   "wa": "2 Jan, 11:42 am",
    "match": "rohit pawar|NCP.?\\(?SP\\)?.{0,60}(NDA|split|quit|resign|faction)|रोहित पवार",
    "also": "रोहित पवारां|ரோஹித் பவார்|રોહિત પવાર|(राष्ट्रवादी|शरद पवार|NCP).{0,60}(एनडीए|राजीनाम|खिंडार)",
-   "as_of": "2 Jan, 9:42 am",
-   "as_of_utc": "2027-01-02T04:06:49.900Z",
+   "as_of": "2 Jan, 11:42 am",
+   "as_of_utc": "2027-01-02T06:07:53.508Z",
    "by": "ai",
    "gq": "\"Rohit Pawar\" NCP"
   },
@@ -1219,22 +1219,22 @@
     "No reply found in the Live Wire headlines."
    ],
    "f": [
-    "The 21st Rozgar Mela is on 2 January. HM Amit Shah is also to give appointment letters to 32,000 police recruits in Moradabad on 3 January.",
-    "How the numbers compare with vacant posts. The headlines do not say.",
-    "3 January: police appointment letters in Moradabad."
+    "PM Modi gave out 71,000 appointment letters at the 21st Rozgar Mela on 2 January, along with ₹3,900 crore in incentives. The same day a report said the Government’s own broadcaster has over 33,000 vacancies.",
+    "How the number of letters compares with all vacant Government posts. The headlines do not say.",
+    "3 January: HM Amit Shah is to give police appointment letters in Moradabad."
    ],
    "w": [
-    "PM Modi 2 Jan को Rozgar Mela में 71,000 युवाओं को Appointment Letters दे रहे हैं।",
+    "PM Modi ने 2 Jan को 21वें Rozgar Mela में 71,000 Appointment Letters दिए।",
     "Opposition का जवाब Live Wire की Headlines में नहीं मिला।",
-    "साथ में ₹3,900 करोड़ के Employment Incentives भी हैं।",
-    "खाली पदों की तुलना में यह संख्या कितनी है, Headlines में नहीं है।",
+    "₹3,900 करोड़ की Incentive राशि भी दी गई। एक Report के अनुसार सरकारी Broadcaster में 33,000 से ज़्यादा पद खाली हैं।",
+    "कुल खाली सरकारी पदों की तुलना में यह संख्या कितनी है, यह Headlines में नहीं है।",
     "3 Jan को Moradabad में HM Amit Shah 32 हजार Police Appointment Letters देंगे।"
    ],
-   "wa": "2 Jan, 9:10 am",
-   "match": "rozgar mela|rojgar mela|71,?000.{0,40}(appointment|job)|(appointment|job).{0,40}71,?000|(रोजगार|रोज़गार) मेला|नियुक्ति पत्र",
+   "wa": "2 Jan, 11:42 am",
+   "match": "rozgar mela|rojgar mela|71,?000.{0,40}(appointment|job)|(appointment|job).{0,40}71,?000|(रोजगार|रोज़गार) मेला|नियुक्ति पत्र|Modi govt.{0,80}vacanc",
    "also": "నియామక పత్రాలు|நியமன (ஆணை|கடித)|നിയമന(ക്ക)?ത്ത്|ನೇಮಕಾತಿ ಪತ್ರ",
-   "as_of": "2 Jan, 9:10 am",
-   "as_of_utc": "2027-01-02T03:27:02.336Z",
+   "as_of": "2 Jan, 11:42 am",
+   "as_of_utc": "2027-01-02T06:07:53.508Z",
    "by": "ai",
    "gq": "\"Rozgar Mela\" Modi"
   },
@@ -1251,23 +1251,23 @@
     "It is Sanjay Raut who must apologise for his own remark."
    ],
    "f": [
-    "The BJP first went after Sanjay Raut for a remark on Sambhaji Maharaj. On 30 December he hit back with a 2023 Government book. His party has since protested in Nashik over a book on the Peshwas.",
-    "Whether the Government will withdraw or correct the book.",
+    "On 2 January Sanjay Raut wrote to RSS chief Mohan Bhagwat, asked for a Sambhaji Maharaj statue at Reshimbagh and offered ₹11 lakh for it. He is also trading barbs with Udayanraje and Shivendraraje Bhosale, who had hit back at him.",
+    "Whether the RSS replies to the letter, and whether the Government will withdraw or correct the 2023 book.",
     "No date in the headlines."
    ],
    "w": [
     "Sanjay Raut का आरोप है कि Maharashtra Government की 2023 की किताब में Sambhaji Maharaj का अपमान है।",
-    "BJP का कहना है कि माफी Raut को अपनी टिप्पणी पर मांगनी चाहिए।",
-    "दोनों पक्ष माफी की मांग कर रहे हैं। Nashik में भी प्रदर्शन हुआ।",
-    "किताब वापस होगी या नहीं, इस पर Government का जवाब Headlines में नहीं मिला।",
+    "BJP का कहना है कि माफी Raut को मांगनी चाहिए। Minister Shivendraraje Bhosale ने भी Raut पर पलटवार किया।",
+    "2 Jan को Raut ने Mohan Bhagwat को पत्र लिखा और Reshimbagh में Sambhaji Maharaj की प्रतिमा के लिए ₹11 लाख देने की बात कही।",
+    "पत्र पर RSS का जवाब Live Wire की Headlines में नहीं मिला। किताब वापस होगी या नहीं, यह भी साफ नहीं।",
     "कोई तारीख तय नहीं।"
    ],
-   "wa": "2 Jan, 9:10 am",
-   "match": "sambhaji maharaj|book on peshwas|संभाजी महाराज",
+   "wa": "2 Jan, 11:42 am",
+   "match": "sambhaji maharaj|book on peshwas|संभाजी महाराज|Raut.{0,80}(Bhagwat|Udayanraje|Shivendra ?raje)|Shivendra ?Raje Bhosale|(राऊत|Raut).{0,90}(भागवत|उदयनराजे|शिवेंद्र|छत्रपती)|(शिवेंद्र|उदयनराजे).{0,90}राऊत",
    "also": "संभाजी महाराजांच्या",
    "not": "statue|memorial opens",
-   "as_of": "2 Jan, 9:10 am",
-   "as_of_utc": "2027-01-02T03:27:02.336Z",
+   "as_of": "2 Jan, 11:42 am",
+   "as_of_utc": "2027-01-02T06:07:53.508Z",
    "by": "ai",
    "gq": "Sambhaji Maharaj Raut"
   },
@@ -1492,6 +1492,168 @@
    "as_of_utc": "2027-01-02T04:06:49.900Z",
    "by": "ai",
    "gq": "DMK TVK Vijay Stalin"
+  },
+  {
+   "k": "guruline",
+   "n": "Satheesan’s remarks on Sree Narayana Guru",
+   "a": "t",
+   "p": [
+    "CPI(M)",
+    "CM V.D. Satheesan is adopting the RSS line on Sree Narayana Guru."
+   ],
+   "q": [
+    "Kerala CM V.D. Satheesan",
+    "No reply found in the Live Wire headlines."
+   ],
+   "f": [
+    "The CPI(M) objected on 31 December to the Chief Minister’s “Manava Seva Madhava Seva” remark. On 1 January Pinarayi Vijayan said it helps the Sangh Parivar hijack the Guru, and E.P. Jayarajan said the Guru was being made an RSS messenger.",
+    "How the Chief Minister answers the charge.",
+    "No date in the headlines."
+   ],
+   "w": [
+    "Kerala में CPI(M) का आरोप है कि CM V.D. Satheesan ने Sree Narayana Guru पर RSS की Line अपनाई।",
+    "V.D. Satheesan का जवाब Live Wire की Headlines में नहीं मिला।",
+    "1 Jan को Pinarayi Vijayan ने कहा कि यह रुख Guru को Hijack करने की Sangh Parivar की कोशिश में मदद करता है।",
+    "CM अपनी टिप्पणी पर क्या सफाई देंगे, यह साफ नहीं।",
+    "कोई तारीख तय नहीं।"
+   ],
+   "wa": "2 Jan, 11:42 am",
+   "gq": "Satheesan \"Narayana Guru\" RSS",
+   "match": "(Satheesan|CPI|Pinarayi|RSS).{0,120}Narayana Guru|Narayana Guru.{0,120}(Satheesan|CPI|Pinarayi|RSS)|मानव सेवा माधव सेवा|(सतीशन|माकपा).{0,80}नारायण गुरु",
+   "also": "ശ്രീനാരായണ ഗുരുവിനെ|മാനവ സേവ മാധവ സേവ",
+   "as_of": "2 Jan, 11:42 am",
+   "as_of_utc": "2027-01-02T06:07:53.508Z",
+   "by": "ai"
+  },
+  {
+   "k": "cauverywater",
+   "n": "Cauvery water release to Tamil Nadu",
+   "a": "t",
+   "p": [
+    "Farmers and protesters in Karnataka",
+    "Cauvery water must not be released to Tamil Nadu."
+   ],
+   "q": [
+    "Tamil Nadu Government",
+    "It opposes the order because it does not give a specific quantity of water."
+   ],
+   "f": [
+    "The Cauvery authority ordered Karnataka on 30 December to release water. Tamil Nadu objected that no quantity was fixed. Farmers then protested in Maddur, and on 2 January there was a large protest in Mandya.",
+    "How much water Karnataka will release, and how its government answers the protesters.",
+    "Protesters have warned of a “jail bharo” agitation if the release continues. No date in the headlines."
+   ],
+   "w": [
+    "Karnataka के किसान और संगठन Tamil Nadu को Cauvery का पानी छोड़ने का विरोध कर रहे हैं।",
+    "Tamil Nadu Government को आपत्ति है कि आदेश में पानी की तय मात्रा नहीं है।",
+    "Cauvery Authority ने Karnataka को पानी छोड़ने का आदेश दिया। 2 Jan को Mandya में बड़ा प्रदर्शन हुआ।",
+    "Karnataka कितना पानी छोड़ेगा, यह साफ नहीं।",
+    "पानी छोड़ना जारी रहा तो Jail Bharo आंदोलन की चेतावनी। कोई तारीख तय नहीं।"
+   ],
+   "wa": "2 Jan, 11:42 am",
+   "gq": "Cauvery water release Mandya protest",
+   "match": "(Cauvery|Kaveri).{0,80}(release|CWRC|Management Authority|protest)|कावेरी.{0,60}(पानी|जल)",
+   "also": "ಕಾವೇರಿ ನೀರು|காவிரி.{0,40}(ஆணைய|நீர்|தண்ணீர்)|കാവേരി.{0,40}(ജല|വെള്ള)|కావేరి.{0,40}(నీటి|జలా)",
+   "not": "Mekedatu|மேகதாது|ಮೇಕೆದಾಟು",
+   "as_of": "2 Jan, 11:42 am",
+   "as_of_utc": "2027-01-02T06:07:53.508Z",
+   "by": "ai"
+  },
+  {
+   "k": "prajabalam",
+   "n": "Telangana’s Praja Balam drought plan",
+   "a": "t",
+   "p": [
+    "Telangana Congress Government",
+    "Praja Balam, a ₹30,000 crore programme, will reduce the impact of drought."
+   ],
+   "q": [
+    "Opposition",
+    "No reply found in the Live Wire headlines."
+   ],
+   "f": [
+    "CM Revanth Reddy signed the programme as his first order of 2027 on 1 January. A drive is to cover all villages.",
+    "How the ₹30,000 crore will be raised and spent. The headlines do not say.",
+    "17 January: the village drive begins. It runs until 12 June."
+   ],
+   "w": [
+    "Telangana Government ने सूखे से निपटने के लिए ₹30,000 करोड़ का Praja Balam Programme शुरू किया।",
+    "Opposition का जवाब Live Wire की Headlines में नहीं मिला।",
+    "1 Jan को CM Revanth Reddy ने साल के पहले आदेश के रूप में इस पर हस्ताक्षर किए।",
+    "₹30,000 करोड़ कहां से आएंगे और कैसे खर्च होंगे, यह Headlines में नहीं है।",
+    "17 Jan से 12 June तक सभी गांवों में अभियान।"
+   ],
+   "wa": "2 Jan, 11:42 am",
+   "gq": "\"Praja Balam\" Telangana",
+   "match": "Praja ?Balam|प्रजा ?बलम",
+   "also": "ప్రజా ?బలం",
+   "as_of": "2 Jan, 11:42 am",
+   "as_of_utc": "2027-01-02T06:07:53.508Z",
+   "by": "ai"
+  },
+  {
+   "k": "ncpibjp",
+   "n": "NCPI and the BJP in Bengal",
+   "a": "t",
+   "p": [
+    "NCPI MPs",
+    "They do not want a conflict with the BJP, said MP Sudip Bandyopadhyay."
+   ],
+   "q": [
+    "Bengal BJP",
+    "Sukanta Majumdar now calls them allies, after an earlier tougher line."
+   ],
+   "f": [
+    "NCPI’s Saayoni Ghosh beat a BJP MP in the National Jute Board poll, then thanked PM Modi and HM Amit Shah. Sukanta Majumdar softened his tone after J.P. Nadda’s reported message to BJP leaders. Six TMC councillors also joined the NCPI.",
+    "Whether the friction between the two sides in Bengal ends. Nadda’s message is known only from reports.",
+    "No date in the headlines."
+   ],
+   "w": [
+    "Bengal में NCPI और BJP के रिश्ते चर्चा में। NCPI MP Sudip Bandyopadhyay ने कहा कि वे टकराव नहीं चाहते।",
+    "Bengal BJP के Sukanta Majumdar ने नरम रुख दिखाते हुए NCPI को सहयोगी बताया।",
+    "Jute Board चुनाव में NCPI की Saayoni Ghosh ने BJP MP को हराया, फिर PM Modi और HM Amit Shah को धन्यवाद दिया।",
+    "दोनों के बीच खींचतान खत्म होगी या नहीं, यह साफ नहीं। J.P. Nadda का संदेश सिर्फ Reports में है।",
+    "कोई तारीख तय नहीं।"
+   ],
+   "wa": "2 Jan, 11:42 am",
+   "gq": "NCPI BJP Bengal MPs",
+   "match": "\\bNCPI\\b|National Jute Board|Jute Board poll|नेशनल जूट बोर्ड",
+   "also": "এনসিপিআই|জুট বোর্ড",
+   "as_of": "2 Jan, 11:42 am",
+   "as_of_utc": "2027-01-02T06:07:53.508Z",
+   "by": "ai"
+  },
+  {
+   "k": "indraprastha",
+   "n": "Call to rename Delhi as Indraprastha",
+   "a": "n",
+   "p": [
+    "BJP MP Khandelwal",
+    "The Chief Minister should start the process of renaming Delhi as Indraprastha."
+   ],
+   "q": [
+    "Delhi CM Rekha Gupta",
+    "No reply found in the Live Wire headlines."
+   ],
+   "f": [
+    "The Chandni Chowk MP wrote to the Chief Minister on 1 January asking her to begin the process. Outlets in Hindi, English and Tamil carried it.",
+    "Whether the Delhi Government will take it up, and what other parties say.",
+    "No date in the headlines."
+   ],
+   "w": [
+    "BJP MP Khandelwal ने Delhi का नाम Indraprastha करने की प्रक्रिया शुरू करने की मांग की है।",
+    "Delhi CM Rekha Gupta का जवाब Live Wire की Headlines में नहीं मिला।",
+    "1 Jan को CM को पत्र लिखा गया। मामला अभी मांग के स्तर पर है।",
+    "Delhi Government इसे आगे बढ़ाएगी या नहीं, यह साफ नहीं।",
+    "कोई तारीख तय नहीं।"
+   ],
+   "wa": "2 Jan, 11:42 am",
+   "gq": "Delhi Indraprastha rename",
+   "match": "Delhi.{0,80}Indraprastha|Indraprastha.{0,80}(rename|renaming)|दिल्ली.{0,40}(इंद्रप्रस्थ|इन्द्रप्रस्थ)",
+   "also": "இந்திரப்பிரஸ்த",
+   "not": "Indraprastha (Gas|University|Apollo)",
+   "as_of": "2 Jan, 11:42 am",
+   "as_of_utc": "2027-01-02T06:07:53.508Z",
+   "by": "ai"
   }
  ]
 }
