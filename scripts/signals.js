@@ -63,11 +63,11 @@ export async function main([stateFile, ytFile]) {
   notes.push(`TV videos ${Object.keys(S.tv).length}`); save();
   try { const r = await fetch('https://trends.google.com/trending/rss?geo=IN', { headers: { 'user-agent': UA }, signal: AbortSignal.timeout(12_000) }); if (!r.ok) throw new Error(`HTTP ${r.status}`); S.trends = parseTrends(await r.text(), S.trends, now); notes.push(`trends ${Object.keys(S.trends).length}`); } catch (e) { notes.push(`trends failed: ${e.message}`); }
   save();
-  // Fact checks: three narratives an hour; asks again only every six hours while the key is refused.
+  // Fact checks: six narratives an hour; asks again every 15 minutes while the key is refused.
   const key = process.env.FACTCHECK_API_KEY || process.env.YOUTUBE_API_KEY;
-  if (key && now - (S.seen.facts || 0) > (S.factsOff ? 6 : 1) * HOUR && list.length) {
+  if (key && now - (S.seen.facts || 0) > (S.factsOff ? .25 : 1) * HOUR && list.length) {
     S.seen.facts = now;
-    for (const n of [...list].sort((a, b) => (S.facts[a.k]?.at || 0) - (S.facts[b.k]?.at || 0)).slice(0, S.factsOff ? 1 : 3)) {
+    for (const n of [...list].sort((a, b) => (S.facts[a.k]?.at || 0) - (S.facts[b.k]?.at || 0)).slice(0, S.factsOff ? 1 : 6)) {
       try {
         const r = await fetch(`https://factchecktools.googleapis.com/v1alpha1/claims:search?query=${encodeURIComponent(n.gq.replace(/[()"]|\bOR\b.*/g, ' ').replace(/\s+/g, ' ').trim())}&maxAgeDays=45&pageSize=10`, { headers: { 'x-goog-api-key': key }, signal: AbortSignal.timeout(12_000) });
         if (!r.ok) { S.factsOff = `HTTP ${r.status}`; notes.push(`fact check: ${S.factsOff} ${((await r.json().catch(() => ({}))).error?.message || '').replace(/project \S+|key \S+/g, '').slice(0, 90)}`); break; }
