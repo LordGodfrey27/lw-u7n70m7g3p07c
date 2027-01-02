@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { applyNarratives, applyRecord, dueNarratives, figuresOk, hinglishOk, runDeskAi } from '../scripts/desk-ai.js';
+import { applyNarratives, applyRecord, dueNarratives, figuresOk, hinglishOk, runDeskAi, V } from '../scripts/desk-ai.js';
 
 const now = Date.parse('2027-01-02T12:00:00Z'), names = { rg: ['Rahul Gandhi', 'LoP', 'Congress'], as: ['Amit Shah', 'HM', 'BJP'], ng: ['Nitin Gadkari', 'Minister', 'BJP'] };
 const row = (k, l, s, h = 10) => ({ k, l, s, at: new Date(now - (20 - h) * 36e5).toISOString(), d: '2027-01-02', tm: '10:00', ty: 'Stand', tp: 'Other', o: ['X'], u: `https://x.test/${k}`, ks: [k] });
@@ -34,9 +34,9 @@ test('a narrative summary is refreshed, off-topic stories leave, and a failed ca
   const s2 = {}; await go({ narratives: data, state: s2, llm: llmOf({ narrative: { ...good, moved: 'The panel met 999 people.' } }) }); assert.equal(applyNarratives(data, s2).list[0].p[1], 'old');
   const s3 = {}; await go({ narratives: data, state: s3, llm: llmOf({}) }); assert.equal(applyNarratives(data, s3).list[0].p[1], 'old');
 });
-test('never more than four AI calls in a run', async () => {
+test('never more than five AI calls in a run', async () => {
   const list = 'ABCDEFGH'.split('').map((k) => ({ k, n: k })), st = Object.fromEntries(list.map((n) => [n.k, Array.from({ length: 5 }, (_, i) => [i, 'h', 'X', `https://x.test/${n.k}${i}`])]));
-  const llm = llmOf({}); await go({ narratives: { ...empty, list, st }, llm }); assert.equal(llm.asked.length, 4);
+  const llm = llmOf({}); await go({ narratives: { ...empty, list, st }, llm }); assert.equal(llm.asked.length, 5);
 });
 test('romanised Hindi is refused, and an earlier reply is kept when new headlines do not repeat it', async () => {
   assert.ok(hinglishOk('D.K. Shivakumar ने Drought Relief को कम बताया।')); assert.ok(!hinglishOk('Shivakumar ne drought relief ko kam bataya.'));
@@ -49,6 +49,12 @@ test('romanised Hindi is refused, and an earlier reply is kept when new headline
 });
 test('the stronger model answers first and the usual one steps in when it fails', async () => {
   const rec = { rows: [row('a', 'rg', 'Rahul Gandhi says panel is unfair')] }, a = { on_record_check: (q) => ({ items: [{ id: q.check[0].id, ok: true, line: 'Panel को unfair बताया गया।' }] }) };
-  const best = llmOf(a), usual = llmOf(a); await go({ record: rec, llm: usual, best }); assert.deepEqual([best.asked.length, usual.asked.length], [1, 0]);
-  const down = llmOf({}), s = {}; await go({ record: rec, llm: usual, best: down, state: s }); assert.equal(usual.asked.length, 1); assert.ok(s.rows.a.ok);
+  const best = llmOf(a), usual = llmOf(a); await go({ record: rec, llm: usual, best }); assert.deepEqual([best.asked[0], usual.asked.length], ['on_record_check', 1]);
+  const down = llmOf({}), s = {}; await go({ record: rec, llm: usual, best: down, state: s }); assert.ok(usual.asked.includes('on_record_check')); assert.ok(s.rows.a.ok);
+});
+test('a reply must come from another party, later, and is looked for only once', async () => {
+  const a = row('a', 'as', 'Amit Shah says Congress insulted tribals', 2), b = row('b', 'rg', 'Rahul Gandhi rejects Shah charge on tribals', 6), c = row('c', 'ng', 'Gadkari backs Shah on tribals', 7), state = { rows: { a: { ok: true }, b: { ok: true }, c: { ok: true } }, looked: ['a'], v: V };
+  const llm = llmOf({ on_record_replies: (q) => ({ pairs: q.new.map((n) => ({ new: n.id, earlier: q.earlier.find((e) => e.speaker === 'Amit Shah').id, matter: 'Tribal charge' })) }) });
+  await go({ state, record: { rows: [a, b, c] }, pool: [c, b, a], llm }); await go({ state, record: { rows: [a, b, c] }, pool: [c, b, a], llm });
+  assert.deepEqual(applyRecord({ rows: [a, b, c] }, state).x.map((x) => [x.a, x.b]), [['a', 'b']]); assert.equal(llm.asked.filter((p) => p === 'on_record_replies').length, 1);
 });

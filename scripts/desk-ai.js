@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 import { collect } from '../src/pipeline/statements.js';
 
 export const V = 2; // raise when a prompt changes, so that summaries written by the older prompt are redone
-const HOUR = 36e5, DAY = 864e5, MAX_CALLS = 4, str = (n, min = 1) => ({ type: 'string', minLength: min, maxLength: n });
+const HOUR = 36e5, DAY = 864e5, MAX_CALLS = 5, str = (n, min = 1) => ({ type: 'string', minLength: min, maxLength: n });
 const obj = (properties, required = Object.keys(properties)) => ({ type: 'object', properties, required });
 const list = (items, maxItems) => ({ type: 'array', items, maxItems });
 const day = (t) => new Date(t + 5.5 * HOUR).toISOString().slice(0, 10);
@@ -39,6 +39,12 @@ TASK: check statements picked by keyword. For each item in "check" return:
 Output: {"items":[...]}`;
 const CHECK_SCHEMA = obj({ items: list(obj({ id: str(12), ok: { type: 'boolean' }, line: str(240, 0), rail: { type: 'boolean' }, reply_to: str(12, 0), issue: str(40, 0), due: str(10, 0), promise: str(80, 0), verify: str(90, 0) }, ['id', 'ok', 'line']), 20) });
 
+const PAIRS = `${RULES}
+TASK: find which statements answer which. For each item in "new", look through "earlier" for the one statement it directly answers: a leader or party of ANOTHER party reacting to, rejecting, mocking or countering what was said there, about the same specific matter (the same remark, decision, event, charge or demand).
+Say yes only when a careful reader would agree that the new statement is a response to that earlier one. The same broad subject is NOT enough: two leaders both speaking about drought, or both attacking the same target, is not a reply. Most statements answer nothing; leave those out.
+Output: {"pairs":[{"new":"n1","earlier":"e4","matter":"the specific matter in 1 to 4 English words"}]} or {"pairs":[]}`;
+const PAIRS_SCHEMA = obj({ pairs: list(obj({ new: str(8), earlier: str(8), matter: str(40) }), 12) });
+
 const DAYSUM = `${RULES}
 TASK: from the statements of the last 24 hours, write the three matters that senior officials most need to know, most important first: national leaders, Centre and State disputes, Railways, and issues where several leaders or parties spoke. Each is ONE line, at most 26 words, naming who said what, and covering both sides where both are present.
 ONE MATTER PER LINE: never join two different matters in a line, even by the same person. Do not repeat a matter. Use a person's name once: a post and a name can be the same person.
@@ -63,7 +69,7 @@ const side = { type: 'array', minItems: 2, maxItems: 2, items: str(170, 2) };
 const NARR_SCHEMA = obj({ off: list({ type: 'integer' }, 30), p: side, q: side, moved: str(260, 10), open: str(200, 5), next: str(170, 5), real: { type: 'boolean' }, name: str(50, 0) }, ['off', 'p', 'q', 'moved', 'open', 'next']);
 
 const party = (r) => r.p?.[2] || (r.l[0] === '#' ? r.l.slice(1) : '');
-const brief = (r, id, names) => ({ id, speaker: r.p?.[0] || names[r.l]?.[0] || r.l.replace('#', ''), party: party(r) || names[r.l]?.[2] || '', date: r.d, headline: r.s });
+const brief = (r, id, names) => ({ id, speaker: r.p?.[0] || names[r.l]?.[0] || r.l.replace('#', ''), party: party(r) || names[r.l]?.[2] || '', date: `${r.d} ${r.tm || ''}`.trim(), headline: r.s, ...(r.h ? { meaning: r.h } : {}) });
 
 /** Apply stored AI results to on-record.json. */
 export function applyRecord(data, state) {
@@ -75,6 +81,8 @@ export function applyRecord(data, state) {
     if (a?.re) x.push({ t: a.re.t, a: a.re.k, au: a.re.u, b: r.k, bu: r.u });
     if (a?.pm) pm.push({ i: r.k, ...a.pm });
   }
+  const has = (k) => rows.some((r) => r.k === k);
+  for (const p of state.pairs || []) if (has(p.b) && !drop.has(p.a) && !x.some((y) => y.a === p.a && y.b === p.b)) x.push(p);
   return { ...data, rows, drop: [...drop], x, pm, ...(state.sum ? { sum: state.sum } : {}) };
 }
 
@@ -134,7 +142,25 @@ export async function runDeskAi({ llm, best = null, budgetMs = 110_000, record, 
     }
   }
 
-  // 2. Three lines on the day, at most once an hour and only when something new was said
+  // 2. Which statements answer an earlier one: every new statement is looked at once
+  state.pairs ||= []; state.looked ||= [];
+  const seen = new Set(state.looked), fresh = record.rows.filter((r) => !seen.has(r.k) && (r.cd || state.rows[r.k]?.ok)).sort((a, b) => (a.at < b.at ? 1 : -1)).slice(0, 24);
+  if (fresh.length) {
+    const P = (z) => party(z) || names[z.l]?.[2] || '', first = fresh[fresh.length - 1].at, nid = new Map(fresh.map((r, i) => [`n${i + 1}`, r]));
+    const told = new Map(record.rows.map((r) => [r.k, r])), early = pool.filter((r) => !(state.rows[r.k]?.ok === false) && Date.parse(first) - Date.parse(r.at) < 3 * DAY).slice(0, 110), eid = new Map(early.map((r, i) => [`e${i + 1}`, told.get(r.k) || r]));
+    for (const r of record.rows) if (r.cd && ![...eid.values()].some((z) => z.k === r.k)) eid.set(`e${eid.size + 1}`, r);
+    const v = await ask('on_record_replies', PAIRS, { new: [...nid].map(([i, r]) => brief(r, i, names)), earlier: [...eid].map(([i, r]) => brief(r, i, names)) }, PAIRS_SCHEMA, 900);
+    if (v) {
+      for (const p of v.pairs) {
+        const b = nid.get(p.new), a = eid.get(p.earlier);
+        if (!a || !b || a.k === b.k || !P(a) || P(a) === P(b) || a.at > b.at || Date.parse(b.at) - Date.parse(a.at) > 4 * DAY || state.pairs.some((y) => y.b === b.k)) continue;
+        state.pairs.push({ t: p.matter, a: a.k, au: a.u, b: b.k, bu: b.u });
+      }
+      state.looked = [...state.looked, ...fresh.map((r) => r.k)].slice(-900); state.pairs = state.pairs.slice(-300);
+    }
+  }
+
+  // 3. Three lines on the day, at most once an hour and only when something new was said
   const last24 = pool.filter((r) => now - Date.parse(r.at) < DAY && (!state.rows[r.k] || state.rows[r.k].ok)).slice(0, 60), sig = last24[0]?.k;
   if (last24.length >= 6 && sig !== state.sumSig && now - (state.sum?.at ? Date.parse(state.sum.at) : 0) > HOUR - 3e5) {
     const id = new Map(last24.map((r, i) => [`s${i + 1}`, r]));
@@ -144,7 +170,7 @@ export async function runDeskAi({ llm, best = null, budgetMs = 110_000, record, 
     else if (v) notes.push('on_record_day: rejected by the script or figure check');
   }
 
-  // 3. Narratives: the ones most in need, with whatever calls are left
+  // 4. Narratives: the ones most in need, with whatever calls are left
   for (const { n } of dueNarratives(narratives, state, now)) {
     if (calls >= maxCalls || !llm?.available) break;
     state.tried[n.k] = now;
@@ -168,7 +194,7 @@ export async function runDeskAi({ llm, best = null, budgetMs = 110_000, record, 
   const live = new Set(record.rows.map((r) => r.k)), keys = new Set(narratives.list.map((n) => n.k));
   for (const k of Object.keys(state.rows)) if (!live.has(k) && now - state.rows[k].at > 12 * DAY) delete state.rows[k];
   for (const k of Object.keys(state.nar)) if (!keys.has(k) && now - state.nar[k].at > 12 * DAY) delete state.nar[k];
-  log(`Desk AI: ${ok}/${calls} calls ok (${strong} by the stronger model); statements checked ${record.rows.filter((r) => state.rows[r.k]).length}/${record.rows.length}, dropped ${record.rows.filter((r) => state.rows[r.k]?.ok === false).length}; narratives with an AI summary ${narratives.list.filter((n) => state.nar[n.k]?.p).length}/${narratives.list.length}${weak ? `; stronger model: ${weak}` : ''}${notes.length ? `; notes: ${notes.join(' | ')}` : ''}`);
+  log(`Desk AI: ${ok}/${calls} calls ok (${strong} by the stronger model); statements checked ${record.rows.filter((r) => state.rows[r.k]).length}/${record.rows.length}, dropped ${record.rows.filter((r) => state.rows[r.k]?.ok === false).length}; replies found ${state.pairs.length}; narratives with an AI summary ${narratives.list.filter((n) => state.nar[n.k]?.p).length}/${narratives.list.length}${weak ? `; stronger model: ${weak}` : ''}${notes.length ? `; notes: ${notes.join(' | ')}` : ''}`);
   return { calls, ok, notes };
 }
 

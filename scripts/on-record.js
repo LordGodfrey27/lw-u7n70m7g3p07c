@@ -1,6 +1,7 @@
 // On Record page data: reads the last 10 days of <site>/media, picks what politicians said, and writes <site>/on-record.json.
 // Usage: node scripts/on-record.js site
 // Corrections: put a wrong story's key in "drop" in config/on-record.json; it disappears on the next run.
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -25,7 +26,10 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const files = fs.readdirSync(dir).filter((f) => /^\d{4}-\d{2}-\d{2}\.json$/.test(f)).sort().slice(-12);
   const days = files.flatMap((f) => { try { return [JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'))]; } catch { return []; } });
   const out = build(days, JSON.parse(fs.readFileSync(path.join(root, 'config', 'on-record.json'), 'utf8')), Date.now());
+  // pv: a fingerprint of the page. An open page that sees a different one in the data reloads itself, so nobody keeps an old copy.
+  const html = fs.readFileSync(path.join(root, 'src', 'web', 'on-record.html'), 'utf8');
+  out.pv = crypto.createHash('sha1').update(html).digest('hex').slice(0, 10);
   fs.writeFileSync(path.join(site, 'on-record.json'), JSON.stringify(out));
-  fs.copyFileSync(path.join(root, 'src', 'web', 'on-record.html'), path.join(site, 'on-record.html'));
+  fs.writeFileSync(path.join(site, 'on-record.html'), html.replace('__PV__', out.pv));
   console.log(`On Record: ${out.rows.length} statements since the page was built, newest story ${out.last}`);
 }
