@@ -372,6 +372,209 @@
     "Leader, Kerala",
     "CPI(M)"
    ]
+  },
+  {
+   "k": "20270102-सत-नश-नत-उन-झटक-लग-bd2662",
+   "l": "as",
+   "ty": "Criticism",
+   "tp": "Punjab",
+   "s": "CM Mann सत्ता के नशे में चूर हैं, Punjab चुनाव के नतीजों से उन्हें झटका लगेगा।"
+  },
+  {
+   "k": "20270102-कध-तर-कध-आम-आदम-यम-a26e36",
+   "l": "df",
+   "ty": "Criticism",
+   "tp": "Maharashtra",
+   "s": "Rahul Gandhi पर निशाना: कभी Cockroach तो कभी आम आदमी नाम के मौसमी मेंढक आते हैं।"
+  },
+  {
+   "k": "20270102-ஆம-நத-சவ-கத-தவ-அரச-afb9fe",
+   "l": "ms",
+   "ty": "Criticism",
+   "tp": "Mekedatu",
+   "s": "Mekedatu पर TVK Government की रफ्तार कछुए और घोंघे को भी चुनौती देने वाली है।"
+  },
+  {
+   "k": "20270102-anbumani-urges-tamil-nadu-move-supreme-3fae4e",
+   "l": "xanbumani",
+   "ty": "Demand",
+   "tp": "Mekedatu",
+   "s": "Mekedatu Survey को Centre की मंजूरी के खिलाफ Tamil Nadu Government Supreme Court जाए।",
+   "p": [
+    "Anbumani Ramadoss",
+    "Leader, Tamil Nadu",
+    "PMK"
+   ]
+  },
+  {
+   "k": "20270102-जय-bjp-37-इक-हव-कर-56e9b8",
+   "l": "xsanjaynishad",
+   "ty": "Demand",
+   "tp": "UP Election",
+   "s": "BJP को 37 सीटों की List सौंपी और Strike Rate के आधार पर ज़्यादा सीटें मांगीं।",
+   "p": [
+    "Sanjay Nishad",
+    "Party chief, UP",
+    "Nishad Party"
+   ]
+  },
+  {
+   "k": "20270102-ஜல-கட-பழ-கட-கள-உதயந-cfb4d2",
+   "l": "xudhayanidhistalin",
+   "ty": "Criticism",
+   "tp": "Tamil Nadu",
+   "s": "Jallikattu पर फिर से पुरानी पाबंदियां लगाने की निंदा की।",
+   "p": [
+    "Udhayanidhi Stalin",
+    "Leader, Tamil Nadu",
+    "DMK"
+   ]
+  },
+  {
+   "k": "20270102-तन-सकत-उतन-सप-ऑफर-पर-ccf77a",
+   "l": "im",
+   "ty": "Stand",
+   "tp": "INDIA Bloc",
+   "s": "SP के सीट Offer पर: जितना झुक सकते थे, उतना झुके।"
+  },
+  {
+   "k": "20270102-gdp-data-exposes-govts-lie-chidambaram-c9541e",
+   "l": "xpchidambaram",
+   "ty": "Criticism",
+   "tp": "Economy",
+   "s": "GDP के आंकड़ों ने Government का झूठ खोला, UPA के समय की Growth BJP के पहले दो कार्यकाल से बेहतर थी।",
+   "p": [
+    "P. Chidambaram",
+    "Leader",
+    "Congress"
+   ]
+  },
+  {
+   "k": "20270102-much-left-sp-congress-countrys-elections-d2946c",
+   "l": "xkeshavmaurya",
+   "ty": "Criticism",
+   "tp": "UP Election",
+   "s": "देश के चुनावों में SP और Congress के लिए अब ज़्यादा कुछ नहीं बचा है।",
+   "p": [
+    "Keshav Prasad Maurya",
+    "Deputy CM, UP",
+    "BJP"
+   ]
+  },
+  {
+   "k": "20270102-ಜಕ-ಯದ-ಗಲ-ವಣ-ಪರ-ಸಲ-88cb1f",
+   "l": "xhddevegowda",
+   "ty": "Stand",
+   "tp": "Karnataka",
+   "s": "राजनीति से रिटायर नहीं होऊंगा, सिर्फ चुनाव नहीं लड़ूंगा।",
+   "p": [
+    "H.D. Deve Gowda",
+    "Party chief",
+    "JD(S)"
+   ]
+  },
+  {
+   "k": "20270102-third-front-party-rohit-pawar-rules-322470",
+   "l": "xrohitpawar",
+   "ty": "Stand",
+   "tp": "Maharashtra",
+   "s": "न Third Front बनेगा, न नई पार्टी।",
+   "p": [
+    "Rohit Pawar",
+    "Leader, Maharashtra",
+    "NCP (SP)"
+   ]
+  },
+  {
+   "k": "20270102-पव-पक-रव-वर-जय-वड-cfcc42",
+   "l": "xvijaywadettiwar",
+   "ty": "Demand",
+   "tp": "Maharashtra",
+   "s": "Rohit Pawar के Congress में आने की चर्चा पर शर्त रखी, NCP से इस्तीफे की बात कही।",
+   "p": [
+    "Vijay Wadettiwar",
+    "Leader, Maharashtra",
+    "Congress"
+   ]
+  },
+  {
+   "k": "20270102-जय-टल-वर-लव-पव-आण-603b3e",
+   "l": "xvikaslawande",
+   "ty": "Criticism",
+   "tp": "Maharashtra",
+   "s": "Jayant Patil की आलोचना: शिव-शाहू-फुले-आंबेडकर विचारों से समझौता मंजूर नहीं।",
+   "p": [
+    "Vikas Lawande",
+    "Leader, Maharashtra",
+    "NCP (SP)"
+   ]
+  },
+  {
+   "k": "20270102-navnath-ban-नवन-बन-जय-ऊत-edf234",
+   "l": "xnavnathban",
+   "ty": "Demand",
+   "tp": "Maharashtra",
+   "s": "Sanjay Raut नाक रगड़कर माफी मांगें।",
+   "p": [
+    "Navnath Ban",
+    "Leader, Maharashtra",
+    "BJP"
+   ]
+  },
+  {
+   "k": "20270102-sushma-andhare-कर-इतक-षम-रर-c80b2c",
+   "l": "xsushmaandhare",
+   "ty": "Reply",
+   "tp": "Maharashtra",
+   "s": "Shivendraraje Bhosale को जवाब: ठाकरे होना इतना आसान नहीं है।",
+   "p": [
+    "Sushma Andhare",
+    "Leader, Maharashtra",
+    "Shiv Sena (UBT)"
+   ]
+  },
+  {
+   "k": "20270102-കലണ-ടറ-ഉത-തരവ-യമന-തന-3e0088",
+   "l": "xmvgovindan",
+   "ty": "Allegation",
+   "tp": "Kerala Calendar Row",
+   "s": "Calendar के लिए CM ही ज़िम्मेदार हैं। अब देखना है कि Gandhi की जगह Godse को कब रखा जाता है।",
+   "p": [
+    "M.V. Govindan",
+    "State Secretary, Kerala",
+    "CPI(M)"
+   ]
+  },
+  {
+   "k": "20270102-സത-ശൻ-ഫയൽ-കണ-ഖകൾ-റത-dbf4a0",
+   "l": "pv",
+   "ty": "Allegation",
+   "tp": "Kerala Calendar Row",
+   "s": "Calendar विवाद में CM की व्यक्तिगत ज़िम्मेदारी है। CM के File देखने के Records जारी किए।"
+  },
+  {
+   "k": "20270102-ਜਵ-ਅਫ-ਮਰਦ-ਨਸ-ਵੜ-ਆਨ-0e7cb7",
+   "l": "xrajawarring",
+   "ty": "Stand",
+   "tp": "Punjab",
+   "s": "नौजवानों को अफीम-भुक्की देंगे, चिट्टे से लोग मरते हैं।",
+   "p": [
+    "Amrinder Singh Raja Warring",
+    "State President, Punjab",
+    "Congress"
+   ]
+  },
+  {
+   "k": "20270102-budgam-mla-aga-syed-muntazir-mehdi-a3f57b",
+   "l": "xagamuntazir",
+   "ty": "Criticism",
+   "tp": "West Asia War",
+   "s": "Iran पर US के हमलों की निंदा की।",
+   "p": [
+    "Aga Syed Muntazir Mehdi",
+    "MLA, Budgam",
+    "PDP"
+   ]
   }
  ],
  "fix": {
@@ -404,6 +607,52 @@
   },
   "20270102-akhilesh-yadav-promises-rs-40-000-2574bc": {
    "tp": "UP Election"
+  },
+  "20270102-एम-रध-नम-71-हज-पत-a1f5d6": {
+   "tp": "Economy",
+   "ty": "Announcement"
+  },
+  "20270102-roll-out-10-alternatives-if-twitter-ccf1e3": {
+   "tp": "Technology"
+  },
+  "20270102-अश-णव-रत-सऐप-कल-बन-2f4f15": {
+   "tp": "Technology"
+  },
+  "20270102-union-minister-vaishnaw-hits-back-rahul-946a65": {
+   "tp": "Technology",
+   "ty": "Reply"
+  },
+  "20270102-ready-contribute-towards-peace-pm-modi-785d96": {
+   "tp": "West Asia War",
+   "ty": "Stand"
+  },
+  "20270102-stands-ready-contribute-restoring-peace-pm-3110a1": {
+   "tp": "West Asia War",
+   "ty": "Stand"
+  },
+  "20270102-deeply-concerned-pm-modi-calls-restraint-bb1c88": {
+   "tp": "West Asia War",
+   "ty": "Demand"
+  },
+  "20270102-renewed-attacks-west-asia-pm-modi-25b2a9": {
+   "tp": "West Asia War",
+   "ty": "Demand"
+  },
+  "20270102-रत-बह-हर-रय-गद-ईस-ce244e": {
+   "tp": "West Asia War",
+   "ty": "Stand"
+  },
+  "20270102-पश-एश-हमल-पर-रध-नम-0617c7": {
+   "tp": "West Asia War",
+   "ty": "Stand"
+  },
+  "20270102-deeply-concerned-pm-modi-flags-impact-11ea5e": {
+   "tp": "West Asia War",
+   "ty": "Stand"
+  },
+  "20270102-nss-should-establish-university-fulfil-mannath-8f51e3": {
+   "tp": "Kerala",
+   "ty": "Demand"
   }
  },
  "leaders": {

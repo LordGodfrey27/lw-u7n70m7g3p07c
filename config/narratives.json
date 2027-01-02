@@ -14,23 +14,23 @@
     "The Commission follows past practice and delivers the women’s quota."
    ],
    "f": [
-    "The Commission began work on 1 January by asking the Lok Sabha and Assembly Speakers to name associate members, five each. The CPI(M) objected that parties were not consulted. Jharkhand’s CM said his government will not stay silent if seats are cut.",
-    "Which MPs and MLAs will be named, and how the Opposition’s charge of bias will be answered.",
+    "It began work on 1 January by asking the Lok Sabha and Assembly Speakers to name associate members, five each. On 2 January a lawyers’ body sought Justice Satish Chandra Sharma’s resignation over his appointment. Jharkhand’s CM warned against seat cuts.",
+    "Which MPs and MLAs will be named, and how the charge of bias and the demand for a resignation will be answered.",
     "3 January: mahadharna in Jharkhand. Then, the names of the associate members."
    ],
    "match": "delimitation|परिसीमन|redraw.*(map|boundar)",
    "not": "ward delimitation|panchayat|पंचायत",
    "also": "सीमांकन|पुनर्रचना आयोग|డీలిమిటేషన్|నియోజకవర్గాల పునర్విభజన|పునర్విభజన|ಕ್ಷೇತ್ರ ಪುನರ್ವಿಂಗಡಣೆ|ಪುನರ್ ವಿಂಗಡಣೆ|ಪುನರ್‌ವಿಂಗಡಣೆ|ಡಿಲಿಮಿಟೇಶನ್|മണ്ഡലപുനർനിർണയ|മണ്ഡല പുനർനിർണയ|സീമാങ്കൻ|સીમાંકન|ਹੱਦਬੰਦੀ|ਪਰਿਸੀਮਨ|ସୀମା ପୁନଃନିର୍ଦ୍ଧାରଣ|ପରିସୀମନ|সীমা পুনৰ|ডিলিমিটেচন|ডিলিমিটেশন|আসন পুনর্বিন্যাস|தொகுதி மறுவரையறை|தொகுதி மறுசீரமைப்பு|மறுவரையறை|حد بندی|حلقہ بندی",
-   "as_of": "2 Jan, 9:42 am",
-   "as_of_utc": "2027-01-02T04:06:49.900Z",
+   "as_of": "2 Jan, 1:42 pm",
+   "as_of_utc": "2027-01-02T08:07:26.848Z",
    "w": [
     "Opposition का आरोप है कि Delimitation Commission BJP के पक्ष में बनाया गया है।",
     "Government: Commission पुरानी परंपरा के अनुसार है और Women’s Quota लागू करने का रास्ता है।",
-    "1 Jan से काम शुरू, Associate Members के नाम मांगे गए। Jharkhand CM ने कहा कि सीटें घटीं तो चुप नहीं बैठेंगे।",
-    "पक्षपात के आरोप पर सीधा जवाब और Associate Members के नाम बाकी हैं।",
+    "1 Jan से काम शुरू, Associate Members के नाम मांगे गए। 2 Jan को वकीलों के एक संगठन ने Justice Satish Chandra Sharma से इस्तीफा मांगा।",
+    "पक्षपात के आरोप और इस्तीफे की मांग पर जवाब बाकी है। Associate Members के नाम भी तय नहीं।",
     "3 Jan को Jharkhand में महाधरना। उसके बाद Associate Members के नाम।"
    ],
-   "wa": "2 Jan, 9:42 am",
+   "wa": "2 Jan, 1:42 pm",
    "gq": "\"delimitation commission\""
   },
   {
@@ -146,7 +146,7 @@
     "May 2027: the new booking system is targeted. Second half of 2027: first bullet train stretch."
    ],
    "match": "railways? \\(?amendment|bullet train|vande bharat|amrit bharat|वंदे भारत|बुलेट ट्रेन|rail safety|railways?.*vaishnaw|vaishnaw.*(rail|train|coach|bullet)|वैष्णव|42,000|43,000 in 3|(railways?|rail).{0,70}(reservation system|booking system|ticket booking|ticketing overhaul|booking capacity)",
-   "not": "\\bPOK\\b|पीओके|social media|online|digital|ऑनलाइन|सोशल|डिजिटल|algorithm",
+   "not": "\\bPOK\\b|पीओके|social media|online|digital|ऑनलाइन|सोशल|डिजिटल|algorithm|वॉट्सऐप|व्हाट्सऐप|ट्विटर|whatsapp|twitter",
    "also": "वंदे भारत|बुलेट ट्रेन|रेल्वेमंत्री|रेल्वे मंत्री|వందే భారత్|బుల్లెట్ ట్రైన్|బుల్లెట్ రైలు|రైల్వే మంత్రి|ವಂದೇ ಭಾರತ್|ಬುಲೆಟ್ ರೈಲು|ರೈಲ್ವೆ ಸಚಿವ|വന്ദേ ഭാരത്|വന്ദേഭാരത്|ബുള്ളറ്റ് ട്രെയിൻ|റെയിൽവേ മന്ത്രി|વંદે ભારત|બુલેટ ટ્રેન|રેલવે મંત્રી|ਵੰਦੇ ਭਾਰਤ|ਬੁਲੇਟ ਟਰੇਨ|ਰੇਲ ਮੰਤਰੀ|ବନ୍ଦେ ଭାରତ|ବୁଲେଟ୍ ଟ୍ରେନ|ରେଳମନ୍ତ୍ରୀ|ৰেলমন্ত্ৰী|বন্দে ভাৰত|বন্দে ভারত|বুলেট ট্রেন|রেলমন্ত্রী|வந்தே பாரத்|புல்லட் ரயில்|ரயில்வே அமைச்சர்|وندے بھارت|بلٹ ٹرین|وزیر ریل",
    "as_of": "2 Jan, 11:42 am",
    "as_of_utc": "2027-01-02T06:07:53.508Z",
@@ -173,22 +173,22 @@
     "The deals open half the world’s economy to India."
    ],
    "f": [
-    "US President Trump listed the India trade deal among his achievements of 2026, a report on 2 January said. Critics in India have been quiet since 24 December.",
+    "On 2 January PM Modi told the Rozgar Mela that trade deals will open markets abroad and create jobs at home. US President Trump listed the India deal among his achievements of 2026. Critics in India have been quiet since 24 December.",
     "Critics want the full text of the US pact and an answer on farm imports.",
     "5 January: Government outreach on trade deals begins."
    ],
    "match": "trade deals?|\\bFTAs?\\b|व्यापार समझौ",
    "also": "व्यापार करार|వాణిజ్య ఒప్పంద|ವ್ಯಾಪಾರ ಒಪ್ಪಂದ|വ്യാപാര കരാർ|വ്യാപാരക്കരാർ|ટ્રેડ ડીલ|વેપાર કરાર|વેપાર સમજૂતી|ਵਪਾਰ ਸਮਝੌਤ|ବାଣିଜ୍ୟ ଚୁକ୍ତି|বাণিজ্য চুক্তি|வர்த்தக ஒப்பந்த|تجارتی معاہد",
-   "as_of": "2 Jan, 11:42 am",
-   "as_of_utc": "2027-01-02T06:07:53.508Z",
+   "as_of": "2 Jan, 1:42 pm",
+   "as_of_utc": "2027-01-02T08:07:26.848Z",
    "w": [
+    "PM Modi ने 2 Jan को Rozgar Mela में कहा कि Trade Deals से विदेश में बाज़ार खुलेंगे और देश में रोज़गार बढ़ेगा।",
     "Critics: US Trade Deal का जोखिम किसानों पर है।",
-    "Government: Trade Deals से दुनिया की आधी Economy भारत के लिए खुली।",
-    "Trump ने India Trade Deal को 2026 की अपनी उपलब्धियों में गिनाया। 24 Dec के बाद India में आलोचना शांत है।",
+    "Trump ने भी India Trade Deal को 2026 की अपनी उपलब्धियों में गिनाया। 24 Dec के बाद India में आलोचना शांत है।",
     "US Pact का पूरा Text और Farm Imports पर जवाब बाकी है।",
-    "5 Jan से Government का Outreach शुरू।"
+    "5 Jan से Trade Deals पर Government का Outreach शुरू।"
    ],
-   "wa": "2 Jan, 11:42 am",
+   "wa": "2 Jan, 1:42 pm",
    "gq": "\"trade deal\" India farmers"
   },
   {
@@ -290,30 +290,30 @@
    "a": "s",
    "p": [
     "Ashwini Vaishnaw",
-    "Platforms must answer for the safety of their users."
+    "Platforms must answer for users’ safety, and could face criminal and financial consequences for online harm."
    ],
    "q": [
     "Platforms",
     "No reply found in the Live Wire headlines."
    ],
    "f": [
-    "It began as a consultation paper on 24 December. By 1 January the Minister was saying a new law must come in 2027.",
-    "How the platforms respond, and what happens to those that fail.",
+    "It began as a consultation paper on 24 December. By 1 January the Minister was saying a new law must come in 2027. On 2 January he said big tech platforms could face criminal and financial consequences over online harm.",
+    "How the platforms respond, and what exactly the penalties will be.",
     "31 January: public comments close."
    ],
-   "match": "(vaishnaw|वैष्णव).*(social media|online|digital|platform|algorithm|user safety|ऑनलाइन|सोशल|डिजिटल)|(online safety|social media (law|rules|compan|platform)|digital services).*|ऑनलाइन सुरक्षा",
+   "match": "(vaishnaw|वैष्णव).*(social media|online|digital|platform|algorithm|user safety|ऑनलाइन|सोशल|डिजिटल)|(online safety|social media (law|rules|compan|platform)|digital services).*|ऑनलाइन सुरक्षा|big tech platforms?.{0,60}(online harm|criminal|financial)|online harm",
    "not": "ransomware|restores",
    "also": "ऑनलाइन सुरक्षा|ऑनलाईन सुरक्षा|ఆన్‌లైన్ భద్రత|ಆನ್‌ಲೈನ್ ಸುರಕ್ಷತೆ|ഓൺലൈൻ സുരക്ഷ|ઓનલાઈન સુરક્ષા|ਆਨਲਾਈਨ ਸੁਰੱਖਿਆ|ଅନଲାଇନ୍ ସୁରକ୍ଷା|ஆன்லைன் பாதுகாப்பு|অনলাইন নিরাপত্তা",
-   "as_of": "1 Jan, 7:25 pm",
-   "as_of_utc": "2027-01-01T13:38:00.000Z",
+   "as_of": "2 Jan, 1:42 pm",
+   "as_of_utc": "2027-01-02T08:07:26.848Z",
    "w": [
-    "Ashwini Vaishnaw: Platforms को अपने Users की Safety की जवाबदेही लेनी होगी।",
+    "Ashwini Vaishnaw: Platforms को अपने Users की Safety की जवाबदेही लेनी होगी। Online Harm पर Criminal और Financial कार्रवाई हो सकती है।",
     "Platforms का जवाब Live Wire की Headlines में नहीं मिला।",
     "24 Dec को Consultation Paper आया। अब 2027 में नए कानून की बात है।",
-    "नियम न मानने वाले Platforms पर क्या कार्रवाई होगी, यह साफ नहीं।",
+    "सज़ा और जुर्माना ठीक-ठीक क्या होगा, यह साफ नहीं।",
     "31 Jan को Public Comments की आखिरी तारीख।"
    ],
-   "wa": "2 Jan, 9:10 am",
+   "wa": "2 Jan, 1:42 pm",
    "gq": "Vaishnaw (\"social media\" OR \"online safety\")"
   },
   {
@@ -391,22 +391,22 @@
     "An alliance must be respectable. 44 weak seats is not."
    ],
    "f": [
-    "After Congress rejected 44 seats and began preparing for all 403, Akhilesh Yadav took a dig at it and stressed winnability. He also told ticket seekers to put the alliance first and not let a single vote split.",
-    "The final number of seats, and who gets the winnable ones.",
-    "2 January: Congress has called a screening panel meeting that may pick candidates."
+    "Akhilesh Yadav urged leaders on 2 January to put the alliance above ambition. The same day Congress’s Imran Masood reacted sharply to the SP’s offer and said they had bent as far as they could. Congress is preparing for all 403 seats.",
+    "Whether the two parties reach a compromise or fight the election separately.",
+    "No date in the headlines."
    ],
    "match": "(akhilesh|samajwadi|\\bSP\\b|सपा|अखिलेश).*(alliance|seat|गठबंधन|सीट|offer|deal|403|compromise|कम्प्रोमाइज|congress)|screening (panel|committee)|44 सीटों|स्क्रीनिंग कमेटी|कांग्रेस को थमा.{0,60}सपा|अखिलेश.{0,3}प्रियंका",
    "also": "(सपा|अखिलेश|అఖిలేశ్|అఖిలేష్|ಅಖಿಲೇಶ್|അഖിലേഷ്|എസ്പി|અખિલેશ|ਅਖਿਲੇਸ਼|ଅଖିଳେଶ|অখিলেশ|அகிலேஷ்).*(काँग्रेस|जागा|కాంగ్రెస్|సీట్ల|ಕಾಂಗ್ರೆಸ್|കോൺഗ്രസ|സീറ്റ|કોંગ્રેસ|બેઠક|ਕਾਂਗਰਸ|ਸੀਟ|କଂଗ୍ରେସ|কংগ্রেস|কংগ্ৰেছ|காங்கிரஸ்)|44 സീറ്റ",
-   "as_of": "2 Jan, 7:42 am",
-   "as_of_utc": "2027-01-02T02:07:02.970Z",
+   "as_of": "2 Jan, 1:42 pm",
+   "as_of_utc": "2027-01-02T08:07:26.848Z",
    "w": [
-    "SP: जीत सबसे ज़रूरी है और Alliance निजी महत्वाकांक्षा से ऊपर है।",
-    "Congress: Alliance सम्मानजनक हो। 44 कमज़ोर सीटें मंजूर नहीं।",
-    "Congress ने 403 सीटों की तैयारी शुरू की। Akhilesh Yadav ने Winnability पर ज़ोर दिया।",
-    "सीटों की अंतिम संख्या और जीतने वाली सीटें किसे मिलेंगी, तय नहीं।",
-    "2 Jan को Congress Screening Panel की बैठक।"
+    "SP ने UP में Congress को 44 सीटें देने की बात रखी। Akhilesh Yadav का कहना है कि Alliance निजी महत्वाकांक्षा से ऊपर है।",
+    "Congress को 44 सीटें मंजूर नहीं। Imran Masood ने कहा कि जितना झुक सकते थे, उतना झुके।",
+    "Congress सभी 403 सीटों की तैयारी कर रही है। Akhilesh Yadav का ज़ोर Winnability पर है।",
+    "सीटों की अंतिम संख्या क्या होगी और दोनों साथ लड़ेंगे या अलग, यह साफ नहीं।",
+    "कोई तारीख तय नहीं।"
    ],
-   "wa": "2 Jan, 9:10 am",
+   "wa": "2 Jan, 1:42 pm",
    "gq": "Akhilesh Congress seats alliance"
   },
   {
@@ -419,25 +419,25 @@
    ],
    "q": [
     "Opponents",
-    "AAP is losing its own candidates."
+    "AAP is losing its own candidates. HM Amit Shah says the Punjab result will shock CM Mann."
    ],
    "f": [
-    "AAP lost another declared nominee on 1 January when Jasvir Singh Garhi quit. Arvind Kejriwal is now coming to Punjab for four days to take charge of poll preparations. Congress faces discontent over its first list.",
+    "On 2 January HM Amit Shah said CM Bhagwant Mann is drunk on power and the result will shock him. AAP had lost another declared nominee a day earlier when Jasvir Singh Garhi quit. Congress faces discontent over its first list.",
     "Whether the exits from AAP stop, where Garhi goes, and whether Congress can calm those left out.",
-    "3 January: Kejriwal is due in Punjab. Around Lohri: the BJP may announce its seat sharing."
+    "3 January: Arvind Kejriwal is due in Punjab for four days. Around Lohri: the BJP may announce its seat sharing."
    ],
    "match": "punjab.*(poll|election|candidate|congress list|ticket|sad\\b|akali|alliance)|पंजाब.*(चुनाव|कांग्रेस|आप)|पंजाब में (AAP|आप)|सुखविंदर सिंह सुक्खी",
    "also": "ਪੰਜਾਬ.*(ਚੋਣ|ਉਮੀਦਵਾਰ|ਟਿਕਟ)|(ਚੋਣ|ਉਮੀਦਵਾਰ|ਟਿਕਟ).*(ਪੰਜਾਬ|‘ਆਪ’|'ਆਪ'|ਅਕਾਲੀ|ਕਾਂਗਰਸ|ਭਾਜਪਾ)|(पंजाब|పంజాబ్|ಪಂಜಾಬ್|പഞ്ചാബ്|પંજાબ|ପଞ୍ଜାବ|পঞ্জাব|পাঞ্জাব|பஞ்சாப்).*(निवडणूक|ఎన్నిక|ಚುನಾವಣೆ|തിരഞ്ഞെടുപ്പ്|ચૂંટણી|ନିର୍ବାଚନ|নির্বাচন|தேர்தல்)|ਪੰਜਾਬ.{0,60}ਕੇਜਰੀਵਾਲ",
-   "as_of": "2 Jan, 11:42 am",
-   "as_of_utc": "2027-01-02T06:07:53.508Z",
+   "as_of": "2 Jan, 1:42 pm",
+   "as_of_utc": "2027-01-02T08:07:26.848Z",
    "w": [
-    "AAP: Crime और Drugs पर काम के आधार पर दूसरा मौका मिलना चाहिए।",
-    "Opponents: AAP के अपने उम्मीदवार पार्टी छोड़ रहे हैं।",
-    "1 Jan को Jasvir Singh Garhi ने AAP छोड़ी। अब Arvind Kejriwal चार दिन Punjab में रहकर चुनाव की तैयारी संभालेंगे।",
+    "AAP: Crime और Drugs पर काम के आधार पर Punjab में दूसरा मौका मिलना चाहिए।",
+    "HM Amit Shah: CM Bhagwant Mann सत्ता के नशे में चूर हैं, चुनाव के नतीजों से उन्हें झटका लगेगा।",
+    "1 Jan को Jasvir Singh Garhi ने AAP छोड़ी। Congress में पहली List को लेकर नाराज़गी है।",
     "AAP से Exit रुकेंगे या नहीं और Garhi कहां जाएंगे, यह साफ नहीं।",
-    "3 Jan को Kejriwal Punjab पहुंचेंगे। Lohri के आसपास BJP की Seat Sharing का ऐलान हो सकता है।"
+    "3 Jan को Arvind Kejriwal चार दिन के लिए Punjab पहुंचेंगे। Lohri के आसपास BJP की Seat Sharing का ऐलान हो सकता है।"
    ],
-   "wa": "2 Jan, 11:42 am",
+   "wa": "2 Jan, 1:42 pm",
    "gq": "Punjab election AAP candidates"
   },
   {
@@ -515,22 +515,22 @@
     "The Supreme Court cleared the way. Let us talk."
    ],
    "f": [
-    "One report on 2 January says the Centre has set aside Tamil Nadu’s opposition and given Mekedatu a green signal. Anbumani reacted angrily. Before that, Tamil Nadu’s all-party meeting had opposed the dam and Karnataka had offered talks.",
-    "What exactly the Centre has cleared. The Environment Ministry had earlier said that only a survey was approved.",
+    "Reports on 2 January say the Centre has given its nod for a Mekedatu survey. Anbumani urged Tamil Nadu to move the Supreme Court against it. M.K. Stalin mocked the TVK government for being slow on the issue.",
+    "Whether Tamil Nadu goes to court. Reports also differ on what was cleared: one speaks of a green signal, another of a survey only.",
     "Tamil Nadu’s all-party team wants to meet the Prime Minister. No date in the headlines."
    ],
    "match": "mekedatu|मेकेदातु|மேகதாது",
-   "also": "మేకెదాటు|ಮೇಕೆದಾಟು|മേക്കേദാട്ടു|മേക്കെദാട്ടു|மேகதாது|மேகேதாட்டு|मेकेदाटू",
-   "as_of": "2 Jan, 11:42 am",
-   "as_of_utc": "2027-01-02T06:07:53.508Z",
+   "also": "మేకెదాటు|ಮೇಕೆದಾಟು|മേക്കേദാട്ടു|മേക്കെദാട്ടു|மேகதாது|மேகேதாட்டு|मेकेदाटू|மேக்கேதாட்டு|மேகேதாட்டு",
+   "as_of": "2 Jan, 1:42 pm",
+   "as_of_utc": "2027-01-02T08:07:26.848Z",
    "w": [
     "Mekedatu Dam पर विवाद। Tamil Nadu का कहना है कि इससे Cauvery का पानी कम होगा।",
     "Karnataka: Supreme Court ने रास्ता साफ किया है, बातचीत करें।",
-    "2 Jan की एक Report के अनुसार Centre ने Mekedatu को हरी झंडी दी। Anbumani ने इस पर नाराज़गी जताई।",
-    "Centre ने ठीक-ठीक क्या मंजूर किया, यह साफ नहीं। पहले Environment Ministry ने सिर्फ Survey की मंजूरी बताई थी।",
+    "Centre ने Survey को मंजूरी दी है। Anbumani ने Tamil Nadu से Supreme Court जाने को कहा। M.K. Stalin ने TVK Government को सुस्त बताया।",
+    "Tamil Nadu Court जाएगा या नहीं, यह साफ नहीं। मंजूरी सिर्फ Survey की है या ज़्यादा की, इस पर Reports में फर्क है।",
     "Tamil Nadu की All-Party Team, PM से मिलना चाहती है। कोई तारीख तय नहीं।"
    ],
-   "wa": "2 Jan, 11:42 am",
+   "wa": "2 Jan, 1:42 pm",
    "gq": "Mekedatu dam"
   },
   {
@@ -761,31 +761,31 @@
    "n": "Ayodhya day in Kerala’s calendar",
    "a": "s",
    "p": [
-    "CPI(M) and some in the UDF",
-    "The calendar marks days that matter to the Sangh Parivar. Congress’s M.M. Hassan wants it withdrawn."
+    "CPI(M)",
+    "CM V.D. Satheesan is personally responsible; Pinarayi Vijayan says records show he saw the file."
    ],
    "q": [
     "UDF Government",
-    "The Chief Minister has sought an urgent report and ordered an inquiry."
+    "It was a lapse by officials. A conspiracy is suspected, and a probe will identify those behind it."
    ],
    "f": [
-    "On 2 January Congress leader M.M. Hassan demanded that the calendar be withdrawn. K.M. Shaji called the error planned and said the calendar will be taken back. V. Muraleedharan asked what is wrong with marking the Ayodhya day.",
-    "Who approved the entry, and when the calendar will actually be withdrawn.",
-    "The urgent report the Chief Minister has asked for. B. Ashok is in charge of the inquiry. No date in the headlines."
+    "On 2 January Pinarayi Vijayan released records that he said show the Chief Minister saw the file. The government blamed officials and suspects the date was added on purpose. Reports say printing will stop and a new calendar will be printed.",
+    "Who added the entry, and how the Chief Minister answers the records released by Pinarayi Vijayan.",
+    "The probe’s findings. Three officials may face action, a report says. No date in the headlines."
    ],
-   "match": "(Ayodhya|अयोध्या|consecration).*(calendar|कैलेंडर)|(calendar|कैलेंडर).*(Ayodhya|अयोध्या|consecration)|(Kerala|Keralam|Pinarayi).*calendar row|Keral(a|am) (govt\\.?|government|state) calendar",
-   "also": "കലണ്ട(ർ|റ).*(അയോധ്യ|വിവാദ|പിണറായി)|അയോധ്യ.*കലണ്ട|സർക്കാർ കലണ്ട|ഔദ്യോഗിക കലണ്ട",
-   "as_of": "2 Jan, 11:42 am",
-   "as_of_utc": "2027-01-02T06:07:53.508Z",
+   "match": "(Ayodhya|अयोध्या|consecration).*(calendar|कैलेंडर)|(calendar|कैलेंडर).*(Ayodhya|अयोध्या|consecration)|(Kerala|Keralam|Pinarayi).*calendar row|Keral(a|am) (govt\\.?|government|state) calendar|calendar row.{0,60}(government|officials|probe)",
+   "also": "കലണ്ട(ർ|റ).*(അയോധ്യ|വിവാദ|പിണറായി)|അയോധ്യ.*കലണ്ട|സർക്കാർ കലണ്ട|ഔദ്യോഗിക കലണ്ട|കലണ്ടറി(ൽ|ന്റെ).{0,80}(ഗാന്ധി|ഗോവിന്ദ|മുഖ്യമന്ത്രി|മ​ഹാത്മാ)",
+   "as_of": "2 Jan, 1:42 pm",
+   "as_of_utc": "2027-01-02T08:07:26.848Z",
    "by": "ai",
    "w": [
-    "Kerala के सरकारी Calendar में Ayodhya Day दर्ज होने पर विवाद। CPI(M) ने पूछा कि यह किसे खुश करने के लिए है।",
-    "UDF Government: CM ने तुरंत Report मांगी और जांच के आदेश दिए। V. Muraleedharan ने पूछा कि इसमें गलत क्या है।",
-    "Congress के M.M. Hassan ने Calendar वापस लेने की मांग की। K.M. Shaji ने कहा कि गलती सोची-समझी थी और Calendar वापस होगा।",
-    "Entry किसने मंजूर की और Calendar कब वापस होगा, यह साफ नहीं।",
-    "CM को मिलने वाली जांच Report। कोई तारीख तय नहीं।"
+    "Kerala के सरकारी Calendar में Ayodhya Day दर्ज होने पर विवाद। CPI(M) इसके लिए CM V.D. Satheesan को ज़िम्मेदार बता रही है।",
+    "UDF Government: गलती अधिकारियों की है। साज़िश का शक है और जांच के आदेश दिए गए हैं।",
+    "Pinarayi Vijayan ने Records जारी कर दावा किया कि CM ने File देखी थी। Report के अनुसार अब नया Calendar छपेगा।",
+    "Entry किसने जोड़ी और Records पर CM का जवाब क्या है, यह साफ नहीं।",
+    "जांच की Report। तीन अधिकारियों पर कार्रवाई हो सकती है। कोई तारीख तय नहीं।"
    ],
-   "wa": "2 Jan, 11:42 am",
+   "wa": "2 Jan, 1:42 pm",
    "gq": "Kerala calendar Ayodhya"
   },
   {
@@ -989,29 +989,29 @@
    "a": "t",
    "p": [
     "Rohit Pawar’s camp",
-    "Leaders are quitting over the party’s stand on delimitation."
+    "Leaders are quitting over the party’s stand on delimitation. There will be no new party or third front."
    ],
    "q": [
     "NCP (SP) leadership",
     "Cadres should be ready for a move to the NDA."
    ],
    "f": [
-    "The two-day Shirdi meeting opened on 2 January. Rohit Pawar claimed that 70% of the party’s district presidents and 80% of its taluka presidents are with him, and said a big decision will be announced the next afternoon.",
-    "Whether he forms a new party or an organisation, and how many leaders go with him. One report said Vidarbha leaders were staying away.",
+    "At the Shirdi meeting on 2 January Rohit Pawar ruled out a new party or a third front. He claims the support of 70% of district presidents. Congress’s Vijay Wadettiwar set a condition for his possible entry into the Congress.",
+    "What he will do if he forms no new party, whether he joins the Congress, and how many leaders go with him.",
     "3 January: Rohit Pawar is to announce his decision in the afternoon."
    ],
    "w": [
     "Sharad Pawar की NCP (SP) में टूट की स्थिति। Delimitation पर पार्टी के रुख से नाराज़ नेता Rohit Pawar के साथ जुट रहे हैं।",
     "पार्टी नेताओं ने Cadre से NDA के साथ जाने के लिए तैयार रहने को कहा।",
-    "2 Jan को Shirdi बैठक शुरू। Rohit Pawar का दावा है कि 70% जिला अध्यक्ष और 80% तालुका अध्यक्ष उनके साथ हैं।",
-    "वे नई पार्टी बनाएंगे या संगठन, यह साफ नहीं। एक Report के अनुसार Vidarbha के नेता बैठक से दूर हैं।",
+    "Rohit Pawar ने नई पार्टी और Third Front से इनकार किया। Congress में उनके आने की चर्चा पर Vijay Wadettiwar ने शर्त रखी।",
+    "नई पार्टी नहीं तो वे आगे क्या करेंगे और कितने नेता साथ जाएंगे, यह साफ नहीं।",
     "3 Jan की दोपहर Rohit Pawar बड़ा फैसला बताएंगे।"
    ],
-   "wa": "2 Jan, 11:42 am",
+   "wa": "2 Jan, 1:42 pm",
    "match": "rohit pawar|NCP.?\\(?SP\\)?.{0,60}(NDA|split|quit|resign|faction)|रोहित पवार",
    "also": "रोहित पवारां|ரோஹித் பவார்|રોહિત પવાર|(राष्ट्रवादी|शरद पवार|NCP).{0,60}(एनडीए|राजीनाम|खिंडार)",
-   "as_of": "2 Jan, 11:42 am",
-   "as_of_utc": "2027-01-02T06:07:53.508Z",
+   "as_of": "2 Jan, 1:42 pm",
+   "as_of_utc": "2027-01-02T08:07:26.848Z",
    "by": "ai",
    "gq": "\"Rohit Pawar\" NCP"
   },
@@ -1040,11 +1040,12 @@
     "Budget Session। तारीख Headlines में नहीं है।"
    ],
    "wa": "2 Jan, 9:10 am",
-   "match": "winter session.{0,60}(short|farce|productiv|7-day|seven-day)|(lok sabha).{0,40}141|shortest winter|(speaker|birla).{0,40}\\btea\\b|शीतकालीन सत्र.{0,40}(खत्म|समाप्त|7 दिन)|चाय पार्टी|parliament.{0,10}winter session.{0,60}(ends?\\b|last day|conclude|sine die|adjourn)|संसद.{0,6}शीतकालीन सत्र.{0,20}(आखिरी दिन|संपन्न)|सिर्फ 7 दिन चला संसद",
+   "match": "winter session.{0,60}(short|farce|productiv|7-day|seven-day)|(lok sabha).{0,40}141|shortest winter|(speaker|birla).{0,40}\\btea\\b|शीतकालीन सत्र.{0,40}(खत्म|समाप्त|7 दिन)|चाय पार्टी|parliament.{0,10}winter session.{0,60}(ends?\\b|last day|conclude|sine die|adjourn)|संसद.{0,6}शीतकालीन सत्र.{0,20}(आखिरी दिन|संपन्न)|सिर्फ 7 दिन चला संसद|(parliament|lok sabha|rajya sabha).{0,12}adjourned sine die",
    "as_of": "2 Jan, 9:10 am",
    "as_of_utc": "2027-01-02T03:27:02.336Z",
    "by": "ai",
-   "gq": "\"Winter Session\" Lok Sabha productivity"
+   "gq": "\"Winter Session\" Lok Sabha productivity",
+   "also": "నిరవధిక వాయిదా"
   },
   {
    "k": "maldives",
@@ -1251,23 +1252,23 @@
     "It is Sanjay Raut who must apologise for his own remark."
    ],
    "f": [
-    "On 2 January Sanjay Raut wrote to RSS chief Mohan Bhagwat, asked for a Sambhaji Maharaj statue at Reshimbagh and offered ₹11 lakh for it. He is also trading barbs with Udayanraje and Shivendraraje Bhosale, who had hit back at him.",
+    "On 2 January Sanjay Raut wrote to RSS chief Mohan Bhagwat and offered ₹11 lakh for a Sambhaji Maharaj statue at Reshimbagh. Navnath Ban demanded an apology from Raut. Anger was reported in Satara against Raut, Ambadas Danve and Vijay Wadettiwar.",
     "Whether the RSS replies to the letter, and whether the Government will withdraw or correct the 2023 book.",
     "No date in the headlines."
    ],
    "w": [
     "Sanjay Raut का आरोप है कि Maharashtra Government की 2023 की किताब में Sambhaji Maharaj का अपमान है।",
-    "BJP का कहना है कि माफी Raut को मांगनी चाहिए। Minister Shivendraraje Bhosale ने भी Raut पर पलटवार किया।",
-    "2 Jan को Raut ने Mohan Bhagwat को पत्र लिखा और Reshimbagh में Sambhaji Maharaj की प्रतिमा के लिए ₹11 लाख देने की बात कही।",
+    "BJP का कहना है कि माफी Raut को मांगनी चाहिए। 2 Jan को Navnath Ban ने भी यही मांग की।",
+    "Raut ने Mohan Bhagwat को पत्र लिखा और Reshimbagh में प्रतिमा के लिए ₹11 लाख देने की बात कही। Satara में Raut के खिलाफ नाराज़गी दिखी।",
     "पत्र पर RSS का जवाब Live Wire की Headlines में नहीं मिला। किताब वापस होगी या नहीं, यह भी साफ नहीं।",
     "कोई तारीख तय नहीं।"
    ],
-   "wa": "2 Jan, 11:42 am",
+   "wa": "2 Jan, 1:42 pm",
    "match": "sambhaji maharaj|book on peshwas|संभाजी महाराज|Raut.{0,80}(Bhagwat|Udayanraje|Shivendra ?raje)|Shivendra ?Raje Bhosale|(राऊत|Raut).{0,90}(भागवत|उदयनराजे|शिवेंद्र|छत्रपती)|(शिवेंद्र|उदयनराजे).{0,90}राऊत",
    "also": "संभाजी महाराजांच्या",
    "not": "statue|memorial opens",
-   "as_of": "2 Jan, 11:42 am",
-   "as_of_utc": "2027-01-02T06:07:53.508Z",
+   "as_of": "2 Jan, 1:42 pm",
+   "as_of_utc": "2027-01-02T08:07:26.848Z",
    "by": "ai",
    "gq": "Sambhaji Maharaj Raut"
   },
@@ -1347,22 +1348,22 @@
     "He has conveyed his objection to the committee and has not given a date for its first meeting."
    ],
    "f": [
-    "Congress formed coordination committees in the States it rules on 29 December. Satheesan objected on 31 December. The AICC has now ruled out a rethink and asked for dates for the first meeting. In Karnataka, CM Shivakumar defended the committee.",
-    "When the Kerala committee will meet. Reports say the Chief Minister and his supporters are holding firm.",
+    "Congress formed coordination committees in the States it rules on 29 December, and Satheesan objected on 31 December. The AICC ruled out a rethink. On 2 January a report said a section is against Deepa Dasmunshi, the Kerala committee’s convener.",
+    "When the Kerala committee will meet, and whether the objection to its convener changes anything.",
     "The first meeting of the Kerala committee. No date in the headlines."
    ],
    "w": [
     "Congress High Command ने अपनी State Governments और पार्टी के बीच Coordination Committees बनाई हैं। AICC ने इस पर दोबारा विचार से इनकार किया।",
     "Kerala CM V.D. Satheesan ने High Command के सामने विरोध जताया है।",
-    "AICC ने पहली बैठक की तारीख मांगी है। Karnataka CM Shivakumar ने Committee का बचाव किया।",
+    "2 Jan की Report के अनुसार एक गुट Kerala Committee की Convener Deepa Dasmunshi के भी खिलाफ है।",
     "Kerala Committee की बैठक कब होगी, यह साफ नहीं।",
     "Kerala में Committee की पहली बैठक। कोई तारीख तय नहीं।"
    ],
-   "wa": "2 Jan, 9:42 am",
+   "wa": "2 Jan, 1:42 pm",
    "match": "(AICC|Congress|Shivakumar).{0,90}coordination (committee|panel)|(AICC|Congress).{0,20} draws line on coordination|(कांग्रेस|एआईसीसी).{0,90}समन्वय समिति|समन्वय समिति.{0,60}(कांग्रेस|एआईसीसी)",
    "also": "ഏകോപന ?സമിതി|ഏകോപനമാണോ",
-   "as_of": "2 Jan, 9:42 am",
-   "as_of_utc": "2027-01-02T04:06:49.900Z",
+   "as_of": "2 Jan, 1:42 pm",
+   "as_of_utc": "2027-01-02T08:07:26.848Z",
    "by": "ai",
    "gq": "Congress \"coordination committee\" Karnataka"
   },
@@ -1653,6 +1654,71 @@
    "not": "Indraprastha (Gas|University|Apollo)",
    "as_of": "2 Jan, 11:42 am",
    "as_of_utc": "2027-01-02T06:07:53.508Z",
+   "by": "ai"
+  },
+  {
+   "k": "westasia",
+   "n": "India’s stand on the West Asia war",
+   "a": "n",
+   "p": [
+    "PM Modi",
+    "All sides must show restraint and return to dialogue. The safety of Indians is the highest priority."
+   ],
+   "q": [
+    "Budgam MLA Aga Syed Muntazir Mehdi",
+    "He condemned the US attacks on Iran. No national Opposition reply was found in the headlines."
+   ],
+   "f": [
+    "The US and Israel resumed strikes on Iran. On 2 January PM Modi said he was deeply concerned, flagged the effect on energy and trade, and called a CCS meeting. S. Jaishankar reviewed the situation. Some Indian airlines’ flights were hit.",
+    "What the CCS decides, and how far the fighting affects Indians in the region, energy supplies and trade.",
+    "2 January: the PM chairs the CCS. S. Jaishankar’s West Asia visit is being worked out, with no date in the headlines."
+   ],
+   "w": [
+    "Iran पर US और Israel के हमले फिर शुरू होने पर PM Modi ने चिंता जताई। कहा कि सभी पक्ष संयम रखें और बातचीत करें।",
+    "Budgam MLA Aga Syed Muntazir Mehdi ने US हमलों की निंदा की। National Opposition का जवाब Live Wire की Headlines में नहीं मिला।",
+    "PM Modi ने CCS की बैठक बुलाई और भारतीयों की सुरक्षा को सबसे बड़ी प्राथमिकता बताया। S. Jaishankar ने भी हालात की समीक्षा की।",
+    "Energy, Trade और वहां रह रहे भारतीयों पर कितना असर होगा, यह साफ नहीं।",
+    "2 Jan को CCS की बैठक। S. Jaishankar के West Asia दौरे की तारीख तय नहीं।"
+   ],
+   "wa": "2 Jan, 1:42 pm",
+   "gq": "India (Iran OR \"West Asia\") Modi CCS",
+   "match": "(west asia|middle east|\\biran\\b).{0,140}(\\bmodi|jaishankar|\\bCCS\\b|safety of indians|indian airlines)|(\\bmodi\\b|jaishankar|\\bCCS\\b|\\bPM (expresses|urges)|indian airlines).{0,140}(west asia|middle east|\\biran\\b)|(ईरान|पश्चिम एशिया|मिडिल ईस्ट|वेस्ट एशिया).{0,120}(मोदी|जयशंकर|सीसीएस|प्रधानमंत्री|भारत)|भारत.{0,60}मिडिल ईस्ट|MLA.{0,60}attacks on Iran|ready to contribute (to|towards) (peace|restoring)",
+   "also": "इराण.{0,120}मोदी|इराणवर.{0,80}मोदी|ಪಶ್ಚಿಮ ಏಷ್ಯಾ.{0,80}ಮೋದಿ|ઈરાન.{0,60}મોદી|પશ્ચિમ એશિયા|ఇరాన్.{0,60}మోదీ|ஈரான்.{0,120}மோடி|மேற்காசியா|ইরান.{0,80}মোদি|ഇറാ.{0,80}മോദി",
+   "not": "foreign policy|cuba",
+   "as_of": "2 Jan, 1:42 pm",
+   "as_of_utc": "2027-01-02T08:07:26.848Z",
+   "by": "ai"
+  },
+  {
+   "k": "indianapps",
+   "n": "Indian apps and data sovereignty",
+   "a": "s",
+   "p": [
+    "Ashwini Vaishnaw",
+    "India can have 10 alternatives ready if Twitter shuts down, and its own WhatsApp-like app could come in 2027."
+   ],
+   "q": [
+    "Rahul Gandhi",
+    "His remarks on data sovereignty drew the Minister’s reply. The headlines do not give his exact words."
+   ],
+   "f": [
+    "On 2 January Ashwini Vaishnaw hit back at Rahul Gandhi’s remarks on data sovereignty. He said Indian alternatives to WhatsApp and Telegram could emerge in 2027 and that the Government is ready to support companies.",
+    "Which companies will build these apps, and how Rahul Gandhi answers the Minister. The headlines do not say.",
+    "2027: Indian alternatives to WhatsApp and Telegram could emerge. No exact date in the headlines."
+   ],
+   "w": [
+    "Ashwini Vaishnaw: Twitter बंद हुआ तो 10 नए Platforms तैयार होंगे। WhatsApp और Telegram के भारतीय विकल्प भी बनेंगे।",
+    "Rahul Gandhi ने Data Sovereignty पर बयान दिया था। उनके ठीक-ठीक शब्द Headlines में नहीं हैं।",
+    "2 Jan को Vaishnaw ने Rahul Gandhi के बयान पर पलटवार किया और कहा कि Government कंपनियों का साथ देने को तैयार है।",
+    "ये Apps कौन सी कंपनियां बनाएंगी, यह Headlines में नहीं है।",
+    "2027 में WhatsApp और Telegram के भारतीय विकल्प आ सकते हैं। कोई पक्की तारीख तय नहीं।"
+   ],
+   "wa": "2 Jan, 1:42 pm",
+   "gq": "Vaishnaw (WhatsApp OR Twitter) alternative data sovereignty",
+   "match": "(alternatives?|solutions).{0,40}(whatsapp|telegram|twitter)|(whatsapp|telegram|twitter).{0,60}(alternative|vaishnaw|IT minister)|vaishnaw.{0,60}data sovereignty|data sovereignty.{0,60}(rahul|vaishnaw)|rahul gandhi.{0,40}data sovereignty|(वॉट्सऐप|व्हाट्सऐप|टेलीग्राम|ट्विटर).{0,40}विकल्प|वैष्णव.{0,80}(वॉट्सऐप|व्हाट्सऐप|ट्विटर)",
+   "also": "(व्हॉट्सअॅप|टेलिग्राम|ट्विटर).{0,40}पर्याय|(వాట్సాప్|ట్విటర్).{0,40}ప్రత్యామ్నాయ|(வாட்ஸ்அப்|ட்விட்டர்).{0,40}மாற்று|(হোয়াটসঅ্যাপ|টুইটার).{0,40}বিকল্প",
+   "as_of": "2 Jan, 1:42 pm",
+   "as_of_utc": "2027-01-02T08:07:26.848Z",
    "by": "ai"
   }
  ]
