@@ -14,23 +14,23 @@
     "The Commission follows past practice and delivers the women’s quota."
    ],
    "f": [
-    "The Commission began work on 1 January by writing to the Lok Sabha and Assembly Speakers to name associate members, five each. The CPI(M) called it unacceptable that parties were not consulted. Rahul Gandhi said the panel exists to secure a BJP win.",
+    "The Commission began work on 1 January by asking the Lok Sabha and Assembly Speakers to name associate members, five each. The CPI(M) objected that parties were not consulted. Jharkhand’s CM said his government will not stay silent if seats are cut.",
     "Which MPs and MLAs will be named, and how the Opposition’s charge of bias will be answered.",
     "3 January: mahadharna in Jharkhand. Then, the names of the associate members."
    ],
    "match": "delimitation|परिसीमन|redraw.*(map|boundar)",
    "not": "ward delimitation|panchayat|पंचायत",
    "also": "सीमांकन|पुनर्रचना आयोग|డీలిమిటేషన్|నియోజకవర్గాల పునర్విభజన|పునర్విభజన|ಕ್ಷೇತ್ರ ಪುನರ್ವಿಂಗಡಣೆ|ಪುನರ್ ವಿಂಗಡಣೆ|ಪುನರ್‌ವಿಂಗಡಣೆ|ಡಿಲಿಮಿಟೇಶನ್|മണ്ഡലപുനർനിർണയ|മണ്ഡല പുനർനിർണയ|സീമാങ്കൻ|સીમાંકન|ਹੱਦਬੰਦੀ|ਪਰਿਸੀਮਨ|ସୀମା ପୁନଃନିର୍ଦ୍ଧାରଣ|ପରିସୀମନ|সীমা পুনৰ|ডিলিমিটেচন|ডিলিমিটেশন|আসন পুনর্বিন্যাস|தொகுதி மறுவரையறை|தொகுதி மறுசீரமைப்பு|மறுவரையறை|حد بندی|حلقہ بندی",
-   "as_of": "2 Jan, 7:42 am",
-   "as_of_utc": "2027-01-02T02:07:02.970Z",
+   "as_of": "2 Jan, 9:42 am",
+   "as_of_utc": "2027-01-02T04:06:49.900Z",
    "w": [
     "Opposition का आरोप है कि Delimitation Commission BJP के पक्ष में बनाया गया है।",
     "Government: Commission पुरानी परंपरा के अनुसार है और Women’s Quota लागू करने का रास्ता है।",
-    "1 Jan से काम शुरू। Lok Sabha और Assemblies से Associate Members के नाम मांगे गए।",
-    "पक्षपात के आरोप पर सीधा जवाब और सदस्यों के नाम बाकी हैं।",
+    "1 Jan से काम शुरू, Associate Members के नाम मांगे गए। Jharkhand CM ने कहा कि सीटें घटीं तो चुप नहीं बैठेंगे।",
+    "पक्षपात के आरोप पर सीधा जवाब और Associate Members के नाम बाकी हैं।",
     "3 Jan को Jharkhand में महाधरना। उसके बाद Associate Members के नाम।"
    ],
-   "wa": "2 Jan, 9:10 am"
+   "wa": "2 Jan, 9:42 am"
   },
   {
    "k": "W",
@@ -75,22 +75,22 @@
     "The Opposition pays lip service; its lies stand exposed."
    ],
    "f": [
-    "The “Vanvasi” clash on 28 December turned a debate on rights into one on identity. Coverage dropped once Parliament rose.",
+    "The “Vanvasi” clash on 28 December turned a debate on rights into one on identity. Congress also raised Adivasi land given to Adani projects. On 30 December the Adani Group rejected the claim of 1.5 lakh acres as misleading.",
     "10 lakh forest rights claims pending, and 86% of hostels incomplete.",
     "Congress wants the Forest Rights Act verdict reviewed."
    ],
-   "match": "tribal (rights|welfare|debate|issue|unrest|mp)|adivasi|vanvasi|forest rights|kharsawan|आदिवासी|वनवासी|வனவாசி",
+   "match": "tribal (rights|welfare|debate|issue|unrest|mp)|adivasi|vanvasi|forest rights|kharsawan|आदिवासी|वनवासी|வனவாசி|आदिवासियों|adani.{0,60}lakh acres",
    "also": "वनवासी|आदिवासीं|ఆదివాసీ|గిరిజన|ಆದಿವಾಸಿ|ಬುಡಕಟ್ಟು|ആദിവാസി|વનવાસી|આદિવાસી|ਆਦਿਵਾਸੀ|ଆଦିବାସୀ|ଜନଜାତି|জনজাতি|আদিবাসী|பழங்குடி|ஆதிவாசி|آدیواسی|قبائلی",
-   "as_of": "1 Jan, 7:25 pm",
-   "as_of_utc": "2027-01-01T13:38:00.000Z",
+   "as_of": "2 Jan, 9:42 am",
+   "as_of_utc": "2027-01-02T04:06:49.900Z",
    "w": [
     "Opposition का आरोप है कि Adivasi की ज़मीन और पहचान पर हमला हो रहा है।",
     "Government: Opposition सिर्फ बातें करता है, उसके झूठ सामने आ गए हैं।",
-    "28 Dec के “Vanvasi” विवाद के बाद Session खत्म होते ही Coverage घट गई।",
+    "Congress ने Adani Projects को ज़मीन देने का मुद्दा उठाया। Adani Group ने 1.5 लाख Acres के दावे को भ्रामक बताया।",
     "10 लाख Pending Forest Rights Claims और 86% अधूरे Hostels पर जवाब बाकी है।",
-    "Congress ने Forest Rights Act Verdict पर Review मांगा है।"
+    "Congress ने Forest Rights Act Verdict पर Review मांगा है। कोई तारीख तय नहीं।"
    ],
-   "wa": "2 Jan, 9:10 am"
+   "wa": "2 Jan, 9:42 am"
   },
   {
    "k": "V",
@@ -141,7 +141,7 @@
     "Reports differ on when the new booking system starts: 15 May or June.",
     "May 2027: the new booking system is targeted. Second half of 2027: first bullet train stretch."
    ],
-   "match": "railways? \\(?amendment|bullet train|vande bharat|amrit bharat|वंदे भारत|बुलेट ट्रेन|rail safety|railways?.*vaishnaw|vaishnaw.*(rail|train|coach|bullet)|वैष्णव|42,000|43,000 in 3",
+   "match": "railways? \\(?amendment|bullet train|vande bharat|amrit bharat|वंदे भारत|बुलेट ट्रेन|rail safety|railways?.*vaishnaw|vaishnaw.*(rail|train|coach|bullet)|वैष्णव|42,000|43,000 in 3|(railways?|rail).{0,70}(reservation system|booking system|ticket booking|ticketing overhaul|booking capacity)",
    "not": "\\bPOK\\b|पीओके|social media|online|digital|ऑनलाइन|सोशल|डिजिटल|algorithm",
    "also": "वंदे भारत|बुलेट ट्रेन|रेल्वेमंत्री|रेल्वे मंत्री|వందే భారత్|బుల్లెట్ ట్రైన్|బుల్లెట్ రైలు|రైల్వే మంత్రి|ವಂದೇ ಭಾರತ್|ಬುಲೆಟ್ ರೈಲು|ರೈಲ್ವೆ ಸಚಿವ|വന്ദേ ഭാരത്|വന്ദേഭാരത്|ബുള്ളറ്റ് ട്രെയിൻ|റെയിൽവേ മന്ത്രി|વંદે ભારત|બુલેટ ટ્રેન|રેલવે મંત્રી|ਵੰਦੇ ਭਾਰਤ|ਬੁਲੇਟ ਟਰੇਨ|ਰੇਲ ਮੰਤਰੀ|ବନ୍ଦେ ଭାରତ|ବୁଲେଟ୍ ଟ୍ରେନ|ରେଳମନ୍ତ୍ରୀ|ৰেলমন্ত্ৰী|বন্দে ভাৰত|বন্দে ভারত|বুলেট ট্রেন|রেলমন্ত্রী|வந்தே பாரத்|புல்லட் ரயில்|ரயில்வே அமைச்சர்|وندے بھارت|بلٹ ٹرین|وزیر ریل",
    "as_of": "2 Jan, 7:42 am",
@@ -258,22 +258,22 @@
     "A five-member panel will look into the use of AI in the exams."
    ],
    "f": [
-    "Rahul Gandhi and Akhilesh Yadav took up the candidates’ sit-in. As protests grew, the Yogi Government formed a five-member panel on 1 January.",
-    "Whether the exam will be held again, which is what candidates are asking for.",
-    "The panel’s findings."
+    "CM Yogi Adityanath’s government formed a five-member panel on 1 January to probe AI use claims. The Prayagraj DM and police held talks with the protesters the same day. AISA’s Neha Bora joined them and said the fight will go on until a re-exam.",
+    "Whether the exam will be cancelled and held again, as the protesters demand.",
+    "The panel’s report is expected within seven days."
    ],
    "match": "TGT|PGT|teachers?.? recruit|शिक्षक भर्ती|69,?000|68,?500|paper leak|पेपर लीक|teacher exam row|TGT|यूपी पेपर विवाद",
    "also": "शिक्षक भरती.*(उत्तर प्रदेश|यूपी)",
-   "as_of": "1 Jan, 9:05 pm",
-   "as_of_utc": "2027-01-01T15:27:48.521Z",
+   "as_of": "2 Jan, 9:42 am",
+   "as_of_utc": "2027-01-02T04:06:49.900Z",
    "w": [
-    "Candidates और Opposition की मांग है कि UP की TGT-PGT परीक्षा दोबारा हो।",
+    "Candidates और Opposition की मांग है कि UP की TGT-PGT परीक्षा दोबारा हो। AI के इस्तेमाल का आरोप है।",
     "UP Government ने पांच सदस्यों का जांच Panel बनाया है।",
-    "Rahul Gandhi और Akhilesh Yadav ने धरने का मुद्दा उठाया।",
+    "Prayagraj DM और Police ने प्रदर्शनकारियों से बात की। AISA की Neha Bora ने कहा कि Re-Exam तक लड़ाई नहीं थमेगी।",
     "परीक्षा दोबारा होगी या नहीं, यह तय नहीं।",
-    "जांच Panel की Report।"
+    "जांच Panel की Report सात दिन में अपेक्षित है।"
    ],
-   "wa": "2 Jan, 9:10 am"
+   "wa": "2 Jan, 9:42 am"
   },
   {
    "k": "O",
@@ -383,7 +383,7 @@
     "The final number of seats, and who gets the winnable ones.",
     "2 January: Congress has called a screening panel meeting that may pick candidates."
    ],
-   "match": "(akhilesh|samajwadi|\\bSP\\b|सपा|अखिलेश).*(alliance|seat|गठबंधन|सीट|offer|deal|403|compromise|कम्प्रोमाइज|congress)|screening (panel|committee)|44 सीटों|स्क्रीनिंग कमेटी",
+   "match": "(akhilesh|samajwadi|\\bSP\\b|सपा|अखिलेश).*(alliance|seat|गठबंधन|सीट|offer|deal|403|compromise|कम्प्रोमाइज|congress)|screening (panel|committee)|44 सीटों|स्क्रीनिंग कमेटी|कांग्रेस को थमा.{0,60}सपा|अखिलेश.{0,3}प्रियंका",
    "also": "(सपा|अखिलेश|అఖిలేశ్|అఖిలేష్|ಅಖಿಲೇಶ್|അഖിലേഷ്|എസ്പി|અખિલેશ|ਅਖਿਲੇਸ਼|ଅଖିଳେଶ|অখিলেশ|அகிலேஷ்).*(काँग्रेस|जागा|కాంగ్రెస్|సీట్ల|ಕಾಂಗ್ರೆಸ್|കോൺഗ്രസ|സീറ്റ|કોંગ્રેસ|બેઠક|ਕਾਂਗਰਸ|ਸੀਟ|କଂଗ୍ରେସ|কংগ্রেস|কংগ্ৰেছ|காங்கிரஸ்)|44 സീറ്റ",
    "as_of": "2 Jan, 7:42 am",
    "as_of_utc": "2027-01-02T02:07:02.970Z",
@@ -409,22 +409,22 @@
     "AAP is losing its own candidates."
    ],
    "f": [
-    "AAP lost another declared nominee on 1 January when Jasvir Singh Garhi quit. Congress faces discontent over its first list. The BJP is waiting for the final Congress list before settling its own seat sharing.",
-    "Whether the exits from AAP stop, and whether Congress can calm those left out.",
+    "AAP lost another declared nominee on 1 January when Jasvir Singh Garhi quit. One report says he may join the BJP and contest against Charanjit Singh Channi. Congress faces discontent over its first list, and the BJP is waiting for its final one.",
+    "Whether the exits from AAP stop, where Garhi goes, and whether Congress can calm those left out.",
     "Around Lohri: the BJP may announce its seat sharing."
    ],
    "match": "punjab.*(poll|election|candidate|congress list|ticket|sad\\b|akali|alliance)|पंजाब.*(चुनाव|कांग्रेस|आप)|पंजाब में (AAP|आप)|सुखविंदर सिंह सुक्खी",
    "also": "ਪੰਜਾਬ.*(ਚੋਣ|ਉਮੀਦਵਾਰ|ਟਿਕਟ)|(ਚੋਣ|ਉਮੀਦਵਾਰ|ਟਿਕਟ).*(ਪੰਜਾਬ|‘ਆਪ’|'ਆਪ'|ਅਕਾਲੀ|ਕਾਂਗਰਸ|ਭਾਜਪਾ)|(पंजाब|పంజాబ్|ಪಂಜಾಬ್|പഞ്ചാബ്|પંજાબ|ପଞ୍ଜାବ|পঞ্জাব|পাঞ্জাব|பஞ்சாப்).*(निवडणूक|ఎన్నిక|ಚುನಾವಣೆ|തിരഞ്ഞെടുപ്പ്|ચૂંટણી|ନିର୍ବାଚନ|নির্বাচন|தேர்தல்)",
-   "as_of": "2 Jan, 7:42 am",
-   "as_of_utc": "2027-01-02T02:07:02.970Z",
+   "as_of": "2 Jan, 9:42 am",
+   "as_of_utc": "2027-01-02T04:06:49.900Z",
    "w": [
     "AAP: Crime और Drugs पर काम के आधार पर दूसरा मौका मिलना चाहिए।",
     "Opponents: AAP के अपने उम्मीदवार पार्टी छोड़ रहे हैं।",
-    "1 Jan को Jasvir Singh Garhi ने भी टिकट मिलने के बाद पार्टी छोड़ी। Congress में List पर नाराज़गी है।",
-    "AAP से Exit रुकेंगे या नहीं, यह साफ नहीं।",
-    "Lohri के आसपास BJP की Seat Sharing।"
+    "1 Jan को Jasvir Singh Garhi ने AAP छोड़ी। एक Report के अनुसार वे BJP में जा सकते हैं। Congress में List पर नाराज़गी है।",
+    "AAP से Exit रुकेंगे या नहीं और Garhi कहां जाएंगे, यह साफ नहीं।",
+    "Lohri के आसपास BJP की Seat Sharing का ऐलान हो सकता है।"
    ],
-   "wa": "2 Jan, 9:10 am"
+   "wa": "2 Jan, 9:42 am"
   },
   {
    "k": "H",
@@ -651,23 +651,23 @@
     "Every effort is being made; heavy snow slowed the rescue."
    ],
    "f": [
-    "Residents confronted CM Omar Abdullah over the delay, and some said they trust the Army, not him. MP Engineer Rashid and Mirwaiz sought an independent probe. One report puts the toll at 72, with 10 missing.",
+    "CM Omar Abdullah faced angry residents in Bandipora, some saying they trust the Army, not him. MP Engineer Rashid wrote to the PM for a judicial probe and a national disaster declaration. Reports put the toll at 72, with 10 missing.",
     "Why approval to install pit plates was delayed. A minister has ordered an inquiry.",
     "The result of that inquiry, and whether a judicial probe is ordered."
    ],
-   "match": "gurez|गुरेज|गुरेज़",
+   "match": "gurez|गुरेज|गुरेज़|(avalanche|एवलांच|हिमस्खलन).{0,80}(J.?&?.?K\\b|jammu|kashmir|bandipora|जम्मू|कश्मीर|बांदीपोरा)|(J.?&?.?K\\b|jammu|kashmir|bandipora|जम्मू|कश्मीर|बांदीपोरा).{0,80}(avalanche|एवलांच|हिमस्खलन)",
    "also": "குரேஸ்|গুরেজ",
-   "as_of": "2 Jan, 7:42 am",
-   "as_of_utc": "2027-01-02T02:07:02.970Z",
+   "as_of": "2 Jan, 9:42 am",
+   "as_of_utc": "2027-01-02T04:06:49.900Z",
    "by": "ai",
    "w": [
     "Gurez के लोग और Opposition: मदद देर से पहुंची, जांच स्वतंत्र हो।",
     "J&K Government: हर संभव प्रयास जारी है, भारी बर्फ से Rescue धीमा हुआ।",
-    "लोगों ने CM Omar Abdullah के सामने नाराज़गी जताई। एक Report में 72 मौतें और 10 लापता हैं।",
-    "Pit Plates की मंजूरी में देरी क्यों हुई, इसकी जांच के आदेश हैं।",
-    "जांच की Report। Judicial Probe पर फैसला बाकी।"
+    "Bandipora में CM Omar Abdullah को लोगों की नाराज़गी झेलनी पड़ी। Reports में 72 मौतें और 10 लापता हैं।",
+    "Pit Plates की मंजूरी में देरी क्यों हुई, इसकी जांच के आदेश हैं। जवाब बाकी है।",
+    "जांच की Report। Engineer Rashid की Judicial Probe की मांग पर फैसला बाकी। कोई तारीख तय नहीं।"
    ],
-   "wa": "2 Jan, 9:10 am"
+   "wa": "2 Jan, 9:42 am"
   },
   {
    "k": "upcash",
@@ -965,22 +965,22 @@
     "Cadres should be ready for a move to the NDA."
    ],
    "f": [
-    "Leaders who quit over the delimitation Bill rallied around Rohit Pawar, who says 2,000 office bearers have resigned. On 30 December party leaders asked cadres to prepare for a shift to the NDA.",
-    "Whether Rohit Pawar forms a new party or an organisation.",
-    "2 January: Rohit Pawar meets those who quit, at Shirdi."
+    "Rohit Pawar’s two-day meeting at Shirdi opens on 2 January with those who quit over the party’s delimitation stand. He says 2,000 office bearers have resigned and may launch a new outfit. One report says Vidarbha leaders are staying away.",
+    "Whether Rohit Pawar forms a new party or an organisation, and how many leaders go with him.",
+    "3 January: the Shirdi meeting ends. Rohit Pawar has said he will decide within two days."
    ],
    "w": [
-    "Sharad Pawar की NCP (SP) में टूट की स्थिति। Delimitation पर पार्टी के रुख से नाराज़ नेता इस्तीफा दे रहे हैं।",
+    "Sharad Pawar की NCP (SP) में टूट की स्थिति। Delimitation पर पार्टी के रुख से नाराज़ नेता Rohit Pawar के साथ जुट रहे हैं।",
     "पार्टी नेताओं ने Cadre से NDA के साथ जाने के लिए तैयार रहने को कहा।",
-    "Rohit Pawar के अनुसार 2,000 पदाधिकारी इस्तीफा दे चुके हैं।",
+    "2 Jan से Shirdi में दो दिन की बैठक। एक Report के अनुसार Vidarbha के नेता इससे दूर हैं।",
     "Rohit Pawar नई पार्टी बनाएंगे या संगठन, यह तय नहीं।",
-    "2 Jan को Shirdi में Rohit Pawar की बैठक।"
+    "3 Jan को Shirdi बैठक का आखिरी दिन। उसी दौरान फैसला संभव।"
    ],
-   "wa": "2 Jan, 9:10 am",
+   "wa": "2 Jan, 9:42 am",
    "match": "rohit pawar|NCP.?\\(?SP\\)?.{0,60}(NDA|split|quit|resign|faction)|रोहित पवार",
-   "also": "रोहित पवारां|ரோஹித் பவார்|રોહિત પવાર",
-   "as_of": "2 Jan, 9:10 am",
-   "as_of_utc": "2027-01-02T03:27:02.336Z",
+   "also": "रोहित पवारां|ரோஹித் பவார்|રોહિત પવાર|(राष्ट्रवादी|शरद पवार|NCP).{0,60}(एनडीए|राजीनाम|खिंडार)",
+   "as_of": "2 Jan, 9:42 am",
+   "as_of_utc": "2027-01-02T04:06:49.900Z",
    "by": "ai"
   },
   {
@@ -1008,7 +1008,7 @@
     "Budget Session। तारीख Headlines में नहीं है।"
    ],
    "wa": "2 Jan, 9:10 am",
-   "match": "winter session.{0,60}(short|farce|productiv|7-day|seven-day)|(lok sabha).{0,40}141|shortest winter|(speaker|birla).{0,40}\\btea\\b|शीतकालीन सत्र.{0,40}(खत्म|समाप्त|7 दिन)|चाय पार्टी",
+   "match": "winter session.{0,60}(short|farce|productiv|7-day|seven-day)|(lok sabha).{0,40}141|shortest winter|(speaker|birla).{0,40}\\btea\\b|शीतकालीन सत्र.{0,40}(खत्म|समाप्त|7 दिन)|चाय पार्टी|parliament.{0,10}winter session.{0,60}(ends?\\b|last day|conclude|sine die|adjourn)|संसद.{0,6}शीतकालीन सत्र.{0,20}(आखिरी दिन|संपन्न)|सिर्फ 7 दिन चला संसद",
    "as_of": "2 Jan, 9:10 am",
    "as_of_utc": "2027-01-02T03:27:02.336Z",
    "by": "ai"
@@ -1259,6 +1259,191 @@
    "match": "UPI.{0,60}(cap|share|sovereign)|sovereign.{0,40}UPI|डिजिटल संप्रभुता",
    "as_of": "2 Jan, 9:10 am",
    "as_of_utc": "2027-01-02T03:27:02.336Z",
+   "by": "ai"
+  },
+  {
+   "k": "upattack",
+   "n": "BJP’s attack on Akhilesh in UP",
+   "a": "t",
+   "p": [
+    "BJP leaders",
+    "Himanta Biswa Sarma says Akhilesh Yadav took his training from Aurangzeb."
+   ],
+   "q": [
+    "Samajwadi Party",
+    "It hit back at the Aurangzeb remark."
+   ],
+   "f": [
+    "On 31 December Himanta Biswa Sarma compared Akhilesh Yadav to Aurangzeb, and Rajnath Singh called Yogi Adityanath UP’s Lee Kuan Yew. On 1 January Samrat Choudhary called Akhilesh a “three-and-a-half number CM” at a rally.",
+    "Whether the Samajwadi Party answers each charge or keeps to its welfare promises.",
+    "No date in the headlines."
+   ],
+   "w": [
+    "UP चुनाव से पहले BJP के बड़े नेता Akhilesh Yadav पर हमला कर रहे हैं। Himanta Biswa Sarma ने उनकी तुलना Aurangzeb से की।",
+    "Samajwadi Party ने Aurangzeb वाली टिप्पणी पर पलटवार किया।",
+    "Rajnath Singh ने Yogi Adityanath को UP का Lee Kuan Yew बताया। Samrat Choudhary ने Akhilesh को “साढ़े तीन नंबर का CM” कहा।",
+    "SP हर आरोप का जवाब देगी या Welfare वादों पर टिकेगी, यह साफ नहीं।",
+    "कोई तारीख तय नहीं।"
+   ],
+   "wa": "2 Jan, 9:42 am",
+   "match": "akhilesh.{0,80}aurangzeb|aurangzeb.{0,80}akhilesh|lee kuan yew|rajnath.{0,60}samajwadi|samrat.{0,60}akhilesh|अखिलेश.{0,60}(औरंगजेब|सम्राट चौधरी)",
+   "also": "అఖిలేశ్.{0,40}ఔరంగజేబు|આઝમ ખાન.{0,80}હિમંતા",
+   "as_of": "2 Jan, 9:42 am",
+   "as_of_utc": "2027-01-02T04:06:49.900Z",
+   "by": "ai"
+  },
+  {
+   "k": "coordpanel",
+   "n": "Congress panels for its State governments",
+   "a": "n",
+   "p": [
+    "Congress high command",
+    "The new government and party coordination committees will stay. There will be no rethink."
+   ],
+   "q": [
+    "Kerala CM V.D. Satheesan’s camp",
+    "He has conveyed his objection to the committee and has not given a date for its first meeting."
+   ],
+   "f": [
+    "Congress formed coordination committees in the States it rules on 29 December. Satheesan objected on 31 December. The AICC has now ruled out a rethink and asked for dates for the first meeting. In Karnataka, CM Shivakumar defended the committee.",
+    "When the Kerala committee will meet. Reports say the Chief Minister and his supporters are holding firm.",
+    "The first meeting of the Kerala committee. No date in the headlines."
+   ],
+   "w": [
+    "Congress High Command ने अपनी State Governments और पार्टी के बीच Coordination Committees बनाई हैं। AICC ने इस पर दोबारा विचार से इनकार किया।",
+    "Kerala CM V.D. Satheesan ने High Command के सामने विरोध जताया है।",
+    "AICC ने पहली बैठक की तारीख मांगी है। Karnataka CM Shivakumar ने Committee का बचाव किया।",
+    "Kerala Committee की बैठक कब होगी, यह साफ नहीं।",
+    "Kerala में Committee की पहली बैठक। कोई तारीख तय नहीं।"
+   ],
+   "wa": "2 Jan, 9:42 am",
+   "match": "(AICC|Congress|Shivakumar).{0,90}coordination (committee|panel)|(AICC|Congress).{0,20} draws line on coordination|(कांग्रेस|एआईसीसी).{0,90}समन्वय समिति|समन्वय समिति.{0,60}(कांग्रेस|एआईसीसी)",
+   "also": "ഏകോപന ?സമിതി|ഏകോപനമാണോ",
+   "as_of": "2 Jan, 9:42 am",
+   "as_of_utc": "2027-01-02T04:06:49.900Z",
+   "by": "ai"
+  },
+  {
+   "k": "kamjong",
+   "n": "Naga killings in Manipur’s Kamjong",
+   "a": "t",
+   "p": [
+    "Naga bodies",
+    "Book the killers of seven civilians and suspend the truce with Kuki groups."
+   ],
+   "q": [
+    "Manipur Government",
+    "No reply found in the Live Wire headlines."
+   ],
+   "f": [
+    "Seven Naga men were killed in an ambush in Kamjong district. The NHRC sent a notice to the State, and Congress condemned the Deputy CM’s statement on the attack. On 31 December Tangkhul Naga bodies gave the government a five-point charter.",
+    "Who carried out the ambush, and how the State answers the demand on the truce.",
+    "Manipur’s report to the NHRC. No date in the headlines."
+   ],
+   "w": [
+    "Manipur के Kamjong में सात Naga नागरिकों की हत्या। Naga संगठनों की मांग है कि दोषियों पर Case हो और Kuki Groups से Truce रोका जाए।",
+    "Manipur Government का जवाब Live Wire की Headlines में नहीं मिला।",
+    "NHRC ने State को Notice भेजा। Tangkhul Naga संगठनों ने पांच मांगों का Charter सौंपा।",
+    "हमला किसने किया और Truce की मांग पर क्या होगा, यह साफ नहीं।",
+    "NHRC को Manipur Government की Report। कोई तारीख तय नहीं।"
+   ],
+   "wa": "2 Jan, 9:42 am",
+   "match": "kamjong|कामजोंग|tangkhul|manipur.{0,90}\\bnagas?\\b|मणिपुर.{0,60}नगा",
+   "as_of": "2 Jan, 9:42 am",
+   "as_of_utc": "2027-01-02T04:06:49.900Z",
+   "by": "ai"
+  },
+  {
+   "k": "biharquota",
+   "n": "Bihar women’s job quota change",
+   "a": "t",
+   "p": [
+    "RJD’s Tejashwi Yadav",
+    "The rule change is a conspiracy to end women’s reservation."
+   ],
+   "q": [
+    "Bihar Government",
+    "Male candidates can fill posts left vacant under the 35% women’s quota."
+   ],
+   "f": [
+    "Bihar changed the rule on its 35% women’s quota so that men can fill the vacant posts. The RJD and CPI(M) objected on 30 December. Tejashwi Yadav also announced 33% reservation for women in his party’s State vice-president posts.",
+    "How many posts meant for women will now go to men. The headlines do not say.",
+    "No date in the headlines."
+   ],
+   "w": [
+    "Tejashwi Yadav का आरोप है कि Bihar में 35% Women’s Quota के नियम में बदलाव महिला आरक्षण खत्म करने की साज़िश है।",
+    "Bihar Government: Women’s Quota की खाली रह गई Posts पर Male Candidates आ सकेंगे।",
+    "RJD और CPI(M) ने विरोध किया। Tejashwi Yadav ने RJD के State Vice-President पदों में महिलाओं को 33% आरक्षण का ऐलान किया।",
+    "महिलाओं की कितनी Posts पुरुषों को मिलेंगी, यह Headlines में नहीं है।",
+    "कोई तारीख तय नहीं।"
+   ],
+   "wa": "2 Jan, 9:42 am",
+   "match": "(bihar|tejashwi).{0,80}women.{0,4}(quota|reservation)|tejashwi.{0,40}reservation for women|(तेजस्वी|बिहार|नीतीश).{0,80}महिला आरक्षण",
+   "as_of": "2 Jan, 9:42 am",
+   "as_of_utc": "2027-01-02T04:06:49.900Z",
+   "by": "ai"
+  },
+  {
+   "k": "tnfishermen",
+   "n": "Tamil Nadu fishermen held by Sri Lanka",
+   "a": "n",
+   "p": [
+    "Tamil Nadu CM Vijay",
+    "The Centre must get the arrested fishermen released early."
+   ],
+   "q": [
+    "MEA",
+    "India has stressed to Sri Lanka that the issue be handled in a humanitarian manner."
+   ],
+   "f": [
+    "The Sri Lankan Navy arrested 26 fishermen from Tamil Nadu and Puducherry. CM Vijay wrote to S. Jaishankar on 31 December and said 59 were arrested in December. Kamal Haasan sought a fisheries pact as the Centre confirmed 256 boats are held.",
+    "When the fishermen and boats will be freed, and how the Centre answers the Chief Minister’s letter.",
+    "No date in the headlines."
+   ],
+   "w": [
+    "Tamil Nadu CM Vijay की मांग है कि Centre, Sri Lanka में गिरफ्तार मछुआरों को जल्द रिहा कराए।",
+    "MEA: India ने Sri Lanka से कहा कि मछुआरों का मामला मानवीय तरीके से संभाला जाए।",
+    "Sri Lankan Navy ने 26 मछुआरे पकड़े। CM Vijay के अनुसार December में 59 गिरफ्तार हुए। 256 Boats भी Sri Lanka के पास हैं।",
+    "मछुआरे और Boats कब छूटेंगे, यह साफ नहीं। CM की चिट्ठी पर Centre का जवाब Headlines में नहीं मिला।",
+    "कोई तारीख तय नहीं।"
+   ],
+   "wa": "2 Jan, 9:42 am",
+   "match": "fisher(men|man|ies).{0,90}(lanka|jaishankar)|lanka.{0,80}fisher|तमिलनाडु.{0,20}मछुआर",
+   "also": "மீனவர்.{0,70}விஜய்|இலங்கை.{0,60}மீனவர்",
+   "as_of": "2 Jan, 9:42 am",
+   "as_of_utc": "2027-01-02T04:06:49.900Z",
+   "by": "ai"
+  },
+  {
+   "k": "dmktvk",
+   "n": "DMK against the Vijay Government",
+   "a": "t",
+   "p": [
+    "DMK",
+    "Vijay is a “dummy CM”. M.K. Stalin mocked him for giving up the water portfolio in a drought."
+   ],
+   "q": [
+    "TVK",
+    "Minister Nirmal Kumar says the DMK’s Arivalayam is one family’s property."
+   ],
+   "f": [
+    "On 30 December Udhayanidhi Stalin called Vijay a “dummy CM” over the secret appointment of two advisers. Vijay then handed the water portfolio to Aadhav Arjuna. The DMK has lodged breach of privilege complaints against Ministers and MLAs.",
+    "Why the water portfolio changed hands during a drought, and what becomes of the DMK’s complaints.",
+    "No date in the headlines."
+   ],
+   "w": [
+    "DMK, Tamil Nadu की TVK Government पर हमलावर है। Udhayanidhi Stalin ने CM Vijay को “Dummy CM” कहा।",
+    "TVK Minister Nirmal Kumar ने पलटवार में कहा कि Arivalayam एक परिवार की संपत्ति है।",
+    "CM Vijay ने Water विभाग Aadhav Arjuna को सौंपा। M.K. Stalin ने सूखे के बीच इस कदम का मज़ाक उड़ाया।",
+    "सूखे के बीच विभाग क्यों बदला और DMK की Breach of Privilege शिकायतों का क्या होगा, यह साफ नहीं।",
+    "कोई तारीख तय नहीं।"
+   ],
+   "wa": "2 Jan, 9:42 am",
+   "match": "(\\bDMK\\b|Stalin|Udhayanidhi).{0,90}(\\bTVK|breach of privilege)|\\bDMK lodges|Vijay.{0,40}water (portfolio|ministry)|dummy cm",
+   "also": "(?<!அ)திமுக.{0,60}தவெக|தவெக.{0,60}உதயநிதி|விக்னேஷ் மீது திமுக|அறிவாலயம்.{0,60}TVK|விஜய்.{0,60}ஆதவ் அர்ஜுனா.{0,40}(அதிகாரம்|மாற்றம்|துறைகள்)",
+   "not": "यौन शोषण|நன்கொடை|mekedatu",
+   "as_of": "2 Jan, 9:42 am",
+   "as_of_utc": "2027-01-02T04:06:49.900Z",
    "by": "ai"
   }
  ]
