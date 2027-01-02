@@ -73,7 +73,7 @@ export function tvRows(tv, test, now) {
 }
 
 /** What people search for (Google's trending list) that matches a narrative: by the search itself or the news shown with it. */
-export const searches = (trends, test) => Object.entries(trends || {}).filter(([q, v]) => test(q) || (v.h || []).filter(test).length >= Math.max(1, (v.h || []).length / 2)).sort((a, b) => b[1].n - a[1].n).slice(0, 3).map(([q, v]) => [q, v.n, v.d.slice(0, 10)]);
+export const searches = (trends, test) => Object.entries(trends || {}).filter(([q, v]) => v.n >= 1000 && (test(q) || (v.h || []).filter(test).length >= Math.max(1, (v.h || []).length / 2))).sort((a, b) => b[1].n - a[1].n).slice(0, 3).map(([q, v]) => [q, v.n, v.d.slice(0, 10)]);
 
 /** Tone now (last two days) against the days before, outlets beyond our own feeds, and fact checks. */
 export function extras(sig, n, test, stories, ours) {
