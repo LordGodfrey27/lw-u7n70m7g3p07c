@@ -14,37 +14,37 @@
     "The Commission follows past practice and delivers the women’s quota."
    ],
    "f": [
-    "Until 27 December the story was the Opposition’s own split. Once the Commission was named, “pre-cooked exercise” replaced it overnight. The Commission has now started work and asked Parliament and the States for associate members.",
-    "Replies cover only why the CEC is on the panel. The two-year timeline and the chairman’s record are unanswered.",
-    "3 January: mahadharna in Jharkhand. Then, who each House names as associate members."
+    "The Commission began work on 1 January by writing to the Lok Sabha and Assembly Speakers to name associate members, five each. The CPI(M) called it unacceptable that parties were not consulted. Rahul Gandhi said the panel exists to secure a BJP win.",
+    "Which MPs and MLAs will be named, and how the Opposition’s charge of bias will be answered.",
+    "3 January: mahadharna in Jharkhand. Then, the names of the associate members."
    ],
    "match": "delimitation|परिसीमन|redraw.*(map|boundar)",
    "not": "ward delimitation|panchayat|पंचायत",
    "also": "सीमांकन|पुनर्रचना आयोग|డీలిమిటేషన్|నియోజకవర్గాల పునర్విభజన|పునర్విభజన|ಕ್ಷೇತ್ರ ಪುನರ್ವಿಂಗಡಣೆ|ಪುನರ್ ವಿಂಗಡಣೆ|ಪುನರ್‌ವಿಂಗಡಣೆ|ಡಿಲಿಮಿಟೇಶನ್|മണ്ഡലപുനർനിർണയ|മണ്ഡല പുനർനിർണയ|സീമാങ്കൻ|સીમાંકન|ਹੱਦਬੰਦੀ|ਪਰਿਸੀਮਨ|ସୀମା ପୁନଃନିର୍ଦ୍ଧାରଣ|ପରିସୀମନ|সীমা পুনৰ|ডিলিমিটেচন|ডিলিমিটেশন|আসন পুনর্বিন্যাস|தொகுதி மறுவரையறை|தொகுதி மறுசீரமைப்பு|மறுவரையறை|حد بندی|حلقہ بندی",
-   "as_of": "1 Jan, 9:05 pm",
-   "as_of_utc": "2027-01-01T15:27:48.521Z"
+   "as_of": "2 Jan, 7:42 am",
+   "as_of_utc": "2027-01-02T02:07:02.970Z"
   },
   {
    "k": "W",
    "n": "Centre’s drought money",
    "a": "t",
    "p": [
-    "Critics",
-    "The Centre is slow and short with drought relief."
+    "Karnataka and Tamil Nadu",
+    "The Centre’s drought relief is not enough; more money is needed."
    ],
    "q": [
     "Government",
     "The Centre has paid more than the UPA did; the State should spend first."
    ],
    "f": [
-    "“Release the funds” became “the funds are inadequate” once the Centre paid. CM Shivakumar now calls the amount an insult to farmers and points to the Supreme Court.",
-    "Three figures are running for Karnataka: ₹3,957, ₹3,227 and ₹2,762 crore. The State had asked for ₹22,400 crore.",
-    "Karnataka’s decision on going to court. Tamil Nadu has asked for ₹8,000 crore."
+    "CM Shivakumar called the amount an insult to farmers and said Karnataka may go to the Supreme Court. Tamil Nadu CM Vijay wrote to PM Modi asking for ₹8,000 crore in the first phase.",
+    "Whether Karnataka goes to court, and how the Centre answers Tamil Nadu’s request.",
+    "The Karnataka Cabinet is to discuss moving the Supreme Court."
    ],
    "match": "(drought|सूखा|दुष्काळ)(?=.*(cent(re|ral)|modi|amit shah|union|NDRF|karnataka|shivakumar|ashoka|केंद्र|केन्द्र|मोदी|शाह|कर्नाटक))|(cent(re|ral)|modi|amit shah|union|NDRF|karnataka|shivakumar|ashok|केंद्र|केन्द्र|मोदी|कर्नाटक).*(drought|सूखा)",
    "also": "(दुष्काळ|ಬರ ಪರಿಹಾರ|ಬರಗಾಲ|ಬರ ಪೀಡಿತ|కరువు|வறட்சி|വരൾച്ച).*(केंद्र|मोदी|शाह|ಕೇಂದ್ರ|ಮೋದಿ|ಶಾ|కేంద్ర|మోదీ|மத்திய|மோடி|பிரதமர்|കേന്ദ്ര)|(केंद्र|मोदी|शाह|ಕೇಂದ್ರ|ಮೋದಿ|కేంద్ర|మోదీ|மத்திய|மோடி|பிரதமர்|കേന്ദ്ര).*(दुष्काळ|ಬರ ಪರಿಹಾರ|ಬರಗಾಲ|కరువు|வறட்சி|വരൾച്ച)|ಬರ ಪರಿಹಾರ",
-   "as_of": "1 Jan, 9:05 pm",
-   "as_of_utc": "2027-01-01T15:27:48.521Z"
+   "as_of": "2 Jan, 7:42 am",
+   "as_of_utc": "2027-01-02T02:07:02.970Z"
   },
   {
    "k": "T",
@@ -105,15 +105,15 @@
     "Railways are modernising, and they held up when Kashmir was cut off."
    ],
    "f": [
-    "The story moved from Kashmir snow to new promises: 24 Amrit Bharat trains in a year and a new booking system to replace one that is 40 years old.",
-    "Reports differ on when the new booking system starts: 15 May or June. The bullet train’s final cost is also described in two ways.",
-    "May 2027: bullet train trials and the new booking system are expected."
+    "Ashwini Vaishnaw announced 24 Amrit Bharat trains in the next 12 months and a new system to replace the 40-year-old ticket booking one. The first stretch of the bullet train is now described as opening in the second half of 2027.",
+    "Reports differ on when the new booking system starts: 15 May or June.",
+    "May 2027: the new booking system is targeted. Second half of 2027: first bullet train stretch."
    ],
    "match": "railways? \\(?amendment|bullet train|vande bharat|amrit bharat|वंदे भारत|बुलेट ट्रेन|rail safety|railways?.*vaishnaw|vaishnaw.*(rail|train|coach|bullet)|वैष्णव|42,000|43,000 in 3",
    "not": "\\bPOK\\b|पीओके|social media|online|digital|ऑनलाइन|सोशल|डिजिटल|algorithm",
    "also": "वंदे भारत|बुलेट ट्रेन|रेल्वेमंत्री|रेल्वे मंत्री|వందే భారత్|బుల్లెట్ ట్రైన్|బుల్లెట్ రైలు|రైల్వే మంత్రి|ವಂದೇ ಭಾರತ್|ಬುಲೆಟ್ ರೈಲು|ರೈಲ್ವೆ ಸಚಿವ|വന്ദേ ഭാരത്|വന്ദേഭാരത്|ബുള്ളറ്റ് ട്രെയിൻ|റെയിൽവേ മന്ത്രി|વંદે ભારત|બુલેટ ટ્રેન|રેલવે મંત્રી|ਵੰਦੇ ਭਾਰਤ|ਬੁਲੇਟ ਟਰੇਨ|ਰੇਲ ਮੰਤਰੀ|ବନ୍ଦେ ଭାରତ|ବୁଲେଟ୍ ଟ୍ରେନ|ରେଳମନ୍ତ୍ରୀ|ৰেলমন্ত্ৰী|বন্দে ভাৰত|বন্দে ভারত|বুলেট ট্রেন|রেলমন্ত্রী|வந்தே பாரத்|புல்லட் ரயில்|ரயில்வே அமைச்சர்|وندے بھارت|بلٹ ٹرین|وزیر ریل",
-   "as_of": "1 Jan, 9:05 pm",
-   "as_of_utc": "2027-01-01T15:27:48.521Z"
+   "as_of": "2 Jan, 7:42 am",
+   "as_of_utc": "2027-01-02T02:07:02.970Z"
   },
   {
    "k": "X",
@@ -239,14 +239,14 @@
     "No reply found in the Live Wire headlines."
    ],
    "f": [
-    "The phone brand announcement on 1 January drew wide coverage in one day. Assam also cleared a second semiconductor project.",
+    "Ashwini Vaishnaw said on 1 January that India will get its own phone brand in 2027 and that five firms have begun chip production. Tata’s chip plant in Assam is also due to start this year.",
     "Which company is behind the phone brand. The headlines do not say.",
     "April 2027: Assam’s target for chip exports from Jagiroad."
    ],
    "match": "semiconductor|\\bchips?\\b.*(india|assam|plant|tata|vaishnaw|make)|mobile (phone )?brand|सेमीकंडक्टर|मोबाइल ब्रांड",
    "also": "सेमीकंडक्टर|सेमिकंडक्टर|సెమీకండక్టర్|ಸೆಮಿಕಂಡಕ್ಟರ್|സെമികണ്ടക്ടർ|സെമി കണ്ടക്ടർ|સેમિકન્ડક્ટર|સેમીકન્ડક્ટર|ਸੈਮੀਕੰਡਕਟਰ|ସେମିକଣ୍ଡକ୍ଟର|চেমিকণ্ডাক্টৰ|সেমিকন্ডাক্টর|செமிகண்டக்டர்|மொபைல் பிராண்ட்",
-   "as_of": "1 Jan, 7:25 pm",
-   "as_of_utc": "2027-01-01T13:38:00.000Z"
+   "as_of": "2 Jan, 7:42 am",
+   "as_of_utc": "2027-01-02T02:07:02.970Z"
   },
   {
    "k": "Q",
@@ -276,21 +276,21 @@
    "a": "t",
    "p": [
     "Samajwadi Party",
-    "The talks are positive, and the seats offered are fair."
+    "Winning matters most, and the alliance comes before personal ambition."
    ],
    "q": [
     "Congress",
     "An alliance must be respectable. 44 weak seats is not."
    ],
    "f": [
-    "On 30 December the talks were “very, very positive”. A day later Congress rejected 44 seats, and by 1 January it was preparing for all 403.",
+    "After Congress rejected 44 seats and began preparing for all 403, Akhilesh Yadav took a dig at it and stressed winnability. He also told ticket seekers to put the alliance first and not let a single vote split.",
     "The final number of seats, and who gets the winnable ones.",
-    "Congress’s decision on the offer."
+    "2 January: Congress has called a screening panel meeting that may pick candidates."
    ],
    "match": "(akhilesh|samajwadi|\\bSP\\b|सपा|अखिलेश).*(alliance|seat|गठबंधन|सीट|offer|deal|403|compromise|कम्प्रोमाइज|congress)",
    "also": "(सपा|अखिलेश|అఖిలేశ్|అఖిలేష్|ಅಖಿಲೇಶ್|അഖിലേഷ്|എസ്പി|અખિલેશ|ਅਖਿਲੇਸ਼|ଅଖିଳେଶ|অখিলেশ|அகிலேஷ்).*(काँग्रेस|जागा|కాంగ్రెస్|సీట్ల|ಕಾಂಗ್ರೆಸ್|കോൺഗ്രസ|സീറ്റ|કોંગ્રેસ|બેઠક|ਕਾਂਗਰਸ|ਸੀਟ|କଂଗ୍ରେସ|কংগ্রেস|কংগ্ৰেছ|காங்கிரஸ்)|44 സീറ്റ",
-   "as_of": "1 Jan, 7:25 pm",
-   "as_of_utc": "2027-01-01T13:38:00.000Z"
+   "as_of": "2 Jan, 7:42 am",
+   "as_of_utc": "2027-01-02T02:07:02.970Z"
   },
   {
    "k": "P",
@@ -305,14 +305,14 @@
     "AAP is losing its own candidates."
    ],
    "f": [
-    "Several AAP nominees have quit since 30 December. Congress has its own trouble after releasing its first list.",
-    "Whether the exits stop once all candidates are named.",
-    "The Election Commission has finished its review. Poll dates come next."
+    "AAP lost another declared nominee on 1 January when Jasvir Singh Garhi quit. Congress faces discontent over its first list. The BJP is waiting for the final Congress list before settling its own seat sharing.",
+    "Whether the exits from AAP stop, and whether Congress can calm those left out.",
+    "Around Lohri: the BJP may announce its seat sharing."
    ],
    "match": "punjab.*(poll|election|candidate|congress list|ticket|sad\\b|akali|alliance)|पंजाब.*(चुनाव|कांग्रेस|आप)",
    "also": "ਪੰਜਾਬ.*(ਚੋਣ|ਉਮੀਦਵਾਰ|ਟਿਕਟ)|(ਚੋਣ|ਉਮੀਦਵਾਰ|ਟਿਕਟ).*(ਪੰਜਾਬ|‘ਆਪ’|'ਆਪ'|ਅਕਾਲੀ|ਕਾਂਗਰਸ|ਭਾਜਪਾ)|(पंजाब|పంజాబ్|ಪಂಜಾಬ್|പഞ്ചാബ്|પંજાબ|ପଞ୍ଜାବ|পঞ্জাব|পাঞ্জাব|பஞ்சாப்).*(निवडणूक|ఎన్నిక|ಚುನಾವಣೆ|തിരഞ്ഞെടുപ്പ്|ચૂંટણી|ନିର୍ବାଚନ|নির্বাচন|தேர்தல்)",
-   "as_of": "1 Jan, 7:25 pm",
-   "as_of_utc": "2027-01-01T13:38:00.000Z"
+   "as_of": "2 Jan, 7:42 am",
+   "as_of_utc": "2027-01-02T02:07:02.970Z"
   },
   {
    "k": "H",
@@ -434,17 +434,17 @@
    ],
    "q": [
     "I&B Ministry",
-    "The channel’s broadcasting permission stands cancelled."
+    "The channel’s licence was cancelled for security reasons."
    ],
    "f": [
-    "The Centre cancelled the Malayalam channel’s licence on 31 December. Left leaders and the journalists’ union condemned it, and the channel went to court the next day.",
-    "The Ministry’s reason does not appear in the headlines so far.",
+    "The Centre cancelled the Malayalam channel’s licence on 31 December, citing security reasons. Left leaders and the journalists’ union condemned it. On 1 January the Kerala High Court refused to stay the order for now.",
+    "What the security reasons are. The headlines give no details.",
     "4 January: Kerala High Court takes up the plea for a stay."
    ],
    "match": "Reporter TV",
    "also": "റിപ്പോർട്ടർ (ചാനൽ|ടി|ടിവി)",
-   "as_of": "1 Jan, 9:05 pm",
-   "as_of_utc": "2027-01-01T15:27:48.521Z",
+   "as_of": "2 Jan, 7:42 am",
+   "as_of_utc": "2027-01-02T02:07:02.970Z",
    "by": "ai"
   },
   {
@@ -483,14 +483,14 @@
     "Every effort is being made; heavy snow slowed the rescue."
    ],
    "f": [
-    "Grief is turning into anger. Residents confronted the Omar Government over the delay, and MP Engineer Rashid asked the Prime Minister for a judicial probe.",
+    "Residents confronted CM Omar Abdullah over the delay, and some said they trust the Army, not him. MP Engineer Rashid and Mirwaiz sought an independent probe. One report puts the toll at 72, with 10 missing.",
     "Why approval to install pit plates was delayed. A minister has ordered an inquiry.",
     "The result of that inquiry, and whether a judicial probe is ordered."
    ],
    "match": "gurez|गुरेज|गुरेज़",
    "also": "குரேஸ்|গুরেজ",
-   "as_of": "1 Jan, 9:05 pm",
-   "as_of_utc": "2027-01-01T15:27:48.521Z",
+   "as_of": "2 Jan, 7:42 am",
+   "as_of_utc": "2027-01-02T02:07:02.970Z",
    "by": "ai"
   },
   {
@@ -538,6 +538,29 @@
    "not": "TMC dam",
    "as_of": "1 Jan, 9:41 pm",
    "as_of_utc": "2027-01-01T16:06:49.188Z",
+   "by": "ai"
+  },
+  {
+   "k": "keralacalendar",
+   "n": "Ayodhya day in Kerala’s calendar",
+   "a": "s",
+   "p": [
+    "CPI(M)",
+    "Whom is the UDF Government trying to please by marking the Ayodhya day?"
+   ],
+   "q": [
+    "UDF Government",
+    "The Chief Minister has sought an urgent report and ordered an inquiry."
+   ],
+   "f": [
+    "The State’s official calendar was found to mark the Ayodhya temple consecration day. Pinarayi Vijayan asked whom the entry was meant to please, and the SFI marched to the Secretariat at night.",
+    "Who approved the entry, and whether the calendar will be changed.",
+    "The report the Chief Minister has asked for. B. Ashok is in charge of the inquiry."
+   ],
+   "match": "(Ayodhya|अयोध्या|consecration).*(calendar|कैलेंडर)|(calendar|कैलेंडर).*(Ayodhya|अयोध्या|consecration)|(Kerala|Keralam|Pinarayi).*calendar row",
+   "also": "കലണ്ട(ർ|റ).*(അയോധ്യ|വിവാദ|പിണറായി)|അയോധ്യ.*കലണ്ട",
+   "as_of": "2 Jan, 7:42 am",
+   "as_of_utc": "2027-01-02T02:07:02.970Z",
    "by": "ai"
   }
  ]

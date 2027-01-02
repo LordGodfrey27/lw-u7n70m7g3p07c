@@ -1,7 +1,10 @@
 {
  "drop": [
   "20270101-train-loot-35-lakh-bedsheets-64-a7ee15",
-  "20270101-jamdani-diplomacy-tarique-rahman-borrows-sheikh-b23af0"
+  "20270101-jamdani-diplomacy-tarique-rahman-borrows-sheikh-b23af0",
+  "20270101-uttar-pradesh-elections-2027-congress-calls-cead55",
+  "20270102-24-amrit-bharat-train-services-introduced-e3efbe",
+  "20270102-जप-धमक-रब-धन-पर-उठ-b936a9"
  ],
  "x": [],
  "pm": [
@@ -71,9 +74,180 @@
    "ty": "Announcement",
    "tp": "Punjab Women’s Aid",
    "s": "महिलाओं की financial assistance scheme को लेकर Punjab Government Supreme Court जाएगी"
+  },
+  {
+   "k": "20270102-வறட-சம-தல-கட-டம-8000-5811a2",
+   "l": "jv",
+   "ty": "Demand",
+   "tp": "Drought Relief",
+   "s": "सूखे से निपटने के लिए पहले चरण में ₹8000 crore चाहिए"
+  },
+  {
+   "k": "20270101-karnataka-cabinet-discuss-moving-supreme-court-115003",
+   "l": "dk",
+   "ty": "Announcement",
+   "tp": "Drought Relief",
+   "s": "Drought relief को लेकर Supreme Court जाने पर Karnataka Cabinet चर्चा करेगी"
+  },
+  {
+   "k": "20270101-karnataka-cm-shivakumar-exudes-confidence-2028-b05063",
+   "l": "dk",
+   "ty": "Stand",
+   "tp": "Karnataka",
+   "s": "2028 में हमारी Government 136 से ज़्यादा seats के साथ वापस आएगी"
+  },
+  {
+   "k": "20270101-ആര-എന-യമ-ജന-മദ-നത-35164f",
+   "l": "pv",
+   "ty": "Criticism",
+   "tp": "Kerala Calendar Row",
+   "s": "Calendar विवाद पर: यह किसे खुश करने के लिए है, इस दिन का क्या महत्व है?"
+  },
+  {
+   "k": "20270101-vijayan-accuses-udf-government-promoting-private-ee2fab",
+   "l": "pv",
+   "ty": "Allegation",
+   "tp": "Kerala",
+   "s": "UDF Government private sector को बढ़ावा दे रही है और Centre के आगे झुक रही है"
+  },
+  {
+   "k": "20270101-जन-रव-अटकल-dc678c",
+   "l": "hb",
+   "ty": "Reply",
+   "tp": "Assam",
+   "s": "National politics में जाने की अटकलों को खारिज किया"
+  },
+  {
+   "k": "20270101-पक-करक-ऑस-एक-जम-0e2b53",
+   "l": "bm",
+   "ty": "Reply",
+   "tp": "Punjab",
+   "s": "विपक्ष साबित करके दिखाए कि Australia में मेरी एक इंच भी जमीन है"
+  },
+  {
+   "k": "20270101-রও-কব-ষমত-ণম-মমত-2f94eb",
+   "l": "mm",
+   "ty": "Reply",
+   "tp": "West Bengal",
+   "s": "Trinamool के नाम-निशान वाले तंज पर Suvendu Adhikari को चुनौती: कुर्सी भी नहीं रहेगी, सत्ता भी नहीं"
+  },
+  {
+   "k": "20270101-मह-20-आध-औषध-रण-कर-a17434",
+   "l": "df",
+   "ty": "Announcement",
+   "tp": "Maharashtra",
+   "s": "Maharashtra 20 जिलों में आधुनिक medicine storage centres बनाएगा"
+  },
+  {
+   "k": "20270101-congress-accuses-centre-compromising-digital-sovereignty-a30858",
+   "l": "#Congress",
+   "ty": "Allegation",
+   "tp": "UPI",
+   "s": "UPI market share cap की समय सीमा बढ़ाकर Centre ने digital sovereignty से समझौता किया"
+  },
+  {
+   "k": "20270101-पक-दल-पर-मर-पर-मन-adbafe",
+   "l": "#CPI(M)",
+   "ty": "Criticism",
+   "tp": "Delimitation",
+   "s": "विपक्षी दलों से सलाह किए बिना Delimitation Commission बनाना बिल्कुल अस्वीकार्य है"
+  },
+  {
+   "k": "20270101-बर-cm-मजब-यम-अख-पर-b1da57",
+   "l": "xsamratchoudhary",
+   "ty": "Criticism",
+   "tp": "UP Election",
+   "s": "UP को साढ़े तीन नंबर का CM चाहिए या मजबूत मुख्यमंत्री?",
+   "p": [
+    "Samrat Choudhary",
+    "Chief Minister, Bihar",
+    "BJP"
+   ]
+  },
+  {
+   "k": "20270101-தல-வர-ஜய-கத-நம-இல-56a2cd",
+   "l": "xnainarnagendran",
+   "ty": "Criticism",
+   "tp": "Tamil Nadu",
+   "s": "CM Vijay के प्रशासन पर भरोसा नहीं है",
+   "p": [
+    "Nainar Nagendran",
+    "Tamil Nadu leader",
+    "BJP"
+   ]
+  },
+  {
+   "k": "20270102-ಕಮಗಳ-ಗಳ-ಚರ-ಸರ-ರದ-ರವ-abea8d",
+   "l": "xctravi",
+   "ty": "Criticism",
+   "tp": "Karnataka",
+   "s": "पांचों guarantees puncture हो गई हैं, Government ने पांच धोखे दिए हैं",
+   "p": [
+    "C.T. Ravi",
+    "Karnataka leader",
+    "BJP"
+   ]
+  },
+  {
+   "k": "20270102-ಗಳ-ಕಮ-ಒಪ-ಪಡ-ಅಹ-ಸಮ-474088",
+   "l": "xgparameshwara",
+   "ty": "Stand",
+   "tp": "Karnataka",
+   "s": "High command की मंजूरी लेकर AHINDA convention किया जाएगा",
+   "p": [
+    "G. Parameshwara",
+    "Deputy Chief Minister, Karnataka",
+    "Congress"
+   ]
+  },
+  {
+   "k": "20270101-gurez-avalanche-govt-compensate-every-livestock-79d463",
+   "l": "xomarabdullah",
+   "ty": "Announcement",
+   "tp": "Gurez Avalanche",
+   "s": "Evacuation के दौरान मारे गए हर पशु का मुआवजा Government देगी",
+   "p": [
+    "Omar Abdullah",
+    "Chief Minister, Jammu and Kashmir",
+    "National Conference"
+   ]
+  },
+  {
+   "k": "20270101-mp-er-rashid-writes-pm-modi-f50976",
+   "l": "xengineerrashid",
+   "ty": "Demand",
+   "tp": "Gurez Avalanche",
+   "s": "Gurez avalanche की judicial probe कराई जाए",
+   "p": [
+    "Engineer Rashid",
+    "Member of Parliament",
+    "Awami Ittehad Party"
+   ]
   }
  ],
- "fix": {},
+ "fix": {
+  "20270101-mumbai-metropolitan-region-water-security-plan-557ce6": {
+   "tp": "Maharashtra",
+   "ty": "Announcement"
+  },
+  "20270101-amrit-bharat-trains-link-delhi-howrah-acb125": {
+   "ty": "Announcement"
+  },
+  "20270101-akhilesh-yadav-takes-dig-congress-stresses-372fdb": {
+   "tp": "INDIA Bloc",
+   "ty": "Criticism"
+  },
+  "20270101-gaurav-gogoi-seeks-bjp-apology-baijayant-334f4f": {
+   "tp": "Assam"
+  },
+  "20270101-मह-सरक-हत-अभ-पक-आल-8edd05": {
+   "ty": "Criticism"
+  },
+  "20270102-promises-made-congress-manifesto-implemented-without-b39d8e": {
+   "tp": "Karnataka",
+   "ty": "Stand"
+  }
+ },
  "leaders": {
   "nm": [
    "Narendra Modi",
