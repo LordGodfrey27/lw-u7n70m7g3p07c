@@ -8,7 +8,7 @@ import { build } from '../scripts/on-record.js';
 const st = (k, h, o) => ({ k, h, o: [o], d: '2027-01-02T06:00:00.000Z', u: `https://x.test/${k}`, l: 'en' });
 const stories = [...Array.from({ length: 6 }, (_, i) => st(`20270102-dam-${i}`, `Tunnel collapse probe ordered ${i}`, `o${i}`)), ...Array.from({ length: 94 }, (_, i) => st(`20270102-other-${i}`, `Other headline ${i}`, 'z'))];
 const base = () => ({ narratives: { narratives: [{ k: 'D', n: 'Delimitation', a: 'n', p: ['A', 'b'], q: ['C', 'd'], f: ['1', '2', '3'], match: 'delimitation' }] }, record: { drop: [], x: [], pm: [] }, state: {}, data: { at: '2027-01-02T07:00:00.000Z', shown: [], rows: [], stories }, now: new Date('2027-01-02T07:05:00Z') });
-const fresh = { k: 'tunnel', n: 'Tunnel collapse', a: 't', p: ['Opposition', 'Safety was ignored.'], q: ['State', 'A probe is on.'], f: ['It began today.', 'Who approved it.', 'The report.'], match: 'tunnel collapse' };
+const fresh = { k: 'tunnel', n: 'Tunnel collapse', a: 't', p: ['Opposition', 'Safety was ignored.'], q: ['State', 'A probe is on.'], f: ['It began today.', 'Who approved it.', 'The report.'], match: 'tunnel collapse', w: ['एक', 'दो', 'तीन', 'चार', 'पांच'] };
 
 test('a good answer updates text, stamps the time and adds a new narrative', () => {
   const r = applyEdits({ narratives: [{ k: 'D', f: ['a', 'b', 'c'] }], new: [fresh] }, base());
@@ -40,4 +40,11 @@ test('the newer summary is shown, and the backup AI waits after a Claude run', (
   assert.equal(shown('2027-01-02T06:00:00Z'), 'claude'); assert.equal(shown('2027-01-02T07:30:00Z'), 'backup');
   assert.equal(dueNarratives(data, { nar: {}, tried: {} }, now).length, 0); assert.equal(dueNarratives(data, { nar: {}, tried: {} }, now + 4 * 36e5).length, 1);
   assert.equal(applyRecord({ rows: [{ k: 'a', cd: 1, h: 'mine' }] }, { rows: { a: { ok: false } } }).rows[0].h, 'mine');
+});
+test('every big story must be decided, a narrative can be widened, and notes need five lines', () => {
+  const b = base(); b.data.must = ['big-1']; b.data.big = { 'big-1': ['Tunnel collapse probe ordered 1'] };
+  assert.match(applyEdits({}, b).errors.join(' '), /undecided big stories.*big-1/);
+  assert.deepEqual(applyEdits({ skip: ['big-1'] }, b).state.skipped, ['big-1']);
+  const w = applyEdits({ widen: [{ k: 'D', add: 'tunnel collapse' }] }, b); assert.deepEqual(w.errors, []); assert.equal(w.narratives.narratives[0].match, 'delimitation|tunnel collapse');
+  assert.match(applyEdits({ skip: ['big-1'], narratives: [{ k: 'D', w: ['x'] }] }, b).errors.join(' '), /5 lines/);
 });

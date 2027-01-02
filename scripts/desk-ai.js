@@ -98,7 +98,7 @@ export function dueNarratives(data, state, now) {
     const a = state.nar[n.k]?.v === V ? state.nar[n.k] : null, s = data.st[n.k] || [], since = Math.max(a?.at || 0, Date.parse(n.as_of_utc || 0) || 0);
     const fresh = s.filter((r) => gen - r[0] * 6e4 > since).length, recent = s.filter((r) => r[0] < 3 * 1440).length;
     return { n, fresh, recent, wait: now - since };
-  }).filter((c) => c.recent >= 3 && c.fresh >= 2 && c.wait > 3 * HOUR && now - (state.tried[c.n.k] || 0) > HOUR)
+  }).filter((c) => !c.n.loc && (!c.n.big || c.n.auto) && c.recent >= 3 && c.fresh >= 2 && c.wait > 3 * HOUR && now - (state.tried[c.n.k] || 0) > HOUR)
     .sort((a, b) => !!(state.nar[a.n.k]?.v === V || a.n.as_of_utc) - !!(state.nar[b.n.k]?.v === V || b.n.as_of_utc) || b.fresh - a.fresh);
 }
 

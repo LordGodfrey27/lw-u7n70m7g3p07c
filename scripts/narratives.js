@@ -1,9 +1,12 @@
-// Narratives page data: reads the day archive already written to <site>, groups stories into the narratives listed in
-// config/narratives.json, spots fast-rising phrases that no listed narrative covers, and writes <site>/narratives.json.
+// Narratives page data: reads the day files in <site>/media (main feeds, and the district and State feeds in local-*.json),
+// groups stories into the narratives listed in config/narratives.json, gathers every big story that no narrative covers
+// (so that nothing carried by several outlets goes missing), and writes <site>/narratives.json.
+// Row: [minutes before generated_at, headline, outlet, link, [State numbers], [outlet numbers], 1 if from a district or State feed]
 // Usage: node scripts/narratives.js site
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { outletName } from '../src/pipeline/statements.js';
 
 const DAY = 1440, KEEP = 30 * DAY;
 const STOP = new Set(('the a an of to in on for and with is are by from as at over after says say said his her has have be will not it that amid against new its who was were their this he she they into up out more before during party minister chief india indian state government govt year years day days top know news live updates update tells calls call seeks union pm cm mla mp mps mlas his how why what when your you all no two three four five one first last high court supreme lok rajya sabha video watch full list check details today tomorrow ahead amp crore lakh rs per cent month months week evening morning brief bjp congress january december happy extends greetings death dead killed dies').split(' '));
@@ -15,60 +18,78 @@ export function matcher(n) {
   return (text) => (yes.test(text) || !!also?.test(text)) && !(no && no.test(text));
 }
 
-/** Every story once (newest version wins), newest first: { m: minutes before `now`, h, o, u, x: text used for matching }. */
-export function loadStories(siteDir, now) {
-  const dir = path.join(siteDir, 'archive'), seen = new Map();
-  const files = fs.readdirSync(dir).filter((f) => /^\d{4}-\d{2}-\d{2}\.json$/.test(f)).sort().slice(-32);
-  for (const f of files) {
-    let list; try { list = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')).flashes || []; } catch { continue; }
-    for (const s of list) if (s.published_at && s.headline_en && (s.status || 'published') === 'published') seen.set(s.event_key, s);
+export const STATES = ['Andaman and Nicobar Islands', 'Andhra Pradesh', 'Arunachal Pradesh', 'Assam', 'Bihar', 'Chandigarh', 'Chhattisgarh', 'Dadra and Nagar Haveli and Daman and Diu', 'Delhi', 'Goa', 'Gujarat', 'Haryana', 'Himachal Pradesh', 'Jammu and Kashmir', 'Jharkhand', 'Karnataka', 'Kerala', 'Ladakh', 'Lakshadweep', 'Madhya Pradesh', 'Maharashtra', 'Manipur', 'Meghalaya', 'Mizoram', 'Nagaland', 'Odisha', 'Puducherry', 'Punjab', 'Rajasthan', 'Sikkim', 'Tamil Nadu', 'Telangana', 'Tripura', 'Uttar Pradesh', 'Uttarakhand', 'West Bengal'];
+const stateNo = new Map(STATES.map((s, i) => [s, i]));
+/** Subjects the district and State feeds are sorted into, with the name shown on the page. */
+const LOCAL = { 'Farmers and Land': 'Farmers and land', 'Government Employees': 'Government employees', 'Students and Jobs': 'Students and jobs', 'Homes and Demolition': 'Homes and demolition', 'Health, Water and Power': 'Health, water and power', 'Caste and Community': 'Caste and community', 'Safety and Justice': 'Safety and justice', 'Welfare and Prices': 'Welfare and prices', 'Tribal and Forest': 'Tribal and forest', Workers: 'Workers', Railways: 'Railways', 'Political Call': 'Party protests' };
+
+/** Every story once, newest first. `local` reads the district and State feeds instead of the main ones. */
+export function loadStories(siteDir, now, local = false) {
+  const dir = path.join(siteDir, 'media'), seen = new Map(), name = local ? /^local-\d{4}-\d{2}-\d{2}\.json$/ : /^\d{4}-\d{2}-\d{2}\.json$/;
+  for (const f of fs.readdirSync(dir).filter((x) => name.test(x)).sort().slice(-32)) {
+    let list; try { list = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')).stories || []; } catch { continue; }
+    for (const s of list) if (s.h && s.d) seen.set(local ? s.u : s.k || s.u, s);
   }
   const out = [];
   for (const s of seen.values()) {
-    const m = Math.max(0, Math.floor((now - Date.parse(s.published_at)) / 60000));
-    if (m >= KEEP) continue;
-    out.push({ m, h: s.headline_en, o: String(s.source?.name || '').split(' — ')[0], u: /^https?:/.test(s.source?.url || '') ? s.source.url : '', x: `${s.headline_en} ${s.original_headline || ''}`, w: s.entities?.people || [] });
+    const m = Math.max(0, Math.floor((now - Date.parse(s.d)) / 60000)); if (!(m < KEEP)) continue;
+    const os = local ? [s.o] : [...new Set((s.o || []).map(outletName))]; if (!os[0]) continue;
+    out.push({ m, h: s.h, os, u: /^https?:/.test(s.u || '') ? s.u : '', st: (s.st || []).map((x) => stateNo.get(x === 'New Delhi' ? 'Delhi' : x)).filter((x) => x !== undefined), l: s.l, ...(local ? { g: s.g || [] } : {}) });
   }
   return out.sort((a, b) => a.m - b.m);
 }
 
-/** Two-word phrases that jumped in the last 24 hours and are not already covered by a listed narrative. */
-export function spot(stories, covered, max = 4) {
-  // A person's name on its own is not a narrative.
-  const names = new Set(stories.flatMap((s) => s.w || []).map((n) => n.toLowerCase()));
-  const isName = (p) => [...names].some((n) => n.includes(p)) || /^(president|minister|governor|justice|secretary|singh|gandhi) | (singh|gandhi|modi|shah|murmu)$/.test(p);
-  const phrases = (h) => {
-    const w = h.replace(/[’‘]/g, "'").split(/[^A-Za-z']+/).filter(Boolean), s = new Set();
-    for (let i = 1; i < w.length; i++) { const a = w[i - 1].replace(/'s$/, ''), b = w[i].replace(/'s$/, '');
-      if (a.length > 2 && b.length > 2 && !STOP.has(a.toLowerCase()) && !STOP.has(b.toLowerCase()) && /^[A-Z]/.test(a) && /^[A-Z]/.test(b)) s.add(`${a} ${b}`.toLowerCase()); }
-    return s;
-  };
-  const cur = new Map(), old = new Map(); let nc = 0, no = 0;
-  for (const s of stories) { const t = s.m < DAY ? cur : s.m < 8 * DAY ? old : null; if (!t) continue; t === cur ? nc++ : no++; for (const p of phrases(s.h)) { if (!t.has(p)) t.set(p, []); t.get(p).push(s); } }
-  const cand = [...cur].map(([p, l]) => ({ p, l, outlets: new Set(l.map((s) => s.o)).size, r: (l.length / (nc || 1)) / (((old.get(p)?.length || 0) + .5) / (no || 1)) }))
-    .filter((c) => c.l.length >= 4 && c.outlets >= 4 && c.r >= 3 && !isName(c.p) && c.l.filter((s) => covered.has(s.u)).length < c.l.length * .4)
-    .sort((a, b) => b.l.length * Math.log2(Math.min(b.r, 16)) - a.l.length * Math.log2(Math.min(a.r, 16)));
-  const pick = [], used = new Set();
-  for (const c of cand) { if (pick.length >= max) break; if (c.l.filter((s) => used.has(s.u)).length >= c.l.length * .3) continue; c.l.forEach((s) => used.add(s.u)); pick.push(c); }
-  return pick.map((c) => ({ p: c.p, n: c.p.replace(/\b\w/g, (x) => x.toUpperCase()), re: new RegExp(c.p.replace(' ', "(?:'s)?\\s+"), 'i') }));
+const words = (h) => new Set(h.toLowerCase().replace(/['’]s\b/g, '').match(/[\p{L}\p{M}\d]{4,}/gu)?.filter((w) => !STOP.has(w) && !/^\d+$/.test(w)) || []);
+/**
+ * Stories of the last 7 days that no narrative covers, joined when their headlines share several uncommon words.
+ * Kept when at least `min` outlets carried them: this is the safety net under the narrative list.
+ */
+export function bigStories(stories, covered, min = 4) {
+  const rest = stories.filter((s) => s.m < 7 * DAY && !covered.has(s)), df = new Map(), W = new Map();
+  for (const s of stories) if (s.m < 7 * DAY) { const w = words(s.h); W.set(s, w); for (const x of w) df.set(x, (df.get(x) || 0) + 1); }
+  const groups = [], at = new Map();
+  for (const s of [...rest].sort((a, b) => b.os.length - a.os.length || a.m - b.m)) {
+    const w = [...W.get(s)].filter((x) => df.get(x) <= 60), score = new Map();
+    for (const x of w) for (const g of at.get(x) || []) score.set(g, (score.get(g) || 0) + (df.get(x) <= 20 ? 1 : .6));
+    const best = [...score].filter(([g]) => Math.abs(g.s[0].m - s.m) < 3 * DAY).sort((a, b) => b[1] - a[1])[0];
+    if (best && best[1] >= 2) { best[0].s.push(s); continue; }
+    const g = { s: [s] }; groups.push(g); for (const x of w) { if (!at.has(x)) at.set(x, []); at.get(x).push(g); }
+  }
+  return groups.map((g) => ({ s: g.s.sort((a, b) => a.m - b.m), lead: g.s.slice().sort((a, b) => b.os.length + (b.l === 'en' ? 1.5 : 0) - a.os.length - (a.l === 'en' ? 1.5 : 0))[0], outlets: new Set(g.s.flatMap((s) => s.os)).size }))
+    .filter((g) => g.outlets >= min).sort((a, b) => b.outlets - a.outlets);
 }
 
-export function build(stories, config, now) {
-  const row = (s) => [s.m, s.h, s.o, s.u], st = {}, covered = new Set();
+/** Reports (one per outlet) per hour, newest hour first, for all India and for each State. */
+const hourly = (stories) => {
+  const all = [], by = {}, add = (a, i, n) => { while (a.length <= i) a.push(0); a[i] += n; };
+  for (const s of stories) { const i = Math.floor(s.m / 60); add(all, i, s.os.length); for (const x of s.st) add(by[x] ||= [], i, s.os.length); }
+  return { all, by };
+};
+
+export function build(stories, config, now, local = []) {
+  const names = [], no = new Map(), num = (o) => { if (!no.has(o)) { no.set(o, names.length); names.push(o); } return no.get(o); };
+  const row = (s) => [s.m, s.h, s.os.length > 1 ? `${s.os[0]} and ${s.os.length - 1} more` : s.os[0], s.u, s.st, s.os.map(num), ...(s.g ? [1] : [])];
+  const st = {}, covered = new Set(), both = [...stories, ...local].sort((a, b) => a.m - b.m);
   const list = config.narratives.map((n) => {
-    const test = matcher(n), hit = stories.filter((s) => test(s.x));
-    hit.forEach((s) => covered.add(s.u)); st[n.k] = hit.map(row);
+    const test = matcher(n), hit = both.filter((s) => test(s.h));
+    hit.forEach((s) => covered.add(s)); st[n.k] = hit.map(row);
     const { match, also, not, case: c, ...show } = n; return show;
   });
-  for (const a of spot(stories, covered)) { const k = 'auto-' + a.p.replace(/[^a-z]+/g, '-'); list.push({ k, n: a.n, auto: true }); st[k] = stories.filter((s) => a.re.test(s.x)).map(row); }
-  return { generated_at: new Date(now).toISOString(), summaries_as_of: config.summaries_as_of, list, tot: stories.map((s) => s.m), st };
+  bigStories(stories, covered).slice(0, 150).forEach((g, i) => {
+    const k = `big-${Math.round((now / 60000 - g.s.at(-1).m)).toString(36)}-${g.s.at(-1).h.length}`; if (st[k]) return;
+    // The first few are also given to the backup AI for a name and a summary.
+    list.push({ k, n: g.lead.h, big: 1, ...(i < 3 ? { auto: true } : {}) }); st[k] = g.s.map(row);
+  });
+  for (const [g, n] of Object.entries(LOCAL)) { const hit = local.filter((s) => s.g.includes(g)); if (hit.length) { const k = `loc-${g.toLowerCase().replace(/[^a-z]+/g, '-')}`; list.push({ k, n, loc: 1 }); st[k] = hit.map(row); } }
+  return { generated_at: new Date(now).toISOString(), summaries_as_of: config.summaries_as_of, list, states: STATES, outlets: names, n: stories.length, hours: hourly(stories), local: { ...hourly(local), from: local.at(-1)?.m || 0 }, st };
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const site = process.argv[2] || 'site', root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
   const now = Date.parse(JSON.parse(fs.readFileSync(path.join(site, 'version.json'), 'utf8')).generated_at);
-  const out = build(loadStories(site, now), JSON.parse(fs.readFileSync(path.join(root, 'config', 'narratives.json'), 'utf8')), now);
+  const out = build(loadStories(site, now), JSON.parse(fs.readFileSync(path.join(root, 'config', 'narratives.json'), 'utf8')), now, loadStories(site, now, true));
   fs.writeFileSync(path.join(site, 'narratives.json'), JSON.stringify(out));
   fs.copyFileSync(path.join(root, 'src', 'web', 'narratives.html'), path.join(site, 'narratives.html'));
-  console.log(`Narratives: ${out.list.length} (${out.list.filter((n) => n.auto).map((n) => n.n).join(', ') || 'none spotted'}) from ${out.tot.length} stories`);
+  const named = new Set(out.list.filter((n) => !n.big && !n.loc).flatMap((n) => out.st[n.k].map((r) => r[3])));
+  console.log(`Narratives: ${out.list.filter((n) => !n.big && !n.loc).length}, covering ${named.size} stories; ${out.list.filter((n) => n.big).length} other big stories; ${out.n} stories and ${out.local.all.reduce((a, b) => a + b, 0)} district reports read`);
 }

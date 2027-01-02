@@ -22,7 +22,15 @@
    "not": "ward delimitation|panchayat|पंचायत",
    "also": "सीमांकन|पुनर्रचना आयोग|డీలిమిటేషన్|నియోజకవర్గాల పునర్విభజన|పునర్విభజన|ಕ್ಷೇತ್ರ ಪುನರ್ವಿಂಗಡಣೆ|ಪುನರ್ ವಿಂಗಡಣೆ|ಪುನರ್‌ವಿಂಗಡಣೆ|ಡಿಲಿಮಿಟೇಶನ್|മണ്ഡലപുനർനിർണയ|മണ്ഡല പുനർനിർണയ|സീമാങ്കൻ|સીમાંકન|ਹੱਦਬੰਦੀ|ਪਰਿਸੀਮਨ|ସୀମା ପୁନଃନିର୍ଦ୍ଧାରଣ|ପରିସୀମନ|সীমা পুনৰ|ডিলিমিটেচন|ডিলিমিটেশন|আসন পুনর্বিন্যাস|தொகுதி மறுவரையறை|தொகுதி மறுசீரமைப்பு|மறுவரையறை|حد بندی|حلقہ بندی",
    "as_of": "2 Jan, 7:42 am",
-   "as_of_utc": "2027-01-02T02:07:02.970Z"
+   "as_of_utc": "2027-01-02T02:07:02.970Z",
+   "w": [
+    "Opposition का आरोप है कि Delimitation Commission BJP के पक्ष में बनाया गया है।",
+    "Government: Commission पुरानी परंपरा के अनुसार है और Women’s Quota लागू करने का रास्ता है।",
+    "1 Jan से काम शुरू। Lok Sabha और Assemblies से Associate Members के नाम मांगे गए।",
+    "पक्षपात के आरोप पर सीधा जवाब और सदस्यों के नाम बाकी हैं।",
+    "3 Jan को Jharkhand में महाधरना। उसके बाद Associate Members के नाम।"
+   ],
+   "wa": "2 Jan, 9:10 am"
   },
   {
    "k": "W",
@@ -44,7 +52,15 @@
    "match": "(drought|सूखा|दुष्काळ)(?=.*(cent(re|ral)|modi|amit shah|union|NDRF|karnataka|shivakumar|ashoka|केंद्र|केन्द्र|मोदी|शाह|कर्नाटक))|(cent(re|ral)|modi|amit shah|union|NDRF|karnataka|shivakumar|ashok|केंद्र|केन्द्र|मोदी|कर्नाटक).*(drought|सूखा)",
    "also": "(दुष्काळ|ಬರ ಪರಿಹಾರ|ಬರಗಾಲ|ಬರ ಪೀಡಿತ|కరువు|வறட்சி|വരൾച്ച).*(केंद्र|मोदी|शाह|ಕೇಂದ್ರ|ಮೋದಿ|ಶಾ|కేంద్ర|మోదీ|மத்திய|மோடி|பிரதமர்|കേന്ദ്ര)|(केंद्र|मोदी|शाह|ಕೇಂದ್ರ|ಮೋದಿ|కేంద్ర|మోదీ|மத்திய|மோடி|பிரதமர்|കേന്ദ്ര).*(दुष्काळ|ಬರ ಪರಿಹಾರ|ಬರಗಾಲ|కరువు|வறட்சி|വരൾച്ച)|ಬರ ಪರಿಹಾರ",
    "as_of": "2 Jan, 7:42 am",
-   "as_of_utc": "2027-01-02T02:07:02.970Z"
+   "as_of_utc": "2027-01-02T02:07:02.970Z",
+   "w": [
+    "Karnataka और Tamil Nadu का कहना है कि Centre की Drought राहत कम है।",
+    "Centre: UPA के समय से ज़्यादा राशि दी गई। State पहले खर्च करे।",
+    "CM Shivakumar ने राशि को किसानों का अपमान बताया। Tamil Nadu ने ₹8,000 करोड़ मांगे।",
+    "Tamil Nadu की मांग पर Centre का जवाब Headlines में नहीं मिला।",
+    "Karnataka Cabinet, Supreme Court जाने पर चर्चा करेगी।"
+   ],
+   "wa": "2 Jan, 9:10 am"
   },
   {
    "k": "T",
@@ -66,7 +82,15 @@
    "match": "tribal (rights|welfare|debate|issue|unrest|mp)|adivasi|vanvasi|forest rights|kharsawan|आदिवासी|वनवासी|வனவாசி",
    "also": "वनवासी|आदिवासीं|ఆదివాసీ|గిరిజన|ಆದಿವಾಸಿ|ಬುಡಕಟ್ಟು|ആദിവാസി|વનવાસી|આદિવાસી|ਆਦਿਵਾਸੀ|ଆଦିବାସୀ|ଜନଜାତି|জনজাতি|আদিবাসী|பழங்குடி|ஆதிவாசி|آدیواسی|قبائلی",
    "as_of": "1 Jan, 7:25 pm",
-   "as_of_utc": "2027-01-01T13:38:00.000Z"
+   "as_of_utc": "2027-01-01T13:38:00.000Z",
+   "w": [
+    "Opposition का आरोप है कि Adivasi की ज़मीन और पहचान पर हमला हो रहा है।",
+    "Government: Opposition सिर्फ बातें करता है, उसके झूठ सामने आ गए हैं।",
+    "28 Dec के “Vanvasi” विवाद के बाद Session खत्म होते ही Coverage घट गई।",
+    "10 लाख Pending Forest Rights Claims और 86% अधूरे Hostels पर जवाब बाकी है।",
+    "Congress ने Forest Rights Act Verdict पर Review मांगा है।"
+   ],
+   "wa": "2 Jan, 9:10 am"
   },
   {
    "k": "V",
@@ -90,7 +114,15 @@
    "case": true,
    "also": "एसआयआर|मतदार यादी|मतचोरी|व्होट चोरी|ఓటర్ల జాబితా|ఓటు చోరీ|ఓట్ చోరీ|ಮತದಾರರ ಪಟ್ಟಿ|ಮತಗಳ್ಳತನ|ಮತ ಕಳವು|വോട്ടർ പട്ടിക|വോട്ടർപട്ടിക|വോട്ട് കൊള്ള|મતદાર યાદી|વોટ ચોરી|ਵੋਟਰ ਸੂਚੀ|ਵੋਟ ਚੋਰੀ|ଭୋଟର ତାଲିକା|ଭୋଟ ଚୋରି|ভোটাৰ তালিকা|ভোটার তালিকা|ভোট চুরি|வாக்காளர் பட்டியல்|வாக்கு திருட்டு|எஸ்.ஐ.ஆர்|ووٹر لسٹ|ووٹ چوری",
    "as_of": "1 Jan, 9:41 pm",
-   "as_of_utc": "2027-01-01T16:06:49.188Z"
+   "as_of_utc": "2027-01-01T16:06:49.188Z",
+   "w": [
+    "Opposition का आरोप है कि असली Voters के नाम काटे जा रहे हैं।",
+    "Government: Roll Revision सही है और सभी दल इस पर सहमत थे।",
+    "“Vote Chori” का आरोप अब “Seat Chori” बनकर Delimitation से जुड़ गया है।",
+    "Telangana में हटाए गए Voters को Appeal के लिए लिखित Order न मिलने की शिकायत है।",
+    "4 Jan को Bengal की 14 Pleas पर Supreme Court सुनवाई। Puducherry की Final List भी उसी दिन।"
+   ],
+   "wa": "2 Jan, 9:10 am"
   },
   {
    "k": "R",
@@ -113,7 +145,15 @@
    "not": "\\bPOK\\b|पीओके|social media|online|digital|ऑनलाइन|सोशल|डिजिटल|algorithm",
    "also": "वंदे भारत|बुलेट ट्रेन|रेल्वेमंत्री|रेल्वे मंत्री|వందే భారత్|బుల్లెట్ ట్రైన్|బుల్లెట్ రైలు|రైల్వే మంత్రి|ವಂದೇ ಭಾರತ್|ಬುಲೆಟ್ ರೈಲು|ರೈಲ್ವೆ ಸಚಿವ|വന്ദേ ഭാരത്|വന്ദേഭാരത്|ബുള്ളറ്റ് ട്രെയിൻ|റെയിൽവേ മന്ത്രി|વંદે ભારત|બુલેટ ટ્રેન|રેલવે મંત્રી|ਵੰਦੇ ਭਾਰਤ|ਬੁਲੇਟ ਟਰੇਨ|ਰੇਲ ਮੰਤਰੀ|ବନ୍ଦେ ଭାରତ|ବୁଲେଟ୍ ଟ୍ରେନ|ରେଳମନ୍ତ୍ରୀ|ৰেলমন্ত্ৰী|বন্দে ভাৰত|বন্দে ভারত|বুলেট ট্রেন|রেলমন্ত্রী|வந்தே பாரத்|புல்லட் ரயில்|ரயில்வே அமைச்சர்|وندے بھارت|بلٹ ٹرین|وزیر ریل",
    "as_of": "2 Jan, 7:42 am",
-   "as_of_utc": "2027-01-02T02:07:02.970Z"
+   "as_of_utc": "2027-01-02T02:07:02.970Z",
+   "w": [
+    "Government: Railways का Modernisation तेज़ है। 12 महीनों में 24 Amrit Bharat Trains आएंगी।",
+    "Opposition: Bills बिना Scrutiny पास हुए और Bullet Train में देरी है।",
+    "40 साल पुराने Ticket Booking System की जगह नया System आएगा।",
+    "नया Booking System 15 May से शुरू होगा या June से, Reports में फर्क है।",
+    "2027 की दूसरी छमाही में Bullet Train का पहला हिस्सा।"
+   ],
+   "wa": "2 Jan, 9:10 am"
   },
   {
    "k": "X",
@@ -135,7 +175,15 @@
    "match": "trade deals?|\\bFTAs?\\b|व्यापार समझौ",
    "also": "व्यापार करार|వాణిజ్య ఒప్పంద|ವ್ಯಾಪಾರ ಒಪ್ಪಂದ|വ്യാപാര കരാർ|വ്യാപാരക്കരാർ|ટ્રેડ ડીલ|વેપાર કરાર|વેપાર સમજૂતી|ਵਪਾਰ ਸਮਝੌਤ|ବାଣିଜ୍ୟ ଚୁକ୍ତି|বাণিজ্য চুক্তি|வர்த்தக ஒப்பந்த|تجارتی معاہد",
    "as_of": "1 Jan, 7:25 pm",
-   "as_of_utc": "2027-01-01T13:38:00.000Z"
+   "as_of_utc": "2027-01-01T13:38:00.000Z",
+   "w": [
+    "Government: Trade Deals से दुनिया की आधी Economy भारत के लिए खुली।",
+    "Critics: US Deal का जोखिम किसानों पर है।",
+    "24 Dec के बाद आलोचना शांत है।",
+    "US Pact का पूरा Text और Farm Imports पर जवाब बाकी है।",
+    "5 Jan से Government का Outreach शुरू।"
+   ],
+   "wa": "2 Jan, 9:10 am"
   },
   {
    "k": "U",
@@ -157,7 +205,15 @@
    "match": "\\bUCC\\b|uniform civil code|समान नागरिक",
    "also": "समान नागरी कायदा|యూసీసీ|ఉమ్మడి పౌరస్మృతి|ಏಕರೂಪ ನಾಗರಿಕ ಸಂಹಿತೆ|ഏക സിവിൽ കോഡ്|ഏകീകൃത സിവിൽ കോഡ്|સમાન નાગરિક|યુસીસી|ਸਾਂਝਾ ਸਿਵਲ ਕੋਡ|ਯੂਸੀਸੀ|ସମାନ ନାଗରିକ|একে নাগৰিক সংহিতা|অভিন্ন দেওয়ানি বিধি|পৌৰ সংহিতা|பொது சிவில் சட்ட|یکساں سول کوڈ",
    "as_of": "1 Jan, 9:05 pm",
-   "as_of_utc": "2027-01-01T15:27:48.521Z"
+   "as_of_utc": "2027-01-01T15:27:48.521Z",
+   "w": [
+    "BJP शासित States एक-एक करके UCC लागू करने की ओर बढ़ रहे हैं।",
+    "Critics: यह Personal Law में दखल है और National वादा अधूरा है।",
+    "Delhi Cabinet ने Justice Ranjana Desai का Panel मंजूर किया। Assam इसी साल लागू करेगा।",
+    "States के अलग-अलग कानून से National Code कैसे बनेगा, यह साफ नहीं।",
+    "Feb में Bengal का Bill पास करने का लक्ष्य।"
+   ],
+   "wa": "2 Jan, 9:10 am"
   },
   {
    "k": "J",
@@ -179,7 +235,15 @@
    "match": "\\bUGC\\b.*(protest|rule|regulation|equity|bill)|यूजीसी",
    "also": "(यूजीसी|युजीसी|యూజీసీ|ಯುಜಿಸಿ|യുജിസി|યુજીસી|ਯੂਜੀਸੀ|ୟୁଜିସି|ইউজিসি|யுஜிசி|یو جی سی)",
    "as_of": "1 Jan, 7:25 pm",
-   "as_of_utc": "2027-01-01T13:38:00.000Z"
+   "as_of_utc": "2027-01-01T13:38:00.000Z",
+   "w": [
+    "Upper Caste संगठनों का कहना है कि UGC Equity Rules General Category छात्रों के साथ अन्याय हैं।",
+    "Centre: एक Committee नियमों की समीक्षा कर रही है।",
+    "31 Dec को Lucknow में प्रदर्शनकारियों और Police में टकराव हुआ।",
+    "समीक्षा में क्या बदलेगा, यह साफ नहीं।",
+    "10 Jan को Karni Sena ने Delhi में आंदोलन की चेतावनी दी है।"
+   ],
+   "wa": "2 Jan, 9:10 am"
   },
   {
    "k": "E",
@@ -198,10 +262,18 @@
     "Whether the exam will be held again, which is what candidates are asking for.",
     "The panel’s findings."
    ],
-   "match": "TGT|PGT|teachers?.? recruit|शिक्षक भर्ती|69,?000|68,?500|paper leak|पेपर लीक",
+   "match": "TGT|PGT|teachers?.? recruit|शिक्षक भर्ती|69,?000|68,?500|paper leak|पेपर लीक|teacher exam row|TGT|यूपी पेपर विवाद",
    "also": "शिक्षक भरती.*(उत्तर प्रदेश|यूपी)",
    "as_of": "1 Jan, 9:05 pm",
-   "as_of_utc": "2027-01-01T15:27:48.521Z"
+   "as_of_utc": "2027-01-01T15:27:48.521Z",
+   "w": [
+    "Candidates और Opposition की मांग है कि UP की TGT-PGT परीक्षा दोबारा हो।",
+    "UP Government ने पांच सदस्यों का जांच Panel बनाया है।",
+    "Rahul Gandhi और Akhilesh Yadav ने धरने का मुद्दा उठाया।",
+    "परीक्षा दोबारा होगी या नहीं, यह तय नहीं।",
+    "जांच Panel की Report।"
+   ],
+   "wa": "2 Jan, 9:10 am"
   },
   {
    "k": "O",
@@ -224,7 +296,15 @@
    "not": "ransomware|restores",
    "also": "ऑनलाइन सुरक्षा|ऑनलाईन सुरक्षा|ఆన్‌లైన్ భద్రత|ಆನ್‌ಲೈನ್ ಸುರಕ್ಷತೆ|ഓൺലൈൻ സുരക്ഷ|ઓનલાઈન સુરક્ષા|ਆਨਲਾਈਨ ਸੁਰੱਖਿਆ|ଅନଲାଇନ୍ ସୁରକ୍ଷା|ஆன்லைன் பாதுகாப்பு|অনলাইন নিরাপত্তা",
    "as_of": "1 Jan, 7:25 pm",
-   "as_of_utc": "2027-01-01T13:38:00.000Z"
+   "as_of_utc": "2027-01-01T13:38:00.000Z",
+   "w": [
+    "Ashwini Vaishnaw: Platforms को अपने Users की Safety की जवाबदेही लेनी होगी।",
+    "Platforms का जवाब Live Wire की Headlines में नहीं मिला।",
+    "24 Dec को Consultation Paper आया। अब 2027 में नए कानून की बात है।",
+    "नियम न मानने वाले Platforms पर क्या कार्रवाई होगी, यह साफ नहीं।",
+    "31 Jan को Public Comments की आखिरी तारीख।"
+   ],
+   "wa": "2 Jan, 9:10 am"
   },
   {
    "k": "C",
@@ -246,7 +326,15 @@
    "match": "semiconductor|\\bchips?\\b.*(india|assam|plant|tata|vaishnaw|make)|mobile (phone )?brand|सेमीकंडक्टर|मोबाइल ब्रांड",
    "also": "सेमीकंडक्टर|सेमिकंडक्टर|సెమీకండక్టర్|ಸೆಮಿಕಂಡಕ್ಟರ್|സെമികണ്ടക്ടർ|സെമി കണ്ടക്ടർ|સેમિકન્ડક્ટર|સેમીકન્ડક્ટર|ਸੈਮੀਕੰਡਕਟਰ|ସେମିକଣ୍ଡକ୍ଟର|চেমিকণ্ডাক্টৰ|সেমিকন্ডাক্টর|செமிகண்டக்டர்|மொபைல் பிராண்ட்",
    "as_of": "2 Jan, 7:42 am",
-   "as_of_utc": "2027-01-02T02:07:02.970Z"
+   "as_of_utc": "2027-01-02T02:07:02.970Z",
+   "w": [
+    "Government: 2027 में भारत का अपना Phone Brand और नए Chip Plants आएंगे।",
+    "Critics का पक्ष Live Wire की Headlines में नहीं मिला।",
+    "Ashwini Vaishnaw के अनुसार पांच कंपनियां Chip Production शुरू कर चुकी हैं।",
+    "Phone Brand के पीछे कौन सी Company है, यह Headlines में नहीं है।",
+    "April 2027 में Assam के Jagiroad से Chip Export का लक्ष्य।"
+   ],
+   "wa": "2 Jan, 9:10 am"
   },
   {
    "k": "Q",
@@ -268,7 +356,15 @@
    "match": "\\bPOK\\b|पीओके",
    "also": "पीओके|పీఓకే|పీవోకే|ಪಿಒಕೆ|പാക് അധീന|પીઓકે|ਪੀਓਕੇ|ପିଓକେ|পিঅ’কে|পিওকে|பாக். ஆக்கிரமிப்பு|پی او کے",
    "as_of": "1 Jan, 7:25 pm",
-   "as_of_utc": "2027-01-01T13:38:00.000Z"
+   "as_of_utc": "2027-01-01T13:38:00.000Z",
+   "w": [
+    "Ashwini Vaishnaw: वह दिन दूर नहीं जब PoK फिर भारत का हिस्सा होगा।",
+    "Pakistan या Opposition का जवाब Live Wire की Headlines में नहीं मिला।",
+    "31 Dec का बयान है। Hindi Outlets में ज़्यादा चला।",
+    "Pakistan की प्रतिक्रिया आएगी या नहीं, यह देखना है।",
+    "कोई तारीख तय नहीं।"
+   ],
+   "wa": "2 Jan, 9:10 am"
   },
   {
    "k": "A",
@@ -287,10 +383,18 @@
     "The final number of seats, and who gets the winnable ones.",
     "2 January: Congress has called a screening panel meeting that may pick candidates."
    ],
-   "match": "(akhilesh|samajwadi|\\bSP\\b|सपा|अखिलेश).*(alliance|seat|गठबंधन|सीट|offer|deal|403|compromise|कम्प्रोमाइज|congress)",
+   "match": "(akhilesh|samajwadi|\\bSP\\b|सपा|अखिलेश).*(alliance|seat|गठबंधन|सीट|offer|deal|403|compromise|कम्प्रोमाइज|congress)|screening (panel|committee)|44 सीटों|स्क्रीनिंग कमेटी",
    "also": "(सपा|अखिलेश|అఖిలేశ్|అఖిలేష్|ಅಖಿಲೇಶ್|അഖിലേഷ്|എസ്പി|અખિલેશ|ਅਖਿਲੇਸ਼|ଅଖିଳେଶ|অখিলেশ|அகிலேஷ்).*(काँग्रेस|जागा|కాంగ్రెస్|సీట్ల|ಕಾಂಗ್ರೆಸ್|കോൺഗ്രസ|സീറ്റ|કોંગ્રેસ|બેઠક|ਕਾਂਗਰਸ|ਸੀਟ|କଂଗ୍ରେସ|কংগ্রেস|কংগ্ৰেছ|காங்கிரஸ்)|44 സീറ്റ",
    "as_of": "2 Jan, 7:42 am",
-   "as_of_utc": "2027-01-02T02:07:02.970Z"
+   "as_of_utc": "2027-01-02T02:07:02.970Z",
+   "w": [
+    "SP: जीत सबसे ज़रूरी है और Alliance निजी महत्वाकांक्षा से ऊपर है।",
+    "Congress: Alliance सम्मानजनक हो। 44 कमज़ोर सीटें मंजूर नहीं।",
+    "Congress ने 403 सीटों की तैयारी शुरू की। Akhilesh Yadav ने Winnability पर ज़ोर दिया।",
+    "सीटों की अंतिम संख्या और जीतने वाली सीटें किसे मिलेंगी, तय नहीं।",
+    "2 Jan को Congress Screening Panel की बैठक।"
+   ],
+   "wa": "2 Jan, 9:10 am"
   },
   {
    "k": "P",
@@ -309,10 +413,18 @@
     "Whether the exits from AAP stop, and whether Congress can calm those left out.",
     "Around Lohri: the BJP may announce its seat sharing."
    ],
-   "match": "punjab.*(poll|election|candidate|congress list|ticket|sad\\b|akali|alliance)|पंजाब.*(चुनाव|कांग्रेस|आप)",
+   "match": "punjab.*(poll|election|candidate|congress list|ticket|sad\\b|akali|alliance)|पंजाब.*(चुनाव|कांग्रेस|आप)|पंजाब में (AAP|आप)|सुखविंदर सिंह सुक्खी",
    "also": "ਪੰਜਾਬ.*(ਚੋਣ|ਉਮੀਦਵਾਰ|ਟਿਕਟ)|(ਚੋਣ|ਉਮੀਦਵਾਰ|ਟਿਕਟ).*(ਪੰਜਾਬ|‘ਆਪ’|'ਆਪ'|ਅਕਾਲੀ|ਕਾਂਗਰਸ|ਭਾਜਪਾ)|(पंजाब|పంజాబ్|ಪಂಜಾಬ್|പഞ്ചാബ്|પંજાબ|ପଞ୍ଜାବ|পঞ্জাব|পাঞ্জাব|பஞ்சாப்).*(निवडणूक|ఎన్నిక|ಚುನಾವಣೆ|തിരഞ്ഞെടുപ്പ്|ચૂંટણી|ନିର୍ବାଚନ|নির্বাচন|தேர்தல்)",
    "as_of": "2 Jan, 7:42 am",
-   "as_of_utc": "2027-01-02T02:07:02.970Z"
+   "as_of_utc": "2027-01-02T02:07:02.970Z",
+   "w": [
+    "AAP: Crime और Drugs पर काम के आधार पर दूसरा मौका मिलना चाहिए।",
+    "Opponents: AAP के अपने उम्मीदवार पार्टी छोड़ रहे हैं।",
+    "1 Jan को Jasvir Singh Garhi ने भी टिकट मिलने के बाद पार्टी छोड़ी। Congress में List पर नाराज़गी है।",
+    "AAP से Exit रुकेंगे या नहीं, यह साफ नहीं।",
+    "Lohri के आसपास BJP की Seat Sharing।"
+   ],
+   "wa": "2 Jan, 9:10 am"
   },
   {
    "k": "H",
@@ -334,7 +446,15 @@
    "match": "mahanadi|महानदी",
    "also": "ମହାନଦୀ|মহানদী|మహానది|ಮಹಾನದಿ|മഹാനദി|મહાનદી|மகாநதி",
    "as_of": "1 Jan, 7:25 pm",
-   "as_of_utc": "2027-01-01T13:38:00.000Z"
+   "as_of_utc": "2027-01-01T13:38:00.000Z",
+   "w": [
+    "BJD और Congress का आरोप है कि Odisha Government Mahanadi पर State के हित नहीं बचा रही।",
+    "Odisha Government: Water-Sharing Agreement फायदेमंद है, पहले कुछ नहीं हुआ।",
+    "Tribunal ने फैसला सुरक्षित रखा है।",
+    "Agreement की शर्तें और गर्मी के पानी का बंटवारा साफ नहीं।",
+    "6 Jan को Tribunal का Award अपेक्षित।"
+   ],
+   "wa": "2 Jan, 9:10 am"
   },
   {
    "k": "B",
@@ -353,10 +473,18 @@
     "Dhaka’s extradition request.",
     "Hasina says she will try to return again."
    ],
-   "match": "hasina|हसीना|হাসিনা|bangladesh.*(envoy|high commissioner|ties|reset)",
-   "also": "हसीना|హసీనా|ಹಸೀನಾ|ഹസീന|હસીના|ਹਸੀਨਾ|ହସିନା|হাছিনা|ஹசீனா|حسینہ|(बांगलादेश|బంగ్లాదేశ్|ಬಾಂಗ್ಲಾ|ബംഗ്ലാദേശ്|બાંગ્લાદેશ|বাংলাদেশ|வங்கதேச|வங்காளதேச).*(मोदी|మోదీ|ಮೋದಿ|മോദി|મોદી|মোদি|மோடி)",
+   "match": "hasina|हसीना|হাসিনা|bangladesh.*(envoy|high commissioner|ties|reset)|tarique rahman|तारिक रहमान",
+   "also": "हसीना|హసీనా|ಹಸೀನಾ|ഹസീന|હસીના|ਹਸੀਨਾ|ହସିନା|হাছিনা|ஹசீனா|حسینہ|(बांगलादेश|బంగ్లాదేశ్|ಬಾಂಗ್ಲಾ|ബംഗ്ലാദേശ്|બાંગ્લાદેશ|বাংলাদেশ|வங்கதேச|வங்காளதேச).*(मोदी|మోదీ|ಮೋದಿ|മോദി|મોદી|মোদি|மோடி)|তারেক রহমান|தாரிக் ரஹ்மான்|താരിഖ് റഹ്മാൻ",
    "as_of": "1 Jan, 9:41 pm",
-   "as_of_utc": "2027-01-01T16:06:49.188Z"
+   "as_of_utc": "2027-01-01T16:06:49.188Z",
+   "w": [
+    "Dhaka का आरोप है कि India ने Sheikh Hasina की वापसी में मदद की। वह Extradition चाहता है।",
+    "MEA: Hasina कानूनी तरीके से आईं और घर लौटने के लिए स्वतंत्र हैं।",
+    "1 Jan को PM Tarique Rahman ने रिश्ते Reset करने की बात की। PM Modi का जवाब सकारात्मक रहा।",
+    "Extradition की मांग पर फैसला बाकी है।",
+    "Hasina ने फिर लौटने की कोशिश की बात कही है।"
+   ],
+   "wa": "2 Jan, 9:10 am"
   },
   {
    "k": "K",
@@ -378,7 +506,15 @@
    "match": "mekedatu|मेकेदातु|மேகதாது",
    "also": "మేకెదాటు|ಮೇಕೆದಾಟು|മേക്കേദാട്ടു|മേക്കെദാട്ടു|மேகதாது|மேகேதாட்டு|मेकेदाटू",
    "as_of": "1 Jan, 7:25 pm",
-   "as_of_utc": "2027-01-01T13:38:00.000Z"
+   "as_of_utc": "2027-01-01T13:38:00.000Z",
+   "w": [
+    "Tamil Nadu: Mekedatu Dam से Cauvery का पानी कम होगा।",
+    "Karnataka: Supreme Court ने रास्ता साफ किया है, बातचीत करें।",
+    "30 Dec के बाद Coverage रुक गई।",
+    "Environment Ministry के अनुसार सिर्फ Survey मंजूर है, Forest Clearance नहीं।",
+    "Tamil Nadu की All-Party Team, PM से मिलना चाहती है।"
+   ],
+   "wa": "2 Jan, 9:10 am"
   },
   {
    "k": "S",
@@ -400,7 +536,15 @@
    "match": "sonia.*(voter|citizen|\\bFIR\\b|electoral)",
    "also": "(सोनिया|సోనియా|ಸೋನಿಯಾ|സോണിയ|સોનિયા|ਸੋਨੀਆ|ସୋନିଆ|সোনিয়া|சோனியா).*(मतदार|ఓటర్|ಮತದಾರ|വോട്ടർ|મતદાર|ਵੋਟਰ|ଭୋଟର|ভোটার|வாக்காளர்)",
    "as_of": "1 Jan, 7:25 pm",
-   "as_of_utc": "2027-01-01T13:38:00.000Z"
+   "as_of_utc": "2027-01-01T13:38:00.000Z",
+   "w": [
+    "BJP का आरोप है कि Sonia Gandhi नागरिक बनने से पहले Voter List में थीं।",
+    "Congress: यह पुरानी साज़िश है, जो पहले भी नाकाम रही।",
+    "22 Dec की FIR के बाद मामला लगभग शांत है।",
+    "मामला Court में है।",
+    "Court की अगली तारीख।"
+   ],
+   "wa": "2 Jan, 9:10 am"
   },
   {
    "k": "M",
@@ -422,7 +566,15 @@
    "match": "(coal )?mine (blast|tragedy|accident|fire|explosion|disaster)|खदान हादस",
    "also": "खाण दुर्घटना|గని ప్రమాద|బొగ్గు గని|ಗಣಿ ದುರಂತ|ഖനി അപകട|ખાણ દુર્ઘટના|ଖଣି ବିସ୍ଫୋରଣ|খনি বিস্ফোরণ|কয়লা খনি|কয়লাখনি|খনি দুর্ঘটনা|நிலக்கரி சுரங்க",
    "as_of": "1 Jan, 7:25 pm",
-   "as_of_utc": "2027-01-01T13:38:00.000Z"
+   "as_of_utc": "2027-01-01T13:38:00.000Z",
+   "w": [
+    "Opposition: Mine Deaths पर Governments को जवाब देना होगा।",
+    "State Governments: ज़िम्मेदार लोगों पर Case होगा।",
+    "Bengal के बाद Meghalaya की संदिग्ध Illegal Mine में भी Blast हुआ।",
+    "Calcutta High Court ने Compensation का ब्योरा मांगा है।",
+    "Meghalaya में Illegal Mines चलाने वालों पर कार्रवाई।"
+   ],
+   "wa": "2 Jan, 9:10 am"
   },
   {
    "k": "reportertv",
@@ -445,7 +597,15 @@
    "also": "റിപ്പോർട്ടർ (ചാനൽ|ടി|ടിവി)",
    "as_of": "2 Jan, 7:42 am",
    "as_of_utc": "2027-01-02T02:07:02.970Z",
-   "by": "ai"
+   "by": "ai",
+   "w": [
+    "CPI(M), Opposition और पत्रकार Reporter TV पर रोक को Press पर हमला बता रहे हैं।",
+    "I&B Ministry: Licence Security Reasons से रद्द हुआ।",
+    "Kerala High Court ने 1 Jan को फिलहाल रोक लगाने से इनकार किया।",
+    "Security Reasons क्या हैं, यह Headlines में नहीं है।",
+    "4 Jan को Kerala High Court में सुनवाई।"
+   ],
+   "wa": "2 Jan, 9:10 am"
   },
   {
    "k": "haryanagov",
@@ -468,7 +628,15 @@
    "also": "ହରିୟାଣା.*ରାଜ୍ୟପାଳ|હરિયાણાના રાજ્યપાલ|హర్యానా గవర్నర్|राज्यपालांना पदावरून",
    "as_of": "1 Jan, 9:05 pm",
    "as_of_utc": "2027-01-01T15:27:48.521Z",
-   "by": "ai"
+   "by": "ai",
+   "w": [
+    "Congress: Haryana Governor को क्यों हटाया गया, जनता को जानने का अधिकार है।",
+    "Rashtrapati Bhavan: Ashim Kumar Ghosh पद पर नहीं रहे, Governor Kataria को प्रभार मिला।",
+    "31 Dec को कार्यकाल पूरा होने से पहले हटाए गए।",
+    "हटाने का कारण Headlines में नहीं है।",
+    "नए पूर्णकालिक Governor का नाम।"
+   ],
+   "wa": "2 Jan, 9:10 am"
   },
   {
    "k": "gurez",
@@ -491,7 +659,15 @@
    "also": "குரேஸ்|গুরেজ",
    "as_of": "2 Jan, 7:42 am",
    "as_of_utc": "2027-01-02T02:07:02.970Z",
-   "by": "ai"
+   "by": "ai",
+   "w": [
+    "Gurez के लोग और Opposition: मदद देर से पहुंची, जांच स्वतंत्र हो।",
+    "J&K Government: हर संभव प्रयास जारी है, भारी बर्फ से Rescue धीमा हुआ।",
+    "लोगों ने CM Omar Abdullah के सामने नाराज़गी जताई। एक Report में 72 मौतें और 10 लापता हैं।",
+    "Pit Plates की मंजूरी में देरी क्यों हुई, इसकी जांच के आदेश हैं।",
+    "जांच की Report। Judicial Probe पर फैसला बाकी।"
+   ],
+   "wa": "2 Jan, 9:10 am"
   },
   {
    "k": "upcash",
@@ -503,7 +679,7 @@
    ],
    "q": [
     "Yogi Government",
-    "CM Kamal Yojana already promises women ₹10,000."
+    "CM Kamal Yojana already gives women a first instalment of ₹10,000."
    ],
    "f": [
     "Akhilesh Yadav answered the Government’s ₹10,000 scheme with a promise four times as large, and said the Yogi Government is nervous.",
@@ -514,7 +690,15 @@
    "also": "40,000.*(അഖിലേഷ്|സ്ത്രീ)|40,000 രൂപ|୪୦,୦୦୦",
    "as_of": "1 Jan, 9:05 pm",
    "as_of_utc": "2027-01-01T15:27:48.521Z",
-   "by": "ai"
+   "by": "ai",
+   "w": [
+    "SP का वादा: UP में महिलाओं को ₹40,000, मुफ्त इलाज और युवाओं को रोज़गार।",
+    "Yogi Government की CM Kamal Yojana में ₹10,000 की पहली किस्त पहले से है।",
+    "Akhilesh Yadav ने कहा कि Yogi Government घबराई हुई है।",
+    "₹40,000 के लिए पैसा कहां से आएगा, यह साफ नहीं।",
+    "UP चुनाव से पहले अगला Welfare वादा।"
+   ],
+   "wa": "2 Jan, 9:10 am"
   },
   {
    "k": "tmcsplit",
@@ -538,7 +722,15 @@
    "not": "TMC dam",
    "as_of": "1 Jan, 9:41 pm",
    "as_of_utc": "2027-01-01T16:06:49.188Z",
-   "by": "ai"
+   "by": "ai",
+   "w": [
+    "Trinamool दो खेमों में बंटी है। Mamata Banerjee का कहना है कि पार्टी वापसी करेगी।",
+    "दूसरे खेमे के Ritabrata का आरोप है कि वे जानबूझकर गलत बात कह रही हैं।",
+    "1 Jan को दोनों खेमों ने स्थापना दिवस अलग-अलग मनाया। Congress में Merger की चर्चा है।",
+    "Merger की बात सही है या नहीं, यह साफ नहीं।",
+    "Mamata के लिए Assembly Seat पर फैसला।"
+   ],
+   "wa": "2 Jan, 9:10 am"
   },
   {
    "k": "keralacalendar",
@@ -561,6 +753,512 @@
    "also": "കലണ്ട(ർ|റ).*(അയോധ്യ|വിവാദ|പിണറായി)|അയോധ്യ.*കലണ്ട",
    "as_of": "2 Jan, 7:42 am",
    "as_of_utc": "2027-01-02T02:07:02.970Z",
+   "by": "ai",
+   "w": [
+    "CPI(M) ने पूछा कि Kerala के सरकारी Calendar में Ayodhya Day किसे खुश करने के लिए है।",
+    "UDF Government: CM ने तुरंत Report मांगी और जांच के आदेश दिए।",
+    "SFI ने Secretariat तक March किया।",
+    "Entry किसने मंजूर की, यह साफ नहीं।",
+    "CM को मिलने वाली Report।"
+   ],
+   "wa": "2 Jan, 9:10 am"
+  },
+  {
+   "k": "chutia",
+   "n": "Chutia community row in Assam",
+   "a": "t",
+   "p": [
+    "BJP and community groups",
+    "Youth Congress insulted the Chutia community and must apologise."
+   ],
+   "q": [
+    "Congress",
+    "It has expressed regret, and wants the BJP to apologise for a 2018 post."
+   ],
+   "f": [
+    "A Youth Congress social media post set off protests, and the Assam CM ordered police action on 29 December. Congress expressed regret. On 1 January Gaurav Gogoi turned the charge back on the BJP over Baijayant Panda’s 2018 post.",
+    "Whether the community accepts the regret as an apology, and how the BJP answers on the 2018 post.",
+    "No date in the headlines."
+   ],
+   "w": [
+    "Youth Congress की एक Social Media Post को Chutia समुदाय का अपमान बताया गया। BJP और समुदाय के संगठन माफी मांग रहे हैं।",
+    "Congress ने खेद जताया। Gaurav Gogoi ने Baijayant Panda की 2018 की Post पर BJP से माफी मांगी।",
+    "29 Dec को Assam CM ने Police Action का निर्देश दिया। अब दोनों दल एक-दूसरे से माफी मांग रहे हैं।",
+    "2018 की Post पर BJP का जवाब Headlines में नहीं मिला।",
+    "कोई तारीख तय नहीं।"
+   ],
+   "wa": "2 Jan, 9:10 am",
+   "match": "chutia|sutiya|चुटिया|सुतिया|IYC.{0,20}controversial post",
+   "also": "চুতীয়া|চুতিয়া",
+   "as_of": "2 Jan, 9:10 am",
+   "as_of_utc": "2027-01-02T03:27:02.336Z",
+   "by": "ai"
+  },
+  {
+   "k": "vande",
+   "n": "Vande Mataram row in Karnataka",
+   "a": "t",
+   "p": [
+    "BJP and ABVP",
+    "Singing only two stanzas insults the national song."
+   ],
+   "q": [
+    "Karnataka Congress Government",
+    "Only two stanzas are to be sung at official functions."
+   ],
+   "f": [
+    "A Minister’s warning on 27 December of FIRs for singing the full song set off protests. On 31 December a Government event in Belagavi was disrupted and several people were detained. The Minister was then abused, and a BJP worker was detained.",
+    "Whether anyone can really be booked for singing all the stanzas.",
+    "No date in the headlines."
+   ],
+   "w": [
+    "Karnataka में सरकारी कार्यक्रमों में Vande Mataram के सिर्फ दो अंतरे गाने के निर्देश पर विवाद। BJP इसे गीत का अपमान बता रही है।",
+    "Congress Government अपने निर्देश पर कायम है। CM Shivakumar ने कहा कि उनका रुख स्पष्ट है।",
+    "Belagavi में सरकारी कार्यक्रम में हंगामा हुआ और कई लोग हिरासत में लिए गए।",
+    "पूरा गीत गाने पर FIR कानूनी रूप से हो सकती है या नहीं, यह साफ नहीं।",
+    "कोई तारीख तय नहीं।"
+   ],
+   "wa": "2 Jan, 9:10 am",
+   "match": "vande mataram|वंदे मातरम",
+   "also": "ವಂದೇ ಮಾತರಂ|വന്ദേമാതരം|வந்தே மாதரம்|వందేమాతరం|বন্দে মাতরম",
+   "not": "suvendu|bengal",
+   "as_of": "2 Jan, 9:10 am",
+   "as_of_utc": "2027-01-02T03:27:02.336Z",
+   "by": "ai"
+  },
+  {
+   "k": "khargehindu",
+   "n": "Kharge’s Hinduism remark",
+   "a": "n",
+   "p": [
+    "BJP",
+    "Kharge insulted Hindus with his remark."
+   ],
+   "q": [
+    "Congress",
+    "He called for flaws such as untouchability to be removed."
+   ],
+   "f": [
+    "Kharge’s remark that Hinduism does not respect women led to a sharp exchange with Kiren Rijiju in the Rajya Sabha on 29 December. Kharge defended it the next day, and the BJP compared him to Babur.",
+    "Whether the BJP carries it into the coming State campaigns.",
+    "No date in the headlines."
+   ],
+   "w": [
+    "Mallikarjun Kharge की Hinduism वाली टिप्पणी को BJP ने हिंदुओं का अपमान बताया।",
+    "Kharge ने बचाव में कहा कि बात कमियां और छुआछूत हटाने की थी।",
+    "29 Dec को Rajya Sabha में Kiren Rijiju से तीखी बहस हुई। उसके बाद Coverage कम हुई।",
+    "BJP इसे चुनाव प्रचार में ले जाएगी या नहीं, यह साफ नहीं।",
+    "कोई तारीख तय नहीं।"
+   ],
+   "wa": "2 Jan, 9:10 am",
+   "match": "kharge.{0,60}(hindu|sanatan)|(hindu).{0,40}kharge|(खड़गे|खरगे).{0,60}(हिंदू|सनातन)|हिंदू.{0,40}(खड़गे|खरगे)",
+   "also": "ಖರ್ಗೆ.*ಹಿಂದೂ",
+   "not": "constable|policeman",
+   "as_of": "2 Jan, 9:10 am",
+   "as_of_utc": "2027-01-02T03:27:02.336Z",
+   "by": "ai"
+  },
+  {
+   "k": "bhajancop",
+   "n": "Karnataka policeman suspended over bhajan",
+   "a": "t",
+   "p": [
+    "BJP and VHP",
+    "The suspension is anti-Hindu."
+   ],
+   "q": [
+    "Congress",
+    "The BJP is twisting a uniform rule for political gain."
+   ],
+   "f": [
+    "A policeman was suspended for singing a Hanuman bhajan in uniform. By 31 December it had become a fight between the BJP and Priyank Kharge. The BJP asks why cutting cake in uniform is acceptable.",
+    "Whether the suspension will be reviewed.",
+    "No date in the headlines."
+   ],
+   "w": [
+    "वर्दी में हनुमान भजन गाने पर एक Policeman Suspend हुआ। BJP और VHP इसे Anti-Hindu कदम बता रहे हैं।",
+    "Congress का आरोप है कि BJP राजनीतिक फायदे के लिए इसे गलत रंग दे रही है।",
+    "BJP ने पूछा कि वर्दी में Cake काटना ठीक है तो भजन गलत क्यों। निशाने पर Priyank Kharge हैं।",
+    "Suspension वापस होगा या नहीं, यह साफ नहीं।",
+    "कोई तारीख तय नहीं।"
+   ],
+   "wa": "2 Jan, 9:10 am",
+   "match": "bhajan.{0,40}(uniform|suspen|polic)|(constable|policeman).{0,40}suspension|हनुमान भजन.*(सस्पेंड|निलंबित)|(कांस्टेबल|पुलिसकर्मी).*भजन",
+   "also": "ಭಜನೆ.*(ಪೊಲೀಸ್|ಅಮಾನತು)",
+   "as_of": "2 Jan, 9:10 am",
+   "as_of_utc": "2027-01-02T03:27:02.336Z",
+   "by": "ai"
+  },
+  {
+   "k": "partyfunds",
+   "n": "BJP’s share of political donations",
+   "a": "n",
+   "p": [
+    "Election Commission data",
+    "BJP received ₹2,414 crore in donations in FY26."
+   ],
+   "q": [
+    "BJP",
+    "No reply found in the Live Wire headlines."
+   ],
+   "f": [
+    "Election Commission data showed the BJP got about 18 times what Congress did. Another report put its share at 72% of all donations, even as the total fell by 60%.",
+    "Who the biggest donors are. The headlines do not say.",
+    "No date in the headlines."
+   ],
+   "w": [
+    "Election Commission के आंकड़ों के अनुसार BJP को FY26 में ₹2,414 करोड़ का Donation मिला।",
+    "BJP का जवाब Live Wire की Headlines में नहीं मिला।",
+    "एक Report के अनुसार कुल Donations का 72% BJP को गया, जबकि कुल राशि 60% घटी।",
+    "सबसे बड़े Donors कौन हैं, यह Headlines में नहीं है।",
+    "कोई तारीख तय नहीं।"
+   ],
+   "wa": "2 Jan, 9:10 am",
+   "match": "(political|BJP).{0,50}donation|donation.{0,40}(BJP|cong)|BJP (earned|draws).{0,30}Cong|(भाजपा|बीजेपी).{0,40}चंदा|चंदा.{0,40}(भाजपा|बीजेपी)",
+   "also": "ബിജെപിക്ക് സംഭാവന|ಬಿಜೆಪಿ.*ದೇಣಿಗೆ|బీజేపీ.*విరాళ|பாஜக.*நன்கொடை",
+   "not": "ram temple|tidal",
+   "as_of": "2 Jan, 9:10 am",
+   "as_of_utc": "2027-01-02T03:27:02.336Z",
+   "by": "ai"
+  },
+  {
+   "k": "tnquota",
+   "n": "BC quota for Christian converts",
+   "a": "t",
+   "p": [
+    "Madras High Court",
+    "The Backward Class quota for Christian converts cannot stand."
+   ],
+   "q": [
+    "Tamil Nadu Government",
+    "The quota should stay; the order is challenged in the Supreme Court."
+   ],
+   "f": [
+    "After the High Court struck down the quota, a lawyer challenged it first. The Tamil Nadu Government went to the Supreme Court on 30 December.",
+    "Whether the Supreme Court pauses the High Court order.",
+    "The Supreme Court’s first hearing. No date in the headlines."
+   ],
+   "w": [
+    "Madras High Court ने Christian समुदायों और Converts का Backward Class Quota रद्द किया।",
+    "Tamil Nadu Government ने 30 Dec को Supreme Court में चुनौती दी।",
+    "Fishing समुदायों के Converts का मुद्दा भी Appeal में है।",
+    "Supreme Court आदेश पर रोक लगाएगा या नहीं, यह बाकी है।",
+    "Supreme Court की पहली सुनवाई। तारीख Headlines में नहीं है।"
+   ],
+   "wa": "2 Jan, 9:10 am",
+   "match": "(christian|convert).{0,60}(quota|reserv)|(quota|reserv).{0,60}(christian|convert)",
+   "also": "(கிறிஸ்தவ|கிறித்தவ).*(இட ?ஒதுக்கீ)|ക്രിസ്ത്യൻ.*സംവരണ",
+   "as_of": "2 Jan, 9:10 am",
+   "as_of_utc": "2027-01-02T03:27:02.336Z",
+   "by": "ai"
+  },
+  {
+   "k": "ncpsp",
+   "n": "Split in Sharad Pawar’s NCP (SP)",
+   "a": "t",
+   "p": [
+    "Rohit Pawar’s camp",
+    "Leaders are quitting over the party’s stand on delimitation."
+   ],
+   "q": [
+    "NCP (SP) leadership",
+    "Cadres should be ready for a move to the NDA."
+   ],
+   "f": [
+    "Leaders who quit over the delimitation Bill rallied around Rohit Pawar, who says 2,000 office bearers have resigned. On 30 December party leaders asked cadres to prepare for a shift to the NDA.",
+    "Whether Rohit Pawar forms a new party or an organisation.",
+    "2 January: Rohit Pawar meets those who quit, at Shirdi."
+   ],
+   "w": [
+    "Sharad Pawar की NCP (SP) में टूट की स्थिति। Delimitation पर पार्टी के रुख से नाराज़ नेता इस्तीफा दे रहे हैं।",
+    "पार्टी नेताओं ने Cadre से NDA के साथ जाने के लिए तैयार रहने को कहा।",
+    "Rohit Pawar के अनुसार 2,000 पदाधिकारी इस्तीफा दे चुके हैं।",
+    "Rohit Pawar नई पार्टी बनाएंगे या संगठन, यह तय नहीं।",
+    "2 Jan को Shirdi में Rohit Pawar की बैठक।"
+   ],
+   "wa": "2 Jan, 9:10 am",
+   "match": "rohit pawar|NCP.?\\(?SP\\)?.{0,60}(NDA|split|quit|resign|faction)|रोहित पवार",
+   "also": "रोहित पवारां|ரோஹித் பவார்|રોહિત પવાર",
+   "as_of": "2 Jan, 9:10 am",
+   "as_of_utc": "2027-01-02T03:27:02.336Z",
+   "by": "ai"
+  },
+  {
+   "k": "shortsession",
+   "n": "Short Winter Session of Parliament",
+   "a": "n",
+   "p": [
+    "Opposition",
+    "A seven-day session leaves no time to question the Government."
+   ],
+   "q": [
+    "Government",
+    "It was productive: 141% in the Lok Sabha, with seven Bills passed."
+   ],
+   "f": [
+    "The session ended on 30 December. TMC called it the “worst winter farce”, and Shashi Tharoor asked for a four-week session. Congress skipped the Speaker’s tea, while Akhilesh Yadav attended.",
+    "Whether the next session will be longer.",
+    "The Budget Session. No date in the headlines."
+   ],
+   "w": [
+    "Opposition का आरोप है कि सिर्फ 7 दिन के Winter Session में सवाल पूछने का समय नहीं मिला।",
+    "Government: Lok Sabha की Productivity 141% रही और सात Bill पास हुए।",
+    "Congress ने Speaker की चाय का बहिष्कार किया, पर Akhilesh Yadav शामिल हुए।",
+    "Shashi Tharoor की चार हफ्ते के Session की मांग पर जवाब नहीं मिला।",
+    "Budget Session। तारीख Headlines में नहीं है।"
+   ],
+   "wa": "2 Jan, 9:10 am",
+   "match": "winter session.{0,60}(short|farce|productiv|7-day|seven-day)|(lok sabha).{0,40}141|shortest winter|(speaker|birla).{0,40}\\btea\\b|शीतकालीन सत्र.{0,40}(खत्म|समाप्त|7 दिन)|चाय पार्टी",
+   "as_of": "2 Jan, 9:10 am",
+   "as_of_utc": "2027-01-02T03:27:02.336Z",
+   "by": "ai"
+  },
+  {
+   "k": "maldives",
+   "n": "New strain with the Maldives",
+   "a": "n",
+   "p": [
+    "President Muizzu",
+    "A neighbour is interfering and wants a puppet government."
+   ],
+   "q": [
+    "MEA",
+    "The Maldives has an important place in Neighbourhood First."
+   ],
+   "f": [
+    "Muizzu’s aide was turned back at Chennai airport on 29 December. The President then spoke of a neighbour’s interference. India answered calmly on 1 January, saying it is committed to long ties.",
+    "Why the aide was refused entry. The MEA has said only that it is looking into it.",
+    "No date in the headlines."
+   ],
+   "w": [
+    "President Muizzu ने बिना नाम लिए पड़ोसी देश पर दखल का आरोप लगाया।",
+    "MEA: Neighbourhood First नीति में Maldives का महत्वपूर्ण स्थान है।",
+    "29 Dec को Muizzu के सहयोगी को Chennai Airport से लौटाया गया था। India का जवाब संयमित रहा।",
+    "Entry क्यों रोकी गई, इस पर MEA ने कहा कि मामला देखा जा रहा है।",
+    "कोई तारीख तय नहीं।"
+   ],
+   "wa": "2 Jan, 9:10 am",
+   "match": "(maldiv|muizzu).{0,120}(india|neighbour|MEA|aide|chennai)|(india|MEA).{0,80}(maldiv|muizzu)|मालदीव.{0,60}(भारत|विदेश मंत्रालय)|भारत.{0,60}मालदीव|मुइज्जू|मोइज्जू",
+   "not": "lalit modi|gurez",
+   "as_of": "2 Jan, 9:10 am",
+   "as_of_utc": "2027-01-02T03:27:02.336Z",
+   "by": "ai"
+  },
+  {
+   "k": "hoodabjp",
+   "n": "BJP drops Vijender Hooda in 48 hours",
+   "a": "t",
+   "p": [
+    "Congress",
+    "The BJP washes the corrupt clean once they join."
+   ],
+   "q": [
+    "BJP",
+    "His membership has been cancelled."
+   ],
+   "f": [
+    "The former BSP leader, accused in scam cases, was inducted just before the UP polls. After an uproar the BJP cancelled his membership on 30 December.",
+    "Who cleared his entry into the party.",
+    "No date in the headlines."
+   ],
+   "w": [
+    "घोटालों के आरोपी, BSP के पूर्व नेता Vijender Hooda को BJP में शामिल करने पर Congress ने हमला किया।",
+    "BJP ने 48 घंटे के भीतर उनकी सदस्यता रद्द कर दी।",
+    "30 Dec को सदस्यता रद्द होने के बाद Coverage रुक गई।",
+    "पार्टी में उनकी Entry किसने मंजूर की, यह साफ नहीं।",
+    "कोई तारीख तय नहीं।"
+   ],
+   "wa": "2 Jan, 9:10 am",
+   "match": "vij[ae]nd[e]?ra? (singh )?h[ou]+da|hudda.{0,40}(induct|bike bot)|(विजेंद्र|विजेन्द्र) हुड्डा",
+   "as_of": "2 Jan, 9:10 am",
+   "as_of_utc": "2027-01-02T03:27:02.336Z",
+   "by": "ai"
+  },
+  {
+   "k": "oocyte",
+   "n": "Telangana egg trade racket",
+   "a": "t",
+   "p": [
+    "BRS",
+    "The CM’s family has links with Medicover."
+   ],
+   "q": [
+    "Congress Government",
+    "KTR is shielding his wife; a judicial inquiry will be ordered."
+   ],
+   "f": [
+    "An illegal egg trade case at fertility centres became a fight between two families. A lookout notice against KTR’s wife has drawn BRS protest. The BJP told both sides to stop trading charges and act.",
+    "What the former Medicover promoters’ link with the CM’s family is. They say there is no business tie.",
+    "The judicial inquiry CM Revanth Reddy has promised."
+   ],
+   "w": [
+    "Telangana में Illegal Oocyte यानी Egg Trade मामला CM Revanth Reddy और KTR के बीच लड़ाई बन गया है।",
+    "CM का आरोप है कि KTR अपनी पत्नी को बचा रहे हैं। BRS का आरोप CM के परिवार पर है।",
+    "KTR की पत्नी के खिलाफ Lookout Notice पर BRS ने विरोध जताया।",
+    "Medicover के पूर्व Promoters ने परिवार से संबंध माना, Business Link से इनकार किया।",
+    "CM ने Judicial Inquiry की बात कही है।"
+   ],
+   "wa": "2 Jan, 9:10 am",
+   "match": "oocyte|medicover|illegal egg",
+   "also": "మెడికవర్|అండాల|అండాల",
+   "as_of": "2 Jan, 9:10 am",
+   "as_of_utc": "2027-01-02T03:27:02.336Z",
+   "by": "ai"
+  },
+  {
+   "k": "cubastrikes",
+   "n": "India’s response to US strikes on Cuba",
+   "a": "n",
+   "p": [
+    "Congress and the Left",
+    "India’s silence erodes its standing; the attack is aggression."
+   ],
+   "q": [
+    "Government",
+    "J.P. Nadda defended its stand in the Rajya Sabha."
+   ],
+   "f": [
+    "Congress questioned the Prime Minister on 29 December, but Shashi Tharoor backed the Centre’s stand. John Brittas and J.P. Nadda clashed in the Rajya Sabha, and Left groups protested in several cities.",
+    "The body of a Tamil Nadu sailor killed near Cuba. Kanimozhi has sought its return.",
+    "No date in the headlines."
+   ],
+   "w": [
+    "Cuba पर US Strikes को लेकर Congress और Left ने India की प्रतिक्रिया पर सवाल उठाए।",
+    "Government के रुख का Rajya Sabha में J.P. Nadda ने बचाव किया। Shashi Tharoor ने भी Centre का समर्थन किया।",
+    "Congress के भीतर दो राय दिखी। Left के प्रदर्शन जारी हैं।",
+    "Tamil Nadu के Sailor का शव लाने की Kanimozhi की मांग पर जवाब नहीं मिला।",
+    "कोई तारीख तय नहीं।"
+   ],
+   "wa": "2 Jan, 9:10 am",
+   "match": "\\bcuba\\b|क्यूबा",
+   "also": "ക്യൂബ|கியூபா|క్యూబా|ಕ್ಯೂಬಾ|কিউবা",
+   "not": "drone threat",
+   "as_of": "2 Jan, 9:10 am",
+   "as_of_utc": "2027-01-02T03:27:02.336Z",
+   "by": "ai"
+  },
+  {
+   "k": "jkmlas",
+   "n": "Five nominated MLAs in J&K",
+   "a": "t",
+   "p": [
+    "National Conference and Congress",
+    "The LG cannot nominate MLAs without the Cabinet’s advice."
+   ],
+   "q": [
+    "LG’s office and MHA",
+    "They have gone to the High Court to defend the nominations."
+   ],
+   "f": [
+    "NC and Congress took the LG’s five nominations to the High Court. On 30 December it refused to pause them for now and sought the Centre’s reply.",
+    "Whether the LG can nominate on his own. That is for the court to decide.",
+    "The Centre’s reply in the High Court."
+   ],
+   "w": [
+    "J&K में LG की ओर से पांच MLA Nominate करने को NC और Congress ने High Court में चुनौती दी।",
+    "LG Office और MHA भी High Court में अपना पक्ष रख रहे हैं।",
+    "30 Dec को High Court ने फिलहाल रोक लगाने से इनकार किया और Centre से जवाब मांगा।",
+    "बिना Cabinet की सलाह Nomination हो सकता है या नहीं, यह Court तय करेगा।",
+    "High Court में Centre का जवाब।"
+   ],
+   "wa": "2 Jan, 9:10 am",
+   "match": "(nominat).{0,40}MLAs?|MLAs?.{0,20}nominat",
+   "not": "delimitation|associate",
+   "as_of": "2 Jan, 9:10 am",
+   "as_of_utc": "2027-01-02T03:27:02.336Z",
+   "by": "ai"
+  },
+  {
+   "k": "rozgar",
+   "n": "Rozgar Mela and Government jobs",
+   "a": "n",
+   "p": [
+    "Government",
+    "71,000 young people get appointment letters, with ₹3,900 crore in incentives."
+   ],
+   "q": [
+    "Opposition",
+    "No reply found in the Live Wire headlines."
+   ],
+   "f": [
+    "The 21st Rozgar Mela is on 2 January. HM Amit Shah is also to give appointment letters to 32,000 police recruits in Moradabad on 3 January.",
+    "How the numbers compare with vacant posts. The headlines do not say.",
+    "3 January: police appointment letters in Moradabad."
+   ],
+   "w": [
+    "PM Modi 2 Jan को Rozgar Mela में 71,000 युवाओं को Appointment Letters दे रहे हैं।",
+    "Opposition का जवाब Live Wire की Headlines में नहीं मिला।",
+    "साथ में ₹3,900 करोड़ के Employment Incentives भी हैं।",
+    "खाली पदों की तुलना में यह संख्या कितनी है, Headlines में नहीं है।",
+    "3 Jan को Moradabad में HM Amit Shah 32 हजार Police Appointment Letters देंगे।"
+   ],
+   "wa": "2 Jan, 9:10 am",
+   "match": "rozgar mela|rojgar mela|71,?000.{0,40}(appointment|job)|(appointment|job).{0,40}71,?000|(रोजगार|रोज़गार) मेला|नियुक्ति पत्र",
+   "also": "నియామక పత్రాలు|நியமன (ஆணை|கடித)|നിയമന(ക്ക)?ത്ത്|ನೇಮಕಾತಿ ಪತ್ರ",
+   "as_of": "2 Jan, 9:10 am",
+   "as_of_utc": "2027-01-02T03:27:02.336Z",
+   "by": "ai"
+  },
+  {
+   "k": "sambhaji",
+   "n": "Sambhaji Maharaj book row",
+   "a": "t",
+   "p": [
+    "Shiv Sena (UBT)",
+    "A Government book insults Sambhaji Maharaj; the CM must apologise."
+   ],
+   "q": [
+    "BJP",
+    "It is Sanjay Raut who must apologise for his own remark."
+   ],
+   "f": [
+    "The BJP first went after Sanjay Raut for a remark on Sambhaji Maharaj. On 30 December he hit back with a 2023 Government book. His party has since protested in Nashik over a book on the Peshwas.",
+    "Whether the Government will withdraw or correct the book.",
+    "No date in the headlines."
+   ],
+   "w": [
+    "Sanjay Raut का आरोप है कि Maharashtra Government की 2023 की किताब में Sambhaji Maharaj का अपमान है।",
+    "BJP का कहना है कि माफी Raut को अपनी टिप्पणी पर मांगनी चाहिए।",
+    "दोनों पक्ष माफी की मांग कर रहे हैं। Nashik में भी प्रदर्शन हुआ।",
+    "किताब वापस होगी या नहीं, इस पर Government का जवाब Headlines में नहीं मिला।",
+    "कोई तारीख तय नहीं।"
+   ],
+   "wa": "2 Jan, 9:10 am",
+   "match": "sambhaji maharaj|book on peshwas|संभाजी महाराज",
+   "also": "संभाजी महाराजांच्या",
+   "not": "statue|memorial opens",
+   "as_of": "2 Jan, 9:10 am",
+   "as_of_utc": "2027-01-02T03:27:02.336Z",
+   "by": "ai"
+  },
+  {
+   "k": "upicap",
+   "n": "UPI market share cap extension",
+   "a": "s",
+   "p": [
+    "Congress",
+    "The Centre is compromising India’s digital sovereignty."
+   ],
+   "q": [
+    "Centre",
+    "No reply found in the Live Wire headlines."
+   ],
+   "f": [
+    "NPCI gave PhonePe and Google Pay more time on the cap on their UPI market share. Congress attacked the decision on 1 January.",
+    "Why more time was given. The headlines do not say.",
+    "No date in the headlines."
+   ],
+   "w": [
+    "NPCI ने PhonePe और Google Pay को UPI Market Share Cap पर और समय दिया। Congress इसे Digital Sovereignty से समझौता बता रही है।",
+    "Centre का जवाब Live Wire की Headlines में नहीं मिला।",
+    "1 Jan को Congress ने हमला किया। अभी शुरुआती स्तर पर है।",
+    "समय क्यों बढ़ाया गया, यह Headlines में नहीं है।",
+    "कोई तारीख तय नहीं।"
+   ],
+   "wa": "2 Jan, 9:10 am",
+   "match": "UPI.{0,60}(cap|share|sovereign)|sovereign.{0,40}UPI|डिजिटल संप्रभुता",
+   "as_of": "2 Jan, 9:10 am",
+   "as_of_utc": "2027-01-02T03:27:02.336Z",
    "by": "ai"
   }
  ]
