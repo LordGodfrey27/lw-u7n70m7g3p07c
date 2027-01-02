@@ -1,5 +1,5 @@
 // Extra free signals for Narratives, kept in <state.json> between runs and read by scripts/narratives.js:
-//   tv      news channels' YouTube videos already collected by youtube-update.js (no extra calls), kept for 33 days
+//   tv      news channels' YouTube videos already collected by youtube-update.js (no extra calls), kept for 9 days
 //   trends  Google's public "Trending now" RSS for India, kept for 7 days
 //   gdelt   GDELT (free, no key): average tone of Indian coverage, and outlets outside our own feeds. GDELT limits requests and
 //           GitHub's addresses are shared, so this asks once or twice a run, for the narrative that has waited longest
@@ -24,7 +24,7 @@ export function keepTv(old, yt, channels, now) {
     if (v.live || (/\blive\b|लाइव/i.test(v.title) && v.title.split('|').length > 3)) continue;
     out[v.id] = { t: v.title.slice(0, 220), c: news.get(v.channel_id), d: v.published_at, v: v.views || 0 };
   }
-  for (const [id, v] of Object.entries(out)) if (now - Date.parse(v.d) > 33 * DAY) delete out[id];
+  for (const [id, v] of Object.entries(out)) if (now - Date.parse(v.d) > 9 * DAY) delete out[id];
   return out;
 }
 
