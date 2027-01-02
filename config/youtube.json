@@ -275,6 +275,7 @@
   {
    "group": "news",
    "name": "News24",
+   "tv": false,
    "handles": [
     "news24tvchannel"
    ]
@@ -324,6 +325,7 @@
   {
    "group": "news",
    "name": "The Print",
+   "tv": false,
    "handles": [
     "ThePrintIndia"
    ]
@@ -381,6 +383,7 @@
   {
    "group": "news",
    "name": "Puthiya Thalaimurai",
+   "tv": false,
    "handles": [
     "PuthiyathalaimuraiTV"
    ]
@@ -418,6 +421,7 @@
   {
    "group": "news",
    "name": "Asianet News",
+   "tv": false,
    "handles": [
     "AsianetNews"
    ]

@@ -80,6 +80,7 @@ jobs:
           STALE_AFTER_MINUTES: "30"
           MELTWATER_API_KEY: ${{ secrets.MELTWATER_API_KEY }}
           NEWSFLASH_API_KEY: ${{ secrets.NEWSFLASH_API_KEY }}
+          FACTCHECK_API_KEY: ${{ secrets.FACTCHECK_API_KEY }}
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
           MELTWATER_SEARCH_ID: ${{ vars.MELTWATER_SEARCH_ID }}
           SOCIAL_REFRESH_MINUTES: "30"  # Meltwater plan allows 50 requests/day; 1 per check = 48/day
@@ -95,6 +96,7 @@ jobs:
           node --disable-warning=ExperimentalWarning scripts/youtube-update.js data/youtube-state.json site/youtube.json || echo "YouTube update failed; site continues"
           node --disable-warning=ExperimentalWarning scripts/build-standalone.js --static site
           timeout 110 node --disable-warning=ExperimentalWarning scripts/local-watch.js data/local-watch.json site || echo "Local watch failed; site continues"
+          timeout 95 node --disable-warning=ExperimentalWarning scripts/signals.js data/signals.json data/youtube-state.json || echo "Signals failed; site continues"
           node scripts/narratives.js site || echo "Narratives failed; site continues"
           node scripts/on-record.js site || echo "On Record failed; site continues"
           timeout 170 node --disable-warning=ExperimentalWarning scripts/desk-ai.js data/desk-ai.json site || echo "Desk AI failed; site continues"

@@ -95,7 +95,7 @@ export function applyNarratives(data, state) {
 export function dueNarratives(data, state, now) {
   const gen = Date.parse(data.generated_at);
   return data.list.map((n) => {
-    const a = state.nar[n.k]?.v === V ? state.nar[n.k] : null, s = data.st[n.k] || [], since = Math.max(a?.at || 0, Date.parse(n.as_of_utc || 0) || 0);
+    const a = state.nar[n.k]?.v === V ? state.nar[n.k] : null, s = (data.st[n.k] || []).filter((r) => r[6] !== 2), since = Math.max(a?.at || 0, Date.parse(n.as_of_utc || 0) || 0);
     const fresh = s.filter((r) => gen - r[0] * 6e4 > since).length, recent = s.filter((r) => r[0] < 3 * 1440).length;
     return { n, fresh, recent, wait: now - since };
   }).filter((c) => !c.n.loc && (!c.n.big || c.n.auto) && c.recent >= 3 && c.fresh >= 2 && c.wait > 3 * HOUR && now - (state.tried[c.n.k] || 0) > HOUR)
@@ -149,7 +149,7 @@ export async function runDeskAi({ llm, best = null, budgetMs = 110_000, record, 
     if (calls >= maxCalls || !llm?.available) break;
     state.tried[n.k] = now;
     const gen = Date.parse(narratives.generated_at), prev = state.nar[n.k]?.v === V ? state.nar[n.k] : null, known = new Set(prev?.off || []);
-    const rows = (narratives.st[n.k] || []).filter((s) => s[0] < 12 * 1440 && !known.has(s[3])).slice(0, 34);
+    const rows = (narratives.st[n.k] || []).filter((s) => s[6] !== 2 && s[0] < 12 * 1440 && !known.has(s[3])).slice(0, 34);
     const heads = rows.map((s, i) => ({ n: i + 1, date: nice(gen - s[0] * 6e4).split(',')[0], outlet: s[2], headline: s[1] }));
     const old = prev?.p ? prev : n.p ? n : null, oldText = old ? { p: old.p, q: old.q, moved: old.f[0], open: old.f[1], next: old.f[2] } : null;
     const v = await ask('narrative', NARR, { today: nice(now).split(',')[0], narrative: n.n, spotted: !!n.auto, previous: oldText, headlines: heads }, NARR_SCHEMA, 1100);

@@ -35,11 +35,11 @@ async function prepare(dir) {
   const tests = cfg.narratives.map((n) => [n, matcher(n)]);
   for (const [n, t] of tests) {
     const v = live.list.find((x) => x.k === n.k && x.p) || n; // the live text, which the backup AI may have refreshed
-    const rows = live.st[n.k] || [], c = (a, b) => rows.filter((r) => r[0] >= a && r[0] < b).length;
+    const all = live.st[n.k] || [], tv = all.filter((r) => r[6] === 2 && r[0] < 1440), rows = all.filter((r) => r[6] !== 2), c = (a, b) => rows.filter((r) => r[0] >= a && r[0] < b).length;
     stories.filter((s) => t(s.h)).forEach((s) => covered.add(s.k));
     const from = n.as_of_utc ? Date.parse(n.as_of_utc) : since, fresh = rows.filter((r) => now - r[0] * 6e4 > from);
     L.push('', `## ${n.k} | ${n.n} | last 24h ${c(0, 1440)}, 3 days ${c(0, 4320)}, 3 days before ${c(4320, 8640)}, older than 7 days since last story: ${rows.length && rows[0][0] < 10080 ? 'no' : 'yes'}`,
-      `${v.p[0]}: ${v.p[1]}`, `${v.q[0]}: ${v.q[1]}`, `What moved it: ${v.f[0]}`, `Still open: ${v.f[1]}`, `Next: ${v.f[2]}`, n.w ? `Note: ${n.w.join(' / ')}` : 'NOTE MISSING: write w', `New headlines since this was written (${fresh.length}):`);
+      `${v.p[0]}: ${v.p[1]}`, `${v.q[0]}: ${v.q[1]}`, `What moved it: ${v.f[0]}`, `Still open: ${v.f[1]}`, `Next: ${v.f[2]}`, n.w ? `Note: ${n.w.join(' / ')}` : 'NOTE MISSING: write w', n.gq ? '' : 'GQ MISSING: write gq', tv.length ? `On TV in 24h: ${tv.length} videos, ${new Set(tv.map((r) => r[2])).size} channels` : '', `New headlines since this was written (${fresh.length}):`);
     fresh.slice(0, 14).forEach((r) => L.push(`- ${ist(new Date(now - r[0] * 6e4).toISOString()).slice(5, 16).replace('T', ' ')} ${r[1]} (${r[2]})`));
   }
   const day = stories.filter((s) => Date.parse(s.d) > now - 864e5), skipped = new Set(state.skipped || []);
@@ -84,16 +84,17 @@ export function applyEdits(edits, { narratives, record, state, data, now = new D
   }
   for (const n of e.narratives || []) {
     const t = N.narratives.find((x) => x.k === n.k); if (!t) { bad(`narrative ${n.k} does not exist`); continue; }
-    if (n.n) t.n = text(n.n, 42, `${n.k} name`); if (n.p) t.p = pair(n.p, `${n.k} p`); if (n.q) t.q = pair(n.q, `${n.k} q`); if (n.f) t.f = facts(n.f, n.k); if (n.w) { t.w = note(n.w, n.k); t.wa = stamp.as_of; }
+    if (n.n) t.n = text(n.n, 42, `${n.k} name`); if (n.p) t.p = pair(n.p, `${n.k} p`); if (n.q) t.q = pair(n.q, `${n.k} q`); if (n.f) t.f = facts(n.f, n.k); if (n.gq) t.gq = text(n.gq, 120, `${n.k} gq`); if (n.w) { t.w = note(n.w, n.k); t.wa = stamp.as_of; }
     if (!n.n && !n.p && !n.q && !n.f) { notes.push(`note written: ${t.n}`); continue; }
     Object.assign(t, stamp); notes.push(`updated ${t.n}`);
   }
   for (const n of (e.new || [])) {
     if (!/^[a-z]{3,16}$/.test(n.k || '') || N.narratives.some((x) => x.k === n.k)) { bad(`new narrative key "${n.k}" must be 3 to 16 small letters and unused`); continue; }
     if (!['s', 'n', 't'].includes(n.a)) bad(`${n.k}: a must be s, n or t`);
+    if (!n.gq) bad(`${n.k}: needs "gq", 2 to 6 English search words for the tone and fact-check search, e.g. "Kerala calendar Ayodhya" or "(TGT OR PGT) exam"`);
     const hit = broad(n, n.k), outlets = new Set(hit.flatMap((s) => s.o)).size;
     if (outlets < 4) bad(`${n.k}: only ${hit.length} stories from ${outlets} outlets match; a narrative needs 4 outlets`);
-    N.narratives.push({ k: n.k, n: text(n.n, 42, `${n.k} name`), a: n.a, p: pair(n.p, `${n.k} p`), q: pair(n.q, `${n.k} q`), f: facts(n.f, n.k), w: note(n.w, n.k), wa: stamp.as_of, match: n.match, ...(n.also ? { also: n.also } : {}), ...(n.not ? { not: n.not } : {}), ...stamp, by: 'ai' });
+    N.narratives.push({ k: n.k, n: text(n.n, 42, `${n.k} name`), a: n.a, p: pair(n.p, `${n.k} p`), q: pair(n.q, `${n.k} q`), f: facts(n.f, n.k), w: note(n.w, n.k), wa: stamp.as_of, ...(n.gq ? { gq: text(n.gq, 120, `${n.k} gq`) } : {}), match: n.match, ...(n.also ? { also: n.also } : {}), ...(n.not ? { not: n.not } : {}), ...stamp, by: 'ai' });
     notes.push(`new: ${n.n} (${hit.length} stories)`);
   }
   for (const k of e.retire || []) { const t = N.narratives.find((x) => x.k === k); if (!t) { bad(`cannot retire ${k}: not found`); continue; } if (t.by !== 'ai') { bad(`${t.n} was chosen by the owner and stays`); continue; } N.narratives = N.narratives.filter((x) => x !== t); notes.push(`retired ${t.n}`); }

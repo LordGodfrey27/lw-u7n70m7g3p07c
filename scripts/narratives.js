@@ -1,11 +1,13 @@
 // Narratives page data: reads the day files in <site>/media (main feeds, and the district and State feeds in local-*.json),
 // groups stories into the narratives listed in config/narratives.json, gathers every big story that no narrative covers
 // (so that nothing carried by several outlets goes missing), and writes <site>/narratives.json.
-// Row: [minutes before generated_at, headline, outlet, link, [State numbers], [outlet numbers], 1 if from a district or State feed]
+// Row: [minutes before generated_at, headline, outlet, link, [State numbers], [outlet numbers], 1 if from a district or State feed, 2 if a TV
+// channel's video (then also: views)]. Extra signals come from data/signals.json, written by scripts/signals.js.
 // Usage: node scripts/narratives.js site
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { registrableDomain } from '../src/pipeline/catalog.js';
 import { outletName } from '../src/pipeline/statements.js';
 
 const DAY = 1440, KEEP = 33 * DAY;
@@ -59,6 +61,32 @@ export function bigStories(stories, covered, min = 4) {
     .filter((g) => g.outlets >= min).sort((a, b) => b.outlets - a.outlets);
 }
 
+const TV_NAME = { OTV: 'Odisha TV' };
+/** News channels' videos as rows. A channel counts once per narrative in three hours, so one busy channel cannot make a narrative rise. */
+export function tvRows(tv, test, now) {
+  const best = new Map();
+  for (const [id, v] of Object.entries(tv || {})) {
+    const at = Date.parse(v.d), m = Math.floor((now - at) / 60000); if (m < 0 || m >= KEEP || !test(v.t)) continue;
+    const k = `${v.c}|${Math.floor(at / 108e5)}`, old = best.get(k); if (!old || v.v > old.v) best.set(k, { m, h: v.t, o: TV_NAME[v.c] || v.c, u: `https://www.youtube.com/watch?v=${id}`, v: v.v });
+  }
+  return [...best.values()];
+}
+
+/** What people search for (Google's trending list) that matches a narrative: by the search itself or the news shown with it. */
+export const searches = (trends, test) => Object.entries(trends || {}).filter(([q, v]) => test(q) || (v.h || []).filter(test).length >= Math.max(1, (v.h || []).length / 2)).sort((a, b) => b[1].n - a[1].n).slice(0, 3).map(([q, v]) => [q, v.n, v.d.slice(0, 10)]);
+
+/** Tone now (last two days) against the days before, outlets beyond our own feeds, and fact checks. */
+export function extras(sig, n, test, stories, ours) {
+  const g = sig.gdelt?.[n.k], x = {}, avg = (a) => a.reduce((t, v) => t + v[1], 0) / a.length;
+  if (g?.tone?.length >= 3) { const a = g.tone.slice(-2), b = g.tone.slice(0, -2); x.tone = [Math.round(avg(a) * 10) / 10, Math.round(avg(b) * 10) / 10]; }
+  if (g?.at && g.sites?.length) { const more = g.sites.filter((s) => !ours.has(registrableDomain(s))); x.wide = [g.sites.length, more.length, more.slice(0, 6)]; x.wideAt = new Date(g.at).toISOString(); }
+  const q = searches(sig.trends, test); if (q.length) x.find = q;
+  const seen = new Set(), fc = [...(sig.facts?.[n.k]?.r || []).filter((c) => test(c.t)).map((c) => [c.t, c.by, c.v, c.u]), ...stories.filter((s) => s.m < 14 * DAY && s.os.some((o) => CHECKERS.has(o)) && test(s.h)).map((s) => [s.h, s.os.find((o) => CHECKERS.has(o)), '', s.u])].filter((c) => /^https?:/.test(c[3] || '') && !seen.has(c[3]) && seen.add(c[3]));
+  if (fc.length) x.fc = fc.slice(0, 4);
+  return Object.keys(x).length ? x : null;
+}
+const CHECKERS = new Set(['Alt News', 'Vishvas News', 'Factly', 'Newschecker']);
+
 /** Reports (one per outlet) per hour, newest hour first, for all India and for each State. */
 const hourly = (stories) => {
   const all = [], by = {}, add = (a, i, n) => { while (a.length <= i) a.push(0); a[i] += n; };
@@ -66,14 +94,16 @@ const hourly = (stories) => {
   return { all, by };
 };
 
-export function build(stories, config, now, local = []) {
+export function build(stories, config, now, local = [], sig = {}, ours = new Set()) {
   const names = [], no = new Map(), num = (o) => { if (!no.has(o)) { no.set(o, names.length); names.push(o); } return no.get(o); };
   const row = (s) => [s.m, s.h, s.os.length > 1 ? `${s.os[0]} and ${s.os.length - 1} more` : s.os[0], s.u, s.st, s.os.map(num), ...(s.g ? [1] : [])];
   const st = {}, covered = new Set(), both = [...stories, ...local].sort((a, b) => a.m - b.m);
   const list = config.narratives.map((n) => {
     const test = matcher(n), hit = both.filter((s) => test(s.h));
     hit.forEach((s) => covered.add(s)); st[n.k] = hit.map(row);
-    const { match, also, not, case: c, ...show } = n; return show;
+    const tv = tvRows(sig.tv, test, now).map((v) => [v.m, v.h, v.o, v.u, [], [num(v.o)], 2, v.v]), x = extras(sig, n, test, stories, ours);
+    if (tv.length) st[n.k] = [...st[n.k], ...tv].sort((a, b) => a[0] - b[0]);
+    const { match, also, not, gq, case: c, ...show } = n; return x ? { ...show, x } : show;
   });
   bigStories(stories, covered).slice(0, 150).forEach((g, i) => {
     const k = `big-${Math.round((now / 60000 - g.s.at(-1).m)).toString(36)}-${g.s.at(-1).h.length}`; if (st[k]) return;
@@ -81,13 +111,16 @@ export function build(stories, config, now, local = []) {
     list.push({ k, n: g.lead.h, big: 1, ...(i < 3 ? { auto: true } : {}) }); st[k] = g.s.map(row);
   });
   for (const [g, n] of Object.entries(LOCAL)) { const hit = local.filter((s) => s.g.includes(g)); if (hit.length) { const k = `loc-${g.toLowerCase().replace(/[^a-z]+/g, '-')}`; list.push({ k, n, loc: 1 }); st[k] = hit.map(row); } }
-  return { generated_at: new Date(now).toISOString(), summaries_as_of: config.summaries_as_of, list, states: STATES, outlets: names, n: stories.length, hours: hourly(stories), local: { ...hourly(local), from: local.at(-1)?.m || 0 }, st };
+  return { generated_at: new Date(now).toISOString(), summaries_as_of: config.summaries_as_of, list, states: STATES, outlets: names, n: stories.length, hours: hourly(stories), local: { ...hourly(local), from: local.at(-1)?.m || 0 }, tv: sig.tv_from ? Math.floor((now - Date.parse(sig.tv_from)) / 60000) : 0, st };
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const site = process.argv[2] || 'site', root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
   const now = Date.parse(JSON.parse(fs.readFileSync(path.join(site, 'version.json'), 'utf8')).generated_at);
-  const out = build(loadStories(site, now), JSON.parse(fs.readFileSync(path.join(root, 'config', 'narratives.json'), 'utf8')), now, loadStories(site, now, true));
+  const json = (f, d) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return d; } };
+  const sig = json(process.argv[3] || 'data/signals.json', {}), feeds = ['india-news-rss.json', 'local-watch-feeds.json'].map((f) => json(path.join(root, 'config', f), {})).flatMap((d) => (Array.isArray(d) ? d : d.feeds || d.sources || []));
+  const ours = new Set(feeds.map((f) => { try { return registrableDomain(f.publisher_domain || new URL(f.url).hostname); } catch { return ''; } }).filter(Boolean));
+  const out = build(loadStories(site, now), JSON.parse(fs.readFileSync(path.join(root, 'config', 'narratives.json'), 'utf8')), now, loadStories(site, now, true), sig, ours);
   fs.writeFileSync(path.join(site, 'narratives.json'), JSON.stringify(out));
   fs.copyFileSync(path.join(root, 'src', 'web', 'narratives.html'), path.join(site, 'narratives.html'));
   const named = new Set(out.list.filter((n) => !n.big && !n.loc).flatMap((n) => out.st[n.k].map((r) => r[3])));

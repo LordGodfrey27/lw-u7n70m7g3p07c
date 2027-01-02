@@ -122,6 +122,16 @@
   "ht-business": "national",
   "amarujala-business": "regional",
   "ndtv-hindi-business": "broadcast",
-  "nf-world-india": "international"
+  "nf-world-india": "international",
+  "tv9marathi-main": "broadcast",
+  "abpmajha-main": "broadcast",
+  "tv9telugu-main": "broadcast",
+  "tv9bangla-main": "broadcast",
+  "abpananda-main": "broadcast",
+  "abpnadu-main": "broadcast",
+  "tv9kannada-main": "broadcast",
+  "odishatv-odisha": "broadcast",
+  "abpasmita-main": "broadcast",
+  "tv9gujarati-main": "broadcast"
  }
 }

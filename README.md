@@ -105,3 +105,9 @@ The news pipeline makes no AI calls. Judgement comes from a scheduled Claude run
 4. Pushing those three files publishes them with the next site update.
 
 The two AIs share the work: whichever summary is newer is shown, and `scripts/desk-ai.js` (API key) leaves a narrative alone for three hours after a Claude run, so it acts as the backup. Statements added by the Claude desk are not re-judged.
+
+## Extra signals for Narratives
+`scripts/signals.js` runs before `scripts/narratives.js` and keeps its answers in `data/signals.json`: TV channels' videos (from the
+YouTube update, no extra calls), Google's trending searches for India, GDELT tone and wider coverage (one narrative at a time, because
+GDELT limits requests) and Google Fact Check results. The last one needs a key with the Fact Check Tools API switched on:
+`FACTCHECK_API_KEY`, or the YouTube key. Any source may fail without stopping the site.

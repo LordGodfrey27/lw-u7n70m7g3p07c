@@ -30,7 +30,8 @@
     "पक्षपात के आरोप पर सीधा जवाब और Associate Members के नाम बाकी हैं।",
     "3 Jan को Jharkhand में महाधरना। उसके बाद Associate Members के नाम।"
    ],
-   "wa": "2 Jan, 9:42 am"
+   "wa": "2 Jan, 9:42 am",
+   "gq": "\"delimitation commission\""
   },
   {
    "k": "W",
@@ -60,7 +61,8 @@
     "Tamil Nadu की मांग पर Centre का जवाब Headlines में नहीं मिला।",
     "Karnataka Cabinet, Supreme Court जाने पर चर्चा करेगी।"
    ],
-   "wa": "2 Jan, 9:10 am"
+   "wa": "2 Jan, 9:10 am",
+   "gq": "\"drought relief\" (Karnataka OR \"Tamil Nadu\" OR centre)"
   },
   {
    "k": "T",
@@ -90,7 +92,8 @@
     "10 लाख Pending Forest Rights Claims और 86% अधूरे Hostels पर जवाब बाकी है।",
     "Congress ने Forest Rights Act Verdict पर Review मांगा है। कोई तारीख तय नहीं।"
    ],
-   "wa": "2 Jan, 9:42 am"
+   "wa": "2 Jan, 9:42 am",
+   "gq": "(\"tribal rights\" OR adivasi OR vanvasi)"
   },
   {
    "k": "V",
@@ -122,7 +125,8 @@
     "Telangana में हटाए गए Voters को Appeal के लिए लिखित Order न मिलने की शिकायत है।",
     "4 Jan को Bengal की 14 Pleas पर Supreme Court सुनवाई। Puducherry की Final List भी उसी दिन।"
    ],
-   "wa": "2 Jan, 9:10 am"
+   "wa": "2 Jan, 9:10 am",
+   "gq": "(\"voter list\" OR \"vote chori\" OR \"electoral roll\")"
   },
   {
    "k": "R",
@@ -153,7 +157,8 @@
     "नया Booking System 15 May से शुरू होगा या June से, Reports में फर्क है।",
     "2027 की दूसरी छमाही में Bullet Train का पहला हिस्सा।"
    ],
-   "wa": "2 Jan, 9:10 am"
+   "wa": "2 Jan, 9:10 am",
+   "gq": "(\"Indian Railways\" OR \"bullet train\" OR \"Vande Bharat\" OR \"Amrit Bharat\")"
   },
   {
    "k": "X",
@@ -183,7 +188,8 @@
     "US Pact का पूरा Text और Farm Imports पर जवाब बाकी है।",
     "5 Jan से Government का Outreach शुरू।"
    ],
-   "wa": "2 Jan, 9:10 am"
+   "wa": "2 Jan, 9:10 am",
+   "gq": "\"trade deal\" India farmers"
   },
   {
    "k": "U",
@@ -213,7 +219,8 @@
     "States के अलग-अलग कानून से National Code कैसे बनेगा, यह साफ नहीं।",
     "Feb में Bengal का Bill पास करने का लक्ष्य।"
    ],
-   "wa": "2 Jan, 9:10 am"
+   "wa": "2 Jan, 9:10 am",
+   "gq": "\"uniform civil code\""
   },
   {
    "k": "J",
@@ -243,7 +250,8 @@
     "समीक्षा में क्या बदलेगा, यह साफ नहीं।",
     "10 Jan को Karni Sena ने Delhi में आंदोलन की चेतावनी दी है।"
    ],
-   "wa": "2 Jan, 9:10 am"
+   "wa": "2 Jan, 9:10 am",
+   "gq": "UGC equity rules protest"
   },
   {
    "k": "E",
@@ -273,7 +281,8 @@
     "परीक्षा दोबारा होगी या नहीं, यह तय नहीं।",
     "जांच Panel की Report सात दिन में अपेक्षित है।"
    ],
-   "wa": "2 Jan, 9:42 am"
+   "wa": "2 Jan, 9:42 am",
+   "gq": "(TGT OR PGT) exam \"Uttar Pradesh\""
   },
   {
    "k": "O",
@@ -304,7 +313,8 @@
     "नियम न मानने वाले Platforms पर क्या कार्रवाई होगी, यह साफ नहीं।",
     "31 Jan को Public Comments की आखिरी तारीख।"
    ],
-   "wa": "2 Jan, 9:10 am"
+   "wa": "2 Jan, 9:10 am",
+   "gq": "Vaishnaw (\"social media\" OR \"online safety\")"
   },
   {
    "k": "C",
@@ -334,7 +344,8 @@
     "Phone Brand के पीछे कौन सी Company है, यह Headlines में नहीं है।",
     "April 2027 में Assam के Jagiroad से Chip Export का लक्ष्य।"
    ],
-   "wa": "2 Jan, 9:10 am"
+   "wa": "2 Jan, 9:10 am",
+   "gq": "semiconductor Vaishnaw"
   },
   {
    "k": "Q",
@@ -364,7 +375,8 @@
     "Pakistan की प्रतिक्रिया आएगी या नहीं, यह देखना है।",
     "कोई तारीख तय नहीं।"
    ],
-   "wa": "2 Jan, 9:10 am"
+   "wa": "2 Jan, 9:10 am",
+   "gq": "Vaishnaw PoK"
   },
   {
    "k": "A",
@@ -394,7 +406,8 @@
     "सीटों की अंतिम संख्या और जीतने वाली सीटें किसे मिलेंगी, तय नहीं।",
     "2 Jan को Congress Screening Panel की बैठक।"
    ],
-   "wa": "2 Jan, 9:10 am"
+   "wa": "2 Jan, 9:10 am",
+   "gq": "Akhilesh Congress seats alliance"
   },
   {
    "k": "P",
@@ -424,7 +437,8 @@
     "AAP से Exit रुकेंगे या नहीं और Garhi कहां जाएंगे, यह साफ नहीं।",
     "Lohri के आसपास BJP की Seat Sharing का ऐलान हो सकता है।"
    ],
-   "wa": "2 Jan, 9:42 am"
+   "wa": "2 Jan, 9:42 am",
+   "gq": "Punjab election AAP candidates"
   },
   {
    "k": "H",
@@ -454,7 +468,8 @@
     "Agreement की शर्तें और गर्मी के पानी का बंटवारा साफ नहीं।",
     "6 Jan को Tribunal का Award अपेक्षित।"
    ],
-   "wa": "2 Jan, 9:10 am"
+   "wa": "2 Jan, 9:10 am",
+   "gq": "Mahanadi water dispute"
   },
   {
    "k": "B",
@@ -484,7 +499,8 @@
     "Extradition की मांग पर फैसला बाकी है।",
     "Hasina ने फिर लौटने की कोशिश की बात कही है।"
    ],
-   "wa": "2 Jan, 9:10 am"
+   "wa": "2 Jan, 9:10 am",
+   "gq": "(\"Sheikh Hasina\" OR \"Tarique Rahman\") India"
   },
   {
    "k": "K",
@@ -514,7 +530,8 @@
     "Environment Ministry के अनुसार सिर्फ Survey मंजूर है, Forest Clearance नहीं।",
     "Tamil Nadu की All-Party Team, PM से मिलना चाहती है।"
    ],
-   "wa": "2 Jan, 9:10 am"
+   "wa": "2 Jan, 9:10 am",
+   "gq": "Mekedatu dam"
   },
   {
    "k": "S",
@@ -544,7 +561,8 @@
     "मामला Court में है।",
     "Court की अगली तारीख।"
    ],
-   "wa": "2 Jan, 9:10 am"
+   "wa": "2 Jan, 9:10 am",
+   "gq": "\"Sonia Gandhi\" \"voter list\" citizenship"
   },
   {
    "k": "M",
@@ -574,7 +592,8 @@
     "Calcutta High Court ने Compensation का ब्योरा मांगा है।",
     "Meghalaya में Illegal Mines चलाने वालों पर कार्रवाई।"
    ],
-   "wa": "2 Jan, 9:10 am"
+   "wa": "2 Jan, 9:10 am",
+   "gq": "\"coal mine\" blast (Bengal OR Meghalaya)"
   },
   {
    "k": "reportertv",
@@ -605,7 +624,8 @@
     "Security Reasons क्या हैं, यह Headlines में नहीं है।",
     "4 Jan को Kerala High Court में सुनवाई।"
    ],
-   "wa": "2 Jan, 9:10 am"
+   "wa": "2 Jan, 9:10 am",
+   "gq": "\"Reporter TV\" licence"
   },
   {
    "k": "haryanagov",
@@ -636,7 +656,8 @@
     "हटाने का कारण Headlines में नहीं है।",
     "नए पूर्णकालिक Governor का नाम।"
    ],
-   "wa": "2 Jan, 9:10 am"
+   "wa": "2 Jan, 9:10 am",
+   "gq": "Haryana Governor removed Ghosh"
   },
   {
    "k": "gurez",
@@ -667,7 +688,8 @@
     "Pit Plates की मंजूरी में देरी क्यों हुई, इसकी जांच के आदेश हैं। जवाब बाकी है।",
     "जांच की Report। Engineer Rashid की Judicial Probe की मांग पर फैसला बाकी। कोई तारीख तय नहीं।"
    ],
-   "wa": "2 Jan, 9:42 am"
+   "wa": "2 Jan, 9:42 am",
+   "gq": "Gurez avalanche"
   },
   {
    "k": "upcash",
@@ -698,7 +720,8 @@
     "₹40,000 के लिए पैसा कहां से आएगा, यह साफ नहीं।",
     "UP चुनाव से पहले अगला Welfare वादा।"
    ],
-   "wa": "2 Jan, 9:10 am"
+   "wa": "2 Jan, 9:10 am",
+   "gq": "Akhilesh women 40,000"
   },
   {
    "k": "tmcsplit",
@@ -730,7 +753,8 @@
     "Merger की बात सही है या नहीं, यह साफ नहीं।",
     "Mamata के लिए Assembly Seat पर फैसला।"
    ],
-   "wa": "2 Jan, 9:10 am"
+   "wa": "2 Jan, 9:10 am",
+   "gq": "Trinamool rebel Mamata"
   },
   {
    "k": "keralacalendar",
@@ -761,7 +785,8 @@
     "Entry किसने मंजूर की, यह साफ नहीं।",
     "CM को मिलने वाली Report।"
    ],
-   "wa": "2 Jan, 9:10 am"
+   "wa": "2 Jan, 9:10 am",
+   "gq": "Kerala calendar Ayodhya"
   },
   {
    "k": "chutia",
@@ -792,7 +817,8 @@
    "also": "চুতীয়া|চুতিয়া",
    "as_of": "2 Jan, 9:10 am",
    "as_of_utc": "2027-01-02T03:27:02.336Z",
-   "by": "ai"
+   "by": "ai",
+   "gq": "Chutia community Assam Congress"
   },
   {
    "k": "vande",
@@ -824,7 +850,8 @@
    "not": "suvendu|bengal",
    "as_of": "2 Jan, 9:10 am",
    "as_of_utc": "2027-01-02T03:27:02.336Z",
-   "by": "ai"
+   "by": "ai",
+   "gq": "\"Vande Mataram\" Karnataka"
   },
   {
    "k": "khargehindu",
@@ -856,7 +883,8 @@
    "not": "constable|policeman",
    "as_of": "2 Jan, 9:10 am",
    "as_of_utc": "2027-01-02T03:27:02.336Z",
-   "by": "ai"
+   "by": "ai",
+   "gq": "Kharge Hinduism remark"
   },
   {
    "k": "bhajancop",
@@ -887,7 +915,8 @@
    "also": "ಭಜನೆ.*(ಪೊಲೀಸ್|ಅಮಾನತು)",
    "as_of": "2 Jan, 9:10 am",
    "as_of_utc": "2027-01-02T03:27:02.336Z",
-   "by": "ai"
+   "by": "ai",
+   "gq": "Karnataka policeman suspended bhajan"
   },
   {
    "k": "partyfunds",
@@ -919,7 +948,8 @@
    "not": "ram temple|tidal",
    "as_of": "2 Jan, 9:10 am",
    "as_of_utc": "2027-01-02T03:27:02.336Z",
-   "by": "ai"
+   "by": "ai",
+   "gq": "BJP donations \"Election Commission\""
   },
   {
    "k": "tnquota",
@@ -950,7 +980,8 @@
    "also": "(கிறிஸ்தவ|கிறித்தவ).*(இட ?ஒதுக்கீ)|ക്രിസ്ത്യൻ.*സംവരണ",
    "as_of": "2 Jan, 9:10 am",
    "as_of_utc": "2027-01-02T03:27:02.336Z",
-   "by": "ai"
+   "by": "ai",
+   "gq": "Christian converts quota Madras High Court"
   },
   {
    "k": "ncpsp",
@@ -981,7 +1012,8 @@
    "also": "रोहित पवारां|ரோஹித் பவார்|રોહિત પવાર|(राष्ट्रवादी|शरद पवार|NCP).{0,60}(एनडीए|राजीनाम|खिंडार)",
    "as_of": "2 Jan, 9:42 am",
    "as_of_utc": "2027-01-02T04:06:49.900Z",
-   "by": "ai"
+   "by": "ai",
+   "gq": "\"Rohit Pawar\" NCP"
   },
   {
    "k": "shortsession",
@@ -1011,7 +1043,8 @@
    "match": "winter session.{0,60}(short|farce|productiv|7-day|seven-day)|(lok sabha).{0,40}141|shortest winter|(speaker|birla).{0,40}\\btea\\b|शीतकालीन सत्र.{0,40}(खत्म|समाप्त|7 दिन)|चाय पार्टी|parliament.{0,10}winter session.{0,60}(ends?\\b|last day|conclude|sine die|adjourn)|संसद.{0,6}शीतकालीन सत्र.{0,20}(आखिरी दिन|संपन्न)|सिर्फ 7 दिन चला संसद",
    "as_of": "2 Jan, 9:10 am",
    "as_of_utc": "2027-01-02T03:27:02.336Z",
-   "by": "ai"
+   "by": "ai",
+   "gq": "\"Winter Session\" Lok Sabha productivity"
   },
   {
    "k": "maldives",
@@ -1042,7 +1075,8 @@
    "not": "lalit modi|gurez",
    "as_of": "2 Jan, 9:10 am",
    "as_of_utc": "2027-01-02T03:27:02.336Z",
-   "by": "ai"
+   "by": "ai",
+   "gq": "Muizzu India"
   },
   {
    "k": "hoodabjp",
@@ -1072,7 +1106,8 @@
    "match": "vij[ae]nd[e]?ra? (singh )?h[ou]+da|hudda.{0,40}(induct|bike bot)|(विजेंद्र|विजेन्द्र) हुड्डा",
    "as_of": "2 Jan, 9:10 am",
    "as_of_utc": "2027-01-02T03:27:02.336Z",
-   "by": "ai"
+   "by": "ai",
+   "gq": "Vijender Hooda BJP"
   },
   {
    "k": "oocyte",
@@ -1103,7 +1138,8 @@
    "also": "మెడికవర్|అండాల|అండాల",
    "as_of": "2 Jan, 9:10 am",
    "as_of_utc": "2027-01-02T03:27:02.336Z",
-   "by": "ai"
+   "by": "ai",
+   "gq": "(oocyte OR Medicover) Telangana"
   },
   {
    "k": "cubastrikes",
@@ -1135,7 +1171,8 @@
    "not": "drone threat",
    "as_of": "2 Jan, 9:10 am",
    "as_of_utc": "2027-01-02T03:27:02.336Z",
-   "by": "ai"
+   "by": "ai",
+   "gq": "Cuba strikes India Congress"
   },
   {
    "k": "jkmlas",
@@ -1166,7 +1203,8 @@
    "not": "delimitation|associate",
    "as_of": "2 Jan, 9:10 am",
    "as_of_utc": "2027-01-02T03:27:02.336Z",
-   "by": "ai"
+   "by": "ai",
+   "gq": "nominated MLAs Jammu Kashmir"
   },
   {
    "k": "rozgar",
@@ -1197,7 +1235,8 @@
    "also": "నియామక పత్రాలు|நியமன (ஆணை|கடித)|നിയമന(ക്ക)?ത്ത്|ನೇಮಕಾತಿ ಪತ್ರ",
    "as_of": "2 Jan, 9:10 am",
    "as_of_utc": "2027-01-02T03:27:02.336Z",
-   "by": "ai"
+   "by": "ai",
+   "gq": "\"Rozgar Mela\" Modi"
   },
   {
    "k": "sambhaji",
@@ -1229,7 +1268,8 @@
    "not": "statue|memorial opens",
    "as_of": "2 Jan, 9:10 am",
    "as_of_utc": "2027-01-02T03:27:02.336Z",
-   "by": "ai"
+   "by": "ai",
+   "gq": "Sambhaji Maharaj Raut"
   },
   {
    "k": "upicap",
@@ -1259,7 +1299,8 @@
    "match": "UPI.{0,60}(cap|share|sovereign)|sovereign.{0,40}UPI|डिजिटल संप्रभुता",
    "as_of": "2 Jan, 9:10 am",
    "as_of_utc": "2027-01-02T03:27:02.336Z",
-   "by": "ai"
+   "by": "ai",
+   "gq": "UPI \"market share\" cap"
   },
   {
    "k": "upattack",
@@ -1290,7 +1331,8 @@
    "also": "అఖిలేశ్.{0,40}ఔరంగజేబు|આઝમ ખાન.{0,80}હિમંતા",
    "as_of": "2 Jan, 9:42 am",
    "as_of_utc": "2027-01-02T04:06:49.900Z",
-   "by": "ai"
+   "by": "ai",
+   "gq": "Akhilesh Aurangzeb Himanta"
   },
   {
    "k": "coordpanel",
@@ -1321,7 +1363,8 @@
    "also": "ഏകോപന ?സമിതി|ഏകോപനമാണോ",
    "as_of": "2 Jan, 9:42 am",
    "as_of_utc": "2027-01-02T04:06:49.900Z",
-   "by": "ai"
+   "by": "ai",
+   "gq": "Congress \"coordination committee\" Karnataka"
   },
   {
    "k": "kamjong",
@@ -1351,7 +1394,8 @@
    "match": "kamjong|कामजोंग|tangkhul|manipur.{0,90}\\bnagas?\\b|मणिपुर.{0,60}नगा",
    "as_of": "2 Jan, 9:42 am",
    "as_of_utc": "2027-01-02T04:06:49.900Z",
-   "by": "ai"
+   "by": "ai",
+   "gq": "Kamjong Manipur Naga"
   },
   {
    "k": "biharquota",
@@ -1381,7 +1425,8 @@
    "match": "(bihar|tejashwi).{0,80}women.{0,4}(quota|reservation)|tejashwi.{0,40}reservation for women|(तेजस्वी|बिहार|नीतीश).{0,80}महिला आरक्षण",
    "as_of": "2 Jan, 9:42 am",
    "as_of_utc": "2027-01-02T04:06:49.900Z",
-   "by": "ai"
+   "by": "ai",
+   "gq": "Bihar women reservation jobs Tejashwi"
   },
   {
    "k": "tnfishermen",
@@ -1412,7 +1457,8 @@
    "also": "மீனவர்.{0,70}விஜய்|இலங்கை.{0,60}மீனவர்",
    "as_of": "2 Jan, 9:42 am",
    "as_of_utc": "2027-01-02T04:06:49.900Z",
-   "by": "ai"
+   "by": "ai",
+   "gq": "\"Tamil Nadu\" fishermen \"Sri Lanka\""
   },
   {
    "k": "dmktvk",
@@ -1444,7 +1490,8 @@
    "not": "यौन शोषण|நன்கொடை|mekedatu",
    "as_of": "2 Jan, 9:42 am",
    "as_of_utc": "2027-01-02T04:06:49.900Z",
-   "by": "ai"
+   "by": "ai",
+   "gq": "DMK TVK Vijay Stalin"
   }
  ]
 }
