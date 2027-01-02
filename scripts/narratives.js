@@ -8,7 +8,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { outletName } from '../src/pipeline/statements.js';
 
-const DAY = 1440, KEEP = 30 * DAY;
+const DAY = 1440, KEEP = 33 * DAY;
 const STOP = new Set(('the a an of to in on for and with is are by from as at over after says say said his her has have be will not it that amid against new its who was were their this he she they into up out more before during party minister chief india indian state government govt year years day days top know news live updates update tells calls call seeks union pm cm mla mp mps mlas his how why what when your you all no two three four five one first last high court supreme lok rajya sabha video watch full list check details today tomorrow ahead amp crore lakh rs per cent month months week evening morning brief bjp congress january december happy extends greetings death dead killed dies').split(' '));
 const rx = (n, key) => n[key] ? new RegExp(n[key], n.case && key === 'match' ? '' : 'i') : null;
 
@@ -26,7 +26,7 @@ const LOCAL = { 'Farmers and Land': 'Farmers and land', 'Government Employees': 
 /** Every story once, newest first. `local` reads the district and State feeds instead of the main ones. */
 export function loadStories(siteDir, now, local = false) {
   const dir = path.join(siteDir, 'media'), seen = new Map(), name = local ? /^local-\d{4}-\d{2}-\d{2}\.json$/ : /^\d{4}-\d{2}-\d{2}\.json$/;
-  for (const f of fs.readdirSync(dir).filter((x) => name.test(x)).sort().slice(-32)) {
+  for (const f of fs.readdirSync(dir).filter((x) => name.test(x)).sort().slice(-35)) {
     let list; try { list = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')).stories || []; } catch { continue; }
     for (const s of list) if (s.h && s.d) seen.set(local ? s.u : s.k || s.u, s);
   }
